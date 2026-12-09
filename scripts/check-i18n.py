@@ -23,7 +23,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from langs import LANGS, PAGES, page_url  # noqa: E402
 from langs import PARTIAL_PAGES, page_languages  # noqa: E402
-from langs import PERSON_ID, PERSON_LANGS, PROFILES, person_node  # noqa: E402
+from langs import PERSON_ID, PERSON_LANGS, person_node, profiles  # noqa: E402
 
 
 def attr(tag: str, name: str):
@@ -152,8 +152,8 @@ def check(langs=None) -> list:
                 if page == "":
                     shown = [attr(t, "href") for t in re.findall(r"<a\b[^>]*>", src)
                              if attr(t, "rel") == "me"]
-                    if shown != [url for _, url in PROFILES]:
-                        bad(where, "profile links differ from PROFILES in langs.py "
+                    if shown != [url for _, url in profiles(code)]:
+                        bad(where, "profile links differ from profiles() in langs.py "
                                    "— run scripts/wire-person.py")
 
             # Scaffolds declare creativeWorkStatus; compare completed versions

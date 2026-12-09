@@ -98,8 +98,20 @@ def rel_path(from_dir: str, from_page: str, to_dir: str) -> str:
 PROFILES = [
     ("LinkedIn", "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/"),
     ("GitHub",   "https://github.com/takafumihoriuchi"),
-    # ("note",     "https://note.com/lovely_donkey395"),  # Re-enable and run wire-person.py to restore.
 ]
+
+# Profiles that only some languages carry, listed after the shared ones. note is
+# on the Japanese site only for now (2026-12-09). To show it in every language,
+# move its row up into PROFILES, drop it here, and run wire-person.py.
+PROFILES_BY_LANG = {
+    "ja": [("note", "https://note.com/lovely_donkey395")],
+}
+
+
+def profiles(code: str) -> list:
+    """The (label, URL) rows `code`'s pages link to and declare, in order."""
+    return PROFILES + PROFILES_BY_LANG.get(code, [])
+
 
 # What every version says about the person. A language's entry in PERSON_LANGS
 # overrides any of these with its own.
@@ -152,5 +164,5 @@ def person_node(code: str) -> dict:
         "alternateName": own["alternateName"],
         "url": f"{SITE}/",
         "description": own["description"],
-        "sameAs": [url for _, url in PROFILES],
+        "sameAs": [url for _, url in profiles(code)],
     }

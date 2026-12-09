@@ -11,8 +11,10 @@ blocks are
 
 Both come from PROFILES / PERSON / PERSON_LANGS in langs.py, so the links a
 reader can click and the `sameAs` a crawler reads are one list rather than two
-that have to be kept equal by hand. Only languages listed in PERSON_LANGS are
-touched; the others are reported as not yet wired and left as written.
+that have to be kept equal by hand. A language may carry profiles of its own on
+top of the shared ones (PROFILES_BY_LANG); `profiles(code)` is the list it gets.
+Only languages listed in PERSON_LANGS are touched; the others are reported as
+not yet wired and left as written.
 
 One structural edit besides rewriting the node: a work page that nests the
 author inside the work, instead of declaring the shared Person node and
@@ -29,7 +31,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from langs import LANGS, PAGES, PROFILES, PERSON, PERSON_ID, PERSON_LANGS, person_node  # noqa: E402
+from langs import LANGS, PAGES, PARTIAL_PAGES, PERSON, PERSON_ID, PERSON_LANGS  # noqa: E402
+from langs import page_languages, person_node, profiles  # noqa: E402
 
 # The work template is not a page of the site (it is noindex and not in PAGES),
 # but every new work page starts as a copy of it, so it must not start stale.
@@ -126,14 +129,15 @@ def wire_profiles(src: str, code: str, where: str) -> str:
         f'{indent}<li><a class="ext" rel="me" href="{url}">'
         + (f'<bdi dir="ltr">{label}</bdi>' if rtl else label)
         + "</a></li>"
-        for label, url in PROFILES
+        for label, url in profiles(code)
     )
     return src[: nav.start(2)] + items + src[nav.end(2):]
 
 
 def targets(root: Path):
-    for page in PAGES:
-        for code, d, _, _ in LANGS:
+    # A page published in a subset of languages is wired in the languages it has.
+    for page in [*PAGES, *PARTIAL_PAGES]:
+        for code, d, _, _ in page_languages(page):
             if code in PERSON_LANGS:
                 yield code, page, root / d / page / "index.html"
     for code, rel in EXTRA:
