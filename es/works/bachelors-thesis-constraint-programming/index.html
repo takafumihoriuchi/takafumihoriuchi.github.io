@@ -52,7 +52,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -67,13 +68,8 @@
       "datePublished": "2019-06-01",
       "inLanguage": "es",
       "author": [
-        {
-          "@id": "https://takafumihoriuchi.github.io/#person"
-        },
-        {
-          "@type": "Person",
-          "name": "Kazunori Ueda"
-        }
+        { "@id": "https://takafumihoriuchi.github.io/#person" },
+        { "@type": "Person", "name": "Kazunori Ueda" }
       ],
       "publisher": {
         "@type": "Organization",
@@ -84,9 +80,10 @@
 }
 </script>
 <link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/bachelors-thesis-constraint-programming/page.css">
 <script src="../../../works/home-mark.js" defer></script>
-<script defer src="../../../works/figures.js"></script>
+<script src="../../../works/figures.js" defer></script>
 <script type="module" src="/ascii/ascii-hero.js?v=20260930-2"></script>
 </head>
 <body>
@@ -106,7 +103,8 @@
 
   <header>
     <h1>Tesis de grado sobre programación por restricciones</h1>
-    <p class="dateline">junio de 2019</p>
+    <p class="work-subtitle">Un método para acelerar la simulación eliminando de la búsqueda las condiciones que ya no pueden volver a cumplirse</p>
+    <p class="dateline">Junio de 2019</p>
   </header>
 
   <ascii-hero data-scene="constraint-programming" dir="ltr" translate="no" aria-hidden="true">
@@ -122,89 +120,86 @@ o-|\
 
   <section>
     <h2>Visión general</h2>
-    <p class="lead">Cuantos más eventos posibles incluye una simulación, más condiciones debe evaluar repetidamente. Pero si su evolución permite demostrar que una condición nunca volverá a cumplirse, ¿se puede omitir esa comprobación de forma segura? Diseñé e implementé un método para HydLa, un lenguaje de modelado de sistemas híbridos, que utiliza la dirección del cambio de las variables para eliminar las condiciones que ya no necesitan comprobarse.</p>
-    <p>En el modelo de evaluación, el método redujo el tiempo de ejecución a aproximadamente la mitad del empleado por el algoritmo original, sin alterar los resultados de la simulación. La mejora se logró aprovechando la estructura del problema para reducir las posibilidades que debían considerarse.</p>
-    <p>La perspectiva de la programación por restricciones que desarrollé en esta investigación sustenta hoy mi enfoque de los proyectos de <a href="../../">mi portafolio</a>: en lugar de especificar directamente cada resultado, definir reglas, prioridades y límites, y después obtener soluciones que los satisfagan.</p>
-  </section>
-
-  <hr class="section-break">
-
-  <section>
-    <h2>Problema: más posibilidades implican más tiempo de ejecución</h2>
-    <p>HydLa describe sistemas híbridos, que combinan cambios continuos y eventos discretos, mediante restricciones matemáticas y lógicas. En lugar de especificar cada paso del procedimiento, el modelo declara las condiciones que deben cumplirse y el simulador encuentra comportamientos que las satisfacen.</p>
-    <p>En los modelos con muchas reglas condicionales, el simulador comprueba repetidamente un gran conjunto de candidatos. Incluso las condiciones que ya no pueden volver a cumplirse permanecen en ese conjunto. A medida que crece el modelo, esas comprobaciones innecesarias aumentan el trabajo de cálculo.</p>
-  </section>
-
-  <section>
-    <h2>Modelo: combinar cambios continuos y discretos</h2>
-    <p>Una pelota que rebota es un ejemplo sencillo de sistema híbrido. Su posición y velocidad cambian de forma continua mientras está en el aire, y el contacto con el suelo desencadena un evento discreto de rebote. Los termostatos, los automóviles y los robots también combinan estos dos tipos de cambio, a distintas escalas.</p>
-    <p>La evaluación utilizó un modelo de una pelota que se desplaza horizontalmente y rebota sobre una superficie dividida en segmentos. Cada segmento tiene una regla condicional que hace rebotar la pelota cuando llega a esa zona. Añadir segmentos permite representar más objetos, pero también aumenta el número de condiciones que el simulador debe comprobar.</p>
-
-    <figure class="paper-figure line-art figure-1">
-      <a href="../../../works/bachelors-thesis-constraint-programming/assets/figure-1.webp"><img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-1.webp" width="950" height="600" alt="Código fuente de HydLa que define una pelota que se desplaza horizontalmente y rebota sobre una superficie dividida en N segmentos adyacentes."></a>
-      <figcaption>Un breve modelo de HydLa describe una pelota y una superficie dividida en N segmentos, cada uno con una restricción con guarda.</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>Cuello de botella: más condiciones aumentan el tiempo de ejecución</h2>
-    <p>Una regla que solo se activa cuando se cumple una condición se denomina restricción con guarda. En el modelo de evaluación, la regla de rebote de un segmento solo se activa cuando la pelota llega al suelo y su posición horizontal se encuentra dentro de ese segmento.</p>
-    <p>Al aumentar el número de segmentos de 10 a 200, el tiempo de ejecución del simulador original creció aproximadamente en proporción al cuadrado de ese número. Los modelos mayores pueden agravar este problema al incluir más objetos, zonas de contacto y eventos posibles.</p>
-  </section>
-
-  <section>
-    <h2>Investigación: ¿a qué se destinaba el 96 % del tiempo de ejecución?</h2>
-    <p>El análisis del rendimiento del modelo con 100 segmentos mostró que <code>FindMinTime</code> consumía el 96 % del tiempo total de ejecución. Esta rutina determina el instante más temprano en que puede producirse el siguiente evento, evaluando repetidamente todas las condiciones de guarda candidatas.</p>
-    <p>Esto permitió identificar una mejora concreta: reducir de forma segura los candidatos enviados a <code>FindMinTime</code>. El objetivo era omitir únicamente las posibilidades que ya no necesitaban evaluarse, conservando los resultados de la simulación.</p>
-  </section>
-
-  <section>
-    <h2>Enfoque: eliminar las condiciones que ya no pueden volver a cumplirse</h2>
-    <p>Imagina una pelota que baja rebotando por una escalera. Una vez que ha superado un escalón y sigue avanzando, ese escalón ya no puede afectarla. Una persona que observa el diagrama descarta de inmediato los escalones que quedan atrás; el algoritmo original seguía examinándolos todos.</p>
+    <p class="lead">Un sistema híbrido combina cambios continuos, como la caída de una pelota, y transiciones discretas, como sus rebotes. HydLa es un lenguaje que describe ese comportamiento mediante restricciones —condiciones que deben cumplirse— en lugar de procedimientos. En el modelo de 100 segmentos usado para la evaluación, el 96 % del tiempo de ejecución se dedicaba a buscar qué condición se cumpliría a continuación.</p>
+    <p>Diseñé e implementé un método que aprovecha el hecho de que un valor solo cambia en una dirección para eliminar de la búsqueda, durante la ejecución, las condiciones que ya no pueden volver a cumplirse. En el modelo de evaluación, el tiempo de ejecución se redujo aproximadamente a la mitad sin alterar los resultados.</p>
 
     <figure class="paper-figure line-art keeps-colour">
       <a href="../../../works/bachelors-thesis-constraint-programming/assets/figure-2.webp"><img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-2.webp" width="1070" height="438" loading="lazy" decoding="async" alt="Una trayectoria roja sigue a una pelota que baja rebotando por unos escalones negros. Los escalones rayados ya se han superado y no pueden volver a afectar a la pelota."></a>
-      <figcaption>Cuando la pelota avanza hacia la derecha, se puede omitir la guarda asociada a un escalón sombreado que queda atrás.</figcaption>
+      <figcaption>Una pelota baja rebotando por una escalera, con su trayectoria en rojo. Mientras siga avanzando hacia la derecha, no es necesario comprobar las condiciones de los escalones que ya ha superado, marcados con rayas.</figcaption>
     </figure>
 
-    <p>La dificultad consiste en demostrar que una guarda eliminada no volverá a necesitarse. Eliminarla solo porque ahora es falsa podría producir un resultado incorrecto sin advertencia si vuelve a ser verdadera. Por ello, el método propuesto utiliza la monotonía: la garantía de que una variable seguirá aumentando o disminuyendo durante un intervalo determinado.</p>
+    <dl class="work-facts">
+      <dt>Tipo</dt>
+      <dd>Tesis de grado (programación por restricciones)</dd>
+      <dt>Objeto de estudio</dt>
+      <dd>El lenguaje de modelado de sistemas híbridos HydLa y su simulador</dd>
+      <dt>Mi contribución</dt>
+      <dd>Diseño, implementación y evaluación del método. El artículo fue escrito en coautoría con Kazunori Ueda.</dd>
+      <dt>Método</dt>
+      <dd>Reducción dinámica de restricciones con guarda basada en la monotonía</dd>
+      <dt>Presentación</dt>
+      <dd><a class="ext" href="https://doi.org/10.11517/pjsai.JSAI2019.0_1E3OS3b02">33.ª Conferencia Anual de la Japanese Society for Artificial Intelligence (JSAI 2019)</a></dd>
+    </dl>
+  </section>
 
-    <h3>Cuando la dirección del cambio se mantiene</h3>
-    <p>El primer enfoque se aplica cuando una variable cambia en una sola dirección durante toda la simulación. En el modelo de superficie segmentada, la posición horizontal de la pelota siempre aumenta. Una vez que supera un segmento, la guarda de ese segmento nunca puede volver a ser verdadera. Las técnicas de verificación de modelos permiten comprobar esta propiedad antes de la simulación, de modo que las guardas pueden eliminarse con seguridad cuando dejan de ser pertinentes durante la ejecución.</p>
+  <section>
+    <h2>Modelo: más segmentos, más condiciones que comprobar</h2>
+    <p>Para la evaluación utilicé un modelo de una pelota que se desplaza horizontalmente y rebota sobre una superficie dividida en <em>N</em> segmentos. Cada segmento tiene una regla condicional (una restricción con guarda): si la pelota toca el suelo en esa zona, rebota.</p>
+    <p>Al aumentar el número de segmentos de 10 a 200, el tiempo de ejecución del simulador original creció aproximadamente en proporción al cuadrado de ese número.</p>
 
-    <figure class="paper-figure line-art keeps-colour figure-3">
-      <img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-3.webp" width="1010" height="345" loading="lazy" decoding="async" alt="Una línea roja asciende desde α en el instante 0 hasta β al final de la simulación, representando una variable que aumenta durante todo el intervalo simulado.">
-      <figcaption>La monotonía uniforme significa que la dirección del cambio se mantiene durante todo el intervalo simulado.</figcaption>
-    </figure>
-
-    <h3>Cuando la dirección del cambio se invierte</h3>
-    <p>Muchos sistemas no cambian en una sola dirección indefinidamente: una variable puede aumentar, invertir su dirección y después disminuir. Por ello, la tesis propuso un segundo enfoque. Este supone una dirección de cambio y supervisa esa suposición mediante aserciones. Cuando la dirección cambia, el proceso de reducción se reinicia y restaura las guardas eliminadas durante el intervalo monótono anterior. Este enfoque se diseñó, pero no se implementó ni se evaluó en el proyecto.</p>
-
-    <figure class="paper-figure line-art keeps-colour figure-5">
-      <img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-5.webp" width="1010" height="1490" loading="lazy" decoding="async" alt="Cinco diagramas muestran un intervalo inicialmente supuesto como creciente, un fallo de aserción, un nuevo intervalo decreciente, un segundo fallo y la identificación sucesiva de intervalos monótonos.">
-      <figcaption>Los fallos de aserción dividen el comportamiento en intervalos que pueden tratarse individualmente como monótonos.</figcaption>
+    <figure class="paper-figure line-art figure-1">
+      <a href="../../../works/bachelors-thesis-constraint-programming/assets/figure-1.webp"><img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-1.webp" width="950" height="600" loading="lazy" decoding="async" alt="Código fuente de HydLa que define una pelota que se desplaza horizontalmente y rebota sobre una superficie dividida en N segmentos adyacentes."></a>
+      <figcaption>Modelo HydLa utilizado para la evaluación. <code>BOUNCE(l,r)</code> define la regla de un segmento y <code>BOUNCES</code> la aplica a <em>N</em> segmentos.</figcaption>
     </figure>
   </section>
 
   <section>
-    <h2>Resultado: aproximadamente la mitad del tiempo de ejecución en el modelo de evaluación</h2>
-    <p>Implementé el enfoque de monotonía uniforme y lo evalué con el modelo de superficie segmentada. El tiempo de ejecución aumentó con el número de segmentos en ambos algoritmos, pero el método propuesto fue sistemáticamente más rápido. En las curvas ajustadas, el coeficiente del término de mayor grado pasó de 1.1463 a 0.6083. En esta prueba, el tiempo total de simulación se redujo aproximadamente a la mitad.</p>
-    <p>El resultado corresponde específicamente a esta prueba. El método resulta útil cuando el modelo contiene muchos objetos con guardas, se puede demostrar la dirección del cambio y las guardas dejan de ser pertinentes de forma permanente durante la ejecución. No implica que todos los modelos de HydLa se ejecuten al doble de velocidad.</p>
+    <h2>Investigación: el 96 % del tiempo de ejecución se dedicaba a buscar el siguiente evento</h2>
+    <p>El análisis del rendimiento del modelo con 100 segmentos mostró que <code>FindMinTime</code> consumía el 96 % del tiempo de ejecución. Esta rutina evalúa todas las condiciones candidatas para determinar cuál es el siguiente evento que se producirá.</p>
+
+    <figure class="paper-figure share-figure">
+      <div class="share" role="img" aria-label="Distribución del tiempo de ejecución del modelo con 100 segmentos: FindMinTime representa el 96 % y el resto de los procesos, el 4 %.">
+        <div class="share__labels"><span><code>FindMinTime</code> 96 %</span><span>Resto 4 %</span></div>
+        <div class="share__bar"><span></span><span></span></div>
+      </div>
+      <figcaption>Distribución del tiempo de ejecución medida en el modelo con 100 segmentos.</figcaption>
+    </figure>
+
+    <p>Así pude centrarme en una sola rutina. Bastaba con reducir el número de candidatos que recibe <code>FindMinTime</code> sin alterar los resultados.</p>
+  </section>
+
+  <section>
+    <h2>Método: los valores que cambian en una sola dirección permiten eliminar condiciones de forma segura</h2>
+    <p>La dificultad está en garantizar que una condición eliminada no vuelva a ser necesaria. Si se elimina solo porque no se cumple en ese momento, el simulador puede devolver un resultado erróneo sin advertirlo cuando vuelva a cumplirse.</p>
+    <p>Para ello utilicé la monotonía. Si se puede garantizar que un valor sigue aumentando o disminuyendo, las condiciones asociadas a un intervalo que ya ha superado no pueden volver a cumplirse.</p>
+    <p>En el modelo de evaluación, la posición horizontal de la pelota aumenta constantemente. Esta propiedad puede comprobarse antes de la simulación mediante técnicas de verificación de modelos, lo que permite eliminar condiciones de forma segura durante la ejecución.</p>
+
+    <figure class="paper-figure line-art keeps-colour figure-3">
+      <img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-3.webp" width="1010" height="345" loading="lazy" decoding="async" alt="Una línea roja asciende desde α en el instante 0 hasta β al final de la simulación, representando una variable que aumenta durante todo el intervalo simulado.">
+      <figcaption>La monotonía significa que la dirección del cambio se mantiene durante todo el intervalo simulado.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Resultado: aproximadamente la mitad del tiempo de ejecución en la prueba de rendimiento</h2>
+    <p>Implementé el método y lo comparé con el algoritmo original en modelos de 10 a 200 segmentos. El tiempo de ejecución aumentó con el número de segmentos en ambos casos, pero el método propuesto fue sistemáticamente más rápido. En las curvas ajustadas, el coeficiente del término de mayor grado pasó de 1,1463 a 0,6083 y el tiempo de ejecución se redujo aproximadamente a la mitad.</p>
 
     <figure class="paper-figure line-art result-figure">
       <a href="../../../works/bachelors-thesis-constraint-programming/assets/figure-4.webp"><img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-4.webp" width="1060" height="750" loading="lazy" decoding="async" alt="Tiempo de simulación frente a N, el número de segmentos de la superficie. Entre 10 y 200 segmentos, el método propuesto es sistemáticamente más rápido. Con N = 200, tarda unos 250 segundos, frente a unos 470 segundos del algoritmo original."></a>
-      <figcaption>En los modelos evaluados, el método propuesto (cuadrados) tarda aproximadamente la mitad que el algoritmo original (círculos).</figcaption>
+      <figcaption>Número de segmentos <em>N</em> (eje horizontal) y tiempo de simulación en segundos (eje vertical). Los círculos representan el algoritmo original y los cuadrados, el método propuesto.</figcaption>
     </figure>
   </section>
 
   <section>
     <h2>Lo que aprendí</h2>
-    <p>Esta investigación utilizó propiedades conocidas del comportamiento de un sistema para reducir el conjunto de posibilidades que el simulador debía considerar. Acotar el espacio de búsqueda conservando los resultados es una de las fortalezas de la programación por restricciones.</p>
-    <p>La implementación y la evaluación abarcaron variables que seguían cambiando en una sola dirección. El tratamiento de las inversiones de dirección quedó en la fase de diseño y aún requería evaluación. Otras propiedades, además de la monotonía, también podrían ayudar a identificar restricciones innecesarias.</p>
-    <p>Esta experiencia alimenta mi interés actual por diseñar las condiciones y los límites dentro de los cuales la IA puede buscar soluciones. Al trabajar con resultados complejos, definir qué puede ignorarse con seguridad importa tanto como definir qué debe calcularse.</p>
+    <p>Al observar el diagrama de la escalera, una persona ignora de inmediato los escalones que quedan detrás de la pelota. El algoritmo original seguía comprobando cada uno de ellos. En esta investigación, transformé ese juicio evidente para una persona en una condición que la máquina pudiera usar de forma segura.</p>
+    <p>Las búsquedas innecesarias pueden reducirse al examinar las propiedades del sistema. Decidir qué no hace falta comprobar forma parte del diseño tanto como decidir qué calcular.</p>
   </section>
 
-  <p class="citation publication-citation">Takafumi Horiuchi y Kazunori Ueda. «Dynamic Reduction of Guarded Constraints for the Hybrid Systems Modeling Language HydLa». Proceedings of the 33rd Annual Conference of the Japanese Society for Artificial Intelligence, 2019. DOI: <a class="ext" href="https://doi.org/10.11517/pjsai.JSAI2019.0_1E3OS3b02">10.11517/pjsai.JSAI2019.0_1E3OS3b02</a></p>
+  <section class="work-materials">
+    <h2>Referencia</h2>
+    <p class="citation">Takafumi Horiuchi y Kazunori Ueda. «Dynamic Reduction of Guarded Constraints for the Hybrid Systems Modeling Language HydLa». 33.ª Conferencia Anual de la Japanese Society for Artificial Intelligence, 2019. DOI: <a class="ext" href="https://doi.org/10.11517/pjsai.JSAI2019.0_1E3OS3b02">10.11517/pjsai.JSAI2019.0_1E3OS3b02</a></p>
+  </section>
 
   <nav aria-label="Navegación del portafolio">
     <ul>

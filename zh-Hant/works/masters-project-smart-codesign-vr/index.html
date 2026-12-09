@@ -28,8 +28,10 @@
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="stylesheet" href="../../../style.css">
 <link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/masters-project-smart-codesign-vr/page.css">
 <script src="../../../works/home-mark.js" defer></script>
+<script src="../../../works/figures.js" defer></script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Takafumi Horiuchi">
 <meta property="og:locale" content="zh_TW">
@@ -55,7 +57,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -68,27 +71,15 @@
       "datePublished": "2021-02",
       "inLanguage": "zh-Hant",
       "author": [
-        {
-          "@id": "https://takafumihoriuchi.github.io/#person"
-        },
-        {
-          "@type": "Person",
-          "name": "Paul Cozma-Ivan"
-        },
-        {
-          "@type": "Person",
-          "name": "Elmira Katsajeva"
-        },
-        {
-          "@type": "Person",
-          "name": "Olivia Ludkiewicz"
-        }
+        { "@id": "https://takafumihoriuchi.github.io/#person" },
+        { "@type": "Person", "name": "Paul Cozma-Ivan" },
+        { "@type": "Person", "name": "Elmira Katsajeva" },
+        { "@type": "Person", "name": "Olivia Ludkiewicz" }
       ]
     }
   ]
 }
 </script>
-<script defer src="../../../works/figures.js"></script>
 <script type="module" src="/ascii/ascii-hero.js?v=20260930-2"></script>
 </head>
 <body>
@@ -108,162 +99,151 @@
 
   <header>
     <h1>開發讓兒童製作互動物件原型的 VR 系統</h1>
+    <p class="work-subtitle">讓兒童在 VR 中親手組裝並測試自己在紙上構想的智慧物件的原型製作環境</p>
     <p class="dateline">2021年2月</p>
   </header>
 
   <ascii-hero data-scene="smart-codesign-vr" dir="ltr" translate="no" aria-hidden="true">
     <pre class="ascii-hero__canvas" aria-hidden="true" translate="no">    .-------------.        .-------------.        .-------------.
     |    INPUT    |        | ENVIRONMENT |        |   OUTPUT    |
-    '------o------'        '------o------'        '------o------'
+    &#x27;------o------&#x27;        &#x27;------o------&#x27;        &#x27;------o------&#x27;
            |                      |                      |
-           '----------------------+----------------------'
+           &#x27;----------------------+----------------------&#x27;
                                   |
                               ~~ (@) ~~</pre>
   </ascii-hero>
 
   <section>
     <h2>概述</h2>
-    <p class="lead">Smart Codesign VR 是一個原型平台，讓玩家在虛擬實境中製作並測試可互動的「智慧物件」。玩家從環境、輸入與輸出三類卡片中各選一張，再以身體動作定義物件何時回應、如何回應。完成後，可以把虛擬物件放進公園，測試它的行為。</p>
-    <p>本專案以米蘭理工大學 i3Lab 開發的桌遊 SNaP（The Smart Nature Protagonists）為基礎。在 SNaP 中，兒童組合卡片來構想智慧物件，再以一句話寫下設計。本專案希望將這些文字描述轉化為虛擬物件，讓兒童能透過自己的動作組裝，並與物件互動。</p>
-    <p>我們的四人團隊於 2020–21 學年度，為米蘭理工大學 Advanced User Interfaces 課程的期末專案設計並實作這套系統。預期使用者為 11–13 歲兒童，並特別考量有神經發展障礙（NDD）的兒童。原型以 Unity 和 C# 為 Oculus Quest 2 開發，支援從選卡到在虛擬公園中互動的完整流程。</p>
+    <p class="lead">在「SNaP」桌遊中，兒童透過組合卡片，構想讓身邊物品具備感測與反應能力的「智慧物件」。但最後的成果只是一句寫在紙上的文字。我們讓兒童能在 VR 中親手組裝文字描述的物件，並運行測試。</p>
+    <p>兒童抓取卡片進行選擇，以手部動作決定「在什麼情況下」和「做什麼」，再把物件帶到虛擬公園。我們四人團隊為 Oculus Quest 2 製作了能完整運行這個流程的原型。</p>
 
     <figure class="video-embed">
       <iframe src="https://www.youtube-nocookie.com/embed/iU2oaV-T-zE" title="Smart Codesign VR 的示範影片" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-      <figcaption>示範影片。從選擇卡片、決定輸入條件與輸出行為，到把做好的智慧物件放進虛擬公園中運行的整段流程。</figcaption>
+      <figcaption>示範影片。從選擇卡片、決定輸入條件與輸出行為，到移至虛擬公園的整段流程。</figcaption>
     </figure>
+
+    <dl class="work-facts">
+      <dt>類型</dt>
+      <dd>課程期末專案（米蘭理工大學「Advanced User Interfaces」2020–21學年度）</dd>
+      <dt>時間</dt>
+      <dd>2020年10月–2021年2月</dd>
+      <dt>團隊</dt>
+      <dd>由四人團隊設計與實作（堀內貴文、Paul Cozma-Ivan、Elmira Katsajeva、Olivia Ludkiewicz）</dd>
+      <dt>對象</dt>
+      <dd>11–13歲兒童，設計時以有神經發展障礙（NDD）的兒童為考量。</dd>
+      <dt>方法與工具</dt>
+      <dd>Oculus Quest 2、Unity、C#</dd>
+      <dt>公開資訊</dt>
+      <dd><a class="ext" href="https://github.com/takafumihoriuchi/SmartCodesignVR">原始碼（GitHub）</a></dd>
+    </dl>
   </section>
 
-  <hr class="section-break">
-
   <section>
-    <h2>SNaP 與設計背景</h2>
-    <h3>讓孩子成為設計主角的遊戲</h3>
-    <p>在 SNaP 中，二至四名兒童擔任「設計師」，成人引導者扮演「市長」。市長提出任務，兒童討論想法並組合卡片，設計能回應任務的智慧物件。遊戲旨在培養創造力、合作與表達想法的能力，也考量了有神經發展障礙的兒童使用的情況；但本專案並未評估療育或教育成效。</p>
-
-    <h3>環境、輸入、輸出——三種卡片</h3>
-    <p>SNaP的卡片有三種，各自承擔不同的角色。</p>
-    <p>環境（Environment）卡代表要被賦予智慧功能的物件：樹、長椅、鞦韆、水域、石頭、路燈、垃圾桶、腳踏車、橋、階梯或書包。這些都是公園與街道中常見的物件或景物。環境卡指定了哪個物件承載輸入與輸出功能。</p>
-    <p>輸入（Input）卡定義物件偵測或回應的事物，例如按鈕、動作、觸碰、距離、溫度、濕度、亮度、顏色、聲音、火、水位或天氣預報。它們代表智慧物件的輸入，作用類似感測器。</p>
-    <p>輸出（Output）卡定義物件的回應，例如發光、發聲、震動、移動、顯示、記錄或傳送資訊。它們代表輸出功能，作用類似致動器。</p>
-    <p>環境卡為輸入與輸出的組合提供情境。同樣以動作為輸入、聲音為輸出，垃圾桶可以在有人沒丟進去時發出聲音，路燈則可以提示有人靠近。輸入與輸出定義裝置如何運作，加入環境後，便將這種行為連結到日常生活的情境。</p>
+    <h2>出發點——構想止於紙上的一句話</h2>
+    <p>SNaP（The Smart Nature Protagonists）是一款桌遊，由2–4名兒童擔任「設計師」，主持遊戲的大人則扮演「市長」並提出任務。兒童結合環境（要讓什麼物件變成智慧物件）、輸入（感測什麼）與輸出（做什麼）三種卡片，構想能完成任務的智慧物件。</p>
+    <p>遊戲在兒童把構想寫成一句話後便結束。米蘭理工大學的 i3Lab 當時正在開發「實體看板」，利用平板與 Arduino 將構想實體化。這個專案則用研究團隊尚未嘗試過的 VR 來解決同樣的問題。</p>
 
     <figure class="paper-figure">
       <a href="../../../works/masters-project-smart-codesign-vr/assets/card-combination.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/card-combination.webp" width="1600" height="431" loading="lazy" decoding="async" alt="環境卡「Trash can（垃圾桶）」、輸入卡「Motion（動作）」、輸出卡「Make sound（發出聲音）」三張以「&amp;」相連，箭頭指向一句話「Missing the trash bin creates a sound.（沒丟進垃圾桶就會響）」。"></a>
-      <figcaption>三張卡片的組合，構成一個智慧物件的說明文。卡框的顏色表示種類：綠色為環境，淺藍為輸入，黃色為輸出。</figcaption>
+      <figcaption>在 SNaP 中，三張卡片的組合構成一句描述智慧物件的文字。卡框的顏色表示種類：綠色為環境，淺藍為輸入，黃色為輸出。</figcaption>
     </figure>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-smart-codesign-vr/assets/snap-cards.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/snap-cards.webp" width="1600" height="1113" loading="lazy" decoding="async" alt="把SNaP的49張卡片排開的一覽表。上兩列是20張綠框環境卡，中間兩列與最下一列的左端是21張淺藍框輸入卡，最下一列的其餘部分是8張黃框輸出卡。"></a>
-      <figcaption>SNaP 全部 49 張卡片：環境卡 20 張、輸入卡 21 張、輸出卡 8 張。它們可能的組合，構成遊戲中的設計空間。</figcaption>
-    </figure>
-
-    <h3>把文字構想轉化為可互動的虛擬物件</h3>
-    <p>在本專案進行時，SNaP 活動以兒童寫下所設計智慧物件的描述作結。同一時期，i3Lab 也在開發結合平板電腦與 Arduino 的「實體板」，將這些描述轉化為實體原型。Smart Codesign VR 則探索另一條路，使用研究團隊當時尚未為此目的研究過的虛擬實境媒介。</p>
-    <p>VR 提供了兩種機會。首先，兒童能以全身動作製作原型：抓取、搬運、照光與用畫筆塗抹，都成為設定條件與定義行為的方式。其次，構想可以呈現為立即可互動的虛擬物件。原本的文字描述，能成為眼前有大小、有形狀的物件。</p>
-    <h3>為誰而設計</h3>
-    <p>預期使用者為 11–13 歲兒童，並特別考量有神經發展障礙的兒童。設計智慧物件需要一定程度的邏輯推理，因此 SNaP 與 VR 版本都以這個年齡範圍為對象。</p>
-    <p>本專案希望透過動手製作原型與互動，協助兒童表達想法。這些是設計目標，並非已證實的療育或教育成效；原型尚未由兒童參與評估。</p>
-
-    <h3>設計舒適的空間</h3>
-    <p>根據專案參考資料，我們以四個面向引導空間設計：聲音、光線與色彩、空間組織，以及材料。聲音方面，考量隔離噪音、調整音量，以及使用安靜且一致的聲音，以因應聽覺敏感。光線與色彩方面，考量以平靜、低彩度的背景為主，僅在小範圍使用明亮、高彩度色彩。清楚的空間邊界、有秩序的配置、簡單易辨識的形體與暢通的動線，也都是設計考量。虛擬環境讓設計者能控制這些面向，但本專案並未評估它們對使用者舒適度的影響。</p>
-
-    <h3>VR 的限制與風險</h3>
-    <p>本專案也考量 VR 的限制與風險：硬體成本、暈動症、頭戴裝置重量造成的頭頸負擔、裝置遮蔽實體環境而引發的意外、長時間使用造成的眼睛疲勞，以及過度沉浸可能帶來的依賴問題。</p>
-    <p>這些考量形成三項設計決定：互動保持簡單，同時保留足以支持學習的挑戰；視覺與聲音清楚明確，但不過度刺激；體驗具有明確終點。當原型製作與公園中的測試完成，活動就結束，而不鼓勵使用者無限期留在 VR 中。</p>
   </section>
 
-  <hr class="section-break">
+  <section>
+    <h2>設計方針——不展示範例，而是讓兒童自己決定</h2>
+    <p>在 VR 中，該讓兒童決定到什麼程度？我們依序考慮了三種方案。</p>
+    <ol class="work-list">
+      <li>觀看預先準備的範例。選擇卡片後，便會出現事先製作好的智慧物件。兒童無法自行決定任何內容。</li>
+      <li>決定一組條件與行為。兒童可以自行定義「天晴時發出紅光」這樣的一組設定。</li>
+      <li>決定多組條件與行為。同一個物件能依照不同情況做出不同反應，例如「天晴時發紅光、下雨時發藍光、下雪時發白光」。</li>
+    </ol>
+    <p>2020年12月審查時，我們正依照第一個方案進行實作。根據審查中的討論，我們重新設計，讓兒童自行定義條件與行為，最後採用了第三個方案。因為只有一組條件與行為，製作體驗容易變得單調。</p>
+
+    <div class="figure-pair bleed">
+      <figure>
+        <a href="../../../works/masters-project-smart-codesign-vr/assets/statement-weather.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/statement-weather.webp" width="1200" height="1199" loading="lazy" decoding="async" alt="原型製作畫面。左側是輸入卡「Weather」的操作說明面板，中央是寫著「When it is about to be sunny／rain／snow」的三個對話框，右側排著輸出的對話框，前方有樹木物件和顏料罐。"></a>
+        <figcaption>條件側並列著三個對話框：「快要放晴時」、「快要下雨時」與「快要下雪時」。</figcaption>
+      </figure>
+      <figure>
+        <a href="../../../works/masters-project-smart-codesign-vr/assets/statement-lightup.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/statement-lightup.webp" width="1200" height="1202" loading="lazy" decoding="async" alt="同一畫面從右側看去。塗成黃色的物件左右，帶有編號的輸入與輸出對話框以箭頭相連，下方有＋和−按鈕，最右端是輸出卡的操作說明面板。"></a>
+        <figcaption>條件與行為以編號配對。按＋按鈕增加組數，按−按鈕減少組數。</figcaption>
+      </figure>
+    </div>
+  </section>
 
   <section>
-    <h2>原型：體驗與實作</h2>
-    <h3>體驗的四個階段</h3>
-    <p>應用由四個場景構成：待機畫面、卡片選擇、原型製作，以及在公園中的操作。</p>
+    <h2>操作——以手部動作直接定義條件與行為</h2>
+    <p>我們沒有採用點擊選擇的操作方式。考量到 Oculus Quest 2 能直接將行走、轉身、抓取等動作作為輸入，我們為每張卡片安排了符合其內容的手部動作。</p>
 
-    <h4>1. 待機畫面</h4>
-    <p>App 啟動後顯示標題畫面，等待玩家按下控制器按鈕才繼續。這個刻意安排的停頓，讓玩家能先戴好頭戴裝置、調整姿勢，再開始主要體驗。</p>
+    <div class="figure-trio bleed">
+      <figure>
+        <a href="../../../works/masters-project-smart-codesign-vr/assets/card-selection.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/card-selection.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="VR空間中的卡片選擇場景。排列著卡片的看板前方並排放著三個寫有input、environment、output的半透明箱子，一隻手正抓著擴音器形狀的物體，將它移向箱子。"></a>
+        <figcaption><strong>抓取選擇</strong>——抓取代表卡片的物件，分別放入環境、輸入與輸出的箱子。三個箱子都放入物件後，便進入下一個場景。</figcaption>
+      </figure>
+      <figure>
+        <a href="../../../works/masters-project-smart-codesign-vr/assets/prototyping-condition.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/prototyping-condition.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="原型製作場景。一隻手抓著雪人物件，對準中央的樹。左側面板寫有輸入卡「Weather」的操作步驟，寫著「snow」的對話框被突顯。"></a>
+        <figcaption><strong>瞄準以決定條件</strong>——如果輸入是「天氣預報」，就抓取其中一個代表天氣的物件（此處為雪人），將物件發出的光線對準目標。</figcaption>
+      </figure>
+      <figure>
+        <a href="../../../works/masters-project-smart-codesign-vr/assets/prototyping-behavior.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/prototyping-behavior.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="一隻手拿著畫筆，將樹木物件的葉子部分塗成綠色。塗過的區域變成亮綠色。"></a>
+        <figcaption><strong>塗色以決定行為</strong>——如果輸出是「發光」，就將畫筆浸入顏料罐，再塗在目標上。塗上的顏色會成為發光的顏色。將畫筆浸入「水」罐後再塗抹，即可去除顏色。</figcaption>
+      </figure>
+    </div>
 
-    <h4>2. 卡片選擇——抓起來，放進箱子</h4>
-    <p>玩家抓起各張卡片對應的物件，放入相應的箱子，從環境、輸入與輸出中各選一張。抓取與放置的操作運用了 VR 的立體空間。三個箱子都填入物件後，語音提示會引導玩家進入原型製作階段。選卡順序不限，但三張都選好才能繼續。</p>
+    <p>我們準備了晴、陰、雨、雷、雪五種天氣物件。如果輸出是「發出聲音」，兒童便對著虛擬麥克風錄下自己的聲音。</p>
+  </section>
 
-    <figure class="paper-figure shot-figure">
-      <a href="../../../works/masters-project-smart-codesign-vr/assets/card-selection.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/card-selection.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="VR空間中的卡片選擇畫面。排列著卡片的看板前方並排放著三個寫有input、environment、output的半透明箱子，一隻手正抓著擴音器形狀的物體。"></a>
-      <figcaption>卡片選擇的場景。前方的三個箱子分別對應環境、輸入、輸出，把抓起的物體放進去即確定選擇。在這一階段無法使用的卡片會以淡色顯示。</figcaption>
-    </figure>
+  <section>
+    <h2>確認——設定後立即測試，不符預期就返回修改</h2>
+    <p>確定之前，可以直接在目前畫面中測試設定好的條件與行為。測試後，可選擇返回編輯或確定。也可以從選單返回，重新選擇卡片。</p>
+    <p>確定後，場景會轉移到虛擬公園。在公園裡運行製作好的物件後，體驗便告結束。這也是為了回應對兒童長時間停留在 VR 中的疑慮而設下的結束點。</p>
 
-    <h4>3. 原型製作——用身體決定條件與行為</h4>
-    <p>原型製作是系統的核心。玩家定義所選輸入卡的觸發條件，以及所選輸出卡的回應。每張卡片都有自己的互動方式，運用需要六自由度追蹤的身體動作。</p>
-    <p>例如，輸入選擇「天氣預報」時，手邊會出現分別代表晴、陰、雨、雷、雪的物體。抓起其中之一，把從它延伸出的光線對準目標物體，條件即告確定。輸出選擇「發光」時，則抓起畫筆，把筆尖浸入各色顏料罐，再塗抹到對象上，以此決定發光的顏色。想擦掉塗上的顏色時，把筆浸入「水」罐再塗一次即可。</p>
-    <p>一項關鍵的實作決定，是讓同一物件支援多組輸入與輸出配對。原先只允許一條規則，例如「晴天時發紅光」；支援多組配對後，同一物件便能對不同條件做出不同回應：晴天紅色、下雨藍色、下雪白色。玩家可以在確認前測試每組配對，並視需要返回編輯。</p>
+    <div class="figure-trio bleed">
+      <figure>
+        <a href="../../../works/masters-project-smart-codesign-vr/assets/test-reaction.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/test-reaction.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="原型製作場景。手持雲朵物件指向樹，樹葉隨之發出紅光。左右兩側排列著三組輸入與輸出的對話框。"></a>
+        <figcaption><strong>測試</strong>——將雲朵物件指向樹，樹就會發出紅光。兒童可以親手確認物件是否如設定般運作。</figcaption>
+      </figure>
+      <figure>
+        <a href="../../../works/masters-project-smart-codesign-vr/assets/test-finalize.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/test-finalize.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="人物模型旁出現一個對話框，顯示問題「Do you want to keep editing or finalize?」及「back to edit」「finalize」兩個按鈕。控制器射出的光線指向「finalize」。"></a>
+        <figcaption><strong>確定</strong>——系統會詢問要繼續編輯還是確定。如果不符合預期，可以返回修改。</figcaption>
+      </figure>
+      <figure>
+        <a href="../../../works/masters-project-smart-codesign-vr/assets/park.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/park.webp" width="1200" height="1199" loading="lazy" decoding="async" alt="虛擬公園。前方的階梯通往一座跨越水面的木橋，對岸可見樹林與長椅，更遠處是城市建築。"></a>
+        <figcaption><strong>帶到公園</strong>——確定後，場景會轉移到虛擬公園。</figcaption>
+      </figure>
+    </div>
+  </section>
 
-    <figure class="paper-figure shot-figure">
-      <div class="figure-pair">
-        <a href="../../../works/masters-project-smart-codesign-vr/assets/statement-weather.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/statement-weather.webp" width="1200" height="1199" loading="lazy" decoding="async" alt="原型製作畫面。左側是輸入卡「Weather」的操作說明面板，中央是寫著「When it is about to be sunny／rain／snow」的三個對話框，右側排著輸出的對話框，前方有樹的物體和顏料罐。"></a>
-        <a href="../../../works/masters-project-smart-codesign-vr/assets/statement-lightup.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/statement-lightup.webp" width="1200" height="1202" loading="lazy" decoding="async" alt="同一畫面從右側看去。在塗成黃色的路燈物體左右，輸入與輸出的對話框成對排列，最右端是輸出卡「Light up」的操作說明面板。"></a>
-      </div>
-      <figcaption>2021 年原型截圖。編號對話框將輸入條件與輸出行為配對。加號按鈕新增一組，減號按鈕移除一組。輸入面板顯示「Maximum number of instances: 5」（最多五個實例）。</figcaption>
-    </figure>
-
-    <h4>4. 公園：測試物件</h4>
-    <p>確認物件後，玩家進入虛擬公園，放置物件、觸發已定義的輸入條件，再觀察回應。物件成功運作後，慶祝動畫標示體驗結束。</p>
-
-    <h4>整體流程</h4>
-    <p>把以上內容整理成UML活動圖，即下圖所示。上段是整體流程，下段兩幅分別把「天氣預報」卡與「發光」卡的操作細緻展開。選卡之後經指示可以退回重選，確定並試運行之後可以返回重新編輯，這些都各自寫成了分支。</p>
+  <section>
+    <h2>流程——將四個場景串成一段體驗</h2>
+    <p>體驗由待機畫面、卡片選擇、原型製作和公園四個場景組成。我們設置待機畫面，避免兒童還沒戴好頭戴式裝置，體驗就已開始。</p>
+    <p>在實作上，四個場景各自對應一個 Unity 場景。選擇的卡片與設定的內容由一個跨場景保留的靜態類別傳遞。我們將九張卡片的操作實作為各自的類別，並繼承共同的父類別（共 13 個類別，其中三個為抽象類別）。</p>
 
     <figure class="paper-figure line-art">
       <a href="../../../works/masters-project-smart-codesign-vr/assets/activity-diagram.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/activity-diagram.webp" width="1277" height="775" loading="lazy" decoding="async" alt="UML活動圖。上段的「Overall Activity」展示了從待機畫面、選擇三張卡片、接受指示、定義輸入條件與輸出行為、確定、確認動作，直到在公園中操作的全過程。下段左側展開天氣預報卡的操作，下段右側展開發光卡的操作。"></a>
-      <figcaption>使用流程的 UML 活動圖。由於各種卡片使用不同操作，整體流程與卡片各自的互動細節分開呈現。</figcaption>
+      <figcaption>呈現使用者行動的 UML 活動圖。上段是整體流程，以分支標示重新選擇卡片及返回編輯設定內容的路徑。下段則展開「天氣預報」與「發光」的操作。</figcaption>
     </figure>
-
-    <h3>裝置與工具</h3>
-    <p>原型為 Oculus Quest 2 開發。它的六自由度追蹤支援轉身、移動與操作虛擬物件。由於反覆動手操作是體驗的核心，團隊排除了只有三自由度追蹤的手機式頭戴裝置。</p>
-    <p>App 以 Unity 與 C# 開發。Oculus Integration 套件負責連接 Quest 2，並提供 VR 攝影機行為、繪製與控制器輸入的 API。</p>
-
-    <h3>四個場景與13個類別</h3>
-    <p>系統按Unity的場景分為四個，正好對應體驗的四個場景。類別共13個，其中3個是抽象類別。</p>
-    <p><strong>標題場景</strong>只有<code>TitleSceneCore</code>，按下按鈕即切換到下一場景。</p>
-    <p>選卡場景使用 <code>CardSelectionSceneCore</code> 與 <code>CardSelectionDetector</code>。前者建立三個偵測器實例，分別對應環境、輸入與輸出箱。每個箱子會吸入附近的卡片物件，並將該類別標記為已選擇。三項都選好後，場景將選擇寫入靜態類別 <code>SmartObject</code> 並進入下一階段。<code>SmartObject</code> 在場景切換時保留資料，將四個場景串成連續的體驗。</p>
-    <p>原型製作場景中，<code>PrototypingSceneCore</code> 協調整體流程。卡片行為以繼承階層表示：<code>Card</code> 是基底類別，<code>InputCard</code> 與 <code>OutputCard</code> 繼承自它，再由 <code>Weather</code>、<code>Fire</code>、<code>MakeSound</code> 與 <code>LightUp</code> 等具體類別實作各種互動。由於只有具體子類別執行原型製作操作，<code>Card</code>、<code>InputCard</code> 與 <code>OutputCard</code> 均設為抽象類別。</p>
-    <p><code>PrototypingSceneCore</code> 分別維護輸入條件實例與輸出行為實例的清單。如果所選卡片為「天氣預報」與「發光」，清單就分別包含 <code>Weather</code> 與 <code>LightUp</code> 實例。開始時各建立一個，按下新增按鈕便再建立一組。系統每一影格評估輸入條件，並呼叫對應的輸出行為。使用者確認物件後，<code>isConfirmed</code> 設為 <code>true</code>，組合好的行為資料寫入 <code>SmartObject</code> 的靜態屬性。</p>
-    <p>互動場景只包含 <code>InteractionSceneCore</code> 一個類別，負責在公園中放置物件、測試已定義的條件與回應，以及最後的慶祝動畫。</p>
-
-    <figure class="paper-figure line-art">
-      <a href="../../../works/masters-project-smart-codesign-vr/assets/class-diagram.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/class-diagram.webp" width="1800" height="1219" loading="lazy" decoding="async" alt="UML類別圖。畫出了Title Scene、Card Selection Scene、Prototyping Scene、Interaction Scene四個套件，以及它們所參照的靜態類別Smart Object。在Prototyping Scene內，抽象類別Card之下有Input Card與Output Card，再由Weather Card、Fire Card、Make Sound Card、Light Up Card繼承。"></a>
-      <figcaption>系統的 UML 類別圖。四個套件對應 Unity 場景，中央下方標為「Smart Object」的靜態類別在場景之間保留資料。為方便閱讀，圖中的屬性與方法已簡化。</figcaption>
-    </figure>
-
-    <p class="source-link">原始碼可以從以下連結參閱：<br><a class="ext" href="https://github.com/takafumihoriuchi/SmartCodesignVR/tree/develop/Assets/myScripts">github.com/<wbr>takafumihoriuchi/<wbr>SmartCodesignVR — Assets/<wbr>myScripts</a></p>
   </section>
 
   <section>
-    <h2>成果與尚待完成的工作</h2>
-    <h3>49 張卡片中已實作九張</h3>
-    <p>原型實作了九張卡片。核心功能已可運作：選卡、定義條件與行為、管理多個實例，以及在場景間傳遞資料。這為增加更多卡片打下基礎，但仍需進一步實作。另有六張卡片完成設計但尚未實作，其餘 34 張則仍需設計互動方式並實作。</p>
-
-    <table class="results-table">
-      <caption>原型中的實作狀況</caption>
-      <thead>
-        <tr><th scope="col">狀態</th><th scope="col">卡片</th></tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row">已實作（9張）</th><td>環境：樹、路燈、道路標誌、垃圾桶、橋<br>輸入：火、天氣預報<br>輸出：發出聲音、發光</td></tr>
-        <tr><th scope="row">僅完成設計（6張）</th><td>輸入：按鈕、速度、聲音<br>輸出：移動、震動、傳送</td></tr>
-        <tr><th scope="row">尚未著手（34張）</th><td>環境卡15張、輸入卡16張、輸出卡3張（顯示、啟動、記錄）</td></tr>
-      </tbody>
-    </table>
-
-    <h3>尚未進行使用者評估</h3>
-    <p>原型未經使用者評估。開發期間正逢 COVID-19 疫情，團隊採遠距參與，無法安排配戴 VR 裝置的實體工作坊，也未能安排遠距替代方案。本專案展示了所設計的體驗可以實作為可運作的原型；對兒童的易用性，以及在療育情境中的價值，仍未經測試。</p>
-    <p>未來的評估將探討介面在原型製作上的直覺程度。可能的指標包括完成時間、最終智慧物件與參與者原始構想的吻合程度，以及非預期按鍵的次數。活動後以系統易用性量表（System Usability Scale，SUS）為基礎的問卷，可提供額外量化資料。未來也可考慮在取得同意並遵循適當程序後，錄影觀察參與者的動作。2021 年專案提出的評估對象年齡為 13 歲，以符合 SNaP 預期年齡與當時引用的 Oculus 指引。任何未來研究，都需要依適用指引與研究計畫重新評估參與資格。</p>
-
-    <h3>後續工作</h3>
-    <p>後續開發首先需要改善 UI 與 UX。時間與經驗限制使大部分精力投入卡片組合的運作，視覺、聲音與觸覺設計仍不夠成熟。VR 中的文字角色也需重新考量：原本為平面設計的資訊，或許更適合以空間使用者介面（SUI）呈現。語音互動也是值得為預期使用者進一步研究的方向。</p>
-    <p>專案提出三個研究方向。第一是與 i3Lab 開發中的實體板比較。既有研究曾報告，同一款合作遊戲在虛擬環境中比在實體場域引發更多對話，因此值得比較這兩個平台。第二是多人同時參與，呼應「Codesign」之名，讓兒童能在 VR 中共同製作物件。第三是建立智慧物件描述的標準格式，讓設計能在不同平台之間轉移。</p>
-
-    <h3>小結</h3>
-    <p>本專案建立了製作智慧物件原型的環境，將 SNaP 的三類卡片轉化為組成單位：物件、觸發條件與行為。玩家透過抓取、指向與塗抹把它們連接起來。可運作的原型將文字構想轉化為可互動的虛擬物件，並以可在場景之間傳遞的資料表示其行為。</p>
+    <h2>從這個專案獲得的收穫</h2>
+    <p>這個專案製作的不是智慧物件的範例，而是一個讓兒童親手製作並測試智慧物件的空間。我們將「在什麼情況下」「做什麼」這類抽象的設定，轉換成抓取、瞄準和塗色的手部動作。</p>
+    <p>我們不要求兒童用言語解釋想法，而是將想法轉化成能以身體操作的形式。從人的認知與身體操作出發，設計人與技術的互動方式，這樣的興趣也延續到我後續的創作中。</p>
   </section>
 
-  <p class="citation publication-citation">Takafumi Horiuchi, Paul Cozma-Ivan, Elmira Katsajeva, and Olivia Ludkiewicz，“Design and Implementation of a Smart Object Prototyping Platform in Virtual Reality for Children with NDD,” Advanced User Interfaces (A.Y. 2020–21) Final Exam Project，米蘭理工大學，2021年2月。</p>
+  <section class="work-materials">
+    <h2>專案資料</h2>
+
+    <figure class="paper-figure line-art">
+      <a href="../../../works/masters-project-smart-codesign-vr/assets/class-diagram.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/class-diagram.webp" width="1800" height="1219" loading="lazy" decoding="async" alt="UML類別圖。畫出了Title Scene、Card Selection Scene、Prototyping Scene、Interaction Scene四個套件，以及它們所參照的靜態類別Smart Object。在Prototyping Scene內，抽象類別Card之下有Input Card與Output Card，再由Weather Card、Fire Card、Make Sound Card、Light Up Card繼承。"></a>
+      <figcaption>系統的 UML 類別圖（取自設計與技術文件，英文）。四個框對應 Unity 場景，只有中央下方的 <code>Smart Object</code> 在場景之間保留資料。</figcaption>
+    </figure>
+
+    <p class="source-link">原始碼：<a class="ext" href="https://github.com/takafumihoriuchi/SmartCodesignVR/tree/develop/Assets/myScripts">github.com/takafumihoriuchi/SmartCodesignVR — Assets/myScripts</a></p>
+    <p class="citation">Takafumi Horiuchi, Paul Cozma-Ivan, Elmira Katsajeva, and Olivia Ludkiewicz，“Design and Implementation of a Smart Object Prototyping Platform in Virtual Reality for Children with NDD,” Advanced User Interfaces (A.Y. 2020–21) Final Exam Project，米蘭理工大學，2021年2月。</p>
+    <p class="citation">卡片圖版來自 SNaP（The Smart Nature Protagonists）桌遊。</p>
+  </section>
 
   <nav aria-label="作品集導覽">
     <ul>

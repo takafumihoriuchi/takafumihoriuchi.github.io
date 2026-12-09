@@ -28,6 +28,7 @@
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="stylesheet" href="../../../style.css">
 <link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/masters-project-piano-action/page.css?v=20260904-6">
 <script src="../../../works/home-mark.js" defer></script>
 <meta property="og:type" content="article">
@@ -58,22 +59,21 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
       "@type": "CreativeWork",
       "@id": "https://takafumihoriuchi.github.io/ko/works/masters-project-piano-action/#work",
       "name": "피아노 액션의 운동 해석",
+      "headline": "피아노 액션의 운동 해석",
       "url": "https://takafumihoriuchi.github.io/ko/works/masters-project-piano-action/",
       "description": "그랜드 피아노의 액션을 SolidWorks 3D 모델로 재구성하고, 건반 입력이 해머 속도와 현의 반력으로 바뀌는 과정을 이론 계산과 운동 해석으로 비교한 석사 과정 프로젝트.",
       "image": "https://takafumihoriuchi.github.io/works/masters-project-piano-action/assets/og.jpg",
       "datePublished": "2020-01",
       "inLanguage": "ko",
-      "author": {
-        "@id": "https://takafumihoriuchi.github.io/#person"
-      },
-      "headline": "피아노 액션의 운동 해석"
+      "author": { "@id": "https://takafumihoriuchi.github.io/#person" }
     }
   ]
 }
@@ -97,7 +97,8 @@
 <main>
 
   <header>
-    <h1 style="word-break: keep-all;">피아노 액션의 운동 해석</h1>
+    <h1>피아노 액션의 운동 해석</h1>
+    <p class="work-subtitle">손가락으로 건반을 누르는 움직임이 해머 속도와 현에 가해지는 힘으로 어떻게 바뀌는지 3D 모델을 움직여 살펴봤다</p>
     <p class="dateline">2020년 1월</p>
   </header>
 
@@ -119,15 +120,126 @@
 
   <section>
     <h2>개요</h2>
-    <p class="lead">그랜드 피아노의 액션은 건반을 누르는 움직임을 해머로 전달하는 지레 장치다. 해머는 위로 움직여 현을 치고 진동시킨다. 이 프로젝트에서는 피아노 액션을 SolidWorks*에서 3D 모델로 재구성하고, 건반에 가한 입력이 해머의 속도와 현의 반력으로 어떻게 변환되는지 운동 해석으로 살펴보았다.</p>
-    <p>해석에 앞서 참고 이미지를 바탕으로 피아노 건반 기구를 처음부터 3D 모델링하고, 그 모델로 두 가지 운동 해석을 수행했다. 하나는 눌리는 건반과 튀어 오르는 해머의 속도 관계이고, 다른 하나는 건반에 가하는 힘과 현에 걸리는 힘의 관계다. 3D 모델에서 얻은 시뮬레이션 값을 치수와 회전축 위치로부터 구한 이론값과 대조하여, 모델 안에서 운동과 힘이 어떻게 전달되는지를 확인했다.</p>
-    <p class="citation">* SolidWorks: 3D CAD 시스템. 설계 단계에서 부품의 강도를 살피는 구조 해석과 움직임을 확인하는 모션 해석을 수행할 수 있다.</p>
+    <p class="lead">피아노 건반을 누르면 그 움직임이 여러 지렛대를 거쳐 전달되고, 해머가 튀어 올라 현을 친다. 3인 팀으로 이 기구인 ‘피아노 액션’을 단면도를 바탕으로 SolidWorks 3D 모델로 재구성하고, 손가락의 입력이 해머 속도와 현에 가해지는 힘으로 어떻게 바뀌는지 운동 해석으로 살펴봤다. 해석 결과 해머는 건반보다 약 4.17배 빠르게 움직였고, 건반을 15 N으로 눌렀을 때 현은 최대 31 N의 힘으로 밀어냈다. 두 결과 모두 부품의 치수로 구한 계산값에 가까웠다.</p>
 
-    <hr class="section-break">
+    <figure class="paper-figure model-figure">
+      <img src="../../../works/masters-project-piano-action/assets/model.webp" width="904" height="600" decoding="async" alt="나뭇결 질감으로 표현한 피아노 액션의 3D 모델. 오른쪽 앞을 향해 길게 뻗은 건반 안쪽에 위펜, 잭, 해머, 댐퍼가 조립되어 있으며 전체가 프레임에 놓여 있다.">
+      <figcaption>SolidWorks에서 조립한 피아노 액션의 3D 모델. 오른쪽 앞으로 뻗은 긴 부품이 건반이며, 그 끝을 누르면 안쪽의 해머가 올라간다.</figcaption>
+    </figure>
+
+    <dl class="work-facts">
+      <dt>종류</dt>
+      <dd>석사 과정 프로젝트</dd>
+      <dt>시기</dt>
+      <dd>2020년 1월</dd>
+      <dt>팀 구성</dt>
+      <dd>3인 팀. 모델 제작과 해석, 슬라이드 제작까지 공동으로 진행했다</dd>
+      <dt>방법·도구</dt>
+      <dd>SolidWorks(3D CAD)를 이용한 모델링과 운동 해석, 치수로 구한 계산값과의 비교</dd>
+      <dt>결과물</dt>
+      <dd>3D 모델, 두 가지 해석, 발표 슬라이드 17장(영어)</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>질문 — 손가락의 입력은 해머에서 어떻게 바뀌는가</h2>
+    <p>연주자에게 보이는 것은 건반이 내려가는 움직임뿐이다. 그 안쪽에서 일어나는 변환을 두 가지 입력·출력 쌍으로 나누어 살펴봤다.</p>
+
+    <div class="figure-pair bleed">
+      <figure class="paper-figure">
+        <a href="../../../works/masters-project-piano-action/assets/question-velocity.webp"><img src="../../../works/masters-project-piano-action/assets/question-velocity.webp" width="1414" height="620" loading="lazy" decoding="async" alt="피아노 액션을 옆에서 본 그림. 오른쪽 건반 끝에 아래쪽 화살표와 v key가, 왼쪽 위 해머 머리에 위쪽 화살표와 v hammer가 빨간색으로 표시되어 있다."></a>
+        <figcaption>해석 1 — 속도. 건반 끝이 내려가는 속도(<em>v</em><sub>key</sub>)에 비해 해머는 어느 정도의 속도(<em>v</em><sub>hammer</sub>)로 올라가는가.</figcaption>
+      </figure>
+      <figure class="paper-figure">
+        <a href="../../../works/masters-project-piano-action/assets/question-force.webp"><img src="../../../works/masters-project-piano-action/assets/question-force.webp" width="1452" height="678" loading="lazy" decoding="async" alt="건반이 눌리고 해머가 위쪽의 현에 닿은 상태를 옆에서 본 그림. 건반 끝에 아래쪽 화살표와 F key가, 해머와 현이 닿는 지점에 위쪽 화살표와 V string이 빨간색으로 표시되어 있다."></a>
+        <figcaption>해석 2 — 힘. 건반을 누르는 힘(<em>F</em><sub>key</sub>)에 대해 해머가 부딪힌 현은 어느 정도의 힘(<em>V</em><sub>string</sub>)으로 밀어내는가.</figcaption>
+      </figure>
+    </div>
+
+    <p>두 결과 모두 기구를 단순한 지렛대로 바꿔 구한 계산값과 비교했다.</p>
+  </section>
+
+  <section>
+    <h2>모델 — 단면도를 따라 그려 움직이는 기구로 재구성</h2>
+    <p>기존 CAD 데이터를 사용하지 않고 단면도를 밑그림으로 삼아 9개의 가동 부품과 프레임을 하나씩 만들었다. 움직임을 살펴보려면 각 부품이 어느 점을 중심으로 회전하고 어디에서 다음 부품과 닿는지 직접 정해야 했기 때문이다.</p>
+
+    <figure class="paper-figure">
+      <a href="../../../works/masters-project-piano-action/assets/modeling-process.webp"><img src="../../../works/masters-project-piano-action/assets/modeling-process.webp" width="1424" height="932" loading="lazy" decoding="async" alt="SolidWorks 화면. 왼쪽 위에 참고한 피아노 액션의 단면도가 있고, 중앙에서는 같은 단면도를 반투명 밑그림으로 깔고 그 윤곽에 겹쳐 3D 모델의 부품을 만들고 있다. 왼쪽에는 부품과 힌지 목록이 보인다."></a>
+      <figcaption>단면도(왼쪽 위)를 반투명 밑그림으로 삼아 그 위에 부품을 만들어 나간다.</figcaption>
+    </figure>
+
+    <p>형태만 배치해서는 모델이 움직이지 않는다. 부품 사이의 관계를 고정 및 회전 구속으로 설정했다. 자유도 54에서 부품 2개를 고정해 12가, 부품 7개의 회전 조인트로 35가 줄어들어 7이 남는다.</p>
+    <p class="formula" role="math" aria-label="54 빼기 12 빼기 35는 7">54 − 12 − 35 = 7</p>
+
+    <figure class="paper-figure">
+      <a href="../../../works/masters-project-piano-action/assets/constraints-overview.webp"><img src="../../../works/masters-project-piano-action/assets/constraints-overview.webp" width="1492" height="808" loading="lazy" decoding="async" alt="각 부품에 damper, wire, hammer, repetition lever, jack, wippen, key, capstan, damper lever, frame이라는 이름을 붙인 3D 모델. 오른쪽 위 SolidWorks 진단 결과에는 가동 부품 9개로 자유도 54, 회전 조인트 7개로 마이너스 35, 고정 2개로 마이너스 12, 추정 및 실제 자유도 모두 7, 중복 구속 0으로 표시되어 있다."></a>
+      <figcaption>부품명과 SolidWorks의 구속 진단 결과. 자유도는 직접 계산한 값과 같은 7이었고, 중복 구속은 0이었다.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>속도 — 해머는 건반보다 약 4배 빠르게 움직인다</h2>
+    <p>건반 끝에 아래 방향으로 5 N의 힘을 가하자, 직후 건반 끝은 1,027 mm/s, 해머는 4,284 mm/s에 도달했다. 해머의 속도는 건반의 약 4.17배다.</p>
+
+    <figure class="paper-figure line-art keeps-colour">
+      <a href="../../../works/masters-project-piano-action/assets/velocity-graphs.webp"><img src="../../../works/masters-project-piano-action/assets/velocity-graphs.webp" width="1600" height="884" loading="lazy" decoding="async" alt="시간에 따른 속도 그래프 두 개가 위아래로 나란히 있다. 위는 건반, 아래는 해머의 그래프로, 둘 다 1.0초 직후에 날카로운 봉우리가 있으며 빨간 원으로 표시되어 있다. 최댓값은 건반이 초당 1,027밀리미터, 해머가 초당 4,284밀리미터로 표시되어 있다."></a>
+      <figcaption>해석으로 얻은 속도(발표 슬라이드 13번). 위는 건반, 아래는 해머.</figcaption>
+    </figure>
+
+    <p>이 비율을 치수로도 구했다. 기구를 건반, 중간 기구, 해머의 세 강체로 바꾸고, 회전 중심에서 움직임을 받는 점과 전달하는 점까지의 반지름을 3D 모델에서 측정했다. 세 단계의 ‘전달하는 쪽 ÷ 받는 쪽’을 곱한 값이 속도비가 된다.</p>
+    <p class="formula formula-long formula-wrap" role="math" aria-label="해머의 속도를 건반의 속도로 나눈 값은 88 곱하기 78 곱하기 111을 200 곱하기 53 곱하기 16으로 나눈 값으로, 약 4.49"><span>v<sub>hammer</sub> / v<sub>key</sub></span> <span>= (88 × 78 × 111) / (200 × 53 × 16)</span> <span>≈ 4.49</span></p>
+
+    <figure class="paper-figure">
+      <a href="../../../works/masters-project-piano-action/assets/analysis-1-comparison.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-1-comparison.webp" width="1500" height="720" loading="lazy" decoding="async" alt="옆에서 본 3D 모델 위에 세 강체의 회전을 나타내는 파란 원이 겹쳐 있다. 회전 중심에서 각 점까지의 반지름은 빨간 점선으로 표시되어 있으며, r1은 200밀리미터, r1 프라임은 88밀리미터, r2는 53밀리미터, r2 프라임은 78밀리미터, r3는 16밀리미터, r3 프라임은 111밀리미터로 표시되어 있다."></a>
+      <figcaption>계산에 사용한 여섯 개의 반지름. 프라임이 붙은 반지름은 움직임을 전달하는 쪽이고, 붙지 않은 반지름은 받는 쪽이다.</figcaption>
+    </figure>
+
+    <dl class="piano-stats">
+      <div><dt>건반 (해석)</dt><dd>1,027<small>mm/s</small></dd></div>
+      <div><dt>해머 (해석)</dt><dd>4,284<small>mm/s</small></dd></div>
+      <div><dt>해머 (계산)</dt><dd>4,614<small>mm/s</small></dd></div>
+    </dl>
+
+    <p>계산상 해머의 속도는 건반의 약 4.49배인 4,614 mm/s다. 해석값은 이보다 약 7% 낮았다.</p>
+  </section>
+
+  <section>
+    <h2>힘 — 15 N으로 누르면 현은 최대 31 N으로 밀어낸다</h2>
+    <p>건반 표면에 아래 방향으로 15 N의 힘을 가하고, 해머에 맞은 현의 반력을 해석했다. 반력은 타현 순간에만 급격히 증가했으며, 최댓값은 31 N이었다.</p>
+
+    <div class="figure-pair force-pair bleed">
+      <figure class="paper-figure">
+        <a href="../../../works/masters-project-piano-action/assets/analysis-2-lever.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-2-lever.webp" width="1240" height="522" loading="lazy" decoding="async" alt="옆에서 본 3D 모델. 건반을 따라 그어진 빨간 선에는 dk = 195 mm, 해머 자루를 따라 그어진 빨간 선에는 dh = 94 mm라고 적혀 있다. 건반 끝에는 아래 방향의 F key 화살표가, 해머 머리에는 위 방향의 V string 화살표가 있다."></a>
+        <figcaption>계산에 사용한 두 지렛대 팔의 길이. 건반 쪽은 195 mm, 해머 쪽은 94 mm.</figcaption>
+      </figure>
+      <figure class="paper-figure line-art keeps-colour">
+        <a href="../../../works/masters-project-piano-action/assets/reaction-force-graph.webp"><img src="../../../works/masters-project-piano-action/assets/reaction-force-graph.webp" width="712" height="522" loading="lazy" decoding="async" alt="시간에 대한 현의 반력 그래프. 1.07초 지점에 31뉴턴에 이르는 가느다란 봉우리가 하나 있으며, 나머지 시간에는 거의 0이다."></a>
+        <figcaption>해석으로 얻은 현의 반력.</figcaption>
+      </figure>
+    </div>
+
+    <p>지렛대의 평형으로 계산하면 반력은 31.1 N이다. 건반 쪽 팔의 길이와 입력의 곱이 해머 쪽 팔의 길이와 반력의 곱과 같다고 두었다.</p>
+    <p class="formula formula-long formula-wrap" role="math" aria-label="현의 반력은 15 곱하기 195 나누기 94, 즉 31.1뉴턴"><span>V<sub>string</sub></span> <span>= (15 × 195) / 94</span> <span>= 31.1 N</span></p>
+
+    <dl class="piano-stats">
+      <div><dt>건반에 가한 힘</dt><dd>15<small>N</small></dd></div>
+      <div><dt>현의 반력 (해석)</dt><dd>31<small>N</small></dd></div>
+      <div><dt>현의 반력 (계산)</dt><dd>31.1<small>N</small></dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>이 프로젝트에서 얻은 관점</h2>
+    <p>건반은 손가락의 움직임을 해머의 빠른 움직임으로 바꾸는 도구다. 그 변환 방식은 회전 중심의 위치와 팔의 길이로 결정된다. 사람의 조작에 도구가 어떻게 반응하는지는 형태와 수치로 설명할 수 있다.</p>
+    <p>감각에만 의존하지 않고 움직이는 모델로 신체적 조작과 사물의 거동 사이의 관계를 확인한다. 기술과 사람의 경험을 연결하는 설계의 기반으로 삼고 있는 방법이다.</p>
+  </section>
+
+  <section class="work-materials">
+    <h2>자료</h2>
 
     <figure class="deck-figure bleed">
       <ol class="deck" tabindex="0" role="group" aria-label="피아노 액션의 운동 해석 — 당시 발표 슬라이드(영어) 17장. 가로로 스크롤하세요.">
-        <li><a href="../../../works/masters-project-piano-action/assets/slide-01.webp"><img src="../../../works/masters-project-piano-action/assets/slide-01.webp" width="1600" height="1200" alt="타이틀 슬라이드. “Motion Analysis of the Piano Action”."></a></li>
+        <li><a href="../../../works/masters-project-piano-action/assets/slide-01.webp"><img src="../../../works/masters-project-piano-action/assets/slide-01.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="타이틀 슬라이드. “Motion Analysis of the Piano Action”."></a></li>
         <li><a href="../../../works/masters-project-piano-action/assets/slide-02.webp"><img src="../../../works/masters-project-piano-action/assets/slide-02.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="그랜드 피아노 내부 사진. 건반 안쪽에 늘어선 액션 기구를 소개하고 있다."></a></li>
         <li><a href="../../../works/masters-project-piano-action/assets/slide-03.webp"><img src="../../../works/masters-project-piano-action/assets/slide-03.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="건반을 누르면 액션의 각 부분이 연동하는 모습을 보여 주는 3D 모델."></a></li>
         <li><a href="../../../works/masters-project-piano-action/assets/slide-04.webp"><img src="../../../works/masters-project-piano-action/assets/slide-04.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="피아노 액션의 단면 모형. 건반을 누르면 해머가 올라가 현을 친다는 것을 보여 준다."></a></li>
@@ -145,132 +257,11 @@
         <li><a href="../../../works/masters-project-piano-action/assets/slide-16.webp"><img src="../../../works/masters-project-piano-action/assets/slide-16.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="현 반력의 최댓값 31뉴턴과 지렛대 원리로 구한 이론값 31.1뉴턴의 비교."></a></li>
         <li><a href="../../../works/masters-project-piano-action/assets/slide-17.webp"><img src="../../../works/masters-project-piano-action/assets/slide-17.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="피아노 액션의 역학 모델에 관한 참고 문헌 목록."></a></li>
       </ol>
-      <figcaption>당시 발표 슬라이드(영어). 원본 자료를 그대로 실었다.</figcaption>
-    </figure>
-  </section>
-
-  <hr class="section-break">
-
-  <section>
-    <h2>해석을 위한 피아노 액션 모델 구축</h2>
-    <h3>건반을 누르면 해머가 현을 치는 원리</h3>
-    <p>피아노 액션은 건반의 아래 방향 움직임을 해머의 위 방향 운동으로 바꾸는 기구다. 건반을 누르면 캡스턴, 위펜, 잭, 리피티션 레버 등이 함께 움직이고, 해머가 들려 올라가 현을 친다. 연주자에게 보이는 동작은 한 번의 타건이지만, 그 안에서는 여러 부품이 서로 다른 회전축을 중심으로 회전하며, 맞닿은 채 움직임을 넘겨받는다.</p>
-    <p>3D 모델에는 건반, 해머, 잭, 위펜, 리피티션 레버, 캡스턴, 댐퍼, 댐퍼 레버, 와이어와 이들을 받치는 프레임을 포함했다. 운동을 모델링하기 위해 각 부품의 회전축과 다른 부품과 맞닿는 지점을 정의했다.</p>
-
-    <h3>단면도를 바탕으로 3D 모델 만들기</h3>
-    <p>기성 CAD 데이터를 쓰는 대신, 피아노 액션의 단면 자료를 밑그림으로 삼아 각 부품의 윤곽을 따라 그리며 하나씩 3D 모델을 만들었다. 이어서 부품을 어셈블리로 조립하고, 실제 기구에 대응하는 고정 관계와 회전 관계를 설정했다. 이 공정을 통해, 형태를 보기 위한 모델을 힘을 가해 움직일 수 있는 해석 모델로 바꾸었다.</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/modeling-process.webp"><img src="../../../works/masters-project-piano-action/assets/modeling-process.webp" width="1424" height="932" loading="lazy" decoding="async" alt="SolidWorks 화면에서 참고할 피아노 액션의 단면도를 반투명 밑그림으로 깔고, 그 윤곽에 겹쳐 3D 모델을 만들고 있다. 왼쪽에는 Windows 작업 표시줄과 부품 트리가 보인다."></a>
-      <figcaption>참고 단면도를 반투명 밑그림으로 배치하고, 그 윤곽을 따라 SolidWorks에서 각 부품을 모델링했다.</figcaption>
+      <figcaption>발표 슬라이드 (총 17장, 영어). 가로로 스크롤할 수 있다.</figcaption>
     </figure>
 
-    <figure class="paper-figure model-figure">
-      <a href="../../../works/masters-project-piano-action/assets/solidworks-model.webp"><img src="../../../works/masters-project-piano-action/assets/solidworks-model.webp" width="1452" height="916" loading="lazy" decoding="async" alt="Windows에서 실행 중인 SolidWorks 화면. 왼쪽에 Windows 작업 표시줄과 부품 트리, 중앙에 만들어진 피아노 액션의 3D 모델이 표시되어 있다."></a>
-      <figcaption>SolidWorks에서 실제로 만든 피아노 액션의 3D 모델.</figcaption>
-    </figure>
-
-    <h3>어셈블리의 자유도 확인</h3>
-    <p>고정된 프레임을 뺀 가동 부품은 9개이며, 구속이 없다면 합계 54자유도를 가진다. 캡스턴과 와이어를 다른 부품에 고정하면 12자유도가 줄고, 남은 7개 부품을 회전 조인트로 구속하면 다시 35자유도가 준다. 따라서 이 CAD 어셈블리의 자유도는 다음과 같이 7이 된다.</p>
-    <p class="formula" role="math" aria-label="54 빼기 12 빼기 35는 7">54 − 12 − 35 = 7</p>
-    <p>SolidWorks의 구속 진단에서도 추정 자유도와 실제 자유도가 모두 7, 중복 구속은 0으로 표시되었다. 이는 실물 피아노 액션 전반의 자유도를 단정하는 값이 아니라, 이 프로젝트에서 설정한 부품 구성과 구속 조건이 의도대로 조립되었음을 확인해 주는 것이다.</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/constraints-overview.webp"><img src="../../../works/masters-project-piano-action/assets/constraints-overview.webp" width="1492" height="808" loading="lazy" decoding="async" alt="각 부품에 이름을 붙인 피아노 액션 모델과, 자유도 54에서 고정 구속 12와 회전 구속 35를 빼 7로 만드는 계산."></a>
-      <figcaption>부품명과 구속 조건. SolidWorks의 진단에서도 모델의 자유도는 7, 중복 구속은 0이었다.</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>두 가지 해석 — 건반 입력이 어떻게 변환되는가</h2>
-    <p>모델의 거동은 두 가지 해석으로 나누어 살펴보았다. 해석 1은 ‘건반이 움직이는 빠르기가 해머의 빠르기로 어떻게 변환되는가’, 해석 2는 ‘건반에 가한 힘이 현 쪽의 반력으로 어떻게 나타나는가’이다. 입력과 출력을 한 쌍씩 떼어 냄으로써, 복잡한 링크 기구의 거동을 기하학적인 속도비와 지렛대의 힘의 균형으로 설명할 수 있는 형태로 만들었다.</p>
-    <p>비교의 기준으로는 기구를 단순한 회전 요소로 바꾸어 놓은 이론 계산을 썼다. 이론값과 시뮬레이션 값이 가깝다면, 적어도 모델 내부의 운동이 설정한 치수와 구속에서 기대되는 관계를 따르고 있다고 판단할 수 있다.</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/analysis-overview.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-overview.webp" width="1518" height="968" loading="lazy" decoding="async" alt="해석 1에서는 건반과 해머의 선속도를, 해석 2에서는 건반에 가하는 힘과 현의 반력을 대응시켜 살핀다는 것을 보여 주는 두 개의 그림."></a>
-      <figcaption>두 해석의 입출력. 해석 1에서는 건반과 해머의 선속도를, 해석 2에서는 건반에 가하는 힘과 현의 반력을 비교한다.</figcaption>
-    </figure>
-
-    <h3>해석 1: 건반 속도에서 해머 속도로</h3>
-    <p>속도 해석에서는 복잡한 피아노 액션을 건반, 위펜을 중심으로 하는 중간 기구, 해머라는 세 개의 강체가 맞닿으며 움직임을 전달하는 모델로 단순화했다. 그림의 ①에서 ③으로 운동이 차례로 넘어간다고 보면, 많은 부품으로 이루어진 기구를 3단의 회전 운동으로 계산할 수 있다.</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/analysis-1-components.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-1-components.webp" width="1206" height="532" loading="lazy" decoding="async" alt="피아노 액션을 ① 건반, ② 위펜을 중심으로 하는 중간 기구, ③ 해머의 세 강체로 색을 나누어 표시한 그림."></a>
-      <figcaption>해석을 위해 기구를 ① 건반, ② 중간 기구, ③ 해머의 세 강체로 단순화했다.</figcaption>
-    </figure>
-
-    <p>한 강체 위의 모든 점은 각속도가 같다. 회전축으로부터의 거리를 <em>r</em>, 그 점의 선속도를 <em>v</em>라 하면 <em>v</em> = <em>ωr</em>가 된다. 각 접촉점에서 속도가 손실 없이 다음 강체로 전달된다고 가정하면, 세 단계의 출력 반지름과 입력 반지름의 비를 차례로 곱한 뒤 건반 속도를 곱해 해머 속도를 구할 수 있다.</p>
-    <p class="formula formula-long" role="math" aria-label="해머 속도는 r1 프라임, r2 프라임, r3 프라임의 곱을 r1, r2, r3의 곱으로 나누고 건반 속도를 곱한 값">v<sub>hammer</sub> = (r<sub>1</sub>′ r<sub>2</sub>′ r<sub>3</sub>′ / r<sub>1</sub> r<sub>2</sub> r<sub>3</sub>) v<sub>key</sub></p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/analysis-1-radii.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-1-radii.webp" width="1300" height="754" loading="lazy" decoding="async" alt="세 회전축에서 각각의 입력점과 출력점까지의 거리를 r1, r1 프라임, r2, r2 프라임, r3, r3 프라임으로 표시한 그림."></a>
-      <figcaption>각 회전축에서 입력점과 출력점까지의 거리를 반지름으로 나타냈다. 세 단계의 출력 대 입력 반지름 비를 곱하면 전체 속도비를 얻는다.</figcaption>
-    </figure>
-
-    <h4>입력 조건과 관측 결과</h4>
-    <p>SolidWorks Motion Analysis에서 건반 끝에 아래 방향으로 5 N을 가하고, 건반 끝과 해머의 선속도를 관측했다. 힘을 가하기 시작한 직후의 최대 속도는 건반이 1,027 mm/s, 해머가 4,284 mm/s였다. 시뮬레이션에서는 해머가 건반의 약 4.17배 빠르기로 움직인 셈이다.</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/slide-13.webp"><img src="../../../works/masters-project-piano-action/assets/slide-13.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="건반과 해머의 속도를 시간에 대해 보여 주는 두 개의 그래프. 입력 개시 직후의 최댓값이 초당 1027밀리미터와 4284밀리미터로 표시되어 있다."></a>
-      <figcaption>건반과 해머의 선속도. 둘 다 입력 개시 직후에 최대가 되며, 해머 쪽에서 속도가 증폭되어 있다.</figcaption>
-    </figure>
-
-    <table class="results-table">
-      <caption>해석 1의 최대 속도</caption>
-      <thead>
-        <tr><th scope="col">관측·계산 대상</th><th scope="col">속도</th></tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row">건반 (시뮬레이션)</th><td>1,027 mm/s</td></tr>
-        <tr><th scope="row">해머 (이론 계산)</th><td>4,614 mm/s</td></tr>
-        <tr><th scope="row">해머 (시뮬레이션)</th><td>4,284 mm/s</td></tr>
-      </tbody>
-    </table>
-
-    <h4>이론값과의 비교</h4>
-    <p>모델에서 잰 반지름은 <em>r</em><sub>1</sub> = 200 mm, <em>r</em><sub>1</sub>′ = 88 mm, <em>r</em><sub>2</sub> = 53 mm, <em>r</em><sub>2</sub>′ = 78 mm, <em>r</em><sub>3</sub> = 16 mm, <em>r</em><sub>3</sub>′ = 111 mm이다. 이를 식에 대입하면 이상화한 속도비는 약 4.49배가 되고, 건반 속도 1,027 mm/s에 대한 해머 속도는 4,614 mm/s로 예측된다.</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/analysis-1-comparison.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-1-comparison.webp" width="1500" height="720" loading="lazy" decoding="async" alt="SolidWorks의 3D 모델 위에 속도비 계산에 쓴 여섯 개의 반지름 실측값을 표시한 그림."></a>
-      <figcaption>3D 모델 위에서 잰 여섯 개의 반지름. 이 값들로부터 해머의 이론 속도 4,614 mm/s를 산출했다.</figcaption>
-    </figure>
-
-    <p>시뮬레이션에서 얻은 해머 속도 4,284 mm/s는 이론값보다 약 7% 낮았지만, 속도가 증폭되는 정도는 비슷했다. 이론 계산은 세 개의 이상화된 강체를 사용하는 반면, 시뮬레이션은 개별 부품을 표현한다. 이 수치 차이만으로는 원인을 알 수 없다.</p>
-
-    <h3>해석 2: 건반에 가한 힘과 현의 반력</h3>
-    <p>두 번째 해석에서는 건반 표면에 아래 방향으로 15 N을 가하고, 현을 치는 순간 현 쪽에 나타나는 반력을 관측했다. 건반 쪽 입력 <em>F</em><sub>key</sub>는 1.0초부터 올라가 15 N에 이르렀고, 현을 치는 순간 현 쪽의 반력 <em>V</em><sub>string</sub>에는 최대 31 N의 봉우리가 나타났다.</p>
-
-    <figure class="paper-figure graph-figure line-art">
-      <a href="assets/force-key-graph-ko.svg"><img src="assets/force-key-graph-ko.svg" width="1060" height="750" loading="lazy" decoding="async" alt="시간에 대한 건반 입력 F key의 설명용 그래프. 1초부터 올라가 15뉴턴을 유지한 뒤 0뉴턴으로 돌아온다."></a>
-      <figcaption>건반 쪽 입력 <em>F</em><sub>key</sub>. 1.0초부터 힘을 가해 15 N을 입력했다.</figcaption>
-    </figure>
-
-    <figure class="paper-figure graph-figure line-art">
-      <a href="assets/force-string-graph-ko.svg"><img src="assets/force-string-graph-ko.svg" width="1060" height="750" loading="lazy" decoding="async" alt="시간에 대한 현 쪽 반력 V string의 설명용 그래프. 현을 치는 순간 31뉴턴의 날카로운 봉우리가 나타나 있다."></a>
-      <figcaption>현 쪽의 반력 <em>V</em><sub>string</sub>. 현을 치는 순간 최대 31 N을 기록했다.</figcaption>
-    </figure>
-
-    <p>비교를 위해 건반 쪽과 해머 쪽의 지레 팔 길이를 사용해 단순화한 지레의 평형을 계산했다.</p>
-    <p class="formula formula-long" role="math" aria-label="지레 평형에 따른 비교값은 15 곱하기 195 나누기 94, 즉 31.1뉴턴">V<sub>string</sub> = (15 × 195) / 94 = 31.1 N</p>
-    <p>입력 쪽 지레 팔 길이 195 mm와 현 쪽 길이 94 mm를 사용하면 정적 지레 평형에 따른 비교값은 31.1 N이다. 이는 시뮬레이션의 최댓값 31 N보다 0.1 N 크다. 이 정적 계산을 충돌 순간의 반력 최댓값에 적용할 수 있는 조건은 추가로 확인해야 한다.</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/analysis-2-lever.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-2-lever.webp" width="1240" height="522" loading="lazy" decoding="async" alt="건반 입력 쪽의 지레 팔 길이 195밀리미터와 현 쪽 지레 팔 길이 94밀리미터를 표시한 힘의 평형 그림."></a>
-      <figcaption>건반 입력 15 N과 지레 팔 길이를 사용한 정적 지레 평형의 비교값은 31.1 N으로, 시뮬레이션의 최댓값 31 N에 가깝다.</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>시뮬레이션과 이론값의 대조</h2>
-    <h3>두 가지 비교 결과</h3>
-    <p>해석 1에서 해머 속도의 이론값은 4,614 mm/s, 시뮬레이션 값은 4,284 mm/s였다. 해석 2에서 정적 지레 평형에 따른 비교값은 31.1 N, 시뮬레이션의 최댓값은 31 N이었다. 두 비교 모두에서 3D 모델의 결과와 이론 계산값이 서로 가까웠다.</p>
-
-    <h3>차이의 해석</h3>
-    <p>이론 계산에서는 액션을 세 강체로 단순화하고, 접촉점에서 운동과 힘이 손실 없이 전달된다고 가정한다. 시뮬레이션에서는 각 부품을 개별적으로 표현한다. 결과를 해석할 때 이 표현 방식의 차이를 고려해야 하지만, 남은 차이를 에너지 손실이나 재료 변형 탓으로 설명하려면 시뮬레이션 설정을 확인해야 한다.</p>
-
-    <h3>결론</h3>
-    <p>3D 시뮬레이션에서 얻은 해머 속도와 현의 반력은 이론 계산의 비교값에 가까웠다. 이 비교 범위에서, 단면도를 바탕으로 만든 모델은 설정된 형상과 구속 조건에서 예상되는 운동과 힘의 전달을 재현했다.</p>
-    <p>이 프로젝트에서는 단면도에서 구조를 읽어 내고, 부품 간 관계를 CAD의 구속 조건으로 옮기고, 각 해석에 적합한 역학 모델로 단순화하는 일련의 모델링 과정을 수행했다.</p>
+    <p class="citation">제작에는 Horiuchi, Hou, Sun 세 사람이 함께했다(슬라이드 표지의 표기).</p>
+    <p class="citation">밑그림으로 사용한 단면도의 출처는 슬라이드 표기에 따르면 Arthur A. Reblitz의 『Piano Servicing, Tuning, and Rebuilding: For the Professional, the Student, and the Hobbyist』, Vestal Press, 1997년이다. 그 밖의 참고 문헌은 슬라이드 17장에 기재했다.</p>
   </section>
 
   <nav aria-label="포트폴리오 탐색">

@@ -28,8 +28,10 @@
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="stylesheet" href="../../../style.css">
 <link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/masters-project-smart-codesign-vr/page.css">
 <script src="../../../works/home-mark.js" defer></script>
+<script src="../../../works/figures.js" defer></script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Takafumi Horiuchi">
 <meta property="og:locale" content="ko_KR">
@@ -58,7 +60,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -71,27 +74,15 @@
       "datePublished": "2021-02",
       "inLanguage": "ko",
       "author": [
-        {
-          "@id": "https://takafumihoriuchi.github.io/#person"
-        },
-        {
-          "@type": "Person",
-          "name": "Paul Cozma-Ivan"
-        },
-        {
-          "@type": "Person",
-          "name": "Elmira Katsajeva"
-        },
-        {
-          "@type": "Person",
-          "name": "Olivia Ludkiewicz"
-        }
+        { "@id": "https://takafumihoriuchi.github.io/#person" },
+        { "@type": "Person", "name": "Paul Cozma-Ivan" },
+        { "@type": "Person", "name": "Elmira Katsajeva" },
+        { "@type": "Person", "name": "Olivia Ludkiewicz" }
       ]
     }
   ]
 }
 </script>
-<script defer src="../../../works/figures.js"></script>
 <script type="module" src="/ascii/ascii-hero.js?v=20260930-2"></script>
 </head>
 <body>
@@ -110,7 +101,8 @@
 <main>
 
   <header>
-    <h1 style="word-break: keep-all;">어린이를 위한 인터랙티브 오브젝트 프로토타이핑 VR 시스템 개발</h1>
+    <h1>어린이를 위한 인터랙티브 오브젝트 프로토타이핑 VR 시스템 개발</h1>
+    <p class="work-subtitle">어린이가 종이 위에서 구상한 스마트 오브젝트를 VR 안에서 직접 조립하고 확인하는 프로토타이핑 환경</p>
     <p class="dateline">2021년 2월</p>
   </header>
 
@@ -126,147 +118,135 @@
 
   <section>
     <h2>개요</h2>
-    <p class="lead">Smart Codesign VR은 가상현실에서 인터랙티브한 ‘스마트 오브젝트’를 만들고 시험하는 프로토타입 플랫폼이다. 플레이어는 환경·입력·출력 카드를 한 장씩 고른 뒤, 몸의 움직임으로 오브젝트가 언제 반응하고 무엇을 할지 정한다. 완성한 가상 오브젝트를 공원에 놓고 동작을 시험할 수 있다.</p>
-    <p>바탕이 된 것은 밀라노 공과대학교 i3Lab이 개발한 ‘SNaP(The Smart Nature Protagonists)’이라는 보드게임이다. SNaP에서 아이들은 카드를 조합해 스마트 오브젝트를 고안한다. 다만 거기서 태어나는 것은 종이 위의 한 문장에 머물러 있었다. 이 프로젝트는 그 한 문장을 VR 공간에서 실체화해, 자기 몸으로 조립하고 만질 수 있는 것으로 만들고자 했다.</p>
-    <p>밀라노 공과대학교의 수업 ‘Advanced User Interfaces’(2020–21학년도)의 최종 과제로, 네 명의 팀이 설계·구현했다. 상정한 이용자는 11~13세 아동이며, 그중에서도 신경발달장애(NDD)가 있는 아이를 염두에 두었다. Oculus Quest 2를 대상으로 Unity와 C#으로 구현했고, 카드 선택부터 공원에서의 조작까지 전 과정이 이어져 동작하는 프로토타입에 이르렀다.</p>
+    <p class="lead">보드게임 ‘SNaP’에서 어린이는 카드를 조합해 주변 사물에 센서를 달고 반응하도록 만든 ‘스마트 오브젝트’를 구상한다. 하지만 결과물은 종이에 적은 한 문장에 그쳤다. 그 문장으로 표현한 오브젝트를 VR 안에서 직접 조립하고 움직여 확인할 수 있도록 했다.</p>
+    <p>카드를 잡아 선택하고, ‘언제’ ‘무엇을 할지’를 손의 움직임으로 정한 뒤, 가상의 공원으로 가져간다. 네 명으로 구성된 팀이 이 흐름을 처음부터 끝까지 실행할 수 있는 프로토타입을 Oculus Quest 2용으로 만들었다.</p>
 
     <figure class="video-embed">
       <iframe src="https://www.youtube-nocookie.com/embed/iU2oaV-T-zE" title="Smart Codesign VR 데모 영상" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-      <figcaption>데모 영상. 카드를 고르고, 입력 조건과 출력 동작을 정하고, 완성된 스마트 오브젝트를 가상의 공원에서 움직이기까지의 일련의 흐름.</figcaption>
+      <figcaption>데모 영상. 카드를 고르고, 입력 조건과 출력 동작을 정하고, 가상의 공원으로 이동하기까지의 일련의 흐름.</figcaption>
     </figure>
+
+    <dl class="work-facts">
+      <dt>종류</dt>
+      <dd>수업 최종 과제(밀라노 공과대학교 ‘Advanced User Interfaces’ 2020–21학년도)</dd>
+      <dt>기간</dt>
+      <dd>2020년 10월–2021년 2월</dd>
+      <dt>팀 구성</dt>
+      <dd>네 명으로 구성된 팀이 설계하고 구현했다(호리우치 다카후미, Paul Cozma-Ivan, Elmira Katsajeva, Olivia Ludkiewicz).</dd>
+      <dt>대상</dt>
+      <dd>11–13세 어린이. 신경발달장애(NDD)가 있는 어린이를 염두에 두었다.</dd>
+      <dt>방법·도구</dt>
+      <dd>Oculus Quest 2, Unity, C#</dd>
+      <dt>공개</dt>
+      <dd><a class="ext" href="https://github.com/takafumihoriuchi/SmartCodesignVR">소스 코드(GitHub)</a></dd>
+    </dl>
   </section>
 
-  <hr class="section-break">
-
   <section>
-    <h2>SNaP과 설계 배경</h2>
-    <h3>아이가 디자인의 주역이 되는 게임</h3>
-    <p>SNaP에서는 어린이 2~4명이 ‘디자이너’가 되고, 진행을 맡은 어른이 ‘시장’ 역할을 한다. 시장이 미션을 제시하면 아이들이 의논하고 카드를 조합해 그 문제를 해결하는 스마트 오브젝트를 설계한다. 창의성, 협동 능력, 생각을 표현하는 능력을 기르는 것이 게임의 목표다. 신경발달장애가 있는 어린이의 사용도 고려했지만, 이 프로젝트에서는 치료 효과나 교육 효과를 평가하지 않았다.</p>
-
-    <h3>환경·입력·출력 — 세 종류의 카드</h3>
-    <p>SNaP의 카드는 세 종류이며, 저마다 역할이 다르다.</p>
-    <p><strong>환경 카드</strong>는 스마트하게 만들 대상을 나타낸다. 나무, 벤치, 그네, 수역, 돌, 가로등, 쓰레기통, 자전거, 다리, 계단, 책가방처럼 공원이나 거리에서 친숙하게 접하는 사물과 환경 요소들이다. 환경 카드는 입력과 출력 기능을 담을 대상을 정한다.</p>
-    <p><strong>입력(Input) 카드</strong>는 그 대상물이 무엇을 감지할지 정한다. 버튼, 움직임, 접촉, 거리, 온도, 습도, 밝기, 색, 소리, 불, 수위, 일기예보 등, 센서에 해당하는 것들이다.</p>
-    <p><strong>출력(Output) 카드</strong>는 그 대상물이 무엇을 할지 정한다. 빛나기, 소리 내기, 진동하기, 움직이기, 표시하기, 기록하기, 전송하기 — 액추에이터에 해당하는 것들이다.</p>
-    <p>환경 카드는 입력과 출력의 조합에 맥락을 부여한다. 입력이 움직임이고 출력이 소리일 때, 쓰레기통은 쓰레기가 빗나가면 소리를 내고, 가로등은 누군가 다가오면 알려 줄 수 있다. 입력과 출력이 장치의 거동을 정한다면, 환경은 그 거동을 일상 속 상황에 연결한다.</p>
+    <h2>출발점 — 구상한 것이 종이 위의 한 문장으로 끝났다</h2>
+    <p>SNaP(The Smart Nature Protagonists)는 어린이 2–4명이 ‘디자이너’가 되고 진행을 맡은 어른이 ‘시장’으로서 미션을 제시하는 보드게임이다. 어린이는 환경(무엇을 스마트하게 만들지), 입력(무엇을 감지할지), 출력(무엇을 할지)의 세 종류 카드를 조합해 미션을 해결할 스마트 오브젝트를 구상한다.</p>
+    <p>게임은 구상한 것을 한 문장으로 적으면 끝난다. 밀라노 공과대학교의 i3Lab에서는 이를 태블릿과 Arduino로 물리적인 형태로 구현하는 ‘피지컬 보드’를 개발하고 있었다. 이 프로젝트는 연구팀이 아직 시도하지 않았던 VR을 활용해 같은 과제에 도전했다.</p>
 
     <figure class="paper-figure">
       <a href="../../../works/masters-project-smart-codesign-vr/assets/card-combination.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/card-combination.webp" width="1600" height="431" loading="lazy" decoding="async" alt="환경 카드 ‘Trash can(쓰레기통)’, 입력 카드 ‘Motion(움직임)’, 출력 카드 ‘Make sound(소리 내기)’ 세 장이 ‘&’로 이어지고, 화살표 끝에 ‘Missing the trash bin creates a sound.(쓰레기를 쓰레기통에 넣으려다 빗나가면 소리가 난다)’라는 문장이 놓여 있다."></a>
-      <figcaption>세 장의 카드 조합이 하나의 스마트 오브젝트를 설명하는 문장이 된다. 카드 테두리의 색이 종류를 나타내며, 초록이 환경, 하늘색이 입력, 노랑이 출력이다.</figcaption>
+      <figcaption>SNaP에서는 세 장의 카드 조합이 하나의 스마트 오브젝트를 설명하는 문장이 된다. 테두리의 초록이 환경, 하늘색이 입력, 노랑이 출력이다.</figcaption>
     </figure>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-smart-codesign-vr/assets/snap-cards.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/snap-cards.webp" width="1600" height="1113" loading="lazy" decoding="async" alt="SNaP의 카드 49장을 늘어놓은 일람표. 위 두 줄이 초록 테두리의 환경 카드 20장, 가운데 두 줄과 맨 아랫줄 왼쪽 끝이 하늘색 테두리의 입력 카드 21장, 맨 아랫줄의 나머지가 노란 테두리의 출력 카드 8장이다."></a>
-      <figcaption>SNaP 카드 49장 전체. 환경 카드 20장, 입력 카드 21장, 출력 카드 8장의 조합이 게임의 디자인 공간을 이룬다.</figcaption>
-    </figure>
-
-    <h3>글로 쓴 아이디어를 상호작용할 수 있는 가상 오브젝트로</h3>
-    <p>이 프로젝트를 진행하던 당시, SNaP 세션은 생각해 낸 스마트 오브젝트를 한 문장으로 옮겨 적는 데서 끝났다. i3Lab에서는 태블릿과 Arduino를 결합해 그것을 물리적으로 조립하는 ‘피지컬 보드’도 병행해 개발되고 있었다. Smart Codesign VR은 그에 대한 또 하나의 답으로, VR을 매체로 고른 것이다. 연구 팀이 아직 시도하지 않은 방향이었다.</p>
-    <p>VR에는 두 가지 가능성이 있었다. 첫째, 아이들이 온몸의 움직임으로 프로토타입을 만들 수 있다. 쥐고, 나르고, 빛을 비추고, 붓으로 칠하는 행동이 조건과 동작을 정하는 조작이 된다. 둘째, 아이디어가 눈에 보이는 가상 오브젝트로 구현되어 즉시 상호작용할 수 있다. 글로 쓴 설명이 눈앞에 크기와 형태를 가진 대상으로 나타나는 것이다.</p>
-    <h3>누구를 위해 설계했는가</h3>
-    <p>대상 사용자는 11~13세 어린이이며, 특히 신경발달장애가 있는 어린이를 고려했다. 스마트 오브젝트를 설계하려면 어느 정도 논리적인 추론이 필요하므로, SNaP과 VR 버전 모두 이 연령대를 대상으로 설계했다.</p>
-    <p>직접 프로토타입을 만들고 상호작용하면서 자신의 생각을 표현하도록 돕는 것이 목표였다. 이는 설계 목표이며, 입증된 치료·교육 효과가 아니다. 프로토타입은 어린이를 대상으로 평가하지 않았다.</p>
-
-    <h3>편안한 공간을 위한 설계</h3>
-    <p>프로젝트에서 참고한 자료를 바탕으로 소리, 빛과 색, 공간 구성, 소재라는 네 영역을 공간 설계의 기준으로 삼았다. 소리는 청각적 민감성을 고려해 차음, 음량 조절, 조용하고 일정한 소리를 검토했다. 빛과 색은 차분한 저채도 배경을 사용하고, 밝고 채도 높은 색은 작은 영역에 한정하는 방안을 고려했다. 분명한 공간 경계, 질서 있는 배치, 단순하고 알아보기 쉬운 형태, 방해받지 않는 이동도 설계 고려사항이었다. 가상 환경에서는 설계자가 이런 요소를 조절할 수 있다. 이 프로젝트에서는 이러한 요소가 사용자의 편안함에 미치는 효과를 평가하지 않았다.</p>
-
-    <h3>VR이라는 매체 자체가 지닌 제약</h3>
-    <p>VR의 제약과 위험도 고려했다. 기기 비용, 멀미, 헤드셋 무게로 인한 머리와 목의 부담, 실제 주변 환경이 가려져 생길 수 있는 사고, 장시간 사용에 따른 눈의 피로, 지나친 몰입에 따른 의존 우려 등이 있다.</p>
-    <p>이러한 고려사항을 세 가지 설계 결정에 반영했다. 인터랙션은 간단하게 유지하면서 학습에 도움이 될 만큼의 과제를 제공하고, 시각과 소리는 지나치게 자극하지 않으면서 분명하게 전달하며, 체험에 명확한 끝을 두는 것이다. 프로토타이핑과 공원에서의 시험이 끝나면 활동을 마쳐, VR에 무한히 머무르도록 유도하지 않는다.</p>
   </section>
 
-  <hr class="section-break">
+  <section>
+    <h2>방침 — 견본을 보여 주는 대신 스스로 결정할 수 있게 한다</h2>
+    <p>VR 안에서 어린이에게 어디까지 맡길 것인가. 팀은 세 가지 안을 차례로 검토했다.</p>
+    <ol class="work-list">
+      <li>준비된 견본을 본다. 카드를 선택하면 미리 만들어진 스마트 오브젝트가 나타난다. 어린이가 결정할 수 있는 것은 없다.</li>
+      <li>조건과 동작을 한 쌍만 정한다. ‘날이 맑으면 빨갛게 빛난다’까지는 직접 정의할 수 있다.</li>
+      <li>조건과 동작을 여러 쌍으로 정한다. ‘맑으면 빨갛게, 비가 오면 파랗게, 눈이 오면 하얗게 빛난다’처럼 하나의 오브젝트가 상황에 따라 다르게 반응한다.</li>
+    </ol>
+    <p>2020년 12월 리뷰 시점에는 첫 번째 안으로 구현을 진행하고 있었다. 리뷰에서의 논의를 바탕으로 어린이가 직접 정의하는 형태로 다시 설계하고, 최종적으로 세 번째 안을 택했다. 한 쌍만으로는 만드는 경험이 단조로워지기 쉬웠기 때문이다.</p>
+
+    <div class="figure-pair bleed">
+      <figure>
+        <a href="../../../works/masters-project-smart-codesign-vr/assets/statement-weather.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/statement-weather.webp" width="1200" height="1199" loading="lazy" decoding="async" alt="프로토타이핑 화면. 왼쪽에 입력 카드 ‘Weather’의 조작 설명 패널, 가운데에 ‘When it is about to be sunny／rain／snow’라고 적힌 말풍선 셋, 오른쪽에 출력 말풍선이 늘어서 있고, 앞쪽에 나무 오브젝트와 물감 통이 있다."></a>
+        <figcaption>조건 쪽 화면. ‘맑아질 것 같을 때’, ‘비가 올 것 같을 때’, ‘눈이 올 것 같을 때’의 세 가지가 말풍선으로 나란히 놓여 있다.</figcaption>
+      </figure>
+      <figure>
+        <a href="../../../works/masters-project-smart-codesign-vr/assets/statement-lightup.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/statement-lightup.webp" width="1200" height="1202" loading="lazy" decoding="async" alt="같은 화면을 오른쪽에서 본 모습. 노랗게 칠해진 오브젝트의 좌우에 번호가 붙은 입력과 출력의 말풍선이 화살표로 연결되어 늘어서 있고, 아래에 +와 − 버튼, 오른쪽 끝에 출력 카드의 조작 설명 패널이 있다."></a>
+        <figcaption>조건과 동작은 번호로 짝을 이룬다. + 버튼으로 쌍을 늘리고 − 버튼으로 줄인다.</figcaption>
+      </figure>
+    </div>
+  </section>
 
   <section>
-    <h2>만든 것 — 체험의 흐름과 구현</h2>
-    <h3>체험의 네 단계</h3>
-    <p>애플리케이션은 네 장면으로 구성되어 있다. 대기 화면, 카드 선택, 프로토타이핑, 그리고 공원에서의 조작이다.</p>
+    <h2>조작 — 손의 움직임으로 조건과 동작을 정한다</h2>
+    <p>클릭으로 선택하는 방식은 쓰지 않았다. 걷거나, 뒤돌아보거나, 잡는 동작이 그대로 입력이 되는 Oculus Quest 2를 전제로, 카드마다 그 내용에 맞는 손의 움직임을 할당했다.</p>
 
-    <h4>1. 대기 화면</h4>
-    <p>실행하면 먼저 타이틀 화면이 나오고, 컨트롤러 버튼을 누르기 전까지는 다음으로 넘어가지 않는다. 착용이나 자세가 갖춰지기 전에 본편이 시작되지 않도록 하기 위한, 의도적인 멈춤이다.</p>
+    <div class="figure-trio bleed">
+      <figure>
+        <a href="../../../works/masters-project-smart-codesign-vr/assets/card-selection.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/card-selection.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="VR 공간의 카드 선택 장면. 카드가 늘어선 보드 앞에 input, environment, output이라고 적힌 반투명한 상자 세 개가 놓여 있고, 손이 확성기 오브젝트를 쥐고 상자로 옮기고 있다."></a>
+        <figcaption><strong>잡아서 선택하기</strong> — 카드를 나타내는 오브젝트를 잡아 환경·입력·출력 상자에 넣는다. 세 상자가 모두 채워지면 다음 장면으로 넘어간다.</figcaption>
+      </figure>
+      <figure>
+        <a href="../../../works/masters-project-smart-codesign-vr/assets/prototyping-condition.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/prototyping-condition.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="프로토타이핑 장면. 손으로 눈사람 오브젝트를 잡고 가운데 나무를 향해 겨누고 있다. 왼쪽 패널에는 입력 카드 ‘Weather’의 조작 순서가 적혀 있고, ‘snow’라고 적힌 말풍선이 강조되어 있다."></a>
+        <figcaption><strong>겨냥해 조건 정하기</strong> — 입력이 ‘일기예보’라면 날씨를 나타내는 오브젝트 중 하나를 잡고(여기서는 눈사람), 그 오브젝트에서 뻗어 나오는 광선을 대상에 맞춘다.</figcaption>
+      </figure>
+      <figure>
+        <a href="../../../works/masters-project-smart-codesign-vr/assets/prototyping-behavior.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/prototyping-behavior.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="손에 든 붓으로 나무 오브젝트의 잎 부분을 초록색으로 칠하고 있다. 칠한 부분이 밝은 초록색으로 변해 있다."></a>
+        <figcaption><strong>칠해서 동작 정하기</strong> — 출력이 ‘빛나기’라면 붓을 물감 통에 담갔다가 대상에 칠한다. 칠한 색이 빛나는 색이 된다. ‘물’ 통에 담가 칠하면 색을 지울 수 있다.</figcaption>
+      </figure>
+    </div>
 
-    <h4>2. 카드 선택 — 쥐어서 상자에 넣는다</h4>
-    <p>다음 장면에서 환경·입력·출력 카드를 한 장씩 고른다. 고르는 방법은 카드를 나타내는 오브젝트를 쥐고, 대응하는 상자까지 옮겨 넣는 것이다. 클릭으로 고르게 하지 않고 ‘쥐어서 옮기게’ 한 것은 VR이 가진 3차원 공간을 쓰기 위해서다. 세 상자 모두에 내용물이 들어간 것이 감지되면, 음성 안내와 함께 프로토타이핑 장면으로 넘어간다. 순서는 상관없지만, 셋을 모두 채우지 않으면 앞으로 나아갈 수 없다.</p>
+    <p>날씨 오브젝트는 맑음·흐림·비·번개·눈의 다섯 가지를 준비했다. 출력이 ‘소리 내기’인 경우에는 가상의 마이크에 대고 자기 목소리를 녹음한다.</p>
+  </section>
 
-    <figure class="paper-figure shot-figure">
-      <a href="../../../works/masters-project-smart-codesign-vr/assets/card-selection.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/card-selection.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="VR 공간의 카드 선택 화면. 카드가 늘어선 보드 앞에 input, environment, output이라고 적힌 반투명한 상자 세 개가 놓여 있고, 손이 확성기 오브젝트를 쥐고 있다."></a>
-      <figcaption>카드 선택 장면. 앞쪽의 상자 세 개가 환경·입력·출력에 대응하며, 쥔 오브젝트를 넣으면 선택이 확정된다. 이 단계에서 다룰 수 없는 카드는 흐리게 표시된다.</figcaption>
-    </figure>
+  <section>
+    <h2>확인 — 정한 내용을 바로 실행해 보고, 다르면 돌아가 고친다</h2>
+    <p>정의한 조건과 동작의 조합은 확정하기 전에 그 자리에서 실행해 볼 수 있다. 시험한 뒤에는 편집으로 돌아갈지 확정할지 선택한다. 메뉴를 통해 카드 선택으로 돌아갈 수도 있다.</p>
+    <p>확정하면 장면이 가상의 공원으로 바뀐다. 만든 것을 공원에서 실행하면 체험이 끝난다. VR 안에 계속 머무르는 것에 대한 우려를 고려해 체험에 끝을 마련한 것이기도 하다.</p>
 
-    <h4>3. 프로토타이핑 — 조건과 동작을 몸으로 정한다</h4>
-    <p>여기가 이 시스템의 중심이다. 고른 입력 카드에 대해 ‘어떤 때에’를, 출력 카드에 대해 ‘무엇을 할지’를 정의해 간다. 조작 방법은 카드마다 따로 만들었고, 6자유도 트래킹이 아니면 할 수 없는 움직임이 배정되어 있다.</p>
-    <p>예컨대 입력으로 ‘일기예보’를 고르면, 맑음·흐림·비·천둥·눈을 각각 나타내는 오브젝트가 손 가까이에 나타난다. 그중 하나를 쥐고 거기서 뻗어 나오는 광선을 대상 오브젝트에 비추면 조건이 확정된다. 출력으로 ‘빛나기’를 고른 경우에는 붓을 쥐고, 색마다 놓인 물감 통에 붓끝을 담근 뒤 대상에 문질러 발광색을 정한다. 칠한 색을 지우고 싶을 때는 ‘물’ 통에 담갔다가 문지르면 된다.</p>
-    <p>구현 과정의 중요한 결정은 하나의 오브젝트에 여러 입력·출력 쌍을 정의할 수 있게 한 것이다. 처음에는 ‘맑으면 빨갛게 빛난다’처럼 규칙 하나만 만들 수 있었다. 여러 쌍을 지원하면서 맑을 때는 빨강, 비가 올 때는 파랑, 눈이 올 때는 하양처럼 조건마다 다른 반응을 정할 수 있게 되었다. 플레이어는 각 쌍을 확정하기 전에 시험해 보고, 필요하면 돌아가 수정할 수 있다.</p>
+    <div class="figure-trio bleed">
+      <figure>
+        <a href="../../../works/masters-project-smart-codesign-vr/assets/test-reaction.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/test-reaction.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="프로토타이핑 장면. 손에 든 구름 오브젝트를 나무 쪽으로 겨누자 나뭇잎 부분이 빨갛게 빛나고 있다. 좌우에는 세 쌍의 입력과 출력 말풍선이 늘어서 있다."></a>
+        <figcaption><strong>시험하기</strong> — 구름 오브젝트를 나무 쪽으로 겨누면 나무가 빨갛게 빛난다. 정한 대로 동작하는지 직접 확인한다.</figcaption>
+      </figure>
+      <figure>
+        <a href="../../../works/masters-project-smart-codesign-vr/assets/test-finalize.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/test-finalize.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="인물 모델 옆에 말풍선이 나와 있으며, ‘Do you want to keep editing or finalize?’라는 질문과 ‘back to edit’, ‘finalize’ 버튼 두 개가 표시되어 있다. 컨트롤러에서 뻗어 나온 광선이 ‘finalize’를 가리키고 있다."></a>
+        <figcaption><strong>확정하기</strong> — ‘편집을 계속할지, 확정할지’를 묻는다. 의도와 다르면 돌아가서 고칠 수 있다.</figcaption>
+      </figure>
+      <figure>
+        <a href="../../../works/masters-project-smart-codesign-vr/assets/park.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/park.webp" width="1200" height="1199" loading="lazy" decoding="async" alt="가상의 공원. 앞쪽의 계단에서 이어지는 나무다리가 물을 가로지르고, 건너편에 나무와 벤치, 그 뒤로 도시의 건물이 보인다."></a>
+        <figcaption><strong>가져가기</strong> — 확정하면 가상의 공원으로 이동한다.</figcaption>
+      </figure>
+    </div>
+  </section>
 
-    <figure class="paper-figure shot-figure">
-      <div class="figure-pair">
-        <a href="../../../works/masters-project-smart-codesign-vr/assets/statement-weather.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/statement-weather.webp" width="1200" height="1199" loading="lazy" decoding="async" alt="프로토타이핑 화면. 왼쪽에 입력 카드 ‘Weather’의 조작 설명 패널, 가운데에 ‘When it is about to be sunny／rain／snow’라고 적힌 말풍선 셋, 오른쪽에 출력 말풍선이 늘어서 있고, 앞쪽에 나무 오브젝트와 물감 통이 있다."></a>
-        <a href="../../../works/masters-project-smart-codesign-vr/assets/statement-lightup.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/statement-lightup.webp" width="1200" height="1202" loading="lazy" decoding="async" alt="같은 화면을 오른쪽에서 본 모습. 노랗게 칠해진 가로등 오브젝트의 좌우에 입력과 출력의 말풍선이 짝을 이루어 늘어서 있고, 오른쪽 끝에 출력 카드 ‘Light up’의 조작 설명 패널이 있다."></a>
-      </div>
-      <figcaption>2021년 프로토타입 화면. 번호가 붙은 말풍선이 입력 조건과 출력 동작을 짝지어 보여 준다. + 버튼으로 쌍을 추가하고 − 버튼으로 삭제한다. 입력 패널에는 ‘최대 인스턴스 수: 5’가 표시되어 있다.</figcaption>
-    </figure>
-
-    <h4>4. 공원: 오브젝트 시험하기</h4>
-    <p>오브젝트를 확정하면 가상의 공원으로 넘어간다. 여기서는 자신이 조립한 스마트 오브젝트를 놓고, 정의한 입력 조건을 일으켜 출력의 동작을 실제로 확인한다. 오브젝트가 동작한 시점에서 축하 연출이 나오고 체험은 끝난다.</p>
-
-    <h4>전체 흐름</h4>
-    <p>이상을 UML 액티비티 다이어그램으로 정리한 것이 다음 그림이다. 위쪽이 전체의 흐름, 아래쪽 두 장이 ‘일기예보’ 카드와 ‘빛나기’ 카드 각각의 조작을 자세히 펼친 것이다. 카드 선택 뒤 지시를 받고 다시 고르기로 돌아갈 수 있다는 것, 확정과 시행 뒤 재편집으로 돌아갈 수 있다는 것이 각각 분기로 적혀 있다.</p>
+  <section>
+    <h2>흐름 — 네 장면을 하나의 체험으로 잇는다</h2>
+    <p>체험은 대기 화면, 카드 선택, 프로토타이핑, 공원의 네 장면으로 이루어진다. 대기 화면은 헤드셋을 제대로 착용하기 전에 본 체험이 시작되지 않도록 두었다.</p>
+    <p>구현할 때는 네 장면을 각각 하나의 Unity 씬에 대응시켰다. 선택한 카드와 정의한 내용은 씬 전환 후에도 유지되는 하나의 정적 클래스가 전달한다. 아홉 장의 카드 조작은 공통 부모 클래스를 상속하는 개별 클래스로 구현했다. 클래스는 총 13개이며, 그중 추상 클래스는 3개다.</p>
 
     <figure class="paper-figure line-art">
       <a href="../../../works/masters-project-smart-codesign-vr/assets/activity-diagram.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/activity-diagram.webp" width="1277" height="775" loading="lazy" decoding="async" alt="UML 액티비티 다이어그램. 위쪽의 ‘Overall Activity’는 대기 화면에서 카드 세 장 선택, 지시, 입력 조건과 출력 동작의 정의, 확정, 동작 확인, 공원에서의 조작까지를 보여 준다. 아래 왼쪽은 일기예보 카드의 조작, 아래 오른쪽은 빛나기 카드의 조작을 펼치고 있다."></a>
-      <figcaption>이용자의 행동을 나타낸 UML 액티비티 다이어그램. 카드 종류마다 조작이 다르기 때문에, 공통의 흐름과 카드별 상세를 나누어 적었다.</figcaption>
+      <figcaption>이용자의 행동을 나타낸 UML 액티비티 다이어그램. 위쪽은 전체 흐름으로, 카드를 다시 선택하거나 정의를 편집하러 돌아가는 경로가 분기로 그려져 있다. 아래쪽은 ‘일기예보’와 ‘빛나기’의 조작을 상세히 나타낸 것이다.</figcaption>
     </figure>
-
-    <h3>장치와 도구</h3>
-    <p>대상 기기는 Oculus Quest 2다. 6자유도 트래킹을 갖추고 있어, 돌고 걷고 쥐는 움직임이 그대로 입력이 된다. 가상의 오브젝트를 손으로 거듭 다루는 것이 체험의 중심에 있는 이상, 스마트폰을 끼워 넣는 3자유도 기기로는 성립하지 않는다고 판단했다.</p>
-    <p>Unity와 C#으로 애플리케이션을 개발했다. Oculus Integration 패키지로 Quest 2와 연결하고, VR 카메라의 동작, 렌더링, 컨트롤러 입력을 위한 API를 사용했다.</p>
-
-    <h3>네 개의 씬과 13개의 클래스</h3>
-    <p>시스템은 Unity의 씬 단위로 넷으로 나뉘어 있으며, 체험의 네 장면에 그대로 대응한다. 클래스는 모두 13개이고, 그중 3개는 추상 클래스다.</p>
-    <p><strong>타이틀 씬</strong>은 <code>TitleSceneCore</code>만을 가지며, 버튼을 누르면 다음 씬으로 넘긴다.</p>
-    <p><strong>카드 선택 씬</strong>은 <code>CardSelectionSceneCore</code>와 <code>CardSelectionDetector</code>로 이루어진다. 전자가 후자를 세 개 생성해 환경·입력·출력 각각의 선택 박스에 할당한다. 각 박스는 카드를 나타내는 오브젝트가 가까이 오면 안쪽으로 끌어들이고 그 분류를 ‘선택됨’으로 만드는 동작을 공통으로 가진다. 셋이 모두 갖춰지면 선택 내용을 <code>SmartObject</code> 클래스에 써 넣고 씬을 진행시킨다. <code>SmartObject</code>는 정적 클래스여서 씬을 넘어가도 데이터가 사라지지 않는다. 이 데이터 유지 기능이 네 개의 씬을 하나의 연속된 체험으로 연결한다.</p>
-    <p><strong>프로토타이핑 씬</strong>이 중심이다. <code>PrototypingSceneCore</code>가 절차 전체를 집중 관리하고, 카드의 동작은 <code>Card</code>를 정점으로 하는 상속 계층으로 나타낸다. <code>Card</code> 아래에 <code>InputCard</code>와 <code>OutputCard</code>가 있고, 다시 그 아래에 <code>Weather</code>, <code>Fire</code>, <code>MakeSound</code>, <code>LightUp</code> 같은 구체적인 카드 클래스가 늘어선다. 실제로 프로토타이핑 조작을 맡는 것은 말단의 구체 클래스뿐이므로, 위의 셋은 추상 클래스로 두었다.</p>
-    <p><code>PrototypingSceneCore</code>는 입력 조건 인스턴스의 리스트와 출력 동작 인스턴스의 리스트를 가진다. 선택된 카드가 ‘일기예보’와 ‘빛나기’라면, 전자는 <code>Weather</code>의 인스턴스로, 후자는 <code>LightUp</code>의 인스턴스로만 채워진다. 시작할 때 각각 하나씩 자동 생성되고, 이후에는 UI의 추가 버튼을 누를 때마다 늘어난다. 매 프레임 리스트 안의 모든 입력 조건을 평가하고, 대응하는 출력 동작을 호출한다. 이용자가 확정하면 <code>isConfirmed</code>가 참이 되고, 조립된 동작 데이터가 <code>SmartObject</code>의 정적 속성에 기록된다.</p>
-    <p><strong>인터랙션 씬</strong>은 <code>InteractionSceneCore</code> 클래스 하나로 구성된다. 공원에 오브젝트를 배치하고, 정해 놓은 조건과 반응을 시험하고, 마지막 축하 연출을 보여 주는 역할을 맡는다.</p>
-
-    <figure class="paper-figure line-art">
-      <a href="../../../works/masters-project-smart-codesign-vr/assets/class-diagram.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/class-diagram.webp" width="1800" height="1219" loading="lazy" decoding="async" alt="UML 클래스 다이어그램. Title Scene, Card Selection Scene, Prototyping Scene, Interaction Scene의 네 패키지와, 그것들이 참조하는 정적 클래스 Smart Object가 그려져 있다. Prototyping Scene 안에서는 추상 클래스 Card 아래에 Input Card와 Output Card가 있고, 다시 Weather Card, Fire Card, Make Sound Card, Light Up Card가 상속하고 있다."></a>
-      <figcaption>시스템의 UML 클래스 다이어그램. 네 패키지는 Unity의 씬에 대응한다. 가운데 아래에 <code>Smart Object</code>로 표시된 정적 클래스가 씬 전환 사이에 데이터를 유지한다. 속성과 메서드는 읽기 쉽도록 간략화했다.</figcaption>
-    </figure>
-
-    <p class="source-link">소스 코드는 다음 링크에서 볼 수 있다:<br><a class="ext" style="overflow-wrap: anywhere;" href="https://github.com/takafumihoriuchi/SmartCodesignVR/tree/develop/Assets/myScripts">github.com/takafumihoriuchi/SmartCodesignVR — Assets/myScripts</a></p>
   </section>
 
   <section>
-    <h2>결과와 남은 과제</h2>
-    <h3>49장의 카드 중 9장 구현</h3>
-    <p>프로토타입에는 카드 9장을 구현했다. 카드 선택, 조건과 동작 정의, 여러 인스턴스 관리, 씬 간 데이터 전달이라는 핵심 기능이 작동한다. 추가 카드를 구현할 기반을 마련했지만, 구현 작업은 남아 있다. 6장은 설계만 마쳤고, 나머지 34장은 인터랙션 설계와 구현이 모두 필요하다.</p>
-
-    <table class="results-table">
-      <caption>프로토타입에서의 구현 상황</caption>
-      <thead>
-        <tr><th scope="col">상태</th><th scope="col">카드</th></tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row">구현 완료 (9장)</th><td>환경: 나무, 가로등, 도로 표지, 쓰레기통, 다리<br>입력: 불, 일기예보<br>출력: 소리 내기, 빛나기</td></tr>
-        <tr><th scope="row">설계만 완료 (6장)</th><td>입력: 버튼, 속도, 소리<br>출력: 움직이기, 진동하기, 전송하기</td></tr>
-        <tr><th scope="row">미착수 (34장)</th><td>환경 카드 15장, 입력 카드 16장, 출력 카드 3장 (표시하기, 기동하기, 기록하기)</td></tr>
-      </tbody>
-    </table>
-
-    <h3>사용자 평가는 실시하지 않았다</h3>
-    <p>실제 이용자에 의한 평가는 실시하지 않았다. 개발 당시에는 코로나19 유행으로 원격 참여가 이루어져, VR 헤드셋을 사용하는 대면 워크숍도 원격 평가 대안도 마련할 수 없었다. 따라서 이 프로젝트가 보일 수 있는 것은 설계한 체험이 동작하는 형태로 성립하는 데까지이며, 그것이 아이에게 쓰기 쉬운지, 치료·교육의 현장에서 의미를 갖는지는 확인되지 않았다.</p>
-    <p>향후 평가에서는 프로토타이핑 인터페이스가 얼마나 직관적인지 살펴볼 수 있다. 완료 시간, 완성한 스마트 오브젝트와 참가자가 처음 생각한 아이디어의 일치도, 의도하지 않은 버튼 입력 횟수 등을 지표로 삼을 수 있다. SUS(System Usability Scale)에 기반한 체험 후 설문으로 정량적 데이터를 보완할 수 있다. 참가자의 동작을 관찰하기 위한 녹화도 동의와 적절한 절차를 거쳐 검토할 수 있다. 2021년 프로젝트에서 제안한 평가 대상 연령은 13세로, SNaP의 대상 연령과 당시 참고한 Oculus 지침을 함께 고려한 것이었다. 향후 연구에서는 적용되는 지침과 연구 절차에 따라 참가 자격을 다시 검토해야 한다.</p>
-
-    <h3>향후 과제</h3>
-    <p>추가 개발에서 우선할 일은 UI와 UX를 다듬는 것이다. 시간과 경험의 제약으로 카드 조합을 작동하게 만드는 데 대부분의 노력을 들였고, 시각·청각·촉각 설계는 충분히 다듬지 못했다. VR에서 글자가 맡는 역할도 재검토할 필요가 있다. 평면에 맞춰 설계한 정보를 공간 사용자 인터페이스(SUI)로 전달하는 편이 나을 수도 있다. 대상 사용자를 위한 음성 인터랙션 역시 살펴볼 방향이다.</p>
-    <p>학술적인 확장으로는 세 갈래를 들었다. 하나는 같은 i3Lab에서 개발이 진행되던 피지컬 보드와의 비교다. 현실의 장소와 가상 환경에서 같은 협동 게임을 했을 때 가상 환경 쪽에서 대화의 양이 늘었다는 선행 연구가 있어, 같은 종류의 비교가 이 둘 사이에서도 성립할 수 있다. 둘째는 여러 사람의 동시 참여에 대한 대응이다. ‘Codesign’이라는 이름을 가진 이상, 가상 공간 안에서 타인과 함께 조립할 수 있다는 데에는 의미가 있다. 셋째는 스마트 오브젝트를 기술하는 형식을 표준화해, 플랫폼을 넘어 가지고 다닐 수 있게 하는 것이다.</p>
-
-    <h3>정리</h3>
-    <p>이 프로젝트는 스마트 오브젝트를 프로토타이핑할 수 있는 환경을 만들었다. SNaP의 세 카드 유형을 대상, 입력 조건, 동작이라는 구성 단위로 옮겼고, 플레이어가 쥐고, 가리키고, 칠하는 행동으로 이를 연결하도록 했다. 작동 가능한 프로토타입은 글로 쓴 아이디어를 상호작용할 수 있는 가상 오브젝트로 바꾸며, 동작을 씬 사이에 전달할 수 있는 데이터로 표현한다.</p>
+    <h2>이 프로젝트에서 얻은 시각</h2>
+    <p>이 프로젝트에서 만든 것은 스마트 오브젝트의 견본이 아니라, 그것을 직접 만들고 확인할 수 있는 공간이다. ‘어떤 때에’, ‘무엇을 할지’라는 추상적인 규칙을 잡기, 겨냥하기, 칠하기라는 손동작으로 바꾸었다.</p>
+    <p>생각을 말로 설명해 달라고 하는 대신 몸으로 다룰 수 있는 형태로 만들어 제공한다. 사람의 인지와 신체 조작을 바탕으로 기술과 관계 맺는 방식을 설계하려는 관심은 이후의 작업에도 이어지고 있다.</p>
   </section>
 
-  <p class="citation publication-citation">Takafumi Horiuchi, Paul Cozma-Ivan, Elmira Katsajeva, and Olivia Ludkiewicz, “Design and Implementation of a Smart Object Prototyping Platform in Virtual Reality for Children with NDD,” Advanced User Interfaces (A.Y. 2020–21) Final Exam Project, 밀라노 공과대학교, 2021년 2월.</p>
+  <section class="work-materials">
+    <h2>자료</h2>
+
+    <figure class="paper-figure line-art">
+      <a href="../../../works/masters-project-smart-codesign-vr/assets/class-diagram.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/class-diagram.webp" width="1800" height="1219" loading="lazy" decoding="async" alt="UML 클래스 다이어그램. Title Scene, Card Selection Scene, Prototyping Scene, Interaction Scene의 네 패키지와, 그것들이 참조하는 정적 클래스 Smart Object가 그려져 있다. Prototyping Scene 안에서는 추상 클래스 Card 아래에 Input Card와 Output Card가 있고, 다시 Weather Card, Fire Card, Make Sound Card, Light Up Card가 상속하고 있다."></a>
+      <figcaption>시스템의 UML 클래스 다이어그램(설계·기술 문서에서 발췌, 영어). 네 개의 테두리는 Unity의 씬에 대응하며, 가운데 아래의 <code>Smart Object</code>만이 씬을 넘어 데이터를 유지한다.</figcaption>
+    </figure>
+
+    <p class="source-link">소스 코드: <a class="ext" href="https://github.com/takafumihoriuchi/SmartCodesignVR/tree/develop/Assets/myScripts">github.com/takafumihoriuchi/SmartCodesignVR — Assets/myScripts</a></p>
+    <p class="citation">Takafumi Horiuchi, Paul Cozma-Ivan, Elmira Katsajeva, and Olivia Ludkiewicz, “Design and Implementation of a Smart Object Prototyping Platform in Virtual Reality for Children with NDD,” Advanced User Interfaces (A.Y. 2020–21) Final Exam Project, 밀라노 공과대학교, 2021년 2월.</p>
+    <p class="citation">카드 그림은 SNaP(The Smart Nature Protagonists) 보드게임의 것이다.</p>
+  </section>
 
   <nav aria-label="포트폴리오 탐색">
     <ul>

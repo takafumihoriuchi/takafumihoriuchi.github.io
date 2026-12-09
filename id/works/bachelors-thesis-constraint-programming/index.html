@@ -52,7 +52,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -67,13 +68,8 @@
       "datePublished": "2019-06-01",
       "inLanguage": "id",
       "author": [
-        {
-          "@id": "https://takafumihoriuchi.github.io/#person"
-        },
-        {
-          "@type": "Person",
-          "name": "Kazunori Ueda"
-        }
+        { "@id": "https://takafumihoriuchi.github.io/#person" },
+        { "@type": "Person", "name": "Kazunori Ueda" }
       ],
       "publisher": {
         "@type": "Organization",
@@ -84,9 +80,10 @@
 }
 </script>
 <link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/bachelors-thesis-constraint-programming/page.css">
 <script src="../../../works/home-mark.js" defer></script>
-<script defer src="../../../works/figures.js"></script>
+<script src="../../../works/figures.js" defer></script>
 <script type="module" src="/ascii/ascii-hero.js?v=20260930-2"></script>
 </head>
 <body>
@@ -106,6 +103,7 @@
 
   <header>
     <h1>Skripsi tentang pemrograman berbasis kendala</h1>
+    <p class="work-subtitle">Metode untuk mempercepat simulasi dengan menghapus kondisi yang tidak mungkin terpenuhi lagi dari pencarian</p>
     <p class="dateline">Juni 2019</p>
   </header>
 
@@ -122,89 +120,86 @@ o-|\
 
   <section>
     <h2>Gambaran umum</h2>
-    <p class="lead">Semakin banyak kemungkinan kejadian dalam simulasi, semakin banyak kondisi yang harus dievaluasi berulang kali. Namun, jika perkembangan simulasi menunjukkan bahwa suatu kondisi tidak mungkin terpenuhi lagi, dapatkah kondisi itu dilewati dengan aman? Saya merancang dan mengimplementasikan metode untuk HydLa, bahasa pemodelan sistem hibrida, yang memanfaatkan arah perubahan variabel untuk mengeluarkan kondisi yang tidak perlu diperiksa lagi.</p>
-    <p>Pada model evaluasi, metode ini mengurangi waktu eksekusi menjadi sekitar setengah waktu algoritma semula tanpa mengubah hasil simulasi. Peningkatan ini diperoleh dengan memanfaatkan struktur masalah untuk mengurangi kemungkinan yang perlu dipertimbangkan.</p>
-    <p>Cara pandang pemrograman berbasis kendala yang saya kembangkan melalui penelitian ini kini mendasari pendekatan saya pada proyek-proyek dalam portofolio ini: alih-alih menentukan setiap hasil secara langsung, kita menetapkan aturan, prioritas, dan batas, lalu menurunkan solusi yang memenuhinya.</p>
-  </section>
-
-  <hr class="section-break">
-
-  <section>
-    <h2>Masalah: Semakin banyak kemungkinan, semakin lama waktu eksekusi</h2>
-    <p>HydLa mendeskripsikan sistem hibrida, yang menggabungkan perubahan kontinu dan kejadian diskret, melalui kendala matematis dan logis. Model menyatakan kondisi yang harus berlaku, bukan menentukan setiap langkah prosedural. Simulator kemudian mencari perilaku yang memenuhi kondisi tersebut.</p>
-    <p>Pada model dengan banyak aturan bersyarat, simulator berulang kali memeriksa sekumpulan besar kandidat. Kondisi yang tidak mungkin terpenuhi lagi pun tetap berada dalam kumpulan tersebut. Semakin besar model, semakin banyak beban komputasi yang ditimbulkan oleh pemeriksaan yang tidak perlu ini.</p>
-  </section>
-
-  <section>
-    <h2>Model: Menggabungkan perubahan kontinu dan diskret</h2>
-    <p>Bola yang memantul adalah contoh yang mudah dipahami dari sistem hibrida. Di udara, posisi dan kecepatan berubah secara terus-menerus, dan pada saat mengenai lantai, terjadi peristiwa diskret berupa pantulan. Termostat, mobil, dan robot juga memiliki dua jenis perubahan yang sama di dalamnya, meskipun skalanya berbeda.</p>
-    <p>Evaluasi menggunakan model bola yang bergerak horizontal sambil memantul di atas permukaan yang dibagi menjadi beberapa segmen. Setiap segmen memiliki aturan bersyarat yang membuat bola memantul saat mencapai area tersebut. Menambah segmen memungkinkan model merepresentasikan lebih banyak objek, tetapi juga menambah jumlah kondisi yang harus diperiksa simulator.</p>
-
-    <figure class="paper-figure line-art figure-1">
-      <a href="../../../works/bachelors-thesis-constraint-programming/assets/figure-1.webp"><img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-1.webp" width="950" height="600" alt="Kode sumber HydLa yang mendefinisikan bola yang bergerak horizontal dan memantul pada permukaan yang dibagi menjadi N segmen bersebelahan."></a>
-      <figcaption>Model HydLa yang singkat mendeskripsikan sebuah bola dan permukaan yang dibagi menjadi N segmen, masing-masing dengan kendala bersyarat.</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>Sumber hambatan: Semakin banyak kondisi, semakin lama waktu eksekusi</h2>
-    <p>Aturan yang hanya aktif ketika suatu kondisi terpenuhi disebut <em>guarded constraint</em> atau kendala bersyarat. Kondisi pemicunya disebut <em>guard</em>. Pada model evaluasi, aturan pantulan suatu segmen hanya aktif ketika bola mencapai lantai dan posisi horizontalnya berada di dalam segmen tersebut.</p>
-    <p>Ketika jumlah segmen meningkat dari 10 menjadi 200, waktu eksekusi simulator semula bertambah kira-kira sebanding dengan kuadrat jumlah segmen. Model yang lebih besar dapat memperparah masalah ini karena mencakup lebih banyak objek, wilayah kontak, dan kemungkinan kejadian.</p>
-  </section>
-
-  <section>
-    <h2>Investigasi: Ke mana 96% waktu eksekusi digunakan?</h2>
-    <p>Pengukuran kinerja model dengan 100 segmen menunjukkan bahwa <code>FindMinTime</code> menghabiskan 96% dari total waktu eksekusi. Rutin ini mencari waktu paling awal terjadinya kejadian berikutnya dengan mengevaluasi semua kandidat kondisi pemicu secara berulang.</p>
-    <p>Temuan ini menunjukkan sasaran perbaikan yang terarah: mengurangi secara aman kandidat yang diteruskan ke <code>FindMinTime</code>. Tujuannya adalah melewati hanya kemungkinan yang tidak perlu dievaluasi lagi, sambil tetap mempertahankan hasil simulasi.</p>
-  </section>
-
-  <section>
-    <h2>Pendekatan: Menghapus kondisi yang tidak mungkin terpenuhi lagi</h2>
-    <p>Bayangkan sebuah bola yang memantul menuruni tangga. Jika bola melewati satu anak tangga dan terus bergerak ke depan, anak tangga itu tidak akan berpengaruh pada bola lagi. Orang yang melihat gambar akan segera mengabaikan anak tangga yang ada di belakang bola. Algoritma asli terus memeriksa masing-masing anak tangga itu satu per satu.</p>
+    <p class="lead">Sistem yang memadukan perubahan kontinu dan peralihan diskret disebut sistem hibrida. Contohnya adalah bola yang memantul: gerak jatuhnya kontinu, sedangkan pantulannya merupakan peralihan diskret. HydLa adalah bahasa untuk menuliskan perilaku tersebut sebagai kendala (kondisi yang harus terpenuhi), bukan sebagai urutan langkah. Pada model evaluasi dengan 100 segmen, 96% waktu eksekusi digunakan untuk mencari kondisi yang akan terpenuhi berikutnya.</p>
+    <p>Dengan memanfaatkan fakta bahwa suatu nilai hanya bergerak ke satu arah, saya merancang dan mengimplementasikan metode yang menghapus kondisi yang tidak mungkin terpenuhi lagi dari pencarian saat simulasi berjalan. Pada model evaluasi, waktu eksekusi berkurang menjadi sekitar setengahnya tanpa mengubah hasil.</p>
 
     <figure class="paper-figure line-art keeps-colour">
       <a href="../../../works/bachelors-thesis-constraint-programming/assets/figure-2.webp"><img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-2.webp" width="1070" height="438" loading="lazy" decoding="async" alt="Jejak merah menunjukkan bola yang turun sambil memantul di anak tangga hitam. Area yang diarsir menunjukkan anak tangga yang sudah dilewati dan tidak lagi relevan."></a>
-      <figcaption>Saat bola bergerak ke kanan, kondisi pemicu yang terkait dengan anak tangga berarsir di belakangnya dapat dilewati.</figcaption>
+      <figcaption>Bola (merah) memantul menuruni tangga. Selama bola terus bergerak ke kanan, kondisi untuk anak tangga yang sudah dilewati (diarsir) tidak perlu lagi diperiksa.</figcaption>
     </figure>
 
-    <p>Bagian tersulit adalah membuktikan bahwa kondisi pemicu yang dihapus tidak akan diperlukan lagi. Menghapusnya hanya karena saat ini bernilai salah dapat menghasilkan kesalahan yang tidak terdeteksi jika kondisi itu kembali bernilai benar. Karena itu, metode yang diusulkan menggunakan sifat monoton: apakah suatu variabel dapat dijamin terus meningkat atau terus menurun selama interval tertentu.</p>
+    <dl class="work-facts">
+      <dt>Jenis proyek</dt>
+      <dd>Skripsi (pemrograman berbasis kendala)</dd>
+      <dt>Objek penelitian</dt>
+      <dd>Bahasa pemodelan sistem hibrida HydLa dan simulatornya</dd>
+      <dt>Peran</dt>
+      <dd>Saya merancang, mengimplementasikan, dan mengevaluasi metode ini. Makalahnya ditulis bersama Kazunori Ueda.</dd>
+      <dt>Metode</dt>
+      <dd>Pengurangan dinamis kendala berpenjaga berdasarkan monotonisitas</dd>
+      <dt>Konferensi</dt>
+      <dd><a class="ext" href="https://doi.org/10.11517/pjsai.JSAI2019.0_1E3OS3b02">2019 Annual Conference of the Japanese Society for Artificial Intelligence (33rd, JSAI 2019)</a></dd>
+    </dl>
+  </section>
 
-    <h3>Jika arah perubahan tidak berubah</h3>
-    <p>Pendekatan pertama berlaku ketika variabel berubah ke satu arah sepanjang simulasi. Dalam model permukaan bersegmen, posisi horizontal bola selalu meningkat. Setelah bola melewati suatu segmen, kondisi pemicu segmen tersebut tidak mungkin terpenuhi lagi. Teknik pemeriksaan model dapat memverifikasi sifat ini sebelum simulasi, sehingga kondisi pemicu dapat dihapus dengan aman saat tidak lagi relevan selama eksekusi.</p>
+  <section>
+    <h2>Model — Semakin banyak segmen, semakin banyak kondisi yang diperiksa</h2>
+    <p>Untuk evaluasi, saya menggunakan model bola yang bergerak horizontal sambil memantul di atas permukaan yang dibagi menjadi <em>N</em> segmen. Setiap segmen memiliki aturan bersyarat (kendala berpenjaga): bola memantul jika menyentuh lantai di dalam segmen tersebut.</p>
+    <p>Ketika jumlah segmen meningkat dari 10 menjadi 200, waktu eksekusi simulator semula bertambah kira-kira sebanding dengan kuadrat jumlah segmen.</p>
 
-    <figure class="paper-figure line-art keeps-colour figure-3">
-      <img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-3.webp" width="1010" height="345" loading="lazy" decoding="async" alt="Garis merah yang meningkat dari α pada waktu 0 ke β pada waktu maksimum menunjukkan variabel yang terus meningkat sepanjang simulasi.">
-      <figcaption>Sifat monoton seragam berarti arah perubahan dipertahankan sepanjang interval yang disimulasikan.</figcaption>
-    </figure>
-
-    <h3>Jika arah perubahan berbalik</h3>
-    <p>Banyak sistem tidak bergerak ke satu arah selamanya: variabel dapat meningkat, berbalik arah, lalu menurun. Karena itu, skripsi ini mengusulkan pendekatan kedua. Arah perubahan diasumsikan dan asumsi itu dipantau dengan asersi. Ketika arahnya berubah, proses pengurangan dimulai ulang dan kondisi pemicu yang dihapus selama interval monoton sebelumnya dikembalikan. Pendekatan ini telah dirancang, tetapi belum diimplementasikan atau dievaluasi dalam proyek ini.</p>
-
-    <figure class="paper-figure line-art keeps-colour figure-5">
-      <img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-5.webp" width="1010" height="1490" loading="lazy" decoding="async" alt="Lima gambar menunjukkan bagaimana interval dengan asumsi peningkatan, kegagalan asersi, interval penurunan baru, kegagalan kedua, dan interval monoton ditetapkan satu per satu.">
-      <figcaption>Asersi yang gagal membagi perilaku sistem menjadi sejumlah interval, yang masing-masing dapat diperlakukan sebagai interval monoton.</figcaption>
+    <figure class="paper-figure line-art figure-1">
+      <a href="../../../works/bachelors-thesis-constraint-programming/assets/figure-1.webp"><img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-1.webp" width="950" height="600" loading="lazy" decoding="async" alt="Kode sumber HydLa yang mendefinisikan bola yang bergerak horizontal dan memantul pada permukaan yang dibagi menjadi N segmen bersebelahan."></a>
+      <figcaption>Model HydLa yang digunakan untuk evaluasi. <code>BOUNCE(l,r)</code> mendefinisikan aturan untuk satu segmen, sedangkan <code>BOUNCES</code> menyusun <em>N</em> aturan tersebut secara berurutan.</figcaption>
     </figure>
   </section>
 
   <section>
-    <h2>Hasil: Waktu eksekusi sekitar separuh pada model evaluasi</h2>
-    <p>Saya mengimplementasikan pendekatan sifat monoton seragam dan mengevaluasinya dengan model permukaan bersegmen. Waktu eksekusi kedua algoritma meningkat seiring bertambahnya jumlah segmen, tetapi metode yang diusulkan secara konsisten memerlukan waktu lebih singkat. Pada kurva hasil pencocokan, koefisien pangkat tertinggi turun dari 1,1463 menjadi 0,6083. Total waktu simulasi dalam uji pembanding ini berkurang menjadi sekitar setengahnya.</p>
-    <p>Hasil tersebut khusus berlaku pada uji pembanding ini. Metode ini berguna ketika model memuat banyak objek dengan kondisi pemicu, arah perubahan dapat dibuktikan, dan kondisi pemicu menjadi tidak relevan secara permanen selama eksekusi. Hasil ini tidak berarti bahwa setiap model HydLa akan berjalan dua kali lebih cepat.</p>
+    <h2>Investigasi — Pencarian kejadian berikutnya menghabiskan 96% waktu eksekusi</h2>
+    <p>Pengukuran kinerja model dengan 100 segmen menunjukkan bahwa <code>FindMinTime</code> menghabiskan 96% dari total waktu eksekusi. Rutin ini mengevaluasi semua kondisi kandidat untuk menentukan kejadian yang akan terjadi berikutnya.</p>
+
+    <figure class="paper-figure share-figure">
+      <div class="share" role="img" aria-label="Rincian waktu eksekusi model dengan 100 segmen: FindMinTime 96%, proses lainnya 4%.">
+        <div class="share__labels"><span><code>FindMinTime</code> 96%</span><span>Lainnya 4%</span></div>
+        <div class="share__bar"><span></span><span></span></div>
+      </div>
+      <figcaption>Rincian waktu eksekusi yang diukur pada model dengan 100 segmen.</figcaption>
+    </figure>
+
+    <p>Dengan demikian, bagian yang perlu diperbaiki mengerucut pada satu rutin. Jumlah kandidat yang diteruskan ke <code>FindMinTime</code> perlu dikurangi tanpa mengubah hasil.</p>
+  </section>
+
+  <section>
+    <h2>Metode — Nilai yang bergerak satu arah memungkinkan sebagian kondisi dihapus dengan aman</h2>
+    <p>Tantangannya adalah menjamin bahwa kondisi yang dihapus tidak akan diperlukan lagi. Jika kondisi dihapus hanya karena saat itu tidak terpenuhi, simulator dapat memberikan hasil yang salah tanpa peringatan ketika kondisi tersebut terpenuhi lagi.</p>
+    <p>Untuk itu, saya menggunakan monotonisitas. Jika suatu nilai dapat dijamin terus meningkat atau terus menurun, kondisi yang mengharuskannya berada dalam rentang yang sudah dilewati tidak akan terpenuhi lagi.</p>
+    <p>Pada model evaluasi, posisi horizontal bola selalu bertambah. Sifat ini dapat dipastikan sebelum simulasi dengan teknik pemeriksaan model, sehingga kondisi dapat dihapus dengan aman saat simulasi berjalan.</p>
+
+    <figure class="paper-figure line-art keeps-colour figure-3">
+      <img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-3.webp" width="1010" height="345" loading="lazy" decoding="async" alt="Garis merah yang meningkat dari α pada waktu 0 ke β pada waktu maksimum menunjukkan variabel yang terus meningkat sepanjang simulasi.">
+      <figcaption>Monotonisitas berarti arah perubahan nilai tidak berubah sepanjang interval yang disimulasikan.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Hasil — Waktu eksekusi uji pembanding berkurang menjadi sekitar setengahnya</h2>
+    <p>Saya mengimplementasikan metode ini dan membandingkannya dengan algoritma semula pada model dengan 10 hingga 200 segmen. Waktu eksekusi kedua algoritma meningkat seiring bertambahnya jumlah segmen, tetapi metode yang diusulkan secara konsisten memerlukan waktu lebih singkat. Pada kurva hasil pencocokan, koefisien pangkat tertinggi turun dari 1,1463 menjadi 0,6083. Waktu eksekusi berkurang menjadi sekitar setengahnya.</p>
 
     <figure class="paper-figure line-art result-figure">
       <a href="../../../works/bachelors-thesis-constraint-programming/assets/figure-4.webp"><img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-4.webp" width="1060" height="750" loading="lazy" decoding="async" alt="Grafik waktu simulasi terhadap N, yaitu jumlah segmen permukaan. Dari 10 hingga 200 segmen, metode yang diusulkan secara konsisten lebih cepat. Pada N = 200, waktu yang diperlukan sekitar 250 detik, dibandingkan sekitar 470 detik untuk algoritma semula."></a>
-      <figcaption>Pada model yang dievaluasi, metode yang diusulkan (persegi) memakan waktu sekitar setengah dari algoritma asli (lingkaran).</figcaption>
+      <figcaption>Jumlah segmen <em>N</em> (sumbu horizontal) dan waktu simulasi dalam detik (sumbu vertikal). Lingkaran menunjukkan algoritma semula, sedangkan persegi menunjukkan metode yang diusulkan.</figcaption>
     </figure>
   </section>
 
   <section>
     <h2>Pelajaran yang saya peroleh</h2>
-    <p>Penelitian ini menggunakan sifat perilaku sistem yang telah diketahui untuk memperkecil kumpulan kemungkinan yang harus dipertimbangkan simulator. Mempersempit ruang pencarian sambil mempertahankan hasil merupakan salah satu kekuatan pemrograman berbasis kendala.</p>
-    <p>Implementasi dan evaluasi mencakup variabel yang terus berubah ke satu arah. Penanganan pembalikan arah masih berada pada tahap desain dan perlu dievaluasi. Sifat selain monoton juga mungkin membantu mengidentifikasi kendala yang tidak diperlukan.</p>
-    <p>Pengalaman ini mendasari minat saya saat ini untuk merancang kondisi dan batas tempat AI dapat mencari solusi. Ketika menangani hasil yang kompleks, menentukan apa yang dapat diabaikan dengan aman sama pentingnya dengan menentukan apa yang perlu dihitung.</p>
+    <p>Orang yang melihat diagram tangga akan langsung mengabaikan anak tangga di belakang bola. Algoritma semula terus memeriksa setiap anak tangga tersebut. Dalam penelitian ini, saya merumuskan kembali penilaian yang mudah dilakukan manusia itu sebagai kondisi yang dapat digunakan mesin dengan aman.</p>
+    <p>Pencarian yang tidak perlu dapat dikurangi dengan memperhatikan sifat objek yang diteliti. Menentukan apa yang tidak perlu diperiksa merupakan bagian dari desain, sama seperti menentukan apa yang perlu dihitung.</p>
   </section>
 
-  <p class="citation publication-citation">Takafumi Horiuchi, Kazunori Ueda, “Dynamic Reduction of Guarded Constraints for the Hybrid Systems Modeling Language HydLa,” 2019 Annual Conference of the Japanese Society for Artificial Intelligence (33rd), 2019. DOI: <a class="ext" href="https://doi.org/10.11517/pjsai.JSAI2019.0_1E3OS3b02">10.11517/pjsai.JSAI2019.0_1E3OS3b02</a></p>
+  <section class="work-materials">
+    <h2>Referensi</h2>
+    <p class="citation">Takafumi Horiuchi, Kazunori Ueda, “Dynamic Reduction of Guarded Constraints for the Hybrid Systems Modeling Language HydLa,” 2019 Annual Conference of the Japanese Society for Artificial Intelligence (33rd), 2019. DOI: <a class="ext" href="https://doi.org/10.11517/pjsai.JSAI2019.0_1E3OS3b02">10.11517/pjsai.JSAI2019.0_1E3OS3b02</a></p>
+  </section>
 
   <nav aria-label="Navigasi portofolio">
     <ul>

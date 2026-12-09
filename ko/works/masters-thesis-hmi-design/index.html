@@ -55,12 +55,13 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
       "@type": "ScholarlyArticle",
-      "@id": "https://takafumihoriuchi.github.io/works/masters-thesis-hmi-design/#paper",
+      "@id": "https://takafumihoriuchi.github.io/ko/works/masters-thesis-hmi-design/#paper",
       "name": "Gaze-based Unintended Contact Prevention for Human-Operated Robots",
       "headline": "인간–로봇 인터랙션 디자인에 관한 석사 논문",
       "url": "https://takafumihoriuchi.github.io/ko/works/masters-thesis-hmi-design/",
@@ -69,13 +70,8 @@
       "datePublished": "2021-07-01",
       "inLanguage": "ko",
       "author": [
-        {
-          "@id": "https://takafumihoriuchi.github.io/#person"
-        },
-        {
-          "@type": "Person",
-          "name": "Katsuya Kanaoka"
-        }
+        { "@id": "https://takafumihoriuchi.github.io/#person" },
+        { "@type": "Person", "name": "Katsuya Kanaoka" }
       ],
       "publisher": {
         "@type": "Organization",
@@ -86,9 +82,10 @@
 }
 </script>
 <link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/masters-thesis-hmi-design/page.css">
 <script src="../../../works/home-mark.js" defer></script>
-<script defer src="../../../works/figures.js"></script>
+<script src="../../../works/figures.js" defer></script>
 <script type="module" src="/ascii/ascii-hero.js?v=20260930-2"></script>
 </head>
 <body>
@@ -107,7 +104,8 @@
 <main>
 
   <header>
-    <h1 style="word-break: keep-all;">인간-로봇 인터랙션 디자인에 관한 석사 논문</h1>
+    <h1>인간-로봇 인터랙션 디자인에 관한 석사 논문</h1>
+    <p class="work-subtitle">조작자가 보는 범위를 로봇이 접촉할 수 있는 범위로 바꾸는 충돌 회피 시스템</p>
     <p class="dateline">2021년 7월</p>
   </header>
 
@@ -122,9 +120,101 @@
 
   <section>
     <h2>개요</h2>
-    <p class="lead">사람이 조작하는 대형 로봇에서는 환경 센서만으로 작업 대상에 의도적으로 접근하는 상황과, 미처 보지 못한 장애물에 실수로 접근하는 상황을 구분하기 어렵다. 조작자의 추정 시야를 의도된 접촉의 단서로 활용하고, 그 시야 밖의 물체에 팔이 접근하면 속도를 줄이거나 멈추는 충돌 방지 시스템을 설계했다.</p>
-    <p>물체를 미리 ‘조작 가능’ 또는 ‘보호 대상’으로 분류할 필요 없이, 조작자가 주위를 둘러보면 분류도 바뀐다. 프로토타입에서는 헤드셋 방향으로 시선 방향을 근사했다. 높이 1.9 m의 인간형 중장비 로봇에 시스템을 구현하고 다섯 차례의 시연에서 의도한 동작을 확인했다. 실제 작동 모습은 <a class="ext" href="https://youtu.be/-DvWxzJvK3I">시연 영상</a>에서 볼 수 있다.</p>
-    <p>밀라노 공과대학교 Design &amp; Engineering 석사 논문을 위해 Jinki Ittai Co., Ltd.에서 인턴으로 근무하며 수행한 연구다. <a class="ext" href="https://ac.rsj-web.org/2021/material/Detailed_RSJ2021_pg_0831.pdf">제39회 일본로봇학회 학술강연회(RSJ2021)</a>에서 발표했다.</p>
+    <p class="lead">사람이 탑승해 조작하는 대형 로봇은 작업 대상에는 접촉하되 주변 사람이나 설비에는 닿지 않아야 한다. 나는 물체를 하나씩 등록해 구분하는 대신 조작자가 현재 보는 범위를 기준으로 구분하는 충돌 회피 시스템을 제안했다. 조작자가 보는 대상에는 그대로 접촉할 수 있고, 보지 않는 대상에 접근하면 로봇 팔이 감속해 닿기 전에 멈춘다.</p>
+    <p>신장 1.9m, 무게 600kg의 인간형 중장비 로봇에 프로토타입을 구현하고, 다섯 차례의 시연 모두에서 설계한 대로 작동하는 것을 확인했다.</p>
+
+    <figure class="video-embed">
+      <iframe src="https://www.youtube-nocookie.com/embed/-DvWxzJvK3I" title="시야 기반 충돌 회피 시스템 시연 영상" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      <figcaption>실물 로봇을 이용한 시연 영상. 조작자의 시야 밖에 있는 대상 앞에서 로봇 팔이 멈추고, 대상이 시야에 들어오면 조작을 계속할 수 있는 모습을 기록했다.</figcaption>
+    </figure>
+
+    <dl class="work-facts">
+      <dt>종류</dt>
+      <dd>석사 논문(밀라노 공과대학교 Design &amp; Engineering)</dd>
+      <dt>시기</dt>
+      <dd>2021년, Jinki Ittai Co., Ltd.에서 연구 인턴십을 하며 진행</dd>
+      <dt>담당</dt>
+      <dd>문제 설정, 인터랙션 설계, 프로토타입 구현, 시연을 통한 검증. 로봇 본체는 Jinki Ittai Co., Ltd.에서 개발</dd>
+      <dt>구성</dt>
+      <dd>인간형 중장비 로봇, 라이다, VR 헤드셋, Unity</dd>
+      <dt>발표</dt>
+      <dd><a class="ext" href="https://ac.rsj-web.org/2021/material/Detailed_RSJ2021_pg_0831.pdf">제39회 일본로봇학회 학술강연회<span class="no-break">(RSJ2021)</span></a></dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>문제 — 안전을 위한 사전 등록이 현장 활용을 제약한다</h2>
+    <p>사람이 조작하는 로봇은 자율 로봇을 위해 정비되지 않은 환경에서 필요하다. 건설 현장이나 재난 현장에서는 사람과 설비의 배치가 바뀌고, 접촉해도 되는 대상도 작업마다 달라진다. 주변을 모두 울타리로 구분할 수도 없다.</p>
+    <p>기존 충돌 회피 방식에서는 주변 물체를 미리 ‘조작 가능’ 또는 ‘보호 대상’으로 분류해야 했다. 아무것도 등록하지 않으면 로봇은 어떤 물체에도 접촉할 수 없고, 모든 물체를 등록하려면 현장마다 설정과 보정이 필요했다. 이러한 준비 부담은 여러 장소를 옮겨 다니며 사용하는 로봇의 실용성을 낮췄다.</p>
+  </section>
+
+  <section>
+    <h2>아이디어: 시선을 이용해 접촉을 허용할 조건을 정한다</h2>
+    <p>사람이 조작하는 로봇의 제어 루프에는 이미 상황을 판단하는 사람이 참여한다. 그 사람의 주의가 현재 향하는 곳을 기계에 알려 주면, 물체를 미리 등록하지 않고도 작업 중 접촉 의도를 추정할 수 있다고 생각했다.</p>
+    <p>조작자의 중심 시야를 경계로 삼았다. 그 안의 물체는 조작자가 인지하고 있는 것으로 보아 ‘조작 가능’으로, 바깥의 물체는 미처 보지 못했을 가능성이 있어 ‘보호 대상’으로 분류한다.</p>
+    <p>이 시스템은 시선을 직접적인 명령으로 사용하지 않는다. 대신 조작자가 인지하고 있다고 추정되는 영역을 로봇이 움직여도 되는 범위로 바꾼다.</p>
+
+    <figure class="paper-figure line-art figure-1">
+      <a href="../../../works/masters-thesis-hmi-design/assets/figure-1.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-1.webp" width="1136" height="1060" loading="lazy" decoding="async" alt="로봇과 조작자의 중심 시야를 위에서 본 그림. 추정 시야 안의 대상 A는 흰색 표식이며, 바깥의 B, C, D는 어두운 사각형이다. 사람 한 명은 영역 안에, 다른 한 명은 밖에 서 있다."></a>
+      <figcaption>조작자의 중심 시야 안에 있는 대상 A는 조작 가능하고, 바깥에 있는 B, C, D는 보호 대상이다. 사람은 시야 안팎에 관계없이 항상 보호 대상으로 삼았다.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>동작 설계 — 갑자기 멈추거나 움직이기 시작하지 않는다</h2>
+    <p>시야 안팎을 단순한 온·오프 스위치처럼 다루지 않았다. 조작자가 로봇의 다음 움직임을 예측할 수 있도록 다섯 가지 동작 규칙을 정했다.</p>
+    <ol class="work-list">
+      <li>조작자의 중심 시야에 있는 대상에는 제한 없이 접촉할 수 있다.</li>
+      <li>시야 밖의 대상에 접근하면 로봇 팔이 점차 감속해 접촉하기 전에 멈춘다.</li>
+      <li>멈춘 팔 쪽으로 시선을 돌리면 제한이 점차 해제된다.</li>
+      <li>이미 접촉하고 있는 대상에서 눈을 떼더라도 작업을 멈추지 않는다.</li>
+      <li>조작자가 보고 있는지와 관계없이 사람에게는 접근할 수 없다.</li>
+    </ol>
+    <p>네 번째 규칙을 둔 이유는 물체를 잡는 도중에 눈을 돌렸다는 이유만으로 동작이 중단되면 오히려 불안정해지기 때문이다. 목표는 안전을 위해 모든 작업의 속도를 일률적으로 낮추는 것이 아니었다. 조작자가 인지하고 있는 영역에서는 로봇의 힘을 그대로 활용하고, 주의가 미치지 않는 영역만 보호하고자 했다.</p>
+
+    <figure class="paper-figure line-art figure-2">
+      <a href="../../../works/masters-thesis-hmi-design/assets/figure-2.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-2.webp" width="956" height="1326" loading="lazy" decoding="async" alt="제한 없는 움직임으로 시작하는 제어 흐름도. 가까운 물체가 있는지, 그 물체가 사람인지, 로봇 팔이 사람을 향해 움직이는지, 물체가 시야 영역 안에 있는지 판단한다. 그 결과에 따라 정밀 조작, 점진적 정지, 움직임 잠금으로 이어진다."></a>
+      <figcaption>판단의 흐름. 조작자의 상태를 읽는 판단은 ‘대상이 시야 영역 안에 있는가’ 하나뿐이다. 다른 분기는 모두 센서 정보에 따라 결정된다.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>프로토타입 — 실물 로봇의 움직임을 가상 공간에서 먼저 확인한다</h2>
+    <p>로봇에 장착된 라이다 센서로 주변을 점군으로 수집하고, 가상 공간에 충돌 검출이 가능한 복셀로 표현했다. 그 공간에서 실물 로봇과 동기화된 디지털 트윈이 움직인다. 디지털 트윈의 팔이 시야 밖의 복셀에 접근하면 실물 로봇에 경고가 전송되고, 팔이 감속해 멈춘다.</p>
+    <p>조작자의 중심 시야는 수평 60°, 수직 55°의 영역으로 표현했다. 이 프로토타입에서는 조작자가 착용한 VR 헤드셋의 정면 방향으로 시야의 방향을 근사했다.</p>
+
+    <figure class="paper-figure">
+      <a href="../../../works/masters-thesis-hmi-design/assets/figure-5.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-5.webp" width="1400" height="1179" loading="lazy" decoding="async" alt="노란 복셀로 재구성한 가상 작업 공간. 반투명한 붉은 영역이 조작자의 중심 시야를 나타내고, 흰색 디지털 트윈은 그 영역 밖의 장애물로 손을 뻗고 있다."></a>
+      <figcaption>가상 공간. 노란 복셀은 스캔한 주변 환경, 붉은 영역은 조작자의 중심 시야, 흰색 로봇은 디지털 트윈을 나타낸다. 팔이 시야 밖의 장애물에 접근하고 있다.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>검증 — 다섯 차례의 시연 모두에서 규칙대로 작동했다</h2>
+    <p>옆을 보면서 로봇 팔을 기둥에 접근시킨다. 경고가 나오고 팔이 멈춘 것을 확인한 뒤, 멈춘 팔 쪽으로 얼굴을 돌려 제한을 해제한다. 대상을 시야에 둔 채 기둥 위의 공을 잡는다. 이 일련의 조작을 다섯 차례 시도했다. 네 번은 숙련된 조작자가, 한 번은 로봇에 두 번째로 탑승한 조작자가 수행했으며, 모든 시도에서 규칙대로 작동했다.</p>
+
+    <div class="figure-pair bleed">
+      <figure>
+        <a href="../../../works/masters-thesis-hmi-design/assets/figure-3.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-3.webp" width="1400" height="955" loading="lazy" decoding="async" alt="로봇 상부 프레임에 앉은 조작자가 옆을 보고 있다. 로봇의 손은 노란 기둥 위의 파랑·노랑 공에 닿기 전에 멈추었으며, 남은 거리가 표시되어 있다."></a>
+        <figcaption>조작자가 보지 않는 대상에 접근하면 닿기 전에 멈춘다.</figcaption>
+      </figure>
+      <figure>
+        <a href="../../../works/masters-thesis-hmi-design/assets/figure-4.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-4.webp" width="1400" height="875" loading="lazy" decoding="async" alt="아래쪽에서 찍은 사진. 조작자가 공을 바라보고 있고, 로봇의 손이 노란 기둥 위의 파랗고 노란 공을 쥐고 있다."></a>
+        <figcaption>조작자가 보는 대상에는 같은 동작으로 그대로 접촉할 수 있다.</figcaption>
+      </figure>
+    </div>
+
+    <p class="work-note">시야의 방향에 따라 대상에 접촉할 수 있는지가 실물 로봇에서도 설계한 대로 결정되는지 확인한 예비 평가다.</p>
+  </section>
+
+  <section>
+    <h2>연구에서 배운 점</h2>
+    <p>이 연구에서 디자인한 것은 로봇의 개별 동작이 아니라 사람의 상황 인식과 기계의 권한 사이의 관계다. 같은 대상이라도 조작자가 인지하고 있는지에 따라 로봇에 허용되는 동작이 달라진다.</p>
+    <p>사람의 상태를 단서로 기술의 동작을 결정한다. 이 생각은 이후 작업의 출발점이 되었다.</p>
+  </section>
+
+  <section class="work-materials">
+    <h2>자료</h2>
 
     <!-- The defence deck, rendered to still images rather than embedded as the
          41 MB PDF it was exported from or as the Keynote HTML export, which
@@ -135,14 +225,12 @@
          Slides carry their text as pixels, which the rest of this site refuses
          to do (OPERATIONS.md §2). The exception holds because the deck is a
          reproduction of an artefact, not the page's own prose: every claim it
-         makes is also written out in the sections below, in HTML a translator
+         makes is also written out in the sections above, in HTML a translator
          and a crawler can both read. Each slide links to its own full-size
          image so its smaller type stays reachable. -->
-    <hr class="section-break">
-
     <figure class="deck-figure bleed">
       <ol class="deck" tabindex="0" role="group" aria-label="당시 발표 슬라이드(영어). 가로로 스크롤하세요.">
-        <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-01.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-01.webp" width="1600" height="1200" alt="제목 슬라이드: Awareness-Based Collision Prevention for Human-Controlled Robotic Manipulation, 밀라노 공과대학교, Design &amp; Engineering 석사과정, 2020–2021학년도."></a></li>
+        <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-01.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-01.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="제목 슬라이드: Awareness-Based Collision Prevention for Human-Controlled Robotic Manipulation, 밀라노 공과대학교, Design &amp; Engineering 석사과정, 2020–2021학년도."></a></li>
         <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-02.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-02.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="배경: 마스터–슬레이브 제어 방식의 인간형 중장비 로봇을 개발하는 Jinki Ittai Co., Ltd.에서 연구 인턴십을 하며 논문 주제를 정했다."></a></li>
         <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-03.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-03.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="자율 로봇과 사람이 조작하는 로봇의 비교: 전자는 울타리 뒤 설계된 공간에서 효율적으로 일하고, 후자는 사람 곁의 불확실한 공간에서 일한다."></a></li>
         <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-04.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-04.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="유럽, 미국, 일본의 통계. 움직이는 물체에 부딪히는 사고가 건설 현장 사고에서 상당한 비중을 차지함을 보여 준다."></a></li>
@@ -158,101 +246,12 @@
         <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-14.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-14.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="향후 과제: 작업 공간의 사람 검출, 시선 방향을 재는 다른 방법의 검토, 현장에서의 정량적 평가."></a></li>
         <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-15.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-15.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="연구 주제, 이 방법의 가치, 그 새로움, 시스템을 어떻게 검증했는지를 정리한 결론."></a></li>
       </ol>
-    </figure>
-  </section>
-
-  <hr class="section-break">
-
-  <section>
-    <h2>문제: 안전 설정에 필요한 준비가 현장 활용을 제약한다</h2>
-    <p>사람이 조작하는 로봇은 자율 운전을 위해 정비되지 않은 환경에서 필요하다. 건설 현장이나 재난 현장에서는 사람과 장비의 위치뿐 아니라 로봇이 접촉해야 할 대상도 바뀐다. 기계의 힘을 활용하려면 의도치 않은 접촉을 피하면서 작업 대상을 다룰 수 있어야 한다.</p>
-    <p>기존 충돌 회피 접근에는 로봇을 근접 센서로 덮는 방법과 깊이 센서로 주변 환경을 가상 공간에 재구성하는 방법 등이 있다. 이 연구에서 살펴본 방법들은 물체를 미리 ‘조작 가능’ 또는 ‘보호 대상’으로 분류해야 했다. 분류하지 않으면 로봇은 모든 접촉을 피하게 되고, 모든 물체를 분류하려면 현장마다 설정과 보정이 필요했다. 이러한 준비는 여러 장소를 옮겨 다니며 로봇을 활용하는 데 걸림돌이 되었다.</p>
-  </section>
-
-  <section>
-    <h2>아이디어: 시선을 이용해 접촉을 허용할 조건을 정한다</h2>
-    <p>사람이 조작하는 로봇의 제어 과정에는 이미 상황을 판단하는 사람이 참여한다. 그 사람의 주의가 향하는 곳을 기계에 알려 주면, 물체를 미리 등록하지 않고도 작업 중 의도된 접촉을 추정할 수 있지 않을까 생각했다.</p>
-    <p>조작자의 중심 시야를 경계로 삼았다. 그 안의 물체는 조작자가 인지하고 있다고 가정해 ‘조작 가능’으로, 바깥의 물체는 미처 보지 못했을 가능성이 있어 ‘보호 대상’으로 분류한다. 설계상 사람은 시선 방향과 관계없이 항상 보호하도록 했다.</p>
-    <p>이 시스템은 시선을 직접적인 명령으로 사용하지 않는다. 대신 조작자가 물체를 인지하고 있다고 추정되는 영역을 로봇의 움직임을 허용하는 조건으로 바꾼다.</p>
-
-    <figure class="paper-figure line-art figure-1">
-      <a href="../../../works/masters-thesis-hmi-design/assets/figure-1.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-1.webp" width="1136" height="1060" loading="lazy" decoding="async" alt="로봇과 조작자의 중심 시야를 위에서 본 그림. 추정 시야 안의 대상 A는 흰색 표식이며, 바깥의 B, C, D는 어두운 사각형이다. 사람 한 명은 영역 안에, 다른 한 명은 밖에 서 있다."></a>
-      <figcaption>제안한 규칙에서 대상 A는 조작자의 중심 시야 안에 있으므로 조작 가능하다. B, C, D는 바깥에 있으므로 보호 대상이다. 사람은 위치나 조작자의 시선과 관계없이 항상 보호 대상으로 분류한다. 다만 이 프로토타입에는 사람 검출을 구현하지 않았다. 원본 그림은 영어로 작성되었다. 그림의 ‘operator’s central field of view’는 조작자의 중심 시야, ‘Robot’은 로봇, ‘Manipulable object’는 조작 가능한 물체, ‘Protected object’는 보호 대상 물체를 뜻한다.</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>인터랙션 설계</h2>
-    <p>시선은 단순한 켜기·끄기 스위치로 작동하지 않는다. 팔이 조작자의 시야 밖에 있는 물체에 접근하면 거리에 따라 점차 속도를 줄이고 접촉 전에 멈춘다. 이후 조작자가 그 물체를 바라보면 제한이 점차 풀린다. 갑작스러운 정지와 재시작을 피하고 변화하는 동작을 예측하기 쉽도록 이 전환을 설계했다.</p>
-    <p>로봇이 이미 접촉한 물체에서 잠시 시선을 돌려도 작업을 중단하지 않는다. 시선을 돌렸다는 이유만으로 잡기나 조작을 멈추면 오히려 작업이 불안정해질 수 있기 때문이다. 설계상 사람에게 접근하는 경우는 별도로 다루며, 조작자의 시선과 관계없이 제한하도록 했다. 이 프로토타입에는 사람 검출을 구현하지 않았다.</p>
-    <p>조작자가 주변을 인지하고 있는 영역에서는 로봇의 능력을 유지하고, 주의가 미치지 못할 수 있는 영역에서는 움직임을 제한하는 것이 목표였다. 모든 동작의 속도를 낮추지 않으면서 안전성과 조작 편의성의 균형을 이루고자 했다.</p>
-
-    <figure class="paper-figure line-art figure-2">
-      <a href="../../../works/masters-thesis-hmi-design/assets/figure-2.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-2.webp" width="956" height="1326" loading="lazy" decoding="async" alt="제한 없는 움직임으로 시작하는 제어 흐름도. 가까운 물체가 있는지, 그 물체가 사람인지, 로봇 팔이 사람을 향해 움직이는지, 물체가 시야 영역 안에 있는지 판단한다. 그 결과에 따라 정밀 조작, 점진적 정지, 움직임 잠금으로 이어진다."></a>
-      <figcaption>흐름도에서 조작자의 능동적인 입력을 사용하는 판단은 ‘대상이 시야 영역 안에 있는가’ 하나뿐이다. 다른 분기는 모두 센서가 수동적으로 수집한 데이터에 의존한다. 원본 흐름도는 영어로 작성되었다.</figcaption>
-      <div class="figure-explanation" aria-label="흐름도의 한국어 설명">
-        <p>흐름도의 분기와 동작은 다음과 같다. ‘yes’는 예, ‘no’는 아니요를 뜻한다.</p>
-        <ul>
-          <li>제한 없는 움직임으로 시작한다. 가까운 물체가 없으면 이 상태를 유지한다.</li>
-          <li>가까운 물체가 사람이면 로봇 팔이 그 사람을 향해 움직이는지 확인한다. 접근 중이면 점차 정지한 뒤 움직임을 잠그고, 접근 중이 아니면 정밀 조작으로 전환한다.</li>
-          <li>물체가 사람이 아니면 시야 영역 안에 있는지 확인한다. 안에 있으면 정밀 조작으로 전환하고, 밖에 있으면 점차 정지한 뒤 움직임을 잠근다.</li>
-          <li>정밀 조작 뒤에는 제한 없는 움직임으로 돌아간다. 움직임이 잠긴 뒤에는 시야 영역 안에 있는지 다시 확인하는 분기로 돌아간다.</li>
-        </ul>
-      </div>
-    </figure>
-  </section>
-
-  <section>
-    <h2>예상 활용 환경</h2>
-    <p>사람 가까이에서 기계가 큰 힘을 쓰는 건설 현장과 재난 현장을 상정했다. 이런 환경은 완전히 울타리로 둘러싸기 어렵고, 모든 물체를 미리 등록하는 것도 현실적이지 않다. 배치가 바뀔 때마다 안전 설정을 다시 해야 한다면 변화에 대응하기 어렵고 긴급한 상황에서 투입도 늦어진다.</p>
-    <p>시선 기반 분류는 환경을 고정적으로 분류하는 대신 시시각각 달라지는 조작자의 인지 상태를 활용한다. 미처 보지 못한 물체로의 접근을 제한하면서 현장 준비를 줄일 가능성이 있다. 다만 이 연구에서는 시스템이 지정한 대로 동작하는지만 확인했으며, 실제 사용에서 사고를 줄이는지는 평가하지 않았다.</p>
-  </section>
-
-  <section>
-    <h2>프로토타입과 예비 평가</h2>
-
-    <h3>구현</h3>
-    <p>사람의 상반신 형태를 한 높이 1.9 m, 무게 600 kg, 자유도 30의 로봇에 시스템을 구현했다. 조작자는 VR 헤드셋을 착용하며, 로봇의 시야와 머리 방향이 자신의 움직임에 맞추어 동기화된다.</p>
-    <p>로봇에 장착된 라이다 센서가 작업 공간을 점군으로 수집하고, 이를 가상 환경에서 충돌 검출이 가능한 복셀로 표현했다. 디지털 트윈으로 가상 로봇과 실물 로봇의 움직임을 동기화했다. 조작자의 중심 시야는 60° × 55°의 시야 영역으로 표현하고, 헤드셋의 정면 방향으로 그 방향을 근사했다. 팔이 이 영역 밖의 복셀에 접근하면 실물 로봇에 경고를 보내 속도를 줄이거나 멈추게 했다.</p>
-
-    <figure class="paper-figure">
-      <img src="../../../works/masters-thesis-hmi-design/assets/figure-5.webp" width="1400" height="1179" loading="lazy" decoding="async" alt="노란 복셀로 재구성한 가상 작업 공간. 반투명한 붉은 영역이 조작자의 중심 시야를 나타내고, 흰색 디지털 트윈은 그 영역 밖의 장애물로 손을 뻗고 있다.">
-      <figcaption>가상 환경에는 로봇의 디지털 트윈과 스캔한 점군이 함께 있다. 조작자의 추정 중심 시야 밖에 장애물이 보인다.</figcaption>
+      <figcaption>석사 논문 발표 슬라이드(총 15장, 영어). 가로로 스크롤할 수 있다.</figcaption>
     </figure>
 
-    <h3>예비 평가</h3>
-    <p>각 시행은 같은 순서로 진행했다. 추정 시야 밖에 있는 대상으로 팔을 움직이고, 팔이 멈추면 헤드셋을 대상 쪽으로 돌려 제한을 푼 뒤 공을 잡았다. 다섯 차례 중 네 차례는 숙련된 조작자가, 나머지 한 차례는 조종석을 두 번째로 사용해 보는 조작자가 수행했다. 모든 시행에서 대상이 추정 시야 밖에 있을 때 팔이 멈추었고, 시야 안으로 들어오면 다시 움직일 수 있었다. 이는 의도한 동작이 실물 로봇에서 작동하는지를 확인한 시연이며, 효과를 평가하는 사용자 연구는 아니었다.</p>
-
-    <figure class="paper-figure">
-      <img src="../../../works/masters-thesis-hmi-design/assets/figure-3.webp" width="1400" height="955" loading="lazy" decoding="async" alt="로봇 상부 프레임에 앉은 조작자가 옆을 보고 있다. 로봇의 손은 노란 기둥 위의 파랑·노랑 공에 닿기 전에 멈추었으며, 남은 거리가 표시되어 있다.">
-      <figcaption>대상이 조작자의 추정 시야 밖에 있어, 팔은 대상에 닿기 전에 멈춘다.</figcaption>
-    </figure>
-
-    <figure class="paper-figure">
-      <img src="../../../works/masters-thesis-hmi-design/assets/figure-4.webp" width="1400" height="875" loading="lazy" decoding="async" alt="아래쪽에서 찍은 사진. 조작자가 공을 바라보고 있고, 로봇의 손이 노란 기둥 위의 파랗고 노란 공을 쥐고 있다.">
-      <figcaption>대상이 조작자의 추정 시야 안으로 들어오면 같은 동작을 제한 없이 계속할 수 있다.</figcaption>
-    </figure>
+    <p class="citation">호리우치 다카후미, 가나오카 가쓰야. 「Gaze-based Unintended Contact Prevention for Human-Operated Robots」. 제39회 일본로봇학회 학술강연회, 2021년, 2J2-07. <a class="ext" href="https://ac.rsj-web.org/2021/material/Detailed_RSJ2021_pg_0831.pdf">대회 프로그램</a></p>
+    <p class="citation">이 연구는 밀라노 공과대학교 Design &amp; Engineering 석사 과정의 일부로 Jinki Ittai Co., Ltd.에서 인턴으로 근무하며 수행했다. 이 기회를 마련해 준 두 기관에 깊이 감사드린다.</p>
   </section>
-
-  <section>
-    <h2>한계와 향후 과제</h2>
-    <p>프로토타입에는 사람 검출이 포함되지 않았다. 설계상 사람은 항상 보호해야 하지만, 실제 현장에서 쓰려면 사람을 신뢰성 있게 식별할 수 있어야 한다. 또한 헤드셋의 정면 방향으로 시선을 근사했으므로, 머리와 별개로 움직이는 눈의 움직임은 검출할 수 없었다.</p>
-    <p>고정 카메라나 시선 추적 스마트 글라스를 사용하면 착용 장비의 요구사항과 시선 추정의 정확도가 달라진다. 이동 로봇으로 확장하려면 로봇 자체의 위치 변화를 고려하는 점군 처리도 필요하다.</p>
-    <p>평가는 다섯 차례 시연에서의 정성적 확인에 한정되었다. 안전성, 작업 속도, 조작자의 작업 부담을 평가하려면 실제 작업 조건에서 기존 방법과 정량적으로 비교해야 한다.</p>
-  </section>
-
-  <section>
-    <h2>연구에서 배운 점</h2>
-    <p>이 연구에서는 조작자의 추정 시야를 이용해 기계의 동작을 허용하는 조건을 정했다. 같은 물체라도 조작자가 인지하고 있는 것으로 추정되는지에 따라 로봇의 거동이 달라졌다. 내가 설계한 핵심은 개별 동작보다, 추정된 인지 상태와 기계에 허용할 행동 범위의 관계였다.</p>
-    <p>이 관점은 지금도 <a href="../../">포트폴리오의 작업</a>에 이어진다. 사람의 상태를 이해하고, 시스템이 지켜야 할 제약으로 바꾸어, 그 경계 안에서 기계나 AI가 작동하게 하는 것이다. 석사 연구는 이 접근의 출발점이었다.</p>
-  </section>
-
-  <section>
-    <h2>감사의 말</h2>
-    <p>이 연구는 밀라노 공과대학교 Design &amp; Engineering 석사 과정의 일부로 Jinki Ittai Co., Ltd.에서 인턴으로 근무하며 수행했다. 연구를 가능하게 해 준 두 기관에 감사드린다.</p>
-  </section>
-
-  <p class="citation publication-citation">호리우치 다카후미, 가나오카 가쓰야. 「Gaze-based Unintended Contact Prevention for Human-Operated Robots」. 제39회 일본로봇학회 학술강연회, 2021년, 2J2-07. <a class="ext" href="https://ac.rsj-web.org/2021/material/Detailed_RSJ2021_pg_0831.pdf">대회 프로그램</a></p>
 
   <nav aria-label="포트폴리오 탐색">
     <ul>

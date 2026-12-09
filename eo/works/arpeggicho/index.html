@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="../../../theme.js"></script>
 <script>document.documentElement.classList.add("ascii-load-pending");setTimeout(()=>{if(!document.documentElement.dataset.asciiLoad)document.documentElement.classList.remove("ascii-load-pending")},2500);</script>
-<title>Arpeggicho: Transformi arpeĝojn en akordojn (oktobro 2026) — Takafumi Horiuchi</title>
+<title>Arpeggicho — Takafumi Horiuchi</title>
 <meta name="description" content="Arpeggicho, ankoraŭ evoluigata, registras ĉiun noton dum oni ludas kaj sonigas la registraĵojn kune, por ke oni povu aŭdi arpeĝon kiel akordon en reala tempo.">
 <link rel="canonical" href="https://takafumihoriuchi.github.io/eo/works/arpeggicho/">
 <link rel="alternate" hreflang="x-default" href="https://takafumihoriuchi.github.io/works/arpeggicho/">
@@ -27,8 +27,11 @@
 <link rel="icon" href="../../../favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/arpeggicho/page.css">
 <script src="../../../works/home-mark.js" defer></script>
+<script src="../../../works/figures.js" defer></script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Takafumi Horiuchi">
 <meta property="og:locale" content="eo">
@@ -54,7 +57,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -89,65 +93,175 @@
 <main>
   <header>
     <h1>Arpeggicho</h1>
-    <p class="arpeggicho-subtitle">Sistemo, kiu transformas arpeĝojn en akordojn en reala tempo</p>
+    <p class="arpeggicho-subtitle work-subtitle">Sistemo, kiu transformas arpeĝojn en akordojn en reala tempo</p>
     <p class="dateline">oktobro 2026</p>
   </header>
 
   <section class="arpeggicho-overview" id="overview" aria-labelledby="overview-title">
-    <h2 id="overview-title">1. Superrigardo</h2>
-    <p>La sistemo registras ĉiun noton, kiun oni ludas, kaj sonigas la registraĵojn kune, por ke oni povu aŭdi arpeĝon kiel akordon. Eĉ per instrumento, kiu ludas nur unu noton samtempe, oni povas aŭdi siajn proprajn notojn kune kaj esplori ilian harmonion en reala tempo.</p>
+    <h2 id="overview-title">Superrigardo</h2>
+    <p class="lead">Dum mi ekzercis arpeĝojn per la saksofono, mi rimarkis, ke eĉ kiam mi memoras la sinsekvon de la fingromovoj, estas malfacile imagi, kiel la notoj sonus kune kiel akordo. Saksofono povas sonigi nur unu noton samtempe, kaj la luditaj notoj sinsekve silentiĝas. Arpeggicho estas iPhone-aplikaĵo, kiu registras ĉiun noton dum oni ludas, plu sonigas ĝin kaj kunigas ĝin kun la sekva noto. Eĉ per instrumento, kiu ludas nur unu noton samtempe, oni povas aŭdi la akordon, kiun formas la propraj notoj, dum oni ludas.</p>
+    <p>Mi ne volis fari agordilon, kiu taksas la precizecon de la tonalto. Mi volis ilon, kiu helpas direkti la atenton de la fingromovoj al la rilatoj inter la notoj kaj al ilia kuna sono.</p>
+
     <figure class="video-embed">
       <iframe src="https://www.youtube-nocookie.com/embed/JM0M0jAgjAU" title="Viva demonstracio de Arpeggicho" width="560" height="315" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-      <figcaption>Demonstracio per la prototipo ankoraŭ evoluigata</figcaption>
+      <figcaption>Demonstracio per la prototipo ankoraŭ evoluigata.</figcaption>
     </figure>
+
+    <dl class="work-facts">
+      <dt>Tipo</dt>
+      <dd>iPhone-aplikaĵo (iOS 18 aŭ pli posta; individua projekto, ankoraŭ evoluigata)</dd>
+      <dt>Periodo</dt>
+      <dd>septembro–oktobro 2026</dd>
+      <dt>Mia rolo</dt>
+      <dd>Difino de la problemo, projektado de la sperto kaj interfaco, decidoj pri specifoj kaj pri tio, kion inkludi, kaj testado sur reala aparato</dd>
+      <dt>Metodoj kaj iloj</dt>
+      <dd>SwiftUI, AVAudioEngine, C++17, Codex (implementado)</dd>
+    </dl>
   </section>
 
-  <section class="arpeggicho-chapter" id="background" aria-labelledby="background-title">
-    <h2 id="background-title">2. Fono kaj problemo</h2>
-    <p>Ekzercante arpeĝojn per saksofono, mi rimarkis, ke mi emas parkerigi ilin kiel sinsekvojn de fingromovoj aŭ fingradojn. Estis malfacile mense ligi la notojn, kiujn mi ludis unu post la alia, al la sono de la akordo, kiun ili kune formus.</p>
-    <p>Tio instigis min dezajni ilon, kiu sonigas kune la notojn, kiujn mi ludas, por ke mi povu aŭdi la rilaton inter arpeĝoj kaj akordoj.</p>
-  </section>
+  <section class="arpeggicho-chapter" id="experience" aria-labelledby="experience-title">
+    <h2 id="experience-title">Sperto — La ludita noto plu sonas kune kun la sekva</h2>
+    <p>Jen kion oni aŭdas, ludante C, E kaj G en tiu ordo.</p>
+    <ol class="work-list">
+      <li>Ludu C. La aplikaĵo ankoraŭ sonigas nenion.</li>
+      <li>Transiru al E. La ĵus ludita C plu sonas kune kun E.</li>
+      <li>Transiru al G. C kaj E plu sonas, tiel ke la tri notoj aŭdiĝas kune.</li>
+      <li>Ĉesu ludi. Ankaŭ G aldoniĝas, kaj oni povas aŭdi triadon konsistantan nur el siaj propraj notoj.</li>
+      <li>Reludu E. La antaŭa E silentiĝas, kaj la nun ludata E sonas kune kun C kaj G.</li>
+    </ol>
 
-  <section class="arpeggicho-chapter" id="approach" aria-labelledby="approach-title">
-    <h2 id="approach-title">3. Aliro</h2>
-    <figure class="arpeggicho-pair">
+    <figure class="arpeggicho-pair arpeggicho-pair--phone">
       <div class="arpeggicho-pair__screens">
         <a href="../../../works/arpeggicho/assets/portrait-c-e.webp" aria-label="Pligrandigi la ekranon kun C kaj E">
-          <img src="../../../works/arpeggicho/assets/portrait-c-e.webp" width="786" height="1704" loading="lazy" alt="Vertikala ekrano de Arpeggicho montranta C kaj E. Ankoraŭ ne aperas akordnomo.">
+          <img src="../../../works/arpeggicho/assets/portrait-c-e.webp" width="786" height="1704" loading="lazy" decoding="async" alt="Vertikala ekrano de Arpeggicho montranta C kaj E. Ankoraŭ ne aperas akordnomo.">
         </a>
         <a href="../../../works/arpeggicho/assets/portrait-c-e-g.webp" aria-label="Pligrandigi la ekranon kun C, E kaj G">
-          <img src="../../../works/arpeggicho/assets/portrait-c-e-g.webp" width="786" height="1704" loading="lazy" alt="Vertikala ekrano de Arpeggicho montranta C, E kaj G kaj la akordnomon C, kiu indikas C-maĵoron.">
+          <img src="../../../works/arpeggicho/assets/portrait-c-e-g.webp" width="786" height="1704" loading="lazy" decoding="async" alt="Vertikala ekrano de Arpeggicho montranta C, E kaj G kaj la akordnomon C, kiu indikas C-maĵoron.">
         </a>
       </div>
       <figcaption>Maldekstre: post ludado de C kaj E. Dekstre: la aldono de G kompletigas la C-maĵoran triadon.</figcaption>
     </figure>
-    <div class="arpeggicho-experience">
-      <h3>Sperto 1: Konstrui akordon dum ludado</h3>
-      <p>La sistemo daŭre reludas la jam luditajn notojn. Kiam oni ludas la sekvan noton aŭskultante ilin, la konservitaj sonoj kuniĝas kun la nuna viva sono. Tiel oni povas aŭdi la intervalajn rilatojn kaj la akordan sonon dum la ludado.</p>
-    </div>
-    <div class="arpeggicho-experience">
-      <h3>Sperto 2: Reaŭskulti post ludado</h3>
-      <p>Post kiam oni ĉesas ludi, la registritaj notoj daŭre sonas kune kiel akordo. Oni povas reaŭskulti la harmonion kreitan de sia arpeĝo sen samtempe devi ludi.</p>
-    </div>
-    <div class="arpeggicho-experience">
-      <h3>La kerna ideo: Uzi sian propran sonon</h3>
-      <p>La reludado uzas la propran muzikadon, registritan surloke, anstataŭ antaŭpreparitajn instrumentajn sonojn. La propraj tembro kaj intonacio restas konservitaj, do kaj konstrui akordon dum ludado kaj reaŭskulti poste baziĝas sur la propra sono.</p>
-    </div>
+
+    <p>La aplikaĵo sonigas nur la notojn, kiujn oni jam finis ludi. La nun ludatan noton oni aŭdas rekte de la instrumento. Oni povas kunigi ĝis ses notojn.</p>
+    <p class="work-note">Mi kontrolis per iPhone, ke la antaŭe ludita noto plu sonas kune kun la sekva. La ekranbildoj montras statojn, kiujn mi aranĝis en la iOS-simulilo por kontroli la aspekton. La video komence de la paĝo montras la aplikaĵon en uzo.</p>
   </section>
 
-  <section class="arpeggicho-chapter" id="making" aria-labelledby="making-title">
-    <h2 id="making-title">4. Projektado kaj realigo</h2>
-    <p>Ĉar la sistemo laboras kun sono en fizika spaco, la loko de uzo kaj la kondiĉoj de sona enigo kaj eligo ankaŭ apartenas al la projektado. Ĉe ekfunkciigo ĝi mezuras la ĉirkaŭan sonon dum proksimume unu sekundo por kalibri sin. Surbaze de tiu sonnivelo ĝi ĝustigas la sojlon por detekti ludatajn notojn.</p>
-    <p>Krome, la laŭtparolilo reludas registritan sonon dum la mikrofono kaptas novajn notojn en la sama spaco. Ĉar la mikrofono ricevas ambaŭ, distingi la reludatan sonon disde la nove luditaj notoj fariĝis plia defio de la realigo.</p>
-    <p>Partoj kun malstabila tonalto aŭ sonforto estas forlasataj. El ĉiu registraĵo la sistemo elektas stabilan segmenton de 150–300 milisekundoj kaj ripetas ĝin en buklo kun glatigitaj juntoj. Ĝi ankaŭ limigas la pintojn de la eliga signalo kiam notoj kuniĝas, por eviti troan laŭtecon.</p>
+  <section class="arpeggicho-chapter" id="sound" aria-labelledby="sound-title">
+    <h2 id="sound-title">Sono — Sonas la propraj notoj, ne sintezitaj sonoj</h2>
+    <p>La aplikaĵo ne uzas antaŭpretan instrumentan sonon por daŭrigi noton. El la ĵus ludita noto ĝi elektas 150–300 milisekundojn kun stabilaj tonalto kaj laŭteco, glatigas la transiron kaj ripetas tiun segmenton.</p>
+
+    <!-- Drawn in HTML, not as an image: the labels are text, so they follow
+         the theme and can be translated with the page. The diagram is
+         announced as one image; its label says what the boxes show. -->
+    <figure class="arpeggicho-loop">
+      <div class="arpeggicho-loop__diagram" role="img" aria-label="Diagramo de unu ludita noto, dividita en tri partojn: la komenco, la stabila segmento kaj la parto tuj antaŭ la transiro al la sekva noto. Nur parto de la stabila segmento estas elprenita kaj ripetata por daŭrigi la sonon.">
+        <p class="arpeggicho-loop__label">Unu ludita noto</p>
+        <div class="arpeggicho-loop__row">
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--skip">Komenco</span> <span class="arpeggicho-loop__stable"> <span class="arpeggicho-loop__cell">Stabila segmento</span> <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep">Uzata parto</span> </span> <span class="arpeggicho-loop__cell arpeggicho-loop__cell--skip">Antaŭ la transiro</span>
+        </div>
+        <p class="arpeggicho-loop__label">Daŭrigita sono (ripeto de la uzata parto)</p>
+        <div class="arpeggicho-loop__row arpeggicho-loop__row--loop">
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep"></span>
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep"></span>
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep"></span>
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep"></span>
+        </div>
+      </div>
+      <figcaption>La aplikaĵo uzas 150–300 milisekundojn el la stabila segmento. Ĝi ne uzas la unuajn ĉirkaŭ 60 milisekundojn de la noto nek la ĉirkaŭ 40 milisekundojn tuj antaŭ la transiro al la sekva noto (ĉiuj estas komencaj agordvaloroj). La larĝoj en la diagramo estas skemaj kaj ne reprezentas la relativajn daŭrojn.</figcaption>
+    </figure>
+
+    <p>Ĉar la sono konservas la proprajn sonkoloron kaj tonaltojn, oni povas ligi la aŭditan akordon al sia ludado. Tial la aplikaĵo ne korektas la tonaltojn. Noto ludita iom tro alte restas iom tro alta, kaj se ne eblas trovi stabilan segmenton, ĝi ne anstataŭigas la noton per sintezita sono.</p>
+    <p class="work-note">En testoj per sintezitaj sonoj, la tonalto de ripetata sono diferencis de la originalo maksimume je ĉirkaŭ 1,25 cendoj (unu cendo estas centono de duontono; la celo estas resti ene de ±5 cendoj).</p>
   </section>
 
-  <section class="arpeggicho-chapter" id="next" aria-labelledby="next-title">
-    <h2 id="next-title">5. Sekvaj paŝoj</h2>
-    <p>La sistemo ankoraŭ estas evoluigata kaj ne estas publike eldonita. Mi volas plibonigi la sonrekonon kaj faciligi la uzon de la interfaco dum ekzercado. Ĝiaj lernaj avantaĝoj ankoraŭ ne estis taksitaj. Per reala ekzercado mi planas esplori, ĉu ĝi helpas al muzikantoj aŭdi la rilaton inter arpeĝoj kaj akordoj.</p>
+  <section class="arpeggicho-chapter" id="staff" aria-labelledby="staff-title">
+    <h2 id="staff-title">Notacio — La sinsekve luditaj notoj kaj la rezulta akordo sur unu notliniaro</h2>
+    <p>En arpeĝo la notoj sekvas unu la alian en la tempo, dum en akordo ili sonas samtempe. Por montri ambaŭ en unu bildo, mi aldonis tempajn striojn al la notliniaro.</p>
+    <p>Ĉiu noto estas metita ĉe la punkto, kie ĝi komencis soni, kaj helblua strio etendiĝas dekstren dum ĝi sonas. La ruĝa linio markas la nunan momenton, kaj la nombro de strioj atingantaj ĝin montras kiom da notoj nun sonas kune.</p>
+
+    <figure class="arpeggicho-shot">
+      <a href="../../../works/arpeggicho/assets/staff.webp"><img src="../../../works/arpeggicho/assets/staff.webp" width="1200" height="720" loading="lazy" decoding="async" alt="La notliniaro de Arpeggicho kun G-klefo kaj la notoj C, E kaj G, kiuj supreniras de maldekstre dekstren. Helbluaj strioj etendiĝas de ĉiu noto ĝis ruĝa vertikala linio ĉe la dekstra rando."></a>
+      <figcaption>La notliniaro montras la tri sonantajn notojn C, E kaj G. La tri strioj atingas la ruĝan linion dekstre.</figcaption>
+    </figure>
+
+    <ul class="work-list">
+      <li>Mi uzis koloron nur tie, kie ĝi havas signifon. Helbluo montras la daŭron de la sono; ruĝo markas la linion de la nuna momento kaj la silentigitan mikrofonon. Ĉio alia estas blanka, nigra aŭ griza.</li>
+      <li>La notliniaro ne moviĝas. La pozicioj kaj interspacoj de la linioj restas fiksaj eĉ kiam la registro ŝanĝiĝas. Notojn ekster la videbla areo montras sagoj kaj notnomoj ĉe la randoj.</li>
+      <li>Oni povas elekti la tonalon kaj oktavon de la notacio laŭ la transpona instrumento. La komenca agordo estas B♭ por tenora saksofono. Ŝanĝiĝas nur la notacio; la sono ne estas transponata.</li>
+    </ul>
+    <p>Komence mi metis palan vertikalan strion sur la linion «nun». Ĝi estis ornamo sen rilato al la eniga sono aŭ al ĝia alteco, do mi forigis ĝin kaj ruĝigis la linion mem.</p>
+
+    <figure class="arpeggicho-pair">
+      <div class="arpeggicho-pair__screens">
+        <a href="../../../works/arpeggicho/assets/now-line-before.webp" aria-label="Pligrandigi la antaŭan notliniaron">
+          <img src="../../../works/arpeggicho/assets/now-line-before.webp" width="786" height="760" loading="lazy" decoding="async" alt="La notliniaro antaŭ la ŝanĝo. Maldika griza vertikala linio estas proksime de la dekstra rando, kaj pala griza vertikala strio etendiĝas ambaŭflanke de ĝi. La helbluaj strioj de la notoj atingas la linion.">
+        </a>
+        <a href="../../../works/arpeggicho/assets/now-line-after.webp" aria-label="Pligrandigi la ŝanĝitan notliniaron">
+          <img src="../../../works/arpeggicho/assets/now-line-after.webp" width="786" height="760" loading="lazy" decoding="async" alt="La notliniaro post la ŝanĝo. La sama sinsekvo de notoj aperas, sed la vertikala linio estas ruĝa kaj la pala strio malaperis.">
+        </a>
+      </div>
+      <figcaption>Maldekstre: antaŭ la ŝanĝo. Pala strio kovras la grizan linion. Dekstre: post la ŝanĝo. Ĉe la sama sinsekvo de notoj restas nur la ruĝa linio. La notliniaro estas en alia pozicio, ĉar mi samtempe ŝanĝis ankaŭ la aranĝon.</figcaption>
+    </figure>
   </section>
 
-  <nav class="back" aria-label="Retejo">
+  <section class="arpeggicho-chapter" id="display" aria-labelledby="display-title">
+    <h2 id="display-title">Ekrano — Nur la sonantaj notoj, kiel ili sonas</h2>
+    <p>La ekrano montras kiel sonantajn nur la notojn, kiuj vere sonas. Mi distingis tri statojn per la plenigo de la notkapoj.</p>
+    <ul class="work-list">
+      <li>Nigra: la noto, kiun oni nun ludas</li>
+      <li>Griza: noto, kiun oni jam finis ludi kaj kiu plu sonas</li>
+      <li>Blanka, neplenigita: noto, kiu ne sonas (noto, kiun ne eblis kunsonigi, aŭ kiu jam ĉesis soni)</li>
+    </ul>
+
+    <figure class="arpeggicho-shot bleed">
+      <a href="../../../works/arpeggicho/assets/landscape-states.webp"><img src="../../../works/arpeggicho/assets/landscape-states.webp" width="1600" height="739" loading="lazy" decoding="async" alt="Horizontala ekrano de Arpeggicho. Sur la notliniaro estas sep notoj: unu nigra, tri grizaj kaj tri neplenigitaj. La helbluaj strioj de la nigra kaj grizaj notoj atingas la ruĝan vertikalan linion dekstre. Sur la linio estas rombo kaj la indiko «+8¢». Dekstre la kampo «最有力コード» (plej verŝajna akordo) estas malplena, kaj en la kampo «他の候補» (aliaj kandidatoj) aperas Dadd9. Sub ili estas du rondaj butonoj: unu por la mikrofono kaj unu kun la indiko AC."></a>
+      <figcaption>Sonas kvar notoj: D, F♯ kaj A en grizo, kaj E en nigro. La neplenigitaj notoj ne estas kalkulataj. La kvar notoj ne kongruas kun akordo, kies fundamenta noto estas C, la unua ludita noto, do la maldekstra kampo restas malplena. En la dekstra kampo aperas nur Dadd9, kandidato kun alia fundamenta noto.</figcaption>
+    </figure>
+
+    <p>La sama principo validas por la akordnomo. La aplikaĵo kalkulas nur la sonantajn notojn kaj montras nomon en la maldekstra kampo nur kiam ili precize kongruas kun la konsistigaj notoj de akordo, kies fundamenta noto estas la unua ludita noto. Se ili ne kongruas, la kampo restas malplena; ĝi ne estas plenigita per proksima akordo.</p>
+    <p>La devion de la tonalto montras la pozicio de la rombo sur la ruĝa linio kaj la nombro de cendoj (+8¢ en la bildo). La aplikaĵo ne uzas koloron por taksi la intonacion.</p>
+  </section>
+
+  <section class="arpeggicho-chapter" id="controls" aria-labelledby="controls-title">
+    <h2 id="controls-title">Regado — eblas daŭrigi la ekzercadon eĉ kun ambaŭ manoj okupitaj</h2>
+    <p>Oni tenas saksofonon per ambaŭ manoj. Tial mi limigis la regilojn dum ludado al du butonoj, la mikrofono kaj AC (forigi ĉiujn notojn), kaj ebligis elekti kiel forigi la akordon.</p>
+    <ul class="work-list">
+      <li>Mane (defaŭlte): la akordo plu sonas ĝis oni premas AC.</li>
+      <li>Aŭtomate: se ne venas sekva noto, la aplikaĵo forigas la akordon post tempo egala al la averaĝa daŭro de la notoj luditaj en tiu arpeĝo. Oni povas transiri al la sekva arpeĝo sen tuŝi la ekranon.</li>
+      <li>Voĉe: se oni ebligas tiun opcion en la agordoj, oni povas forigi la akordon dirante «オールクリア» (ōru kuria, «forigi ĉion»). La voĉrekonado okazas tute sur la iPhone.</li>
+    </ul>
+    <p>Komence la aplikaĵo forigis la akordon post 1,5 sekundoj da silento. Tiel la akordo malaperis baldaŭ post la fino de la ludado. Mi elektis manan forigon kiel defaŭltan agordon, por ke oni povu aŭskulti la kompletan akordon dum paŭzo.</p>
+
+    <figure class="arpeggicho-shot bleed">
+      <a href="../../../works/arpeggicho/assets/landscape-muted-dark.webp"><img src="../../../works/arpeggicho/assets/landscape-muted-dark.webp" width="1600" height="739" loading="lazy" decoding="async" alt="Horizontala ekrano de Arpeggicho en malhela reĝimo. La mikrofona butono montras mikrofonon kun ruĝa oblikva streko sur blanka fono, indikante ke la mikrofono estas silentigita. Sur la notliniaro la strioj de tri notoj atingas la ruĝan vertikalan linion dekstre. La plej dekstra noto, E, havas neplenigitan notkapon, kaj ĝia strio haltas antaŭ la linio."></a>
+      <figcaption>Dum ludado oni tuŝas nur la du butonojn dekstre. La bildo montras la silentigitan mikrofonon en malhela reĝimo. La aplikaĵo ne registras novajn notojn, sed la tri kunsonigitaj notoj plu sonas kaj iliaj strioj ankoraŭ atingas la linion «nun».</figcaption>
+    </figure>
+  </section>
+
+  <section class="arpeggicho-chapter" id="environment" aria-labelledby="environment-title">
+    <h2 id="environment-title">Ĉirkaŭaĵo — Ankaŭ la sonoj de la uzloko gravas por la projektado</h2>
+    <p>Projektante sistemon, kiu traktas la fizikan mondon, oni devas konsideri ankaŭ la uzlokon kaj la kondiĉojn de sona enigo kaj eligo. La laŭtparolilo sonas en la sama ĉambro, kie la mikrofono kaptas ĝian sonon.</p>
+    <ul class="work-list">
+      <li>Je la ekfunkciigo la aplikaĵo mezuras la ĉirkaŭan sonon dum ĉirkaŭ 1 sekundo. Surbaze de ĝia sonnivelo ĝi fiksas la sojlon por detekti luditajn notojn.</li>
+      <li>La aplikaĵo aŭtomate elektas la sonan eligon laŭ la efektivaj konektoj. Ĝi subtenas ekranan speguladon al televidilo aŭ alia ekrano, kaj ankaŭ kablajn aŭdilojn.</li>
+      <li>La aplikaĵo limigas la pintojn de la eliga sono, por ke la sonnivelo ne fariĝu tro alta kiam notoj estas kunsonigataj.</li>
+      <li>Se la eniga sono estas tro laŭta aŭ se la konekto ŝanĝiĝas, la aplikaĵo haltas mem. Ĝi montras la kialon de la halto kaj la sekvan agon, kaj ne rekomencas aŭtomate.</li>
+      <li>La sontraktado okazas tute sur la aparato. La aplikaĵo ne aŭtomate konservas aŭ alŝutas registraĵojn.</li>
+    </ul>
+
+    <figure class="arpeggicho-shot arpeggicho-shot--narrow">
+      <a href="../../../works/arpeggicho/assets/notice-stopped.webp"><img src="../../../works/arpeggicho/assets/notice-stopped.webp" width="786" height="400" loading="lazy" decoding="async" alt="La malsupra parto de la ekrano de Arpeggicho. Post averta simbolo aperas la mesaĝo «音が大きすぎるため停止しました。iPhoneを音源から少し離し、マイクボタンで始め直してください。」 (Haltigita ĉar la sono estas tro laŭta. Movu la iPhone iom for de la sonfonto kaj rekomencu per la mikrofona butono). Sub ĝi troviĝas du butonoj unu apud la alia: mikrofono kun ruĝa oblikva streko kaj AC."></a>
+      <figcaption>Sciigo montrata kiam la aplikaĵo haltas pro tro laŭta eniga sono. Ĝi klarigas la kialon de la halto kaj la sekvan agon.</figcaption>
+    </figure>
+  </section>
+
+  <section class="arpeggicho-chapter" id="reflection" aria-labelledby="reflection-title">
+    <h2 id="reflection-title">Kion mi lernis el ĉi tiu projekto</h2>
+    <p>Mi fiksis la prioritatojn en jena ordo: ne reteni malĝustan noton, konservi la naturan sonon de la ludanto, ebligi ekzercadon sen regado de la aplikaĵo, kaj rafini la aspekton. Ĉi tiu ordo determinis la decidojn ne plenigi mankojn per sintezitaj sonoj, ne korekti tonaltojn kaj ne montri nekongruan akordnomon.</p>
+    <p>La aplikaĵo transformas tion, kion oni lernis kiel fingromovojn, en sonon, kiun oni povas aŭdi. Ĝi estas provo ligi per teknologio la movojn de la korpo kun la bildo en la menso.</p>
+  </section>
+
+  <nav class="back" aria-label="Navigado de la verkaro">
     <ul>
       <li><a class="home-button" href="../../"><span class="home-button__box">Reiri al la verkaĵaro de Takafumi Horiuchi</span></a></li>
     </ul>
@@ -173,5 +287,14 @@
     <p><span dir="ltr">© 2026 Takafumi Horiuchi</span></p>
   </footer>
 </main>
+
+<!-- The enlargement overlay, empty until a figure is clicked. It lives in the
+     document rather than being built by works/figures.js so that the two
+     strings it needs are written in this page's language, like the rest of
+     the page. -->
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Pligrandigita figuro" hidden>
+  <button class="lightbox__close" type="button" aria-label="Fermi la pligrandigon"></button>
+  <img class="lightbox__image" alt="">
+</div>
 </body>
 </html>

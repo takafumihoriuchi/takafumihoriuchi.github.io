@@ -52,7 +52,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -67,13 +68,8 @@
       "datePublished": "2019-06-01",
       "inLanguage": "zh-Hans",
       "author": [
-        {
-          "@id": "https://takafumihoriuchi.github.io/#person"
-        },
-        {
-          "@type": "Person",
-          "name": "Kazunori Ueda"
-        }
+        { "@id": "https://takafumihoriuchi.github.io/#person" },
+        { "@type": "Person", "name": "Kazunori Ueda" }
       ],
       "publisher": {
         "@type": "Organization",
@@ -84,9 +80,10 @@
 }
 </script>
 <link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/bachelors-thesis-constraint-programming/page.css">
 <script src="../../../works/home-mark.js" defer></script>
-<script defer src="../../../works/figures.js"></script>
+<script src="../../../works/figures.js" defer></script>
 <script type="module" src="/ascii/ascii-hero.js?v=20260930-2"></script>
 </head>
 <body>
@@ -106,6 +103,7 @@
 
   <header>
     <h1>约束编程本科毕业论文</h1>
+    <p class="work-subtitle">将不可能再次成立的条件移出搜索范围，加快仿真速度的方法</p>
     <p class="dateline">2019年6月</p>
   </header>
 
@@ -122,89 +120,86 @@ o-|\
 
   <section>
     <h2>概要</h2>
-    <p class="lead">仿真中的潜在事件越多，就越需要反复检查更多条件。但如果根据仿真的进展，可以确定某个条件不可能再次成立，是否就能安全地跳过它？针对混合系统建模语言 HydLa，我设计并实现了一种方法，利用变量的变化方向，移除不再需要检查的条件。</p>
-    <p>在评估模型中，这一方法在保持仿真结果不变的前提下，将运行时间缩短到了原算法的约一半。改进来自对问题结构的利用：减少仿真需要考虑的可能性。</p>
-    <p>这项研究形成的约束编程思路，如今也支撑着我在<a href="../../">作品集</a>中各项目的设计方法：先定义规则、优先级与边界，再推导出满足这些要求的解，而非直接指定每一个结果。</p>
-  </section>
-
-  <hr class="section-break">
-
-  <section>
-    <h2>问题：可能性越多，运行时间越长</h2>
-    <p>HydLa 通过数学和逻辑约束描述混合系统，即同时包含连续变化与离散事件的系统。模型无需逐一指定操作步骤，只需声明必须满足的条件，再由仿真器求出符合这些条件的行为。</p>
-    <p>在条件规则较多的模型中，仿真器需要反复检查大量候选项。即使某些条件已不可能再次成立，它们仍会留在候选集合中。随着模型扩大，这些不必要的检查会增加计算量。</p>
-  </section>
-
-  <section>
-    <h2>模型：连续变化与离散事件的结合</h2>
-    <p>弹跳的球是混合系统的一个易于理解的例子。在空中时，位置和速度连续变化，而在接触地面的一瞬间，会发生弹回这样的离散事件。温控器、汽车、机器人也是如此，虽然规模不同，但内部也存在相同的两种变化。</p>
-    <p>评估使用了一个球在水平方向移动、并在分段表面上弹跳的模型。每个区段都有一条条件规则：球到达该区域时便会反弹。增加区段可以让模型表达更多对象，同时也会增加仿真器需要检查的条件。</p>
-
-    <figure class="paper-figure line-art figure-1">
-      <a href="../../../works/bachelors-thesis-constraint-programming/assets/figure-1.webp"><img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-1.webp" width="950" height="600" alt="HydLa 源码：定义一个水平移动的球，以及它在由 N 个相邻区段构成的表面上的反弹行为。"></a>
-      <figcaption>一段简短的 HydLa 模型描述了一个球和由 N 个区段构成的表面，每个区段都带有守卫约束。</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>瓶颈：条件越多，运行时间越长</h2>
-    <p>只有在条件满足时才生效的规则，称为<strong>守卫约束（guarded constraint）</strong>。在评估模型中，只有当球到达地面、且水平位置位于某一区段内时，该区段的反弹规则才会生效。</p>
-    <p>当区段数量从 10 增加到 200 时，原仿真器的运行时间大致按区段数量的平方增长。更大的模型包含更多物体、接触区域与潜在事件，可能会进一步放大这一问题。</p>
-  </section>
-
-  <section>
-    <h2>调查——处理时间的96%集中在哪儿</h2>
-    <p>对包含 100 个区段的模型进行性能分析后发现，<code>FindMinTime</code> 占总运行时间的 96%。这个例程通过反复计算所有候选守卫条件，寻找下一次可能最早发生的事件。</p>
-    <p>这明确了一个改进方向：安全地减少传递给 <code>FindMinTime</code> 的候选项。目标是在保持仿真结果不变的前提下，只跳过不再需要评估的可能性。</p>
-  </section>
-
-  <section>
-    <h2>方法：移除不可能再次成立的条件</h2>
-    <p>请想象一个沿着台阶跳下的球。如果球越过某一台阶并继续向前，那么这个台阶将不再影响球。看到图的人会立即忽略球身后的台阶。原来的算法则会继续检查每一个台阶。</p>
+    <p class="lead">像弹跳的球一样，同时包含连续变化（下落）和离散切换（反弹）的系统，称为混合系统。HydLa 是一种用约束（必须成立的条件）而非步骤来描述这类系统行为的语言。在评估模型中，96% 的运行时间用于搜索“接下来哪个条件会成立”（区段数为 100 时）。</p>
+    <p>因此，我利用值只沿一个方向变化这一性质，设计并实现了一种方法，在运行过程中将不可能再次成立的条件移出搜索范围。在评估模型中，这种方法在不改变结果的前提下，将运行时间缩短了约一半。</p>
 
     <figure class="paper-figure line-art keeps-colour">
       <a href="../../../works/bachelors-thesis-constraint-programming/assets/figure-2.webp"><img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-2.webp" width="1070" height="438" loading="lazy" decoding="async" alt="红色的轨迹显示了球沿着黑色楼梯台阶跳下的路径。网格区域表示那些已经过去、与之无关的台阶。"></a>
-      <figcaption>当球向右移动时，可以跳过球后方阴影台阶所对应的守卫条件。</figcaption>
+      <figcaption>沿台阶向下弹跳的球（红色）。只要球持续向右移动，就无需再检查已经过的台阶（网格区域）对应的条件。</figcaption>
     </figure>
 
-    <p>难点在于证明：移除的守卫条件以后也不会再被需要。如果仅因条件当前为假就将其移除，一旦它再次变为真，仿真便可能在不报错的情况下产生错误结果。因此，所提出的方法利用了<strong>单调性</strong>：是否能保证某个变量在给定区间内持续增加或持续减少。</p>
+    <dl class="work-facts">
+      <dt>类型</dt>
+      <dd>本科毕业论文（约束编程）</dd>
+      <dt>研究对象</dt>
+      <dd>混合系统建模语言 HydLa 及其仿真器</dd>
+      <dt>负责内容</dt>
+      <dd>方法设计、实现与评估（论文与上田和纪合著）</dd>
+      <dt>方法</dt>
+      <dd>基于单调性的带守卫约束动态削减</dd>
+      <dt>发表</dt>
+      <dd><a class="ext" href="https://doi.org/10.11517/pjsai.JSAI2019.0_1E3OS3b02">2019年度日本人工智能学会全国大会（第33届，JSAI 2019）</a></dd>
+    </dl>
+  </section>
 
-    <h3>变化的方向不改变的情况</h3>
-    <p>第一种方法适用于变量在整个仿真过程中都沿同一方向变化的情况。在分段表面模型中，球的水平位置一直增加。一旦球越过某一区段，该区段的守卫条件就不可能再次成立。模型检验技术可以在仿真开始前验证这一性质，从而在运行过程中安全地移除不再相关的守卫条件。</p>
+  <section>
+    <h2>研究模型——区段越多，需要检查的条件越多</h2>
+    <p>评估时，我使用了一个球在水平方向移动、并在分为 <em>N</em> 个区段的表面上弹跳的模型。每个区段都有一条条件规则（带守卫约束）：球在该区段内落到地面时便会反弹。</p>
+    <p>当区段数量从 10 增加到 200 时，原仿真器的运行时间大致按区段数量的平方增长。</p>
 
-    <figure class="paper-figure line-art keeps-colour figure-3">
-      <img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-3.webp" width="1010" height="345" loading="lazy" decoding="async" alt="从时刻0的α向最大时刻的β上升的红线，表示在整个仿真过程中持续增加的变量。">
-      <figcaption>全程单调是指在整个仿真区间内，变量的变化方向保持不变。</figcaption>
-    </figure>
-
-    <h3>当变化方向发生反转时</h3>
-    <p>许多系统不会无限期地沿同一方向变化：变量可能先增加，再反向减少。因此，论文提出了第二种方法：先假设变化方向，再用断言监测这一假设。一旦方向改变，就重新启动约束削减过程，恢复上一单调区间中移除的守卫条件。本项目完成了这一方法的设计，但尚未实现或评估。</p>
-
-    <figure class="paper-figure line-art keeps-colour figure-5">
-      <img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-5.webp" width="1010" height="1490" loading="lazy" decoding="async" alt="五个图展示了假定增加的区间、断言失败、新的减少区间、第二次失败，以及单调区间依次被确定的情况。">
-      <figcaption>断言失败将变化过程划分为多个区间，每个区间内的变化都可以按单调过程处理。</figcaption>
+    <figure class="paper-figure line-art figure-1">
+      <a href="../../../works/bachelors-thesis-constraint-programming/assets/figure-1.webp"><img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-1.webp" width="950" height="600" loading="lazy" decoding="async" alt="HydLa 源码：定义一个水平移动的球，以及它在由 N 个相邻区段构成的表面上的反弹行为。"></a>
+      <figcaption>评估使用的 HydLa 模型。<code>BOUNCE(l,r)</code> 定义一个区段的规则，<code>BOUNCES</code> 将该规则应用于 <em>N</em> 个相邻区段。</figcaption>
     </figure>
   </section>
 
   <section>
-    <h2>结果——将评估模型的运行时间大约减半</h2>
-    <p>我实现了适用于全程单调变量的方法，并在分段表面模型中进行评估。两种算法的运行时间都随区段数量增加而上升，但所提出的方法始终耗时更少。拟合曲线的最高次项系数从 1.1463 降至 0.6083。在这一基准测试中，仿真的总运行时间缩短了约一半。</p>
-    <p>这一结果仅适用于本次基准测试。这种方法适合以下模型：包含大量带守卫条件的对象，变量的变化方向可以被证明，而且某些守卫条件会在运行过程中永久失去相关性。这并不意味着所有 HydLa 模型都能快一倍。</p>
+    <h2>调查——96% 的运行时间用于寻找下一个事件</h2>
+    <p>对包含 100 个区段的模型进行性能分析后发现，<code>FindMinTime</code> 占总运行时间的 96%。这个例程通过评估所有候选条件，寻找接下来最早发生的事件。</p>
+
+    <figure class="paper-figure share-figure">
+      <div class="share" role="img" aria-label="包含100个区段的模型的运行时间分布：FindMinTime占96%，其他处理占4%。">
+        <div class="share__labels"><span><code>FindMinTime</code> 96%</span><span>其他 4%</span></div>
+        <div class="share__bar"><span></span><span></span></div>
+      </div>
+      <figcaption>包含 100 个区段的模型的运行时间分布。</figcaption>
+    </figure>
+
+    <p>这样就能将需要改进的地方锁定在一个例程上：在不改变结果的前提下，减少传给 <code>FindMinTime</code> 的候选条件。</p>
+  </section>
+
+  <section>
+    <h2>方法——利用值的单向变化，安全地移除条件</h2>
+    <p>难点在于保证被移除的条件日后不再需要。如果仅仅因为条件当前不成立就将其移除，那么当它再次成立时，仿真器便会在没有提示的情况下返回错误结果。</p>
+    <p>为此，我利用了单调性。如果能保证某个值持续增加（或持续减少），那么要求该值处于已经过的范围内的条件便不可能再次成立。</p>
+    <p>在评估模型中，球的水平位置始终递增。这个性质可以在仿真前通过模型检测技术确认，因此可以在运行过程中安全地移除条件。</p>
+
+    <figure class="paper-figure line-art keeps-colour figure-3">
+      <img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-3.webp" width="1010" height="345" loading="lazy" decoding="async" alt="从时刻0的α向最大时刻的β上升的红线，表示在整个仿真过程中持续增加的变量。">
+      <figcaption>单调性是指在整个仿真区间内，值的变化方向保持不变。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>结果——基准测试的运行时间大约减半</h2>
+    <p>我实现了这一方法，并在区段数为 10 到 200 的模型中将其与原算法进行比较。两种算法的运行时间都随区段数量增加而上升，但所提出的方法始终耗时更少。拟合曲线的最高次项系数从 1.1463 降至 0.6083，运行时间缩短了约一半。</p>
 
     <figure class="paper-figure line-art result-figure">
       <a href="../../../works/bachelors-thesis-constraint-programming/assets/figure-4.webp"><img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-4.webp" width="1060" height="750" loading="lazy" decoding="async" alt="仿真时间与表面区段数量 N 的关系。从 10 到 200 个区段，所提出的方法始终更快。在 N = 200 时，原算法约需 470 秒，所提出的方法约需 250 秒。"></a>
-      <figcaption>在评估的模型中，提出的方法（方形）大约只花原始算法（圆形）一半的时间。</figcaption>
+      <figcaption>区段数 <em>N</em>（横轴）与仿真时间（纵轴，单位为秒）。圆点表示原算法，方块表示所提出的方法。</figcaption>
     </figure>
   </section>
 
   <section>
     <h2>从这项研究中获得的视角</h2>
-    <p>这项研究利用系统行为的已知性质，减少仿真器需要考虑的可能性。在保持结果不变的同时缩小搜索空间，正是约束编程的优势之一。</p>
-    <p>实现与评估覆盖了持续沿同一方向变化的变量。处理方向反转的方法仍处于设计阶段，有待评估。除了单调性，还可能利用其他性质识别不必要的约束。</p>
-    <p>这段经历影响了我当前的研究兴趣：设计 AI 搜索解时应遵循的条件与边界。面对复杂结果，明确哪些可能性可以安全地忽略，与决定需要计算什么同样重要。</p>
+    <p>看到台阶图的人会立刻忽略球身后的台阶。原算法却会继续逐一检查这些台阶。这项研究中，我将人一眼就能作出的判断，改写成机器可以安全使用的条件。</p>
+    <p>根据对象的性质减少不必要的搜索。决定哪些内容无需检查，与决定计算什么一样，都是设计的一部分。</p>
   </section>
 
-  <p class="citation publication-citation">Takafumi Horiuchi, Kazunori Ueda, “Dynamic Reduction of Guarded Constraints for the Hybrid Systems Modeling Language HydLa,” 2019 Annual Conference of the Japanese Society for Artificial Intelligence (33rd), 2019. DOI: <a class="ext" href="https://doi.org/10.11517/pjsai.JSAI2019.0_1E3OS3b02">10.11517/pjsai.JSAI2019.0_1E3OS3b02</a></p>
+  <section class="work-materials">
+    <h2>参考资料</h2>
+    <p class="citation">Takafumi Horiuchi, Kazunori Ueda, “Dynamic Reduction of Guarded Constraints for the Hybrid Systems Modeling Language HydLa,” 2019 Annual Conference of the Japanese Society for Artificial Intelligence (33rd), 2019. DOI: <a class="ext" href="https://doi.org/10.11517/pjsai.JSAI2019.0_1E3OS3b02">10.11517/pjsai.JSAI2019.0_1E3OS3b02</a></p>
+  </section>
 
   <nav aria-label="作品集导航">
     <ul>

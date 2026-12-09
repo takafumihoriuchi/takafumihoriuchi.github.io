@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="../../theme.js"></script>
 <script>document.documentElement.classList.add("ascii-load-pending");setTimeout(()=>{if(!document.documentElement.dataset.asciiLoad)document.documentElement.classList.remove("ascii-load-pending")},2500);</script>
-<title>Bachelor&#x27;s Thesis on Constraint Programming — Takafumi Horiuchi</title>
+<title>Bachelor’s Thesis on Constraint Programming — Takafumi Horiuchi</title>
 <meta name="description" content="Constraint-programming research that removed conditions proven to be permanently irrelevant during simulation, roughly halving runtime in the evaluation model without changing its results.">
 <link rel="canonical" href="https://takafumihoriuchi.github.io/works/bachelors-thesis-constraint-programming/">
 <link rel="alternate" hreflang="x-default" href="https://takafumihoriuchi.github.io/works/bachelors-thesis-constraint-programming/">
@@ -52,7 +52,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -67,13 +68,8 @@
       "datePublished": "2019-06-01",
       "inLanguage": "en",
       "author": [
-        {
-          "@id": "https://takafumihoriuchi.github.io/#person"
-        },
-        {
-          "@type": "Person",
-          "name": "Kazunori Ueda"
-        }
+        { "@id": "https://takafumihoriuchi.github.io/#person" },
+        { "@type": "Person", "name": "Kazunori Ueda" }
       ],
       "publisher": {
         "@type": "Organization",
@@ -84,9 +80,10 @@
 }
 </script>
 <link rel="stylesheet" href="../figures.css">
+<link rel="stylesheet" href="../work.css">
 <link rel="stylesheet" href="page.css">
-<script src="../../works/home-mark.js" defer></script>
-<script defer src="../figures.js"></script>
+<script src="../home-mark.js" defer></script>
+<script src="../figures.js" defer></script>
 <script type="module" src="/ascii/ascii-hero.js?v=20260930-2"></script>
 </head>
 <body>
@@ -105,7 +102,8 @@
 <main>
 
   <header>
-    <h1>Bachelor&#x27;s Thesis on Constraint Programming</h1>
+    <h1>Bachelor’s Thesis on Constraint Programming</h1>
+    <p class="work-subtitle">Speeding up simulation by removing conditions from the search once they can no longer be true</p>
     <p class="dateline">June 2019</p>
   </header>
 
@@ -122,89 +120,86 @@ o-|\
 
   <section>
     <h2>Overview</h2>
-    <p class="lead">As a simulation includes more possible events, it must repeatedly evaluate more conditions. But if its progress establishes that a condition can never become true again, can that condition safely be skipped? I designed and implemented a method for HydLa, a hybrid-systems modeling language, that uses the direction of variable changes to remove conditions that no longer need to be checked.</p>
-    <p>In the evaluation model, the method reduced runtime to roughly half that of the original algorithm without changing the simulation results. The improvement came from using the problem’s structure to reduce the possibilities under consideration.</p>
-    <p>The constraint-programming perspective developed through this research now underpins my approach to the projects in <a href="../../">my portfolio</a>: rather than specifying every result directly, define the rules, priorities, and boundaries, then derive solutions that satisfy them.</p>
-  </section>
-
-  <hr class="section-break">
-
-  <section>
-    <h2>Problem: More possibilities mean longer runtimes</h2>
-    <p>HydLa describes hybrid systems, which combine continuous changes and discrete events, through mathematical and logical constraints. Instead of specifying every procedural step, the model declares the conditions that must hold, and the simulator finds behavior that satisfies them.</p>
-    <p>In models with many conditional rules, the simulator repeatedly checks a large set of candidates. Even conditions that can no longer become true remain in that set. As the model grows, these unnecessary checks add to the computational work.</p>
-  </section>
-
-  <section>
-    <h2>Model: Combining continuous and discrete change</h2>
-    <p>A bouncing ball is a simple example of a hybrid system. Its position and velocity change continuously while it is in the air, and hitting the floor triggers a discrete bounce event. Thermostats, cars, and robots also combine these two types of change, at different scales.</p>
-    <p>The evaluation used a model of a ball moving horizontally and bouncing across a surface divided into segments. Each segment has a conditional rule that causes the ball to bounce when it reaches that area. Adding segments allows the model to represent more objects, but also increases the number of conditions the simulator must check.</p>
-
-    <figure class="paper-figure line-art figure-1">
-      <a href="assets/figure-1.webp"><img src="assets/figure-1.webp" width="950" height="600" alt="HydLa source code defining a ball that moves horizontally and bounces on a surface divided into N adjacent segments."></a>
-      <figcaption>A short HydLa model describes one ball and a surface divided into N segments, each with a guarded constraint.</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>Bottleneck: More conditions increase runtime</h2>
-    <p>A rule that becomes active only when a condition is satisfied is called a guarded constraint. In the evaluation model, a segment’s bounce rule becomes active only when the ball reaches the floor and its horizontal position lies within that segment.</p>
-    <p>As the number of segments increased from 10 to 200, the original simulator’s runtime grew approximately with the square of that number. Larger models can amplify this problem as they include more objects, contact regions, and possible events.</p>
-  </section>
-
-  <section>
-    <h2>Investigation: Where did 96% of the runtime go?</h2>
-    <p>Profiling the model with 100 segments showed that <code>FindMinTime</code> accounted for 96% of the total runtime. This routine finds the earliest possible next event by repeatedly evaluating all candidate guard conditions.</p>
-    <p>This identified a focused opportunity for improvement: safely reduce the candidates passed to <code>FindMinTime</code>. The goal was to skip only possibilities that no longer needed evaluation, while preserving the simulation results.</p>
-  </section>
-
-  <section>
-    <h2>Approach: Remove conditions that cannot become true again</h2>
-    <p>Imagine a ball bouncing down a staircase. Once it has passed a step and continues forward, that step can no longer affect it. A person looking at the diagram immediately ignores the steps behind the ball; the original algorithm continued to inspect every one.</p>
+    <p class="lead">A hybrid system combines continuous change with discrete transitions. A bouncing ball, for example, falls continuously but changes direction at each bounce. HydLa is a language for describing this behavior in terms of constraints (conditions that must hold) rather than a sequence of steps. In the evaluation model with 100 segments, the simulator spent 96% of its runtime searching for the next condition to become true.</p>
+    <p>When a value changes in only one direction, some conditions can never become true again. I designed and implemented a method that identifies those conditions and removes them from the search at runtime. In the evaluation model, the method roughly halved runtime without changing the results.</p>
 
     <figure class="paper-figure line-art keeps-colour">
       <a href="assets/figure-2.webp"><img src="assets/figure-2.webp" width="1070" height="438" loading="lazy" decoding="async" alt="A red trajectory follows a ball bouncing down black steps. The hatched steps have already been passed and can no longer affect the ball."></a>
-      <figcaption>As the ball moves to the right, the guard associated with a shaded step behind it can be skipped.</figcaption>
+      <figcaption>The red line traces a ball bouncing down stairs. As long as the ball keeps moving right, the simulator can skip the conditions for the hatched steps the ball has already passed.</figcaption>
     </figure>
 
-    <p>The difficult part is proving that a removed guard will not be needed later. Removing it merely because it is false now could silently produce an incorrect result if it becomes true again. The proposed method therefore uses monotonicity: whether a variable can be guaranteed to keep increasing or decreasing over a given interval.</p>
+    <dl class="work-facts">
+      <dt>Project type</dt>
+      <dd>Bachelor’s thesis (constraint programming)</dd>
+      <dt>Research focus</dt>
+      <dd>The hybrid systems modeling language HydLa and its simulator</dd>
+      <dt>My role</dt>
+      <dd>I designed, implemented, and evaluated the method. I coauthored the paper with Kazunori Ueda.</dd>
+      <dt>Method</dt>
+      <dd>Dynamic reduction of guarded constraints based on monotonicity</dd>
+      <dt>Conference</dt>
+      <dd><a class="ext" href="https://doi.org/10.11517/pjsai.JSAI2019.0_1E3OS3b02">33rd Annual Conference of the Japanese Society for Artificial Intelligence (JSAI 2019)</a></dd>
+    </dl>
+  </section>
 
-    <h3>When the direction of change stays the same</h3>
-    <p>The first approach applies when a variable moves in one direction throughout the simulation. In the segmented-surface model, the ball’s horizontal position always increases. Once it passes a segment, that segment’s guard can never become true again. Model-checking techniques can verify this property before simulation, allowing guards to be safely removed as they become irrelevant during execution.</p>
+  <section>
+    <h2>The model — More segments mean more conditions to check</h2>
+    <p>For the evaluation, I used a model of a ball moving horizontally and bouncing on a surface divided into <em>N</em> segments. Each segment has a conditional rule (a guarded constraint): if the ball hits the floor within that segment, it bounces.</p>
+    <p>As the number of segments increased from 10 to 200, the original simulator’s runtime grew roughly in proportion to the square of the segment count.</p>
 
-    <figure class="paper-figure line-art keeps-colour figure-3">
-      <img src="assets/figure-3.webp" width="1010" height="345" loading="lazy" decoding="async" alt="A red line rises from α at time 0 to β at the end of the simulation, representing a variable that increases throughout the simulated interval.">
-      <figcaption>Uniform monotonicity means that the direction of change is maintained throughout the interval being simulated.</figcaption>
-    </figure>
-
-    <h3>When the direction of change reverses</h3>
-    <p>Many systems do not move in one direction indefinitely: a variable may increase, reverse direction, and then decrease. The thesis therefore proposed a second approach. It assumes a direction of change and monitors that assumption with assertions. When the direction changes, the reduction process restarts, restoring guards that were removed during the previous monotonic interval. This approach was designed but not implemented or evaluated in this project.</p>
-
-    <figure class="paper-figure line-art keeps-colour figure-5">
-      <img src="assets/figure-5.webp" width="1010" height="1490" loading="lazy" decoding="async" alt="Five diagrams show an initially assumed increasing interval, an assertion failure, a new decreasing interval, a second failure, and the successive identification of monotonic intervals.">
-      <figcaption>Assertion failures divide the behavior into intervals, each of which can be treated as monotonic.</figcaption>
+    <figure class="paper-figure line-art figure-1">
+      <a href="assets/figure-1.webp"><img src="assets/figure-1.webp" width="950" height="600" loading="lazy" decoding="async" alt="HydLa source code defining a ball that moves horizontally and bounces on a surface divided into N adjacent segments."></a>
+      <figcaption>The HydLa model used for evaluation. <code>BOUNCE(l,r)</code> defines the rule for one segment, and <code>BOUNCES</code> applies that rule to <em>N</em> adjacent segments.</figcaption>
     </figure>
   </section>
 
   <section>
-    <h2>Result: Roughly half the runtime in the evaluation model</h2>
-    <p>I implemented the uniform-monotonicity approach and evaluated it with the segmented-surface model. Runtime increased with the number of segments for both algorithms, but the proposed method consistently took less time. In the fitted curves, the highest-order coefficient fell from 1.1463 to 0.6083. Overall simulation time in this benchmark was roughly halved.</p>
-    <p>The result is specific to this benchmark. The method is useful when a model contains many guarded objects, the direction of change can be proven, and guards become permanently irrelevant during execution. It does not imply that every HydLa model will run twice as fast.</p>
+    <h2>Investigation — Finding the next event accounted for 96% of runtime</h2>
+    <p>Profiling the model with 100 segments showed that <code>FindMinTime</code> accounted for 96% of the total runtime. This routine evaluates all candidate guard conditions to determine which event occurs next.</p>
+
+    <figure class="paper-figure share-figure">
+      <div class="share" role="img" aria-label="Runtime breakdown for the model with 100 segments: FindMinTime accounted for 96%, and all other processing accounted for 4%.">
+        <div class="share__labels"><span><code>FindMinTime</code> 96%</span><span>Other 4%</span></div>
+        <div class="share__bar"><span></span><span></span></div>
+      </div>
+      <figcaption>Measured runtime breakdown for the model with 100 segments.</figcaption>
+    </figure>
+
+    <p>That narrowed the problem to one routine. I needed to reduce the number of candidates passed to <code>FindMinTime</code> without changing the results.</p>
+  </section>
+
+  <section>
+    <h2>Method — Monotonicity makes it safe to drop some conditions</h2>
+    <p>The challenge is to guarantee that a condition won’t be needed after it’s removed. If the simulator drops a condition just because it’s false now, it can silently return the wrong result when that condition becomes true again.</p>
+    <p>I used monotonicity to make that guarantee. If a value is guaranteed to keep increasing (or keep decreasing), a condition that requires it to be in a range it has already passed can never be true again.</p>
+    <p>In the evaluation model, the ball’s horizontal position always increases. Model-checking techniques can verify this property before the simulation starts, so the simulator can safely remove conditions as it runs.</p>
+
+    <figure class="paper-figure line-art keeps-colour figure-3">
+      <img src="assets/figure-3.webp" width="1010" height="345" loading="lazy" decoding="async" alt="A red line rises from α at time 0 to β at the end of the simulation, representing a variable that increases throughout the simulated interval.">
+      <figcaption>A value is monotonic if it never reverses direction during the simulated interval.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Result — Roughly half the runtime on the benchmark</h2>
+    <p>I implemented the method and compared it with the original algorithm on models with 10 to 200 segments. Both took longer as the segment count increased, but the proposed method was consistently faster. The leading coefficient of the fitted runtime curve dropped from 1.1463 to 0.6083. The proposed method roughly halved runtime on this benchmark.</p>
 
     <figure class="paper-figure line-art result-figure">
       <a href="assets/figure-4.webp"><img src="assets/figure-4.webp" width="1060" height="750" loading="lazy" decoding="async" alt="Simulation time plotted against N, the number of surface segments. From 10 to 200 segments, the proposed method is consistently faster. At N = 200, it takes about 250 seconds, compared with about 470 seconds for the original algorithm."></a>
-      <figcaption>In the evaluated models, the proposed method (squares) takes roughly half as long as the original algorithm (circles).</figcaption>
+      <figcaption>Number of segments <em>N</em> (horizontal axis) and simulation time in seconds (vertical axis). Circles represent the original algorithm; squares represent the proposed method.</figcaption>
     </figure>
   </section>
 
   <section>
     <h2>What I learned</h2>
-    <p>This research used known properties of a system’s behavior to reduce the set of possibilities the simulator needed to consider. Narrowing the search space while preserving the results is a strength of constraint programming.</p>
-    <p>The implementation and evaluation covered variables that continued changing in one direction. Handling reversals remained at the design stage and still needed evaluation. Properties other than monotonicity may also help identify unnecessary constraints.</p>
-    <p>This experience informs my current interest in designing the conditions and boundaries within which AI can search for solutions. When working with complex outcomes, defining what can safely be ignored matters as much as defining what to compute.</p>
+    <p>When you look at the staircase diagram, you immediately ignore the steps behind the ball. The original algorithm kept checking every one of them. In this research, I turned that intuitive judgment into a condition the simulator could safely use.</p>
+    <p>Understanding how a system behaves can cut down on unnecessary searching. Deciding what doesn’t need to be checked is as much a part of design as deciding what to compute.</p>
   </section>
 
-  <p class="citation publication-citation">Takafumi Horiuchi and Kazunori Ueda. “Dynamic Reduction of Guarded Constraints for the Hybrid Systems Modeling Language HydLa.” Proceedings of the 33rd Annual Conference of the Japanese Society for Artificial Intelligence, 2019. DOI: <a class="ext" href="https://doi.org/10.11517/pjsai.JSAI2019.0_1E3OS3b02">10.11517/pjsai.JSAI2019.0_1E3OS3b02</a></p>
+  <section class="work-materials">
+    <h2>Reference</h2>
+    <p class="citation">Takafumi Horiuchi and Kazunori Ueda. “Dynamic Reduction of Guarded Constraints for the Hybrid Systems Modeling Language HydLa.” 33rd Annual Conference of the Japanese Society for Artificial Intelligence, 2019. DOI: <a class="ext" href="https://doi.org/10.11517/pjsai.JSAI2019.0_1E3OS3b02">10.11517/pjsai.JSAI2019.0_1E3OS3b02</a></p>
+  </section>
 
   <nav aria-label="Portfolio navigation">
     <ul>

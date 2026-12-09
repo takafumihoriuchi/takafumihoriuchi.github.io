@@ -8,15 +8,6 @@
 <title>Takafumi Horiuchi | Industrial Design x AI</title>
 <meta name="description" content="Takafumi Horiuchi’s portfolio of self-initiated and academic projects in interaction design, prototyping, and design engineering.">
 <link rel="canonical" href="https://takafumihoriuchi.github.io/">
-<!-- Every language version lists every other, itself included. The set has to
-     be identical on all of them: a search engine that finds one link missing
-     discards the whole cluster rather than repairing it. scripts/check-i18n.py
-     verifies this.
-
-     x-default is the version shown when none of the languages match the
-     reader. English holds that slot as the source language, which is a
-     statement about fallback, not about rank — every version is an alternate
-     of every other, none is above the rest. -->
 <link rel="alternate" hreflang="x-default" href="https://takafumihoriuchi.github.io/">
 <link rel="alternate" hreflang="en" href="https://takafumihoriuchi.github.io/">
 <link rel="alternate" hreflang="zh-Hans" href="https://takafumihoriuchi.github.io/zh-Hans/">
@@ -35,17 +26,13 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=20261209">
+<link rel="stylesheet" href="style.css?v=20261209-2">
+<link rel="preload" href="fonts/th-grid.woff2" as="font" type="font/woff2" crossorigin>
 <script src="works/home-mark.js" defer></script>
 <!-- It measures the open works panel so that it ends on a card edge, and does
      nothing else: no text, no markup, no behaviour the panel does not already
      have without it. -->
 <script type="module" src="works-panel.js?v=20260930-2"></script>
-<!-- Share-card metadata. The URLs here are absolute on purpose: unlike the
-     stylesheet and the internal links above, these are never fetched by the
-     browser rendering this page, only by crawlers that will not resolve a
-     relative path. Declaring the dimensions lets a crawler reserve the large
-     card before the image itself arrives. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Takafumi Horiuchi">
 <meta property="og:locale" content="en_US">
@@ -58,18 +45,6 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Takafumi Horiuchi. Industrial Design x AI.">
 <meta name="twitter:card" content="summary_large_image">
-<!-- Machine-readable identity. `sameAs` is the working part: it states that
-     this page and the profiles linked below represent the same person, so
-     a search or answering engine resolves them together instead of guessing —
-     and does not confuse them with a different person of the same name.
-
-     Deliberately minimal. Every field here is already visible on the page, and
-     nothing is claimed that the page does not say; structured data asserting
-     more than the page shows is both against the engines' own guidelines and a
-     statement this site has chosen not to make yet.
-
-     The @id is a stable handle other pages point back to. It is a name, not an
-     address — nothing is served at that URL fragment. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -81,7 +56,8 @@
   "description": "Industrial Design x AI",
   "sameAs": [
     "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-    "https://github.com/takafumihoriuchi"
+    "https://github.com/takafumihoriuchi",
+    "https://note.com/lovely_donkey395"
   ]
 }
 </script>
@@ -104,11 +80,12 @@
 
   <header>
     <div class="identity home-identity" dir="ltr">
-      <h1>Takafumi Horiuchi<span class="role-group"><span class="identity-separator">  |  </span><span class="role">Industrial Design x AI</span></span></h1>
+      <h1><span class="name">Takafumi Horiuchi</span><span class="role-group"><span class="identity-separator">  |  </span><span class="role">Industrial Design x AI</span></span></h1>
       <nav aria-label="External profiles">
         <ul>
           <li><a class="ext" rel="me" href="https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/">LinkedIn</a></li>
           <li><a class="ext" rel="me" href="https://github.com/takafumihoriuchi">GitHub</a></li>
+          <li><a class="ext" rel="me" href="https://note.com/lovely_donkey395">note</a></li>
         </ul>
       </nav>
     </div>
@@ -128,15 +105,12 @@
 
   <div class="home-intro">
     <p>After studying computer science, I completed the Design &amp; Engineering program at Politecnico di Milano in 2021. I then worked as a management strategy consultant, supporting business transformation and new project launches at private companies, running committees for government agencies, and applying basic neuroscience research to business.</p>
-    <p>In my research and independent projects, I focus on human cognition and physical interaction, designing and prototyping to connect technology with people’s experience. This portfolio site presents that process and the work it produced (as of <span class="no-break">October 2026</span>).</p>
+    <p>My interest in human cognition and physical interaction shapes my research and self-initiated projects. In both, I design and build prototypes with a focus on how people experience technology. This portfolio shows my process and the work I’ve produced as of <span class="no-break">December 2026</span>.</p>
   </div>
 
   <section>
     <h2>Recent self-initiated work</h2>
-    <!-- Keep the date inside every card title in the form “Title (Month Year)”.
-         For work that is not yet complete, the month is when the work began;
-         its status belongs in the description, not in place of the date. -->
-    <!-- This list takes the same control the section
+    <!-- This list uses the same expandable control as the section
          below it does: the same checkbox, panel and label, and every rule and
          measurement that governs them. Only the id differs — two labels cannot
          point at one checkbox. The note under the next heading is where the
@@ -145,57 +119,30 @@
     <div class="works-panel">
       <ul class="works">
         <li>
-          <a class="work" href="works/arpeggicho/">
-            <picture><source media="(prefers-color-scheme: dark)" srcset="works/arpeggicho/assets/thumb-dark.webp"><img src="works/arpeggicho/assets/thumb.webp" width="360" height="239" alt="Two Arpeggicho screens: C and E on the left; C, E, and G, labeled as a C major chord, on the right."></picture>
-            <span>
-              <span class="work-title">Arpeggicho: Turning arpeggios into chords (October 2026)</span>
-              <span class="work-desc">I developed a system that records the notes of an arpeggio as I play and layers them into a chord in real time.</span>
-            </span>
-          </a>
+          <a class="work" href="works/homepod-homepod-mini-autosync/"> <img src="works/homepod-homepod-mini-autosync/assets/thumb.webp" width="360" height="239" alt=""> <span> <span class="work-title">HomePod playback sync app: Pods Synchronizer <span class="no-break">(December 2026)</span></span> <span class="work-desc">Start playback on one HomePod and the other plays in sync, even if they’re different models that can’t form a stereo pair. This Mac menu bar app uses an icon 16 points tall to show the status of both speakers.</span> </span> </a>
         </li>
         <li>
           <a class="work" href="works/practice-log-n-share/">
             <picture><source media="(prefers-color-scheme: dark)" srcset="works/practice-log-n-share/assets/thumb-dark.webp"><img src="works/practice-log-n-share/assets/thumb.webp" width="360" height="239" alt=""></picture>
-            <span>
-              <span class="work-title">Practice Log n Share (September 2026)</span>
-              <span class="work-desc">Log practice with one tap, then show your records to your teacher during a lesson. I planned, designed, and implemented this iPhone app for my own saxophone practice.</span>
-            </span>
+            <span> <span class="work-title">Practice log app: Practice Log n Share <span class="no-break">(September 2026)</span></span> <span class="work-desc">I add an entry with one tap while I practice, then show the same screen to my teacher during lessons. I planned, designed, and built this iPhone app for my own saxophone practice.</span> </span>
           </a>
         </li>
         <li>
           <a class="work" href="works/no-ads-simplest-metronome/">
             <picture><source media="(prefers-color-scheme: dark)" srcset="works/no-ads-simplest-metronome/assets/thumb-dark.webp"><img src="works/no-ads-simplest-metronome/assets/thumb.webp" width="360" height="239" alt=""></picture>
-            <span>
-              <span class="work-title">A Metronome with a Pulse (September 2026)</span>
-              <span class="work-desc">I designed and implemented a single-screen iPhone metronome with no ads or settings screen. A circle is timed to pulse with each click and reflect its intensity.</span>
-            </span>
+            <span> <span class="work-title">Metronome app <span class="no-break">(September 2026)</span></span> <span class="work-desc">An on-screen circle pulses to match the timing and intensity of each click. I designed and built this single-screen iPhone metronome with no ads or settings screen.</span> </span>
           </a>
         </li>
         <li>
-          <a class="work" href="works/foot-furniture-interaction/">
-            <picture><source media="(prefers-color-scheme: dark)" srcset="works/foot-furniture-interaction/assets/thumb.svg#dark"><img src="works/foot-furniture-interaction/assets/thumb.svg#light" width="360" height="239" alt=""></picture>
-            <span>
-              <span class="work-title">Foot-Furniture Interaction (October 2026)</span>
-              <span class="work-desc">A concept-stage project inspired by stubbing a little toe on furniture even when we know it is there. I am exploring how cognitive engineering can inform furniture design and fabrication.</span>
-            </span>
+          <a class="work" href="works/simple-tuner-with-no-ads/">
+            <picture><source media="(prefers-color-scheme: dark)" srcset="works/simple-tuner-with-no-ads/assets/thumb-dark.webp"><img src="works/simple-tuner-with-no-ads/assets/thumb.webp" width="360" height="239" alt=""></picture>
+            <span> <span class="work-title">Tuner app <span class="no-break">(October 2026)</span></span> <span class="work-desc">Horizontal lines, one per semitone, scroll like a musical staff; you’re in tune when the notehead sits on the line for your note. I designed and built this iPhone tuner with no ads or settings screen.</span> </span>
           </a>
         </li>
         <li>
-          <a class="work" href="works/personal-fit-ui/">
-            <img src="works/personal-fit-ui/assets/thumb-en.svg" width="360" height="239" alt="">
-            <span>
-              <span class="work-title">Personalizing interfaces through constraint-driven design (August 2026)</span>
-              <span class="work-desc">I explored how to generate interfaces tailored to cognitive, sensory, and physical characteristics within the limits of scientific evidence and design constraints. I used a car-navigation proof of concept to generate interfaces and check them against the requirements, exploring the approach’s potential and limitations. Usability and safety have not been evaluated with users.</span>
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="work" href="works/my-own-pokemon-generation/">
-            <img src="works/my-own-pokemon-generation/assets/thumb.webp" width="360" height="239" alt="">
-            <span>
-              <span class="work-title">Generating a one-of-a-kind Pokémon (July 2026)</span>
-              <span class="work-desc">A research prototype that generates a new Pokémon species from the player’s words during play, then lets them encounter and catch it. I designed the constraints the AI must respect throughout that experience.</span>
-            </span>
+          <a class="work" href="works/arpeggicho/">
+            <picture><source media="(prefers-color-scheme: dark)" srcset="works/arpeggicho/assets/thumb-dark.webp"><img src="works/arpeggicho/assets/thumb.webp" width="360" height="239" alt="Two Arpeggicho screens in portrait orientation, side by side. The left shows two notes (C and E); the right shows three notes (C, E, and G) and the chord name C."></picture>
+            <span> <span class="work-title">Arpeggio-to-chord app: Arpeggicho <span class="no-break">(October 2026)</span></span> <span class="work-desc">I developed a system that records notes one at a time as you play and layers them for real-time playback as a chord.</span> </span>
           </a>
         </li>
       </ul>
@@ -204,7 +151,7 @@
   </section>
 
   <section>
-    <h2>Earlier academic work</h2>
+    <h2>Undergraduate and graduate research and design projects</h2>
     <!-- The list opens with three entries and holds the rest behind the control
          below it. The mechanism is the checkbox and its label: no script decides
          what is shown, so the panel opens with JavaScript switched off, and with
@@ -220,48 +167,21 @@
     <div class="works-panel">
       <ul class="works">
         <li>
-          <a class="work" href="works/masters-thesis-hmi-design/">
-            <img src="works/masters-thesis-hmi-design/assets/thumb.webp" width="360" height="239" alt="">
-            <span>
-              <span class="work-title">Master’s thesis on human–robot interaction design (July 2021)</span>
-              <span class="work-desc">I proposed and implemented a collision-prevention mechanism that uses the operator’s field of view estimated from head orientation to help determine where a robot may move, without requiring objects to be registered in advance. I confirmed the intended behavior in five demonstration trials.</span>
-            </span>
-          </a>
+          <a class="work" href="works/masters-thesis-hmi-design/"> <img src="works/masters-thesis-hmi-design/assets/thumb.webp" width="360" height="239" alt=""> <span> <span class="work-title">Master’s thesis on human-robot interaction design <span class="no-break">(July 2021)</span></span> <span class="work-desc">I proposed and implemented a collision avoidance mechanism that doesn’t require objects to be registered in advance. It estimates the operator’s field of view from their head orientation and uses that estimate to determine when the robot is allowed to move. In five demonstration trials, I confirmed that the mechanism behaved as intended.</span> </span> </a>
         </li>
         <li>
-          <a class="work" href="works/masters-project-smart-codesign-vr/">
-            <img src="works/masters-project-smart-codesign-vr/assets/thumb.webp" width="360" height="239" alt="">
-            <span>
-              <span class="work-title">A VR system for children to prototype interactive objects (February 2021)</span>
-              <span class="work-desc">A VR prototyping environment in which children can assemble and run the smart objects they imagine in the SNaP board game. They define each object’s conditions and behavior using three cards: environment, input, and output.</span>
-            </span>
-          </a>
+          <a class="work" href="works/masters-project-smart-codesign-vr/"> <img src="works/masters-project-smart-codesign-vr/assets/thumb.webp" width="360" height="239" alt=""> <span> <span class="work-title">A VR system for children to prototype interactive objects <span class="no-break">(February 2021)</span></span> <span class="work-desc">Children use board game cards to imagine smart objects, then assemble them by hand in VR and test how they work. Our team of four designed and implemented this prototyping environment.</span> </span> </a>
         </li>
         <li>
-          <a class="work" href="works/masters-project-piano-action/">
-            <img src="works/masters-project-piano-action/assets/thumb.webp" width="360" height="239" alt="">
-            <span>
-              <span class="work-title">Motion analysis of a piano action (January 2020)</span>
-              <span class="work-desc">This project reconstructed a piano action in 3D from a cross-sectional drawing and used theoretical calculations and SolidWorks analysis to examine how input at the key translates into hammer velocity and the string’s reaction force.</span>
-            </span>
-          </a>
+          <a class="work" href="works/masters-project-piano-action/"> <img src="works/masters-project-piano-action/assets/thumb.webp" width="360" height="239" alt=""> <span> <span class="work-title">Motion analysis of a piano action <span class="no-break">(January 2020)</span></span> <span class="work-desc">How does the press of a finger on a key translate into hammer speed and force on the string? Our team of three built a 3D model from a cross-sectional drawing and compared the SolidWorks analysis with calculations based on the dimensions of the action.</span> </span> </a>
         </li>
         <li>
-          <a class="work" href="works/masters-project-design-studio/">
-            <img src="works/masters-project-design-studio/assets/thumb.webp" width="360" height="239" alt="">
-            <span>
-              <span class="work-title">Three design studio projects (2019–2020)</span>
-              <span class="work-desc">Three group product-design projects completed over three semesters at Politecnico di Milano: a coffee machine for shared spaces, a powered air-purifying respirator (PAPR) for welders, and a contactless blood-donation screening device.</span>
-            </span>
-          </a>
+          <a class="work" href="works/masters-project-design-studio/"> <img src="works/masters-project-design-studio/assets/thumb.webp" width="360" height="239" alt=""> <span> <span class="work-title">Three Design Studio projects <span class="no-break">(2019–2020)</span></span> <span class="work-desc">Over three semesters of Design Studio at Politecnico di Milano, I worked in teams to design three products: a shared coffee machine, a respirator for welders, and a screening terminal for prospective blood donors.</span> </span> </a>
         </li>
         <li>
           <a class="work" href="works/bachelors-thesis-constraint-programming/">
-            <img src="works/bachelors-thesis-constraint-programming/assets/thumb.webp" width="360" height="239" alt="">
-            <span>
-              <span class="work-title">Bachelor’s thesis on constraint programming (June 2019)</span>
-              <span class="work-desc">I developed a method that identifies conditions that can no longer become true during a simulation and removes them from the search. It reduced execution time by roughly half in the evaluation model without changing the simulation result.</span>
-            </span>
+            <picture><source media="(prefers-color-scheme: dark)" srcset="works/bachelors-thesis-constraint-programming/assets/thumb-dark.webp"><img src="works/bachelors-thesis-constraint-programming/assets/thumb.webp" width="360" height="239" alt=""></picture>
+            <span> <span class="work-title">Undergraduate thesis on constraint programming <span class="no-break">(June 2019)</span></span> <span class="work-desc">As a simulation runs, my method identifies conditions that can never be true again and excludes them from the search. This reduced computation without changing the results and cut the evaluation model’s runtime roughly in half.</span> </span>
           </a>
         </li>
       </ul>

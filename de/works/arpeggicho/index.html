@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="../../../theme.js"></script>
 <script>document.documentElement.classList.add("ascii-load-pending");setTimeout(()=>{if(!document.documentElement.dataset.asciiLoad)document.documentElement.classList.remove("ascii-load-pending")},2500);</script>
-<title>Arpeggicho: Arpeggien als Akkorde hören (Oktober 2026) — Takafumi Horiuchi</title>
+<title>Arpeggicho — Takafumi Horiuchi</title>
 <meta name="description" content="Arpeggicho befindet sich derzeit in Entwicklung. Das System nimmt jeden gespielten Ton auf und überlagert die Aufnahmen, sodass ein Arpeggio in Echtzeit als Akkord hörbar wird.">
 <link rel="canonical" href="https://takafumihoriuchi.github.io/de/works/arpeggicho/">
 <link rel="alternate" hreflang="x-default" href="https://takafumihoriuchi.github.io/works/arpeggicho/">
@@ -27,8 +27,11 @@
 <link rel="icon" href="../../../favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/arpeggicho/page.css">
 <script src="../../../works/home-mark.js" defer></script>
+<script src="../../../works/figures.js" defer></script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Takafumi Horiuchi">
 <meta property="og:locale" content="de_DE">
@@ -54,7 +57,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -89,62 +93,172 @@
 <main>
   <header>
     <h1>Arpeggicho</h1>
-    <p class="arpeggicho-subtitle">Ein System, das Arpeggien in Echtzeit zu Akkorden überlagert</p>
+    <p class="arpeggicho-subtitle work-subtitle">Ein System, das Arpeggien in Echtzeit zu Akkorden überlagert</p>
     <p class="dateline">Oktober 2026</p>
   </header>
 
   <section class="arpeggicho-overview" id="overview" aria-labelledby="overview-title">
-    <h2 id="overview-title">1. Überblick</h2>
-    <p>Das System nimmt jeden gespielten Ton auf und überlagert die Aufnahmen, sodass ein Arpeggio als Akkord hörbar wird. Auch mit einem einstimmigen Instrument lassen sich so die eigenen Töne gleichzeitig hören und ihre harmonischen Beziehungen in Echtzeit erkunden.</p>
+    <h2 id="overview-title">Überblick</h2>
+    <p class="lead">Beim Üben von Arpeggien auf dem Saxophon fiel mir auf, dass ich mir zwar die Reihenfolge der Griffe merken konnte, mir aber nur schwer vorstellen konnte, wie die Töne zusammen als Akkord klingen. Ein Saxophon kann immer nur einen Ton spielen; die gespielten Töne verklingen nacheinander. Arpeggicho ist eine iPhone-App, die jeden gespielten Ton unmittelbar aufnimmt, weiterklingen lässt und mit dem nächsten überlagert. So lässt sich auch auf einem einstimmigen Instrument schon beim Spielen hören, welchen Akkord die eigenen Töne ergeben.</p>
+    <p>Ich wollte keinen Tuner bauen, der die Intonation bewertet, sondern ein Werkzeug, das die Aufmerksamkeit von den Fingerbewegungen auf das Verhältnis der Töne zueinander und ihren Zusammenklang lenkt.</p>
+
     <figure class="video-embed">
       <iframe src="https://www.youtube-nocookie.com/embed/JM0M0jAgjAU" title="Live-Demonstration von Arpeggicho" width="560" height="315" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-      <figcaption>Demonstration des Prototyps in Entwicklung</figcaption>
+      <figcaption>Demo des Prototyps, der noch in Entwicklung ist.</figcaption>
     </figure>
+
+    <dl class="work-facts">
+      <dt>Art</dt>
+      <dd>iPhone-App (ab iOS 18; Einzelprojekt, in Entwicklung)</dd>
+      <dt>Zeitraum</dt>
+      <dd>September–Oktober 2026</dd>
+      <dt>Aufgaben</dt>
+      <dd>Problemdefinition, Gestaltung von Nutzererlebnis und Oberfläche, Festlegung der Spezifikationen, Entscheidungen über Annahme oder Verwerfung und Prüfung auf dem Gerät</dd>
+      <dt>Methoden und Werkzeuge</dt>
+      <dd>SwiftUI, AVAudioEngine, C++17, Codex (Implementierung)</dd>
+    </dl>
   </section>
 
-  <section class="arpeggicho-chapter" id="background" aria-labelledby="background-title">
-    <h2 id="background-title">2. Hintergrund und Fragestellung</h2>
-    <p>Beim Üben von Arpeggien auf dem Saxofon merkte ich, dass ich sie mir als Folgen von Fingerbewegungen und Griffmustern einprägte. Es fiel mir schwer, die nacheinander gespielten Töne mit dem Klang des Akkords zu verbinden, den sie gemeinsam bilden würden.</p>
-    <p>Das brachte mich dazu, ein Werkzeug zu gestalten, das meine gespielten Töne überlagert und dadurch den Zusammenhang zwischen Arpeggien und Akkorden hörbar macht.</p>
-  </section>
+  <section class="arpeggicho-chapter" id="experience" aria-labelledby="experience-title">
+    <h2 id="experience-title">Erlebnis – Ein gespielter Ton klingt weiter und überlagert sich mit dem nächsten</h2>
+    <p>Beim Spielen der Töne C, E und G nacheinander ist Folgendes zu hören:</p>
+    <ol class="work-list">
+      <li>C spielen. Die App gibt noch nichts wieder.</li>
+      <li>Zu E wechseln. Das zuvor gespielte C klingt weiter und überlagert sich mit dem E.</li>
+      <li>Zu G wechseln. C und E klingen weiter, sodass alle drei Töne zusammen zu hören sind.</li>
+      <li>Aufhören zu spielen. Auch das G kommt hinzu; zu hören ist ein Dreiklang, der vollständig aus den eigenen Tönen besteht.</li>
+      <li>E erneut spielen. Das vorherige E setzt aus; zu C und G kommt das gerade gespielte E hinzu.</li>
+    </ol>
 
-  <section class="arpeggicho-chapter" id="approach" aria-labelledby="approach-title">
-    <h2 id="approach-title">3. Ansatz</h2>
-    <figure class="arpeggicho-pair">
+    <figure class="arpeggicho-pair arpeggicho-pair--phone">
       <div class="arpeggicho-pair__screens">
         <a href="../../../works/arpeggicho/assets/portrait-c-e.webp" aria-label="Ansicht mit C und E vergrößern">
-          <img src="../../../works/arpeggicho/assets/portrait-c-e.webp" width="786" height="1704" loading="lazy" alt="Arpeggicho im Hochformat mit C und E. Ein Akkordname wird noch nicht angezeigt.">
+          <img src="../../../works/arpeggicho/assets/portrait-c-e.webp" width="786" height="1704" loading="lazy" decoding="async" alt="Arpeggicho im Hochformat mit C und E. Ein Akkordname wird noch nicht angezeigt.">
         </a>
         <a href="../../../works/arpeggicho/assets/portrait-c-e-g.webp" aria-label="Ansicht mit C, E und G vergrößern">
-          <img src="../../../works/arpeggicho/assets/portrait-c-e-g.webp" width="786" height="1704" loading="lazy" alt="Arpeggicho im Hochformat mit C, E und G sowie dem Akkordsymbol C für C-Dur.">
+          <img src="../../../works/arpeggicho/assets/portrait-c-e-g.webp" width="786" height="1704" loading="lazy" decoding="async" alt="Arpeggicho im Hochformat mit C, E und G sowie dem Akkordsymbol C für C-Dur.">
         </a>
       </div>
       <figcaption>Links: C und E wurden gespielt. Rechts: Das hinzugefügte G vervollständigt den C-Dur-Dreiklang.</figcaption>
     </figure>
-    <div class="arpeggicho-experience">
-      <h3>Erlebnis 1: Während des Spiels einen Akkord aufbauen</h3>
-      <p>Das System lässt die bereits gespielten Töne weiterklingen. Spielt man beim Zuhören den nächsten Ton, mischen sich die gehaltenen Töne mit dem live gespielten Klang. So werden Intervalle und Harmonie schon während des Spiels hörbar.</p>
-    </div>
-    <div class="arpeggicho-experience">
-      <h3>Erlebnis 2: Nach dem Spielen zuhören</h3>
-      <p>Wenn man aufhört zu spielen, klingen die aufgenommenen Töne gemeinsam als Akkord weiter. Man kann die Harmonie des eigenen Arpeggios nachhören, ohne gleichzeitig weiterspielen zu müssen.</p>
-    </div>
-    <div class="arpeggicho-experience">
-      <h3>Grundidee: Der eigene Klang bleibt erhalten</h3>
-      <p>Für die Wiedergabe nutzt das System die unmittelbar aufgenommene eigene Darbietung statt vorgegebener Instrumentenklänge. Klangfarbe und Intonation bleiben erhalten. Sowohl beim Aufbau des Akkords während des Spiels als auch beim anschließenden Zuhören bildet so der eigene Klang die Grundlage.</p>
-    </div>
+
+    <p>Die App gibt nur Töne wieder, die zu Ende gespielt wurden. Der gerade gespielte Ton ist direkt vom Instrument zu hören. Bis zu sechs Töne lassen sich überlagern.</p>
+    <p class="work-note">Auf einem iPhone habe ich geprüft, dass ein zuvor gespielter Ton weiterklingt und zusammen mit dem nächsten zu hören ist. Die Bildschirmbilder zeigen Zustände, die ich im iOS-Simulator zur Prüfung der Darstellung erstellt habe. Das Video am Anfang zeigt die App im Einsatz.</p>
   </section>
 
-  <section class="arpeggicho-chapter" id="making" aria-labelledby="making-title">
-    <h2 id="making-title">4. Gestaltung und Implementierung</h2>
-    <p>Da das System mit Schall in einem realen Raum arbeitet, gehören auch die Umgebung und die Bedingungen für Audioeingabe und -ausgabe zur Gestaltung. Beim Start misst es etwa eine Sekunde lang die Umgebungsgeräusche und kalibriert anhand dieses Pegels die Schwelle für die Erkennung gespielter Töne.</p>
-    <p>Während der Lautsprecher Aufnahmen wiedergibt, erfasst das Mikrofon neue Töne im selben Raum. Da es beides aufnimmt, wurde auch die Unterscheidung zwischen Wiedergabe und neu gespielten Tönen zu einer Herausforderung bei der Implementierung.</p>
-    <p>Das System schließt Abschnitte mit instabiler Tonhöhe oder Lautstärke aus. Aus jeder Aufnahme wählt es einen stabilen Abschnitt von 150–300 Millisekunden und gibt ihn als nahtlos verbundene Schleife wieder. Beim Überlagern der Töne begrenzt es außerdem Pegelspitzen, um übermäßige Lautstärke zu vermeiden.</p>
+  <section class="arpeggicho-chapter" id="sound" aria-labelledby="sound-title">
+    <h2 id="sound-title">Klang – Die App gibt die selbst gespielten Töne wieder, keine synthetischen Klänge</h2>
+    <p>Für den weiterklingenden Ton verwendet die App keinen vorgefertigten Instrumentenklang. Sie wählt aus dem gerade gespielten Ton einen Abschnitt von 150–300 Millisekunden mit stabiler Tonhöhe und Lautstärke und wiederholt ihn mit einem geglätteten Übergang.</p>
+
+    <!-- Drawn in HTML, not as an image: the labels are text, so they follow
+         the theme and can be translated with the page. The diagram is
+         announced as one image; its label says what the boxes show. -->
+    <figure class="arpeggicho-loop">
+      <div class="arpeggicho-loop__diagram" role="img" aria-label="Diagramm eines gespielten Tons, unterteilt in drei Abschnitte: Tonbeginn, stabiler Abschnitt und der Moment unmittelbar vor dem Wechsel zum nächsten Ton. Nur ein Teil des stabilen Abschnitts wird entnommen und wiederholt, um den Ton weiterklingen zu lassen.">
+        <p class="arpeggicho-loop__label">Gespielter Ton</p>
+        <div class="arpeggicho-loop__row">
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--skip">Tonbeginn</span> <span class="arpeggicho-loop__stable"><span class="arpeggicho-loop__cell">Stabiler Abschnitt</span> <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep">Verwendeter Teil</span></span> <span class="arpeggicho-loop__cell arpeggicho-loop__cell--skip">Vor dem Wechsel</span>
+        </div>
+        <p class="arpeggicho-loop__label">Weiterklingender Ton (Wiederholung des verwendeten Teils)</p>
+        <div class="arpeggicho-loop__row arpeggicho-loop__row--loop">
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep"></span>
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep"></span>
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep"></span>
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep"></span>
+        </div>
+      </div>
+      <figcaption>Verwendet werden 150–300 Millisekunden aus dem stabilen Abschnitt. Die ersten etwa 60 Millisekunden des Tons und die etwa 40 Millisekunden unmittelbar vor dem Wechsel zum nächsten Ton bleiben unberücksichtigt. Alle Werte sind vorläufige Einstellungen. Die Breiten im Diagramm sind schematisch und entsprechen nicht den Zeitverhältnissen.</figcaption>
+    </figure>
+
+    <p>Der Klang enthält die eigene Klangfarbe und Tonhöhe unverändert. So lässt sich der gehörte Akkord mit dem eigenen Spiel in Verbindung bringen. Deshalb korrigiert die App die Tonhöhe nicht: Ein etwas zu hoch gespielter Ton bleibt etwas zu hoch. Kann kein stabiler Abschnitt gewonnen werden, ersetzt die App den Ton auch nicht durch einen synthetischen Klang.</p>
+    <p class="work-note">Bei Tests mit synthetischen Tönen betrug die Abweichung der Tonhöhe des wiederholten Abschnitts vom ursprünglichen Ton höchstens etwa 1,25 Cent. Ein Cent ist ein Hundertstel eines Halbtons; der Zielwert liegt innerhalb von ±5 Cent.</p>
   </section>
 
-  <section class="arpeggicho-chapter" id="next" aria-labelledby="next-title">
-    <h2 id="next-title">5. Nächste Schritte</h2>
-    <p>Das System befindet sich noch in Entwicklung und wurde noch nicht öffentlich zugänglich gemacht. Ich möchte die Tonerkennung verbessern und die Bedienung während des Übens erleichtern. Ein möglicher Lernnutzen wurde noch nicht untersucht. In der praktischen Anwendung möchte ich prüfen, ob das System dabei hilft, den Zusammenhang zwischen Arpeggien und Akkorden zu hören.</p>
+  <section class="arpeggicho-chapter" id="staff" aria-labelledby="staff-title">
+    <h2 id="staff-title">Notenbild – Nacheinander gespielte Töne und ihr Zusammenklang in einer Ansicht</h2>
+    <p>Bei einem Arpeggio erklingen die Töne nacheinander, bei einem Akkord gleichzeitig. Um beides in einer Ansicht zu zeigen, habe ich das Notensystem um Zeitbänder ergänzt.</p>
+    <p>Jede Note steht an der Stelle, an der der Ton beginnt. Solange er klingt, erstreckt sich ein hellblaues Band nach rechts. Die rote Linie markiert das „Jetzt“. Die Anzahl der Bänder, die sie erreichen, entspricht der Zahl der gerade zusammenklingenden Töne.</p>
+
+    <figure class="arpeggicho-shot">
+      <a href="../../../works/arpeggicho/assets/staff.webp"><img src="../../../works/arpeggicho/assets/staff.webp" width="1200" height="720" loading="lazy" decoding="async" alt="Notensystem von Arpeggicho mit Violinschlüssel und den von links nach rechts aufsteigenden Tönen C, E und G. Hellblaue Bänder reichen von jedem Ton bis zu einer roten senkrechten Linie am rechten Rand."></a>
+      <figcaption>Das Notenbild zeigt die drei klingenden Töne C, E und G. Alle drei Bänder reichen bis zur roten Linie rechts.</figcaption>
+    </figure>
+
+    <ul class="work-list">
+      <li>Ich setze Farbe nur dort ein, wo sie eine Bedeutung trägt: Hellblau zeigt die Dauer eines Tons, Rot markiert die „Jetzt“-Linie und das stummgeschaltete Mikrofon. Alles andere ist weiß, schwarz oder grau.</li>
+      <li>Die Notenlinien bleiben an ihrem Platz. Auch wenn sich der Tonumfang ändert, bleiben ihre Position und ihr Abstand unverändert. Töne außerhalb des sichtbaren Bereichs werden am Rand durch Pfeile und Tonnamen angezeigt.</li>
+      <li>Für transponierende Instrumente lassen sich die Tonart und die Oktave der Anzeige wählen. Voreingestellt ist B♭ für Tenorsaxophon. Nur die Anzeige ändert sich; die Töne werden nicht transponiert.</li>
+    </ul>
+    <p>Ursprünglich hatte ich die „Jetzt“-Linie mit einem blassen vertikalen Band hinterlegt. Es war eine Verzierung ohne Bezug zur Eingabe oder zur Tonhöhe. Deshalb entfernte ich es und färbte die Linie selbst rot.</p>
+
+    <figure class="arpeggicho-pair">
+      <div class="arpeggicho-pair__screens">
+        <a href="../../../works/arpeggicho/assets/now-line-before.webp" aria-label="Notensystem vor der Änderung vergrößern">
+          <img src="../../../works/arpeggicho/assets/now-line-before.webp" width="786" height="760" loading="lazy" decoding="async" alt="Notensystem vor der Änderung. Nahe dem rechten Rand steht eine dünne graue senkrechte Linie, die auf beiden Seiten von einem blassgrauen vertikalen Band überlagert wird. Hellblaue Bänder reichen von den Noten bis zur Linie.">
+        </a>
+        <a href="../../../works/arpeggicho/assets/now-line-after.webp" aria-label="Notensystem nach der Änderung vergrößern">
+          <img src="../../../works/arpeggicho/assets/now-line-after.webp" width="786" height="760" loading="lazy" decoding="async" alt="Notensystem nach der Änderung. Die Töne sind gleich angeordnet, aber die senkrechte Linie ist rot und das blasse Band ist verschwunden.">
+        </a>
+      </div>
+      <figcaption>Links: Vor der Änderung überlagert ein blasses Band die graue Linie. Rechts: Nach der Änderung bleibt bei gleicher Anordnung der Töne nur die rote Linie. Das Notensystem steht an einer anderen Stelle, weil ich zur gleichen Zeit auch das Layout geändert habe.</figcaption>
+    </figure>
+  </section>
+
+  <section class="arpeggicho-chapter" id="display" aria-labelledby="display-title">
+    <h2 id="display-title">Anzeige – Nur die Töne zeigen, die erklingen, und zwar so, wie sie erklingen</h2>
+    <p>Die Anzeige kennzeichnet nur Töne als klingend, die tatsächlich zu hören sind. Drei Zustände unterscheide ich anhand der Füllung der Notenköpfe.</p>
+    <ul class="work-list">
+      <li>Schwarz: der gerade gespielte Ton</li>
+      <li>Grau: ein bereits gespielter Ton, der weiterklingt</li>
+      <li>Unausgefüllt: ein nicht klingender Ton, der nicht überlagert werden konnte oder bereits verklungen ist</li>
+    </ul>
+
+    <figure class="arpeggicho-shot bleed">
+      <a href="../../../works/arpeggicho/assets/landscape-states.webp"><img src="../../../works/arpeggicho/assets/landscape-states.webp" width="1600" height="739" loading="lazy" decoding="async" alt="Arpeggicho im Querformat. Auf dem Notensystem stehen sieben Notenköpfe: ein schwarzer, drei graue und drei unausgefüllte. Hellblaue Bänder reichen von den schwarzen und grauen Noten bis zur roten senkrechten Linie rechts. Auf der Linie stehen eine Raute und die Angabe „+8¢“. Rechts ist das Feld „最有力コード“ (wahrscheinlichster Akkord) leer; im Feld „他の候補“ (andere Kandidaten) steht Dadd9. Darunter befinden sich zwei runde Schaltflächen für das Mikrofon und AC."></a>
+      <figcaption>Es erklingen vier Töne: die grauen D, F♯ und A sowie das schwarze E. Die unausgefüllten Noten zählen nicht. Da die Töne keinem Akkord mit dem zuerst gespielten C als Grundton entsprechen, bleibt das linke Feld leer. Im rechten Feld erscheint nur Dadd9 als Kandidat mit einem anderen Grundton.</figcaption>
+    </figure>
+
+    <p>Akkordnamen zeigt die App nach demselben Prinzip an. Sie zählt nur die klingenden Töne und zeigt im linken Feld nur dann einen Namen an, wenn diese genau den Tönen eines Akkords mit dem zuerst gespielten Ton als Grundton entsprechen. Gibt es keine Übereinstimmung, bleibt das Feld leer; ein ähnlicher Akkord wird nicht angezeigt.</p>
+    <p>Die Abweichung der Tonhöhe wird durch die Position der Raute auf der roten Linie und einen Wert in Cent angezeigt (im Bild +8¢). Ob die Tonhöhe stimmt, wird nicht durch Farben bewertet.</p>
+  </section>
+
+  <section class="arpeggicho-chapter" id="controls" aria-labelledby="controls-title">
+    <h2 id="controls-title">Bedienung – Auch mit beiden Händen am Instrument weiter üben</h2>
+    <p>Ein Saxophon hält man mit beiden Händen. Deshalb habe ich die Bedienung während des Spielens auf zwei Schaltflächen beschränkt: Mikrofon und AC (alle Töne löschen). Außerdem lässt sich wählen, wie der Akkord aufgehoben wird.</p>
+    <ul class="work-list">
+      <li>Manuell (Standardeinstellung): Der Akkord klingt weiter, bis AC gedrückt wird.</li>
+      <li>Automatisch: Wenn kein neuer Ton folgt, hebt die App den Akkord nach einer Pause auf, die der durchschnittlichen Dauer der in diesem Durchgang gespielten Töne entspricht. So lässt sich das nächste Arpeggio spielen, ohne den Bildschirm zu berühren.</li>
+      <li>Sprache: Ist diese Option in den Einstellungen aktiviert, lässt sich der Akkord mit „ōru kuria“ („オールクリア“, „all clear“) aufheben. Die Spracherkennung erfolgt vollständig auf dem iPhone.</li>
+    </ul>
+    <p>Ursprünglich wurde der Akkord nach 1,5 Sekunden Stille aufgehoben. Dadurch verklang er kurz nach dem letzten gespielten Ton. Damit der vollständige Akkord auch in einer Pause zu hören bleibt, habe ich die manuelle Aufhebung zur Standardeinstellung gemacht.</p>
+
+    <figure class="arpeggicho-shot bleed">
+      <a href="../../../works/arpeggicho/assets/landscape-muted-dark.webp"><img src="../../../works/arpeggicho/assets/landscape-muted-dark.webp" width="1600" height="739" loading="lazy" decoding="async" alt="Arpeggicho im Querformat mit dunkler Darstellung. Die Mikrofontaste zeigt auf weißem Grund ein Mikrofon mit rotem Schrägstrich und damit die Stummschaltung an. Im Notensystem reichen die Bänder von drei Noten bis zur roten senkrechten Linie rechts. Die Note E ganz rechts ist unausgefüllt; ihr Band endet vor der Linie."></a>
+      <figcaption>Während des Spielens werden nur die beiden Schaltflächen rechts bedient. Das Bild zeigt das stummgeschaltete Mikrofon in der dunklen Darstellung. Neue Töne werden nicht aufgenommen, die drei überlagerten Töne klingen aber weiter und ihre Bänder reichen bis zur „Jetzt“-Linie.</figcaption>
+    </figure>
+  </section>
+
+  <section class="arpeggicho-chapter" id="environment" aria-labelledby="environment-title">
+    <h2 id="environment-title">Umgebung – Auch die akustischen Bedingungen am Einsatzort berücksichtigen</h2>
+    <p>Bei einem System, das mit der physischen Welt interagiert, gehören auch der Einsatzort und die Bedingungen für Audioein- und -ausgabe zum Entwurf. Denn der Lautsprecher gibt im selben Raum Töne wieder, die das Mikrofon aufnimmt.</p>
+    <ul class="work-list">
+      <li>Beim Start misst die App etwa 1 Sekunde lang die Umgebungsgeräusche. Anhand ihrer Lautstärke legt sie den Schwellenwert für die Erkennung gespielter Töne fest.</li>
+      <li>Die Audioausgabe wird automatisch entsprechend den tatsächlichen Verbindungen gewählt. Die App unterstützt Bildschirmspiegelung auf einen Fernseher oder ein anderes Gerät sowie kabelgebundene Kopfhörer.</li>
+      <li>Pegelspitzen am Ausgang werden begrenzt, damit die Lautstärke beim Überlagern von Tönen nicht zu hoch wird.</li>
+      <li>Ist das Eingangssignal zu laut oder ändert sich die Verbindung, stoppt die App selbstständig. Sie zeigt den Grund und den nächsten Handlungsschritt an und startet nicht automatisch erneut.</li>
+      <li>Die Audioverarbeitung erfolgt vollständig auf dem Gerät. Aufnahmen werden nicht automatisch gespeichert oder hochgeladen.</li>
+    </ul>
+
+    <figure class="arpeggicho-shot arpeggicho-shot--narrow">
+      <a href="../../../works/arpeggicho/assets/notice-stopped.webp"><img src="../../../works/arpeggicho/assets/notice-stopped.webp" width="786" height="400" loading="lazy" decoding="async" alt="Unterer Bereich der Arpeggicho-Oberfläche. Auf ein Warnsymbol folgt die Meldung „音が大きすぎるため停止しました。iPhoneを音源から少し離し、マイクボタンで始め直してください。“ (Gestoppt, weil der Ton zu laut ist. Das iPhone etwas weiter von der Schallquelle entfernen und mit der Mikrofontaste erneut starten.) Darunter stehen nebeneinander eine Mikrofontaste mit rotem Schrägstrich und eine AC-Taste."></a>
+      <figcaption>Meldung beim Stoppen aufgrund eines zu lauten Eingangssignals. Sie nennt den Grund und den nächsten Handlungsschritt.</figcaption>
+    </figure>
+  </section>
+
+  <section class="arpeggicho-chapter" id="reflection" aria-labelledby="reflection-title">
+    <h2 id="reflection-title">Erkenntnisse aus dem Projekt</h2>
+    <p>Ich habe die Prioritäten in dieser Reihenfolge festgelegt: keine falschen Töne weiterklingen lassen, den eigenen Klang natürlich erhalten, Üben ohne Bedienung ermöglichen und das Erscheinungsbild verfeinern. Daraus ergaben sich die Entscheidungen, fehlende Töne nicht durch synthetische zu ersetzen, die Tonhöhe nicht zu korrigieren und keine unpassenden Akkordnamen anzuzeigen.</p>
+    <p>Was als Fingerbewegung erlernt wurde, in einen hörbaren Klang verwandeln: Das ist ein Versuch, die körperliche Handlung und die Vorstellung im Kopf durch Technik zu verbinden.</p>
   </section>
 
   <nav class="back" aria-label="Portfolio-Navigation">
@@ -173,5 +287,14 @@
     <p><span dir="ltr">© 2026 Takafumi Horiuchi</span></p>
   </footer>
 </main>
+
+<!-- The enlargement overlay, empty until a figure is clicked. It lives in the
+     document rather than being built by works/figures.js so that the two
+     strings it needs are written in this page's language, like the rest of
+     the page. -->
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Vergrößertes Bild" hidden>
+  <button class="lightbox__close" type="button" aria-label="Vergrößertes Bild schließen"></button>
+  <img class="lightbox__image" alt="">
+</div>
 </body>
 </html>

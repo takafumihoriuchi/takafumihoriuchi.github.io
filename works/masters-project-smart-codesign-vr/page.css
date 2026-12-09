@@ -192,15 +192,15 @@ h3 + h4 { margin-top: 1.5rem; }
    two equal columns 1.25rem apart and one column under 34rem. The older rule
    in this file (1rem, 32rem) comes later in the cascade and was overriding
    it, so the pair on this page sat a few pixels off the pair on every other.
-   Scoped to Japanese: the other editions keep the values they were laid out
-   with. */
-:lang(ja) .figure-pair {
+   Every edition loads works/work.css since 2026-12-09, so this is no longer
+   scoped to Japanese. */
+:root .figure-pair {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.5rem 1.25rem;
 }
 
 @media (max-width: 34rem) {
-  :lang(ja) .figure-pair {
+  :root .figure-pair {
     grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
   }

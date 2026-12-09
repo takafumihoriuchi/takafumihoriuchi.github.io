@@ -52,7 +52,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -67,13 +68,8 @@
       "datePublished": "2019-06-01",
       "inLanguage": "eo",
       "author": [
-        {
-          "@id": "https://takafumihoriuchi.github.io/#person"
-        },
-        {
-          "@type": "Person",
-          "name": "Kazunori Ueda"
-        }
+        { "@id": "https://takafumihoriuchi.github.io/#person" },
+        { "@type": "Person", "name": "Kazunori Ueda" }
       ],
       "publisher": {
         "@type": "Organization",
@@ -84,9 +80,10 @@
 }
 </script>
 <link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/bachelors-thesis-constraint-programming/page.css">
 <script src="../../../works/home-mark.js" defer></script>
-<script defer src="../../../works/figures.js"></script>
+<script src="../../../works/figures.js" defer></script>
 <script type="module" src="/ascii/ascii-hero.js?v=20260930-2"></script>
 </head>
 <body>
@@ -106,7 +103,8 @@
 
   <header>
     <h1>Bakalaŭra disertaĵo pri programado per limigoj</h1>
-    <p class="dateline">junio 2019</p>
+    <p class="work-subtitle">Metodo por rapidigi simuladon per forigo de kondiĉoj, kiuj ne plu povas veriĝi, el la serĉo</p>
+    <p class="dateline">Junio 2019</p>
   </header>
 
   <ascii-hero data-scene="constraint-programming" dir="ltr" translate="no" aria-hidden="true">
@@ -122,89 +120,86 @@ o-|\
 
   <section>
     <h2>Superrigardo</h2>
-    <p class="lead">Ju pli da eblaj eventoj simulado enhavas, des pli da kondiĉoj ĝi devas ripete taksi. Sed se ĝia progreso establas, ke kondiĉo neniam plu povas veriĝi, ĉu eblas sekure preterlasi ĝin? Mi dezajnis kaj realigis metodon por HydLa, lingvo por modeligi hibridajn sistemojn, kiu uzas la direkton de variabloŝanĝoj por forigi kondiĉojn ne plu kontrolendajn.</p>
-    <p>En la taksa modelo, la metodo reduktis la rultempon proksimume je duono kompare kun la origina algoritmo, sen ŝanĝi la simulado-rezultojn. La plibonigo venis de uzo de la strukturo de la problemo por redukti la konsideratajn eblojn.</p>
-    <p>La perspektivo de programado per limigoj, evoluigita dum ĉi tiu esploro, nun subtenas mian aliron al la projektoj en <a href="../../">mia verkaro</a>: anstataŭ rekte specifi ĉiun rezulton, difini la regulojn, prioritatojn kaj limojn, poste derivi solvojn, kiuj kontentigas ilin.</p>
-  </section>
-
-  <hr class="section-break">
-
-  <section>
-    <h2>Problemo: pli da ebloj signifas pli longan rultempon</h2>
-    <p>HydLa priskribas hibridajn sistemojn, kiuj kunigas kontinuajn ŝanĝojn kaj diskretajn eventojn, per matematikaj kaj logikaj limigoj. Anstataŭ specifi ĉiun proceduran paŝon, la modelo deklaras la kondiĉojn plenumendajn, kaj la simulilo trovas konduton, kiu kontentigas ilin.</p>
-    <p>En modeloj kun multaj kondiĉaj reguloj, la simulilo ripete kontrolas grandan aron de kandidatoj. Eĉ kondiĉoj, kiuj ne plu povas veriĝi, restas en tiu aro. Ju pli la modelo kreskas, des pli tiuj nenecesaj kontroloj aldonas al la komputa laboro.</p>
-  </section>
-
-  <section>
-    <h2>Modelo: kunigi kontinuan kaj diskretan ŝanĝojn</h2>
-    <p>Resaltanta pilko estas simpla ekzemplo de hibrida sistemo. Ĝiaj pozicio kaj rapido ŝanĝiĝas kontinue dum ĝi estas en la aero, kaj frapo kontraŭ la planko ekigas diskretan resaltan eventon. Termostatoj, aŭtoj kaj robotoj ankaŭ kunigas tiujn du specojn de ŝanĝo, je malsamaj skaloj.</p>
-    <p>La taksado uzis modelon de pilko moviĝanta horizontale kaj resaltanta sur surfaco dividita en segmentojn. Ĉiu segmento havas kondiĉan regulon, kiu igas la pilkon resalti kiam ĝi atingas tiun areon. Aldoni segmentojn ebligas al la modelo reprezenti pli da objektoj, sed ankaŭ pliigas la nombron de kondiĉoj kontrolendaj de la simulilo.</p>
-
-    <figure class="paper-figure line-art figure-1">
-      <a href="../../../works/bachelors-thesis-constraint-programming/assets/figure-1.webp"><img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-1.webp" width="950" height="600" alt="Fontkodo de HydLa difinanta pilkon, kiu moviĝas horizontale kaj resaltas sur surfaco dividita en N apudajn segmentojn."></a>
-      <figcaption>Mallonga HydLa-modelo priskribas unu pilkon kaj surfacon dividitan en N segmentojn, ĉiu kun gardata limigo.</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>Malhelpo: pli da kondiĉoj pliigas la rultempon</h2>
-    <p>Regulo, kiu aktiviĝas nur kiam kondiĉo estas kontentigita, nomiĝas gardata limigo. En la taksa modelo, la resaltregulo de segmento aktiviĝas nur kiam la pilko atingas la plankon kaj ĝia horizontala pozicio troviĝas ene de tiu segmento.</p>
-    <p>Kiam la nombro de segmentoj kreskis de 10 ĝis 200, la rultempo de la origina simulilo kreskis proksimume laŭ la kvadrato de tiu nombro. Pli grandaj modeloj povas plifortigi tiun problemon, ĉar ili inkluzivas pli da objektoj, tuŝregionoj kaj eblaj eventoj.</p>
-  </section>
-
-  <section>
-    <h2>Esploro: kien iris 96 % de la rultempo?</h2>
-    <p>Profilado de la modelo kun 100 segmentoj montris, ke <code>FindMinTime</code> okupis 96 % de la tuta rultempo. Tiu proceduro trovas la plej fruan eblan sekvan eventon per ripeta taksado de ĉiuj kandidataj gardkondiĉoj.</p>
-    <p>Tio identigis konkretan plibonigeblon: sekure redukti la kandidatojn transdonatajn al <code>FindMinTime</code>. La celo estis preterlasi nur eblojn ne plu taksendajn, konservante la simulado-rezultojn.</p>
-  </section>
-
-  <section>
-    <h2>Aliro: forigi kondiĉojn, kiuj ne povas denove veriĝi</h2>
-    <p>Imagu pilkon resaltantan malsupren laŭ ŝtuparo. Post kiam ĝi preterpasis ŝtupon kaj daŭre iras antaŭen, tiu ŝtupo ne plu povas influi ĝin. Homo rigardanta la diagramon tuj ignoras la ŝtupojn malantaŭ la pilko; la origina algoritmo daŭre kontrolis ĉiun el ili.</p>
+    <p class="lead">Sistemo, kiu kombinas kontinuan ŝanĝiĝon kaj diskretajn transirojn, estas nomata hibrida sistemo. Ekzemplo estas resaltanta pilko: ĝi falas kontinue, sed ŝanĝas direkton ĉe ĉiu resalto. HydLa estas lingvo por priskribi tian konduton per limigoj, aŭ kondiĉoj kiuj devas validi, anstataŭ per sinsekvo de paŝoj. En la taksa modelo kun 100 segmentoj, 96 % de la rultempo estis uzita por serĉi la sekvan kondiĉon, kiu veriĝos.</p>
+    <p>Mi do projektis kaj realigis metodon, kiu uzas la fakton, ke valoro ŝanĝiĝas nur en unu direkto, por forigi el la serĉo dum rultempo kondiĉojn, kiuj neniam plu povas veriĝi. En la taksa modelo la rultempo estis proksimume duonigita sen ŝanĝo de la rezultoj.</p>
 
     <figure class="paper-figure line-art keeps-colour">
       <a href="../../../works/bachelors-thesis-constraint-programming/assets/figure-2.webp"><img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-2.webp" width="1070" height="438" loading="lazy" decoding="async" alt="Ruĝa trajektorio sekvas pilkon resaltantan malsupren laŭ nigraj ŝtupoj. La haĉitaj ŝtupoj jam estas preterpasitaj kaj ne plu povas influi la pilkon."></a>
-      <figcaption>Dum la pilko moviĝas dekstren, oni povas preterlasi la gardon asociitan kun ombrita ŝtupo malantaŭ ĝi.</figcaption>
+      <figcaption>Pilko resaltanta malsupren laŭ ŝtuparo, montrita ruĝe. Dum ĝi daŭre moviĝas dekstren, ne plu necesas kontroli la kondiĉojn de la preterpasitaj ŝtupoj, montritaj per haĉado.</figcaption>
     </figure>
 
-    <p>La malfacila parto estas pruvi, ke forigita gardo ne estos bezonata poste. Forigi ĝin nur ĉar ĝi nun estas falsa povus nerimarkite produkti malĝustan rezulton, se ĝi denove veriĝos. La proponita metodo tial uzas monotonecon: ĉu oni povas garantii, ke variablo daŭre kreskos aŭ malkreskos dum difinita intervalo.</p>
+    <dl class="work-facts">
+      <dt>Tipo</dt>
+      <dd>Bakalaŭra disertaĵo (programado per limigoj)</dd>
+      <dt>Esplorobjekto</dt>
+      <dd>La modeliga lingvo HydLa por hibridaj sistemoj kaj ĝia simulilo</dd>
+      <dt>Mia rolo</dt>
+      <dd>Projektado, realigo kaj taksado de la metodo; la artikolon mi verkis kune kun Kazunori Ueda.</dd>
+      <dt>Metodo</dt>
+      <dd>Dinamika redukto de gardataj limigoj surbaze de monotoneco</dd>
+      <dt>Prezento</dt>
+      <dd><a class="ext" href="https://doi.org/10.11517/pjsai.JSAI2019.0_1E3OS3b02">33-a jara konferenco de The Japanese Society for Artificial Intelligence (JSAI 2019)</a></dd>
+    </dl>
+  </section>
 
-    <h3>Kiam la direkto de ŝanĝo ne ŝanĝiĝas</h3>
-    <p>La unua aliro aplikiĝas kiam variablo ŝanĝiĝas en unu direkto tra la tuta simulado. En la modelo kun segmentita surfaco, la horizontala pozicio de la pilko ĉiam kreskas. Post kiam ĝi preterpasis segmenton, la gardo de tiu segmento ne povas denove veriĝi. Teknikoj de modelkontrolado povas konfirmi tiun econ antaŭ simulado, ebligante sekure forigi gardojn kiam ili fariĝas ne plu koncernaj dum rulado.</p>
+  <section>
+    <h2>Modelo — ju pli da segmentoj, des pli da kondiĉoj kontrolendaj</h2>
+    <p>Por la taksado mi uzis modelon de pilko moviĝanta horizontale kaj resaltanta sur surfaco dividita en <em>N</em> segmentojn. Ĉiu segmento havas kondiĉan regulon (gardatan limigon): se la pilko atingas la plankon en tiu areo, ĝi resaltas.</p>
+    <p>Kiam la nombro de segmentoj kreskis de 10 ĝis 200, la rultempo de la origina simulilo kreskis proksimume laŭ la kvadrato de tiu nombro.</p>
 
-    <figure class="paper-figure line-art keeps-colour figure-3">
-      <img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-3.webp" width="1010" height="345" loading="lazy" decoding="async" alt="Ruĝa linio kreskas de α je tempo 0 ĝis β ĉe la fino de la simulado, reprezentante variablon kreskantan tra la tuta simulata intervalo.">
-      <figcaption>Unuforma monotoneco signifas, ke la direkto de ŝanĝo restas sama tra la tuta simulata intervalo.</figcaption>
-    </figure>
-
-    <h3>Kiam la direkto de ŝanĝo inversiĝas</h3>
-    <p>Multaj sistemoj ne ŝanĝiĝas en unu direkto senfine: variablo povas kreski, inversigi direkton kaj poste malkreski. La disertaĵo tial proponis duan aliron. Ĝi supozas direkton de ŝanĝo kaj kontrolas tiun supozon per asertoj. Kiam la direkto ŝanĝiĝas, la redukta procezo rekomenciĝas, restarigante gardojn forigitajn dum la antaŭa monotona intervalo. Tiu aliro estis dezajnita sed nek realigita nek taksita en ĉi tiu projekto.</p>
-
-    <figure class="paper-figure line-art keeps-colour figure-5">
-      <img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-5.webp" width="1010" height="1490" loading="lazy" decoding="async" alt="Kvin diagramoj montras komence supozitan kreskantan intervalon, malsukceson de aserto, novan malkreskantan intervalon, duan malsukceson kaj la sinsekvan identigon de monotonaj intervaloj.">
-      <figcaption>Malsukcesaj asertoj dividas la konduton en intervalojn, el kiuj ĉiu povas esti traktata kiel monotona.</figcaption>
+    <figure class="paper-figure line-art figure-1">
+      <a href="../../../works/bachelors-thesis-constraint-programming/assets/figure-1.webp"><img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-1.webp" width="950" height="600" loading="lazy" decoding="async" alt="Fontkodo de HydLa difinanta pilkon, kiu moviĝas horizontale kaj resaltas sur surfaco dividita en N apudajn segmentojn."></a>
+      <figcaption>La HydLa-modelo uzita por la taksado. <code>BOUNCE(l,r)</code> difinas la regulon por unu segmento, kaj <code>BOUNCES</code> aranĝas <em>N</em> tiajn regulojn apude.</figcaption>
     </figure>
   </section>
 
   <section>
-    <h2>Rezulto: proksimume duonigita rultempo en la taksa modelo</h2>
-    <p>Mi realigis la aliron por unuforma monotoneco kaj taksis ĝin per la modelo kun segmentita surfaco. Rultempo kreskis kun la nombro de segmentoj ĉe ambaŭ algoritmoj, sed la proponita metodo konstante bezonis malpli da tempo. En la adaptitaj kurboj, la koeficiento de la plej altgrada termo malpliiĝis de 1,1463 al 0,6083. La tuta simuladotempo en tiu referenca testo estis proksimume duonigita.</p>
-    <p>La rezulto estas specifa al tiu referenca testo. La metodo utilas kiam modelo enhavas multajn gardatajn objektojn, la direkto de ŝanĝo estas pruvebla kaj gardoj fariĝas konstante ne plu koncernaj dum rulado. Tio ne implicas, ke ĉiu HydLa-modelo rulos duoble pli rapide.</p>
+    <h2>Esploro — serĉado de la sekva evento okupis 96 % de la rultempo</h2>
+    <p>Profilado de la modelo kun 100 segmentoj montris, ke <code>FindMinTime</code> okupis 96 % de la rultempo. Tiu proceduro taksas ĉiujn kandidatajn kondiĉojn por trovi la plej fruan sekvan eventon.</p>
+
+    <figure class="paper-figure share-figure">
+      <div class="share" role="img" aria-label="Distribuo de la rultempo por la modelo kun 100 segmentoj: FindMinTime okupis 96 %, kaj la ceteraj proceduroj 4 %.">
+        <div class="share__labels"><span><code>FindMinTime</code> 96 %</span><span>Cetero 4 %</span></div>
+        <div class="share__bar"><span></span><span></span></div>
+      </div>
+      <figcaption>Mezurita distribuo de la rultempo por la modelo kun 100 segmentoj.</figcaption>
+    </figure>
+
+    <p>Tiel mi povis limigi la plibonigon al unu proceduro: mi devis redukti la kandidatojn transdonatajn al <code>FindMinTime</code> sen ŝanĝi la rezultojn.</p>
+  </section>
+
+  <section>
+    <h2>Metodo — unudirekta ŝanĝiĝo de valoro ebligas sekure forigi kondiĉojn</h2>
+    <p>La malfacilaĵo estas garantii, ke forigita kondiĉo ne estos bezonata poste. Se oni forigas ĝin nur ĉar ĝi nun ne validas, la simulilo povas senavertite redoni malĝustan rezulton kiam ĝi denove veriĝos.</p>
+    <p>Mi do uzis monotonecon. Se eblas garantii, ke valoro daŭre kreskas (aŭ daŭre malkreskas), kondiĉoj por intervaloj, kiujn ĝi jam preterpasis, neniam plu povas veriĝi.</p>
+    <p>En la taksa modelo la horizontala pozicio de la pilko ĉiam kreskas. Tiu eco estas kontrolebla antaŭ la simulado per modelkontrolaj teknikoj, do la kondiĉoj povas esti sekure forigataj dum rultempo.</p>
+
+    <figure class="paper-figure line-art keeps-colour figure-3">
+      <img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-3.webp" width="1010" height="345" loading="lazy" decoding="async" alt="Ruĝa linio kreskas de α je tempo 0 ĝis β ĉe la fino de la simulado, reprezentante variablon kreskantan tra la tuta simulata intervalo.">
+      <figcaption>Monotoneco signifas, ke la direkto de ŝanĝo de valoro restas sama tra la tuta simulata intervalo.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Rezulto — proksimume duonigita rultempo en la referenca testo</h2>
+    <p>Mi realigis la metodon kaj komparis ĝin kun la origina algoritmo en modeloj kun 10 ĝis 200 segmentoj. La rultempo kreskis kun la nombro de segmentoj ĉe ambaŭ algoritmoj, sed la proponita metodo konstante bezonis malpli da tempo. En la alĝustigitaj kurboj, la koeficiento de la plej altgrada termo malpliiĝis de 1,1463 al 0,6083, kaj la rultempo estis proksimume duonigita.</p>
 
     <figure class="paper-figure line-art result-figure">
       <a href="../../../works/bachelors-thesis-constraint-programming/assets/figure-4.webp"><img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-4.webp" width="1060" height="750" loading="lazy" decoding="async" alt="Simuldaŭro prezentita laŭ N, la nombro de surfacaj segmentoj. De 10 ĝis 200 segmentoj la proponita metodo estas konstante pli rapida. Ĉe N = 200 ĝi bezonas ĉirkaŭ 250 sekundojn, kompare kun ĉirkaŭ 470 sekundoj por la origina algoritmo."></a>
-      <figcaption>En la taksitaj modeloj, la proponita metodo (kvadratoj) bezonas proksimume duonon de la tempo de la origina algoritmo (cirkloj).</figcaption>
+      <figcaption>Nombro de segmentoj <em>N</em> (horizontala akso) kaj simuldaŭro en sekundoj (vertikala akso). La cirkloj reprezentas la originan algoritmon, la kvadratoj la proponitan metodon.</figcaption>
     </figure>
   </section>
 
   <section>
     <h2>Kion mi lernis</h2>
-    <p>Ĉi tiu esploro uzis konatajn ecojn de la konduto de sistemo por redukti la aron de ebloj konsiderendaj de la simulilo. Mallarĝigi la serĉospacon konservante la rezultojn estas forto de programado per limigoj.</p>
-    <p>La realigo kaj taksado ampleksis variablojn, kiuj daŭre ŝanĝiĝis en unu direkto. Traktado de direktoinversiĝoj restis en la dezajna stadio kaj ankoraŭ bezonis taksadon. Ankaŭ ecoj krom monotoneco eble helpos identigi nenecesajn limigojn.</p>
-    <p>Tiu sperto kontribuas al mia nuna intereso dezajni la kondiĉojn kaj limojn, ene de kiuj AI povas serĉi solvojn. Laborante kun kompleksaj rezultoj, difini tion, kion oni povas sekure ignori, gravas same kiel difini tion, kion oni devas kalkuli.</p>
+    <p>Rigardante la ŝtuparan diagramon, oni tuj ignoras la ŝtupojn malantaŭ la pilko. La origina algoritmo daŭre kontrolis ĉiun el ili. En tiu esploro mi transformis tiun homan juĝon en kondiĉon, kiun la maŝino povas sekure uzi.</p>
+    <p>Eblas redukti nenecesan serĉadon konsiderante la ecojn de la sistemo. Decidi, kion ne necesas kontroli, estas parto de la projektado same kiel decidi, kion kalkuli.</p>
   </section>
 
-  <p class="citation publication-citation">Takafumi Horiuchi kaj Kazunori Ueda. “Dynamic Reduction of Guarded Constraints for the Hybrid Systems Modeling Language HydLa.” Proceedings of the 33rd Annual Conference of the Japanese Society for Artificial Intelligence, 2019. DOI: <a class="ext" href="https://doi.org/10.11517/pjsai.JSAI2019.0_1E3OS3b02">10.11517/pjsai.JSAI2019.0_1E3OS3b02</a></p>
+  <section class="work-materials">
+    <h2>Referenco</h2>
+    <p class="citation">Takafumi Horiuchi, Kazunori Ueda. «Dynamic Reduction of Guarded Constraints for the Hybrid Systems Modeling Language HydLa». 33-a jara konferenco de The Japanese Society for Artificial Intelligence, 2019. DOI: <a class="ext" href="https://doi.org/10.11517/pjsai.JSAI2019.0_1E3OS3b02">10.11517/pjsai.JSAI2019.0_1E3OS3b02</a></p>
+  </section>
 
   <nav aria-label="Navigado de la verkaro">
     <ul>

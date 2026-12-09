@@ -8,9 +8,6 @@
 <title>Gerando seu próprio Pokémon: um protótipo de pesquisa dentro do jogo — Takafumi Horiuchi</title>
 <meta name="description" content="Protótipo de pesquisa que gera novas espécies de Pokémon a partir das palavras do jogador durante o jogo e as integra aos encontros e à captura, explorando restrições de equilíbrio do jogo e o vínculo afetivo com personagens gerados.">
 <link rel="canonical" href="https://takafumihoriuchi.github.io/pt/works/my-own-pokemon-generation/">
-<!-- Alternates point at the same page in each language, never at that
-     language's home page — a reader deep in a work page who is dropped on a
-     front page has lost their place. See index.html for the x-default note. -->
 <link rel="alternate" hreflang="x-default" href="https://takafumihoriuchi.github.io/works/my-own-pokemon-generation/">
 <link rel="alternate" hreflang="en" href="https://takafumihoriuchi.github.io/works/my-own-pokemon-generation/">
 <link rel="alternate" hreflang="zh-Hans" href="https://takafumihoriuchi.github.io/zh-Hans/works/my-own-pokemon-generation/">
@@ -30,7 +27,6 @@
 <link rel="icon" href="../../../favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="stylesheet" href="../../../style.css">
-<!-- Absolute URLs, as on the index: crawlers do not resolve relative paths. -->
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Takafumi Horiuchi">
 <meta property="og:locale" content="pt_BR">
@@ -43,10 +39,6 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Em Petalburg Woods, uma senhora pergunta que tipo de criatura o jogador imagina.">
 <meta name="twitter:card" content="summary_large_image">
-<!-- The Person node is repeated here rather than only referenced, so this page
-     stands on its own when it is read in isolation — which is the normal case
-     for a work page. The shared @id is what ties the two copies together as
-     one entity; see index.html for why the node is kept this small. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -60,7 +52,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -72,9 +65,7 @@
       "image": "https://takafumihoriuchi.github.io/works/my-own-pokemon-generation/assets/og.jpg",
       "datePublished": "2026-07",
       "inLanguage": "pt",
-      "author": {
-        "@id": "https://takafumihoriuchi.github.io/#person"
-      },
+      "author": { "@id": "https://takafumihoriuchi.github.io/#person" },
       "isBasedOn": "https://github.com/pret/pokeemerald"
     }
   ]
@@ -83,7 +74,7 @@
 <link rel="stylesheet" href="../../../works/figures.css">
 <link rel="stylesheet" href="../../../works/my-own-pokemon-generation/page.css">
 <script src="../../../works/home-mark.js" defer></script>
-<script defer src="../../../works/figures.js"></script>
+<script src="../../../works/figures.js" defer></script>
 <script type="module" src="/ascii/ascii-hero.js?v=20260930-2"></script>
 </head>
 <body>
@@ -103,13 +94,13 @@
 
   <header>
     <h1>Gerando seu próprio Pokémon: um protótipo de pesquisa dentro do jogo</h1>
-    <p class="dateline">julho de 2026</p>
+    <p class="dateline">Julho de 2026</p>
   </header>
 
   <ascii-hero data-scene="pokemon-generation" dir="ltr" translate="no" aria-hidden="true">
     <pre class="ascii-hero__canvas" aria-hidden="true" translate="no"> [ ] [ ] [ ]      .----------------.
  [ ] [ ] [ ] ---&gt; |  &lt;=  []  =&gt;   |
-                   '----------------'
+                   &#x27;----------------&#x27;
                                           ^^  ^^^  ^^ ^^^  ^^^ ^^^
                                        ^^^^ ^^ ^^^^ ^^ ^^^^ ^^ ^^^
                                     ^^^ ^^ ^^^^ ^^ ^^^^ ^^ ^^^^ ^^^
@@ -183,11 +174,11 @@
     <ol>
       <li><strong>As pessoas definem os limites.</strong> Requisitos de equilíbrio do jogo, legibilidade dos sprites e conteúdo aceitável se tornam regras explícitas que podem ser verificadas.</li>
       <li><strong>A IA desenvolve candidatos.</strong> O modelo usa as palavras do jogador para propor valores para os campos permitidos.</li>
-      <li>O sistema verifica a saída em relação às regras. Ele confere automaticamente os intervalos numéricos, as combinações de golpes e o conteúdo proibido.</li>
+      <li><strong>O sistema verifica a saída em relação às regras.</strong> Ele confere automaticamente os intervalos numéricos, as combinações de golpes e o conteúdo proibido.</li>
       <li><strong>O retorno se concentra apenas nas violações.</strong> Um candidato que viola uma regra é devolvido com a justificativa e gerado novamente.</li>
     </ol>
-    <p>Restrições para preservar a jogabilidade. Defini a soma dos atributos básicos entre 280 e 360, com limites inferiores e superiores para cada atributo. Os golpes foram extraídos do código-fonte do jogo e limitados aos que correspondiam ao tipo da espécie ou ao tipo Normal. Golpes de nocaute em um único acerto, autodestruição, dano fixo ou potência excessiva foram excluídos. O validador também verificava a quantidade de golpes de ataque e a presença de golpes do mesmo tipo da espécie. A taxa de captura, o ritmo de crescimento e outros fatores foram fixados para manter as diferenças geradas dentro de uma faixa adequada à comparação.</p>
-    <p>Restrições para preservar a clareza visual. As formas corporais são escolhidas entre opções cujas silhuetas permanecem legíveis em sprites pequenos. O vocabulário de cores e características também é limitado. Características humanoides, sangue, armas e texto são excluídos. As instruções de geração de imagens sempre incluem salvaguardas como “apenas uma criatura”, “mostrar o corpo inteiro” e “sem membros extras”.</p>
+    <p><strong>Restrições para preservar a jogabilidade.</strong> Defini a soma dos atributos básicos entre 280 e 360, com limites inferiores e superiores para cada atributo. Os golpes foram extraídos do código-fonte do jogo e limitados aos que correspondiam ao tipo da espécie ou ao tipo Normal. Golpes de nocaute em um único acerto, autodestruição, dano fixo ou potência excessiva foram excluídos. O validador também verificava a quantidade de golpes de ataque e a presença de golpes do mesmo tipo da espécie. A taxa de captura, o ritmo de crescimento e outros fatores foram fixados para manter as diferenças geradas dentro de uma faixa adequada à comparação.</p>
+    <p><strong>Restrições para preservar a clareza visual.</strong> As formas corporais são escolhidas entre opções cujas silhuetas permanecem legíveis em sprites pequenos. O vocabulário de cores e características também é limitado. Características humanoides, sangue, armas e texto são excluídos. As instruções de geração de imagens sempre incluem salvaguardas como “apenas uma criatura”, “mostrar o corpo inteiro” e “sem membros extras”.</p>
     <p>Em uma execução registrada, o modelo propôs inicialmente uma soma de atributos básicos de 380. O validador detectou a violação e solicitou uma nova geração, chegando a uma especificação com soma de 320. A contribuição foi um processo que rejeita saídas fora das restrições definidas, em vez de depender de um resultado bem-sucedido por acaso.</p>
   </section>
 
@@ -195,10 +186,10 @@
     <h2>Manter a experiência dentro do jogo</h2>
     <p>O jogador usa apenas as conversas dentro do jogo, a escolha de palavras e os encontros na grama; não há uma tela de geração separada. O trabalho computacionalmente intensivo é executado por um processo Python no PC, que troca dados com o jogo por meio de arquivos. Scripts Lua executados no emulador mGBA conectam os dois, preservando os controles familiares do jogo e mantendo o processamento de IA externo.</p>
     <ol>
-      <li>Gerar a especificação. Um modelo de linguagem local transforma as seis palavras em dados da espécie, validados antes do uso.</li>
-      <li>Gerar os elementos visuais. Um modelo de imagem cria uma ilustração de referência e, depois, sprites de frente e de costas visualmente consistentes e um ícone para a equipe.</li>
+      <li><strong>Gerar a especificação.</strong> Um modelo de linguagem local transforma as seis palavras em dados da espécie, validados antes do uso.</li>
+      <li><strong>Gerar os elementos visuais.</strong> Um modelo de imagem cria uma ilustração de referência e, depois, sprites de frente e de costas visualmente consistentes e um ícone para a equipe.</li>
       <li><strong>Converter em dados do jogo.</strong> As imagens são reduzidas a 15 cores e, em seguida, convertidas e comprimidas em sprites e paletas compatíveis com o Game Boy Advance (GBA).</li>
-      <li>Integrar ao jogo em execução. Os dados são gravados em uma área reservada, introduzindo a nova espécie sem reiniciar o jogo.</li>
+      <li><strong>Integrar ao jogo em execução.</strong> Os dados são gravados em uma área reservada, introduzindo a nova espécie sem reiniciar o jogo.</li>
     </ol>
     <p>Os mesmos dados também são gravados em disco, de modo que a espécie gerada permanece quando o jogo é recarregado. A geração acontece apenas uma vez e não pode ser desfeita. Se o jogador foge ou perde o encontro, o Pokémon permanece no mundo. Se o derrota, ele nunca mais aparece. Essa irreversibilidade torna a ideia de “apenas um naquela partida” parte da experiência.</p>
   </section>
@@ -207,10 +198,10 @@
     <h2>O que o protótipo confirmou</h2>
     <p>Construí este protótipo sozinho para testar a viabilidade técnica. Ele não é um jogo finalizado nem um estudo com usuários. A seguir, distingo o que verifiquei, o que implementei e o que ainda não foi testado.</p>
     <ul class="plain">
-      <li>Verificado de ponta a ponta. No mGBA, confirmei a sequência completa: conversa dentro do jogo, escolha de seis palavras, geração em segundo plano, integração ao jogo em execução, encontro selvagem, captura e escolha de apelido.</li>
+      <li><strong>Verificado de ponta a ponta.</strong> No mGBA, confirmei a sequência completa: conversa dentro do jogo, escolha de seis palavras, geração em segundo plano, integração ao jogo em execução, encontro selvagem, captura e escolha de apelido.</li>
       <li><strong>Implementado para comparação futura.</strong> Acrescentei dois pontos de entrada: geração passiva sem entrada de dados e geração orientada pelo jogador por meio da escolha de palavras. Conversas, encontros e capturas podem ser registrados para comparação.</li>
-      <li>Integrado aos sistemas existentes, mas sem testes prolongados de jogo. A subida de nível após a captura, a aprendizagem de golpes, as batalhas, o armazenamento de Pokémon em caixas e a continuidade do uso após salvar estão integrados aos sistemas existentes do jogo. Não os testei em sessões longas.</li>
-      <li>Trabalho futuro. A geração de formas evoluídas durante o jogo não foi implementada, e não foram realizados estudos comparativos de vínculo afetivo com vários participantes.</li>
+      <li><strong>Integrado aos sistemas existentes, mas sem testes prolongados de jogo.</strong> A subida de nível após a captura, a aprendizagem de golpes, as batalhas, o armazenamento de Pokémon em caixas e a continuidade do uso após salvar estão integrados aos sistemas existentes do jogo. Não os testei em sessões longas.</li>
+      <li><strong>Trabalho futuro.</strong> A geração de formas evoluídas durante o jogo não foi implementada, e não foram realizados estudos comparativos de vínculo afetivo com vários participantes.</li>
     </ul>
   </section>
 
@@ -219,7 +210,7 @@
     <p>Jogar o protótipo não me fez sentir um vínculo forte com o Pokémon gerado. Essa é minha impressão pessoal como desenvolvedor, não um resultado que possa ser generalizado a outros jogadores. Ainda assim, ela sugeriu o que variar em uma comparação futura.</p>
     <p>Dois fatores pareceram merecer investigação.</p>
     <ul class="plain">
-      <li>Qualidade do resultado. Se a aparência e o conceito do personagem não forem atraentes o suficiente, ser “o único naquela partida” talvez não baste para sustentar o vínculo afetivo.</li>
+      <li><strong>Qualidade do resultado.</strong> Se a aparência e o conceito do personagem não forem atraentes o suficiente, ser “o único naquela partida” talvez não baste para sustentar o vínculo afetivo.</li>
       <li><strong>Profundidade da participação.</strong> Escolher seis palavras fez o resultado parecer mais algo que me foi entregue do que algo que eu havia criado. Suspeito que o envolvimento dependa da qualidade do processo criativo: reconsiderar escolhas, comparar alternativas, revisar detalhes e assumir responsabilidade pelo resultado, em vez de simplesmente fornecer mais dados.</li>
     </ul>
     <p>Em contrapartida, sinto um vínculo com Hanagitsune, um personagem que criei fora do processo automatizado do jogo por meio de conversas repetidas com várias ferramentas de IA generativa e refinamento manual. Comparei candidatos, corrigi detalhes e continuei até ficar satisfeito. Acredito que tanto a qualidade do resultado quanto minha participação no processo iterativo contribuíram para esse vínculo.</p>

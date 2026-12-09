@@ -5,10 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="../../../theme.js"></script>
 <script>document.documentElement.classList.add("ascii-load-pending");setTimeout(()=>{if(!document.documentElement.dataset.asciiLoad)document.documentElement.classList.remove("ascii-load-pending")},2500);</script>
-<!-- This work alone is written in Japanese first: /ja/ is the source of record
-     and every other language is translated from it (owner's instruction,
-     2026-08-23). The mock renders live under the English tree, one file per
-     language, and are referenced from here rather than copied. -->
 <title>以約束驅動設計實現個人化介面 — 堀內貴文</title>
 <meta name="description" content="一項車用導航概念驗證，根據認知、感官與身體特質及設計知識生成介面。透過約束驅動設計的實作與比較，探索個人化的潛力，以及可交由生成式 AI 決定的範圍。">
 <link rel="canonical" href="https://takafumihoriuchi.github.io/zh-Hant/works/personal-fit-ui/">
@@ -60,7 +56,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -72,9 +69,7 @@
       "image": "https://takafumihoriuchi.github.io/works/personal-fit-ui/assets/og.png",
       "datePublished": "2026-08",
       "inLanguage": "zh-Hant",
-      "author": {
-        "@id": "https://takafumihoriuchi.github.io/#person"
-      }
+      "author": { "@id": "https://takafumihoriuchi.github.io/#person" }
     }
   ]
 }
@@ -105,7 +100,7 @@
     <pre class="ascii-hero__canvas" aria-hidden="true" translate="no">    o        [*] [.] [+]          .----------------.       +-------+  +-----+
    /|\  ------------------------&gt; |   &lt;=  x  &lt;=    | ----&gt; | A [ ] |  | A A |
    / \                            |   []  ()  {}   |       | [===] |  | [ ] |
-                                  '----------------'       +-------+  +-----+
+                                  &#x27;----------------&#x27;       +-------+  +-----+
                                                                   \  /
                                                                &lt;+-------+&gt;
                                                                 | A [=] |
@@ -135,8 +130,8 @@
     <p>AI 在允許的界限內生成介面，再由獨立檢查步驟驗證是否符合需求。輸出包含個人化介面，以及修改了什麼、為什麼修改的說明。</p>
 
     <figure class="concept-figure line-art">
-      <a class="concept-figure__desktop" href="assets/personal-fit-ui-structure-zh-Hant.svg"><img src="assets/personal-fit-ui-structure-zh-Hant.svg" width="1400" height="1080" loading="lazy" decoding="async" alt="概念圖：以個人的認知特質為輸入，結合介面基本規則與依個人特質提出的介面建議。生成式 AI 提出具體方案，再以獨立步驟檢查需求，輸出適合該使用者的介面與變更理由。"></a>
-      <a class="concept-figure__mobile" href="assets/personal-fit-ui-structure-mobile-zh-Hant.svg"><img src="assets/personal-fit-ui-structure-mobile-zh-Hant.svg" width="480" height="1641" loading="lazy" decoding="async" alt="概念圖：以個人的認知特質為輸入，結合介面基本規則與依個人特質提出的介面建議。生成式 AI 提出具體方案，再以獨立步驟檢查需求，輸出適合該使用者的介面與變更理由。"></a>
+      <a class="concept-figure__desktop" href="../../../works/personal-fit-ui/assets/personal-fit-ui-structure.svg"><img src="../../../works/personal-fit-ui/assets/personal-fit-ui-structure.svg" width="1400" height="815" loading="lazy" decoding="async" alt="概念圖：以個人的認知特質為輸入，結合介面基本規則與依個人特質提出的介面建議。生成式 AI 提出具體方案，再以獨立步驟檢查需求，輸出適合該使用者的介面與變更理由。"></a>
+      <a class="concept-figure__mobile" href="../../../works/personal-fit-ui/assets/personal-fit-ui-structure-mobile.svg"><img src="../../../works/personal-fit-ui/assets/personal-fit-ui-structure-mobile.svg" width="480" height="1414" loading="lazy" decoding="async" alt="概念圖：以個人的認知特質為輸入，結合介面基本規則與依個人特質提出的介面建議。生成式 AI 提出具體方案，再以獨立步驟檢查需求，輸出適合該使用者的介面與變更理由。"></a>
       <figcaption><strong>圖 1｜根據個人資訊與設計知識生成介面。</strong>因人而異的資訊，與設計者預先準備的知識分開處理。概念驗證使用虛構人物誌，除認知特質外，也涵蓋感官與身體特質。</figcaption>
     </figure>
 
@@ -148,7 +143,7 @@
 
     <h3>知識 B：將人的特質連結到介面建議</h3>
     <p>這類知識將人類特質研究連結到資訊呈現原則，再轉化為介面設計。例如，一邊記住資訊一邊完成任務有困難，便可考慮減少記憶需求，進而讓必要資訊持續顯示在畫面上。</p>
-    <p>研究結果未必能直接給出車用導航介面的具體設計數值。我將研究已確立的知識，與據此做出的設計判斷分開處理。對所有人都有幫助的改善，納入基本規則，而不計為個人化的成果。</p>
+    <p>研究結果未必能直接給出車用導航介面的具體設計數值。<strong>我將研究已確立的知識，與據此做出的設計判斷分開處理。</strong>對所有人都有幫助的改善，納入基本規則，而不計為個人化的成果。</p>
   </section>
 
   <section>
@@ -157,7 +152,7 @@
     <p>想像第一次坐進新車的駕駛座。車輛靜止時，AI 代理會詢問你平常的使用經驗。你不必操作複雜的技術設定，只需描述哪些地方讓你感到困難，以及怎樣的方式比較順手。</p>
 
     <figure class="journey-figure line-art">
-      <a href="assets/personal-fit-ui-journey-zh-Hant.svg"><img src="assets/personal-fit-ui-journey-zh-Hant.svg" width="1200" height="1220" loading="lazy" decoding="async" alt="首次駕駛前的設定流程構想。車輛靜止時，使用者選擇開始，回答 AI 的問題，修正 AI 的理解，試用生成的介面，並開始使用確認過的設計。"></a>
+      <a href="../../../works/personal-fit-ui/assets/personal-fit-ui-journey.svg"><img src="../../../works/personal-fit-ui/assets/personal-fit-ui-journey.svg" width="1200" height="1030" loading="lazy" decoding="async" alt="首次駕駛前的設定流程構想。車輛靜止時，使用者選擇開始，回答 AI 的問題，修正 AI 的理解，試用生成的介面，並開始使用確認過的設計。"></a>
       <figcaption><strong>圖 2｜從首次上車到開始使用介面的旅程構想。</strong>使用者回答問題、確認或修正 AI 的理解、接收生成的介面，並在停車時試用。</figcaption>
     </figure>
 
@@ -197,7 +192,7 @@
     <p>我選擇車用導航，因為它有可具體處理的需求：畫面面積、觸控目標大小、顯示資訊量，以及駕駛中允許的操作。</p>
 
     <h3>約束驅動設計的方法</h3>
-    <p>本專案所稱的約束驅動設計，是由人定義需求與適用條件，再由 AI 在這些界限內提出方案。</p>
+    <p>本專案所稱的約束驅動設計，是<strong>由人定義需求與適用條件，再由 AI 在這些界限內提出方案</strong>。</p>
     <p>在基於規則的參數化變更中，輸入與取值或選項的對應是事先定好的。本次構想不去填滿全部對應，而是定下允許的範圍與判斷依據，把尚未確定的具體取值與表述留給生成式 AI 裁量。實作上把由計算決定的部分與由生成式 AI 決定的部分組合起來。</p>
 
     <div class="table-wrap" tabindex="0" role="region" aria-label="研究依據如何影響實作">
@@ -231,11 +226,11 @@
     <figure class="compare line-art">
       <div>
         <p class="compare-label">通用預設介面</p>
-        <a href="assets/ps-12-before-zh-Hant.svg"><img src="assets/ps-12-before-zh-Hant.svg" width="772" height="434" loading="lazy" decoding="async" alt="通用預設介面。目的地設定畫面中央排列著 7 個項目，底部有 4 個固定按鈕。"></a>
+        <a href="../../../works/personal-fit-ui/assets/ps-12-before-zh-Hant.svg"><img src="../../../works/personal-fit-ui/assets/ps-12-before-zh-Hant.svg" width="772" height="434" loading="lazy" decoding="async" alt="通用預設介面。目的地設定畫面中央排列著 7 個項目，底部有 4 個固定按鈕。"></a>
       </div>
       <div>
         <p class="compare-label">輸入個人特質後生成的介面</p>
-        <a href="assets/ps-12-after-zh-Hant.svg"><img src="assets/ps-12-after-zh-Hant.svg" width="772" height="434" loading="lazy" decoding="async" alt="輸入手指操作特質後的生成結果。中央項目變為 4 個，各觸控區域更大。底部的固定按鈕為 4 個。"></a>
+        <a href="../../../works/personal-fit-ui/assets/ps-12-after-zh-Hant.svg"><img src="../../../works/personal-fit-ui/assets/ps-12-after-zh-Hant.svg" width="772" height="434" loading="lazy" decoding="async" alt="輸入手指操作特質後的生成結果。中央項目變為 4 個，各觸控區域更大。底部的固定按鈕為 4 個。"></a>
       </div>
       <figcaption><strong>圖 3｜重新平衡觸控目標大小與單一畫面顯示的項目數量。</strong>輸出會隨個人特質改變。但這個例子反映的是身體特質，不能證明依認知特質調整介面是有效的。</figcaption>
     </figure>
@@ -247,11 +242,11 @@
     <figure class="compare line-art">
       <div>
         <p class="compare-label">通用預設介面</p>
-        <a href="assets/ps-01-before-zh-Hant.svg"><img src="assets/ps-01-before-zh-Hant.svg" width="772" height="434" loading="lazy" decoding="async" alt="通用預設介面。目的地設定畫面中央排列著 7 個項目。"></a>
+        <a href="../../../works/personal-fit-ui/assets/ps-01-before-zh-Hant.svg"><img src="../../../works/personal-fit-ui/assets/ps-01-before-zh-Hant.svg" width="772" height="434" loading="lazy" decoding="async" alt="通用預設介面。目的地設定畫面中央排列著 7 個項目。"></a>
       </div>
       <div>
         <p class="compare-label">輸入個人特質後生成的介面</p>
-        <a href="assets/ps-01-after-zh-Hant.svg"><img src="assets/ps-01-after-zh-Hant.svg" width="772" height="434" loading="lazy" decoding="async" alt="輸入基準人物誌資訊後的生成結果。中央的 7 個項目與版面配置幾乎相同，文字略大一些。"></a>
+        <a href="../../../works/personal-fit-ui/assets/ps-01-after-zh-Hant.svg"><img src="../../../works/personal-fit-ui/assets/ps-01-after-zh-Hant.svg" width="772" height="434" loading="lazy" decoding="async" alt="輸入基準人物誌資訊後的生成結果。中央的 7 個項目與版面配置幾乎相同，文字略大一些。"></a>
       </div>
       <figcaption><strong>圖 4｜個人資訊僅帶來微小版面變化的例子。</strong>僅憑視覺變化的大小，無法判斷介面對該人是否更容易使用。</figcaption>
     </figure>
@@ -288,7 +283,7 @@
         </tbody>
       </table>
     </div>
-    <p>AI 指出問題，我加以評估，再將決定反映到設計。這個反覆過程釐清了哪些需求適用於所有人，以及介面在哪些方面可以個人化。</p>
+    <p>AI 指出問題，我加以評估，再將決定反映到設計。這個反覆過程釐清了<strong>哪些需求適用於所有人，以及介面在哪些方面可以個人化</strong>。</p>
   </section>
 
   <section>

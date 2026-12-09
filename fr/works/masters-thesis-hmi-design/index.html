@@ -52,7 +52,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -66,13 +67,8 @@
       "datePublished": "2021-07-01",
       "inLanguage": "fr",
       "author": [
-        {
-          "@id": "https://takafumihoriuchi.github.io/#person"
-        },
-        {
-          "@type": "Person",
-          "name": "Katsuya Kanaoka"
-        }
+        { "@id": "https://takafumihoriuchi.github.io/#person" },
+        { "@type": "Person", "name": "Katsuya Kanaoka" }
       ],
       "publisher": {
         "@type": "Organization",
@@ -83,9 +79,10 @@
 }
 </script>
 <link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/masters-thesis-hmi-design/page.css">
 <script src="../../../works/home-mark.js" defer></script>
-<script defer src="../../../works/figures.js"></script>
+<script src="../../../works/figures.js" defer></script>
 <script type="module" src="/ascii/ascii-hero.js?v=20260930-2"></script>
 </head>
 <body>
@@ -105,7 +102,8 @@
 
   <header>
     <h1>Mémoire de master sur la conception de l’interaction humain-robot</h1>
-    <p class="dateline">juillet 2021</p>
+    <p class="work-subtitle">Un système de prévention des collisions qui définit où le robot peut entrer en contact à partir du champ visuel de l’opérateur</p>
+    <p class="dateline">Juillet 2021</p>
   </header>
 
   <ascii-hero data-scene="masters-thesis" dir="ltr" translate="no" aria-hidden="true">
@@ -119,9 +117,101 @@
 
   <section>
     <h2>Présentation</h2>
-    <p class="lead">Pour les grands robots pilotés par un humain, les seuls capteurs de l’environnement peuvent difficilement distinguer une approche intentionnelle de l’objet à manipuler d’une approche involontaire d’un obstacle passé inaperçu. J’ai conçu un système de prévention des collisions qui utilise le champ visuel estimé de l’opérateur comme indice de son intention de contact : le bras ralentit ou s’arrête lorsqu’il s’approche d’objets situés hors de ce champ.</p>
-    <p>Il n’est pas nécessaire de classer les objets à l’avance comme « manipulables » ou « protégés » : leur classement évolue à mesure que l’opérateur regarde autour de lui. Dans le prototype, j’ai utilisé l’orientation du casque comme approximation de la direction du regard. J’ai implanté le système sur un robot humanoïde de manutention lourde de 1,9 mètre de haut et vérifié le comportement prévu lors de cinq essais de démonstration. La <a class="ext" href="https://youtu.be/-DvWxzJvK3I">vidéo de démonstration</a> montre le système en fonctionnement.</p>
-    <p>J’ai mené ces recherches lors d’un stage chez Jinki Ittai Co., Ltd., dans le cadre de mon mémoire de master en Design &amp; Engineering au Politecnico di Milano. Je les ai présentées au <a class="ext" href="https://ac.rsj-web.org/2021/material/Detailed_RSJ2021_pg_0831.pdf">39e congrès annuel de la Société japonaise de robotique (RSJ2021)</a>.</p>
+    <p class="lead">Les grands robots pilotés par un opérateur embarqué doivent pouvoir toucher les objets sur lesquels ils travaillent, sans toucher les autres personnes ni les équipements. J’ai proposé un système de prévention des collisions qui établit cette distinction à partir du champ visuel actuel de l’opérateur, plutôt que par l’enregistrement préalable de chaque objet. Le bras peut toucher sans restriction un objet que l’opérateur regarde. Lorsqu’il s’approche d’un objet que l’opérateur ne regarde pas, il ralentit et s’arrête avant le contact.</p>
+    <p>J’ai installé le prototype sur un robot humanoïde de manutention lourde de 1,9&nbsp;m de haut et de 600&nbsp;kg. J’ai vérifié qu’il se comportait comme prévu lors des cinq essais de démonstration.</p>
+
+    <figure class="video-embed">
+      <iframe src="https://www.youtube-nocookie.com/embed/-DvWxzJvK3I" title="Vidéo de démonstration du système de prévention des collisions fondé sur le champ visuel" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      <figcaption>Vidéo de démonstration sur le robot physique. Le bras s’arrête avant un objet situé hors du champ visuel de l’opérateur. Celui-ci peut poursuivre la manipulation dès qu’il place l’objet dans son champ visuel.</figcaption>
+    </figure>
+
+    <dl class="work-facts">
+      <dt>Type de projet</dt>
+      <dd>Mémoire de master en Design &amp; Engineering au Politecnico di Milano</dd>
+      <dt>Date</dt>
+      <dd>2021, pendant mon stage de recherche chez Jinki Ittai Co., Ltd.</dd>
+      <dt>Mon rôle</dt>
+      <dd>Définition du problème, conception de l’interaction, implémentation du prototype et vérification par des essais de démonstration. Le robot lui-même a été développé par Jinki Ittai Co., Ltd.</dd>
+      <dt>Composants</dt>
+      <dd>Robot humanoïde de manutention lourde, lidar, casque de réalité virtuelle, Unity</dd>
+      <dt>Présentation</dt>
+      <dd><a class="ext" href="https://ac.rsj-web.org/2021/material/Detailed_RSJ2021_pg_0831.pdf">39e conférence annuelle de la Robotics Society of Japan <span class="no-break">(RSJ2021)</span></a></dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Problème — les enregistrements préalables nécessaires à la sécurité limitent le travail sur le terrain</h2>
+    <p>Les robots pilotés par un humain sont nécessaires dans les environnements qui n’ont pas été aménagés pour un fonctionnement autonome. Sur les chantiers de construction et dans les zones sinistrées, la position des personnes et des équipements change, tout comme les objets que le robot est autorisé à toucher selon la tâche. Il n’est pas possible de clôturer tout l’espace autour du robot.</p>
+    <p>Les systèmes classiques de prévention des collisions exigeaient de classer à l’avance les objets environnants comme «&nbsp;manipulables&nbsp;» ou «&nbsp;protégés&nbsp;». Sans ce classement, le robot évitait tout contact&nbsp;; classer chaque objet exigeait une configuration et un étalonnage propres au site. Cette préparation rendait l’utilisation des robots moins pratique d’un lieu à l’autre.</p>
+  </section>
+
+  <section>
+    <h2>Idée : utiliser le regard pour définir quand le contact est autorisé</h2>
+    <p>Dans la boucle de commande d’un robot piloté par un humain, une personne évalue déjà la situation. J’ai pensé qu’en indiquant à la machine où se porte l’attention de l’opérateur, elle pourrait déduire s’il a l’intention de toucher un objet pendant son travail, sans avoir à enregistrer les objets au préalable.</p>
+    <p>J’ai retenu le champ visuel central de l’opérateur comme limite. Les objets qui s’y trouvent sont classés comme «&nbsp;manipulables&nbsp;», en supposant que l’opérateur a conscience de leur présence. Ceux qui sont à l’extérieur sont classés comme «&nbsp;protégés&nbsp;», car ils peuvent être passés inaperçus.</p>
+    <p>Le système n’utilise pas le regard pour donner des ordres au robot. Il délimite la zone dans laquelle le robot est autorisé à se déplacer à partir de celle dont l’opérateur est supposé avoir conscience.</p>
+
+    <figure class="paper-figure line-art figure-1">
+      <a href="../../../works/masters-thesis-hmi-design/assets/figure-1.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-1.webp" width="1136" height="1060" loading="lazy" decoding="async" alt="Vue de dessus du robot et du champ visuel central de l’opérateur. La cible A, dans la zone de vision estimée, est représentée en blanc. Les cibles B, C et D, à l’extérieur, sont des carrés sombres. Une personne est dans la zone, une autre à l’extérieur."></a>
+      <figcaption>Selon les règles proposées, la cible A est manipulable parce qu’elle se trouve dans le champ visuel central de l’opérateur. Les cibles B, C et D, situées à l’extérieur, sont protégées. Les personnes sont toujours protégées, qu’elles se trouvent ou non dans le champ visuel.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Conception du comportement — éviter les arrêts et les démarrages brusques</h2>
+    <p>Je n’ai pas traité la limite du champ visuel comme un simple interrupteur. J’ai défini cinq règles de comportement pour que l’opérateur puisse anticiper le prochain mouvement du robot.</p>
+    <ol class="work-list">
+      <li>Le bras peut toucher sans restriction les objets situés dans le champ visuel central de l’opérateur.</li>
+      <li>Lorsque le bras s’approche d’un objet situé hors du champ visuel, il ralentit progressivement et s’arrête avant de le toucher.</li>
+      <li>Lorsque l’opérateur dirige son regard vers le bras arrêté, la restriction est progressivement levée.</li>
+      <li>Si l’opérateur détourne le regard d’un objet que le bras touche déjà, la manipulation se poursuit.</li>
+      <li>Le robot ne peut pas s’approcher d’une personne, que l’opérateur la regarde ou non.</li>
+    </ol>
+    <p>J’ai ajouté la quatrième règle parce qu’interrompre une prise au seul motif que l’opérateur détourne le regard pourrait rendre la manipulation moins stable. L’objectif n’était pas de ralentir toutes les actions au nom de la sécurité, mais de permettre à l’opérateur d’utiliser toute la force du robot dans la zone dont il a conscience et de ne protéger que celle à laquelle il ne prête pas attention.</p>
+
+    <figure class="paper-figure line-art figure-2">
+      <a href="../../../works/masters-thesis-hmi-design/assets/figure-2.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-2.webp" width="956" height="1326" loading="lazy" decoding="async" alt="Organigramme commençant par un mouvement libre. Les décisions vérifient la proximité d’un objet, s’il s’agit d’une personne, si le manipulateur s’en approche et si l’objet se trouve dans la zone de vision. Elles conduisent à un mouvement de précision, un arrêt progressif ou un verrouillage."></a>
+      <figcaption>Une seule décision de l’organigramme prend en compte l’état de l’opérateur&nbsp;: la cible se trouve-t-elle dans la zone de vision&nbsp;? Toutes les autres branches reposent sur les données des capteurs.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Prototype — vérifier d’abord les mouvements du robot dans un espace virtuel</h2>
+    <p>Un lidar embarqué sur le robot capturait l’environnement sous forme de nuage de points, que j’ai représenté dans l’espace virtuel par des voxels dotés d’une détection de collision. Un jumeau numérique du robot se déplaçait dans cet espace en synchronisation avec la machine physique. Lorsque le bras du jumeau numérique s’approchait d’un voxel situé hors du champ visuel, le système envoyait un avertissement au robot physique, dont le bras ralentissait puis s’arrêtait.</p>
+    <p>J’ai représenté le champ visuel central de l’opérateur par un volume de vision de 60° horizontalement et de 55° verticalement. Dans ce prototype, son orientation est approximée par la direction dans laquelle est orientée la face avant du casque de réalité virtuelle porté par l’opérateur.</p>
+
+    <figure class="paper-figure">
+      <a href="../../../works/masters-thesis-hmi-design/assets/figure-5.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-5.webp" width="1400" height="1179" loading="lazy" decoding="async" alt="Espace de travail virtuel reconstruit avec des voxels jaunes. Une région rouge translucide indique le champ visuel central de l’opérateur ; le jumeau numérique blanc tend le bras vers un obstacle situé à l’extérieur."></a>
+      <figcaption>Espace virtuel. Les voxels jaunes représentent l’environnement scanné, la zone rouge le champ visuel central de l’opérateur et le robot blanc le jumeau numérique. Son bras s’approche d’un obstacle situé hors du champ visuel.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Évaluation — le robot a respecté les règles lors des cinq essais</h2>
+    <p>L’opérateur approche le bras d’un poteau tout en regardant ailleurs, puis vérifie qu’un avertissement apparaît et que le bras s’arrête. Il tourne ensuite la tête vers le bras arrêté pour lever la restriction, puis saisit la balle au sommet du poteau en la gardant dans son champ visuel. Cette séquence a été répétée cinq fois&nbsp;: quatre essais ont été réalisés par un opérateur expérimenté et un par un opérateur qui utilisait le robot pour la deuxième fois. Le robot a respecté les règles lors de tous les essais.</p>
+
+    <div class="figure-pair bleed">
+      <figure>
+        <a href="../../../works/masters-thesis-hmi-design/assets/figure-3.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-3.webp" width="1400" height="955" loading="lazy" decoding="async" alt="L’opérateur est assis dans la partie supérieure du robot et regarde sur le côté. La main du robot s’est arrêtée avant une balle bleue et jaune posée sur un poteau jaune ; la distance restante est indiquée."></a>
+        <figcaption>Le bras s’arrête avant de toucher un objet que l’opérateur ne regarde pas.</figcaption>
+      </figure>
+      <figure>
+        <a href="../../../works/masters-thesis-hmi-design/assets/figure-4.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-4.webp" width="1400" height="875" loading="lazy" decoding="async" alt="Vue en contre-plongée : l’opérateur regarde la balle bleue et jaune tandis que la main du robot la saisit en haut du poteau jaune."></a>
+        <figcaption>Lorsque l’objet est dans son champ visuel, l’opérateur peut le toucher en poursuivant le même mouvement.</figcaption>
+      </figure>
+    </div>
+
+    <p class="work-note">Cette évaluation préliminaire visait à vérifier que, sur le robot physique, la possibilité de toucher un objet dépendait de l’orientation du champ visuel, conformément à la conception.</p>
+  </section>
+
+  <section>
+    <h2>Ce que j’en ai retenu</h2>
+    <p>Dans cette recherche, je n’ai pas conçu les mouvements individuels du robot, mais la relation entre la perception de la situation par l’opérateur et ce que la machine est autorisée à faire. Pour un même objet, le comportement permis au robot change selon que l’opérateur a conscience ou non de sa présence.</p>
+    <p>Définir le comportement d’une technologie à partir de l’état d’une personne&nbsp;: cette idée est devenue le point de départ de mes travaux ultérieurs.</p>
+  </section>
+
+  <section class="work-materials">
+    <h2>Ressources</h2>
 
     <!-- The defence deck, rendered to still images rather than embedded as the
          41 MB PDF it was exported from or as the Keynote HTML export, which
@@ -132,14 +222,12 @@
          Slides carry their text as pixels, which the rest of this site refuses
          to do (OPERATIONS.md §2). The exception holds because the deck is a
          reproduction of an artefact, not the page's own prose: every claim it
-         makes is also written out in the sections below, in HTML a translator
+         makes is also written out in the sections above, in HTML a translator
          and a crawler can both read. Each slide links to its own full-size
          image so its smaller type stays reachable. -->
-    <hr class="section-break">
-
     <figure class="deck-figure bleed">
       <ol class="deck" tabindex="0" role="group" aria-label="Diapositives de la présentation originale en anglais. Faire défiler horizontalement.">
-        <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-01.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-01.webp" width="1600" height="1200" alt="Diapositive de titre : Awareness-Based Collision Prevention for Human-Controlled Robotic Manipulation, master Design &amp; Engineering du Politecnico di Milano, 2020–2021."></a></li>
+        <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-01.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-01.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Diapositive de titre : Awareness-Based Collision Prevention for Human-Controlled Robotic Manipulation, master Design &amp; Engineering du Politecnico di Milano, 2020–2021."></a></li>
         <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-02.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-02.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Contexte : le sujet du mémoire est né d’un stage de recherche chez Jinki Ittai Co., Ltd., qui développe des robots humanoïdes de manutention lourde pilotés par un système de commande maître-esclave."></a></li>
         <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-03.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-03.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Comparaison : les robots autonomes travaillent efficacement dans des environnements aménagés et clôturés ; les robots pilotés par un humain interviennent auprès de personnes dans des environnements moins prévisibles."></a></li>
         <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-04.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-04.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Des statistiques européennes, américaines et japonaises indiquent que le contact avec des objets en mouvement représente une part importante des accidents de chantier."></a></li>
@@ -155,93 +243,12 @@
         <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-14.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-14.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Prochaines étapes : détecter les personnes dans l’espace de travail, étudier d’autres méthodes d’estimation du regard et mener des évaluations quantitatives sur le terrain."></a></li>
         <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-15.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-15.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Conclusion : sujet de recherche, contribution et nouveauté de la méthode, évaluation du prototype."></a></li>
       </ol>
-      <figcaption>Diapositives de soutenance conservées dans leur version originale en anglais. Le texte de cette page expose la méthode, les résultats et les limites du prototype en français.</figcaption>
-    </figure>
-  </section>
-
-  <hr class="section-break">
-
-  <section>
-    <h2>Problème : les réglages de sécurité peuvent limiter le travail sur le terrain</h2>
-    <p>Les robots pilotés par un humain sont utiles dans les environnements qui n’ont pas été aménagés pour un fonctionnement autonome. Sur les chantiers de construction et dans les zones sinistrées, la position des personnes et des équipements change, tout comme les objets que le robot doit toucher. Pour exploiter la force de la machine, l’opérateur doit pouvoir agir sur ces objets tout en évitant les contacts involontaires.</p>
-    <p>Parmi les méthodes existantes de prévention des collisions figurent le recouvrement du robot par des capteurs de proximité et la reconstruction de son environnement dans un espace virtuel à l’aide de capteurs de profondeur. Dans les approches examinées ici, les objets devaient être classés à l’avance comme « manipulables » ou « protégés ». Sans ce classement, le robot évitait tout contact ; classer chaque objet exigeait une configuration et un étalonnage propres au site. Cette préparation rendait l’utilisation des robots moins pratique d’un lieu à l’autre.</p>
-  </section>
-
-  <section>
-    <h2>Idée : utiliser le regard pour définir quand le contact est autorisé</h2>
-    <p>Dans la boucle de commande d’un robot piloté par un humain, une personne évalue déjà la situation. Je me suis demandé si un indice de son attention pouvait aider la machine à déduire quels contacts étaient intentionnels pendant une tâche, sans avoir à enregistrer les objets au préalable.</p>
-    <p>J’ai retenu le champ visuel central de l’opérateur comme limite. Les objets qui s’y trouvent sont classés comme « manipulables », en supposant que l’opérateur a conscience de leur présence. Ceux qui sont à l’extérieur sont classés comme « protégés », car ils peuvent être passés inaperçus. La conception prévoit que les personnes soient toujours protégées, quelle que soit la direction du regard.</p>
-    <p>Le système n’utilise pas le regard pour donner directement des ordres. Il traduit plutôt la zone dans laquelle l’opérateur est supposé avoir conscience des objets en conditions imposées aux mouvements du robot.</p>
-
-    <figure class="paper-figure line-art figure-1">
-      <a href="../../../works/masters-thesis-hmi-design/assets/figure-1.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-1.webp" width="1136" height="1060" loading="lazy" decoding="async" alt="Vue de dessus du robot et du champ visuel central de l’opérateur. La cible A, dans la zone de vision estimée, est représentée en blanc. Les cibles B, C et D, à l’extérieur, sont des carrés sombres. Une personne est dans la zone, une autre à l’extérieur."></a>
-      <figcaption>Selon les règles proposées, la cible A est manipulable parce qu’elle se trouve dans le champ visuel central de l’opérateur. Les cibles B, C et D, situées à l’extérieur, sont protégées. Les personnes sont toujours classées comme protégées, quels que soient leur emplacement et le regard de l’opérateur. La détection des personnes n’a toutefois pas été implémentée dans ce prototype.<details class="figure-translation"><summary>Lire les indications de la figure en français</summary><p>Le secteur gris représente le champ visuel central de l’opérateur. « Robot » désigne le robot ; le blanc indique un objet manipulable et le gris foncé un objet protégé. A est dans le champ, B, C et D sont à l’extérieur. Les deux silhouettes humaines restent protégées dans la règle proposée, qu’elles soient dans le champ ou non. Leur détection n’est pas implémentée dans le prototype.</p></details></figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>Conception de l’interaction</h2>
-    <p>Le regard ne fonctionne pas comme un simple interrupteur. Lorsque le bras s’approche d’un objet hors du champ visuel de l’opérateur, il ralentit progressivement en fonction de la distance et s’arrête avant le contact. Regarder l’objet lève ensuite progressivement la restriction. J’ai conçu ces transitions pour éviter les arrêts et démarrages brusques et rendre les changements plus prévisibles.</p>
-    <p>Détourner brièvement le regard d’un objet déjà en contact avec le robot n’interrompt pas la tâche. Arrêter une préhension ou une manipulation pour cette seule raison pourrait rendre l’opération moins stable. Les approches de personnes font l’objet d’une règle distincte : elles doivent rester limitées, quel que soit le regard de l’opérateur. La détection des personnes n’a pas été implémentée dans ce prototype.</p>
-    <p>L’objectif était de préserver les capacités du robot là où l’opérateur avait conscience de son environnement et de limiter les mouvements là où son attention pouvait ne pas porter. Cette approche visait à concilier sécurité et facilité de conduite sans ralentir toutes les actions.</p>
-
-    <figure class="paper-figure line-art figure-2">
-      <a href="../../../works/masters-thesis-hmi-design/assets/figure-2.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-2.webp" width="956" height="1326" loading="lazy" decoding="async" alt="Organigramme commençant par un mouvement libre. Les décisions vérifient la proximité d’un objet, s’il s’agit d’une personne, si le manipulateur s’en approche et si l’objet se trouve dans la zone de vision. Elles conduisent à un mouvement de précision, un arrêt progressif ou un verrouillage."></a>
-      <figcaption>Une seule décision de l’organigramme utilise une entrée active de l’opérateur : la cible se trouve-t-elle dans la zone de vision ? Toutes les autres branches reposent sur les données passives des capteurs.<details class="figure-translation"><summary>Lire les indications de la figure en français</summary><p>Départ : mouvement libre. Un objet est-il proche ? Si non, le mouvement reste libre. Si oui, le système vérifie s’il s’agit d’une personne.</p><p>Pour un objet qui n’est pas une personne : est-il dans la zone de vision ? Si oui, le système passe en mode de manipulation précise, puis revient au mouvement libre. Sinon, le mouvement s’arrête progressivement, puis se verrouille ; le système vérifie à nouveau si l’objet est dans la zone de vision.</p><p>Pour une personne : le manipulateur se déplace-t-il vers elle ? Si oui, le mouvement s’arrête progressivement puis se verrouille. Sinon, il passe en mode de manipulation précise. « Yes » signifie oui et « no » non. La branche concernant les personnes appartient à la conception proposée : elle n’a pas été implémentée dans le prototype.</p></details></figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>Applications envisagées</h2>
-    <p>Les contextes visés étaient les chantiers de construction et les zones sinistrées, où des machines exercent des forces importantes à proximité de personnes. Il est difficile de clôturer complètement ces environnements et peu réaliste d’y enregistrer tous les objets à l’avance. Reconfigurer les paramètres de sécurité à chaque changement d’agencement réduirait la capacité d’adaptation du système et ralentirait son déploiement en urgence.</p>
-    <p>Le classement fondé sur le regard s’appuie sur la perception momentanée de la situation par l’opérateur, plutôt que sur un classement fixe de l’environnement. Il pourrait réduire la préparation du site tout en limitant les approches d’objets passés inaperçus. Cette étude a cependant uniquement vérifié que le système se comportait comme prévu ; elle n’a pas évalué une éventuelle réduction des accidents en conditions réelles.</p>
-  </section>
-
-  <section>
-    <h2>Prototype et évaluation préliminaire</h2>
-
-    <h3>Implémentation</h3>
-    <p>J’ai implanté le système sur un robot ayant la forme d’un haut du corps humain, mesurant 1,9 mètre, pesant 600 kg et possédant 30 degrés de liberté. L’opérateur porte un casque de réalité virtuelle qui synchronise la vue et l’orientation de la tête du robot avec ses propres mouvements.</p>
-    <p>Un lidar embarqué sur le robot capturait l’espace de travail sous forme de nuage de points, représenté dans l’environnement virtuel par des voxels dotés d’une détection de collision. Un jumeau numérique synchronisait le robot virtuel avec la machine physique. J’ai représenté le champ visuel central de l’opérateur par un volume de vision de 60° × 55°, dont l’orientation était approximée par la direction vers l’avant du casque. Lorsque le bras s’approchait d’un voxel situé hors de cette zone, le système envoyait un avertissement au robot physique pour ralentir ou arrêter son mouvement.</p>
-
-    <figure class="paper-figure">
-      <img src="../../../works/masters-thesis-hmi-design/assets/figure-5.webp" width="1400" height="1179" loading="lazy" decoding="async" alt="Espace de travail virtuel reconstruit avec des voxels jaunes. Une région rouge translucide indique le champ visuel central de l’opérateur ; le jumeau numérique blanc tend le bras vers un obstacle situé à l’extérieur.">
-      <figcaption>L’environnement virtuel contient le jumeau numérique du robot et le nuage de points acquis. La scène montre des obstacles situés hors du champ visuel central estimé de l’opérateur.</figcaption>
+      <figcaption>Diapositives de présentation du mémoire de master (15 diapositives, en anglais). Défilement horizontal.</figcaption>
     </figure>
 
-    <h3>Évaluation préliminaire</h3>
-    <p>Chaque essai suivait la même séquence : approcher une cible située hors du champ visuel estimé de l’opérateur, tourner le casque vers elle après l’arrêt du bras pour lever la restriction, puis saisir la balle. Un opérateur expérimenté a effectué quatre des cinq essais ; le dernier a été réalisé par un opérateur qui utilisait le poste de pilotage pour la deuxième fois seulement. Dans chaque essai, le bras s’arrêtait lorsque la cible était hors du champ visuel estimé et pouvait repartir lorsqu’elle y entrait. Ces essais vérifiaient le fonctionnement du comportement prévu sur le robot physique. Ils n’en évaluaient pas l’efficacité dans le cadre d’une étude auprès d’utilisateurs.</p>
-
-    <figure class="paper-figure">
-      <img src="../../../works/masters-thesis-hmi-design/assets/figure-3.webp" width="1400" height="955" loading="lazy" decoding="async" alt="L’opérateur est assis dans la partie supérieure du robot et regarde sur le côté. La main du robot s’est arrêtée avant une balle bleue et jaune posée sur un poteau jaune ; la distance restante est indiquée.">
-      <figcaption>La cible est hors du champ visuel estimé de l’opérateur et le bras s’arrête avant de l’atteindre.</figcaption>
-    </figure>
-
-    <figure class="paper-figure">
-      <img src="../../../works/masters-thesis-hmi-design/assets/figure-4.webp" width="1400" height="875" loading="lazy" decoding="async" alt="Vue en contre-plongée : l’opérateur regarde la balle bleue et jaune tandis que la main du robot la saisit en haut du poteau jaune.">
-      <figcaption>Lorsque la cible entre dans le champ visuel estimé de l’opérateur, le même mouvement peut se poursuivre sans restriction.</figcaption>
-    </figure>
+    <p class="citation">Takafumi Horiuchi et Katsuya Kanaoka. « Gaze-based Unintended Contact Prevention for Human-Operated Robots ». The 39th Annual Conference of the Robotics Society of Japan, 2021, 2J2-07. <a class="ext" href="https://ac.rsj-web.org/2021/material/Detailed_RSJ2021_pg_0831.pdf">Programme du congrès</a></p>
+    <p class="citation">J’ai mené ces recherches lors d’un stage chez Jinki Ittai Co., Ltd., dans le cadre du master en Design &amp; Engineering au Politecnico di Milano. Je remercie profondément ces deux organisations de m’avoir offert cette opportunité.</p>
   </section>
-
-  <section>
-    <h2>Limites et prochaines étapes</h2>
-    <p>Le prototype ne comprenait pas de détection des personnes. Si la conception prévoit de toujours les protéger, un système destiné au terrain devrait disposer d’un moyen fiable de les identifier. Le prototype utilisait aussi la direction vers l’avant du casque comme approximation du regard : il ne pouvait donc pas détecter les mouvements des yeux indépendants de ceux de la tête.</p>
-    <p>Une caméra fixe ou des lunettes connectées avec suivi oculaire modifieraient les exigences liées au dispositif porté et la précision de l’estimation du regard. Étendre le système à un robot mobile demanderait également un traitement du nuage de points tenant compte des changements de position du robot lui-même.</p>
-    <p>L’évaluation s’est limitée à des vérifications qualitatives lors de cinq essais de démonstration. Évaluer la sécurité, la rapidité des tâches et la charge de travail de l’opérateur nécessiterait des comparaisons quantitatives avec les méthodes conventionnelles en conditions réelles.</p>
-  </section>
-
-  <section>
-    <h2>Ce que j’en ai retenu</h2>
-    <p>Ces recherches utilisaient le champ visuel estimé de l’opérateur pour définir quelles actions de la machine autoriser. Face à un même objet, le comportement du robot changeait selon que l’opérateur semblait ou non avoir conscience de sa présence. Mon attention portait sur la relation entre cette perception apparente et le champ d’action de la machine, plutôt que sur les mouvements individuels.</p>
-    <p>Cette perspective continue de guider les projets de <a href="../../">mon portfolio</a> : comprendre l’état d’une personne, le traduire en contraintes à respecter par le système, puis laisser les machines ou l’IA agir dans ces limites. Mes recherches de master ont été le point de départ de cette approche.</p>
-  </section>
-
-  <section>
-    <h2>Remerciements</h2>
-    <p>J’ai mené ces recherches lors d’un stage chez Jinki Ittai Co., Ltd., dans le cadre du master en Design &amp; Engineering au Politecnico di Milano. Je remercie ces deux établissements d’avoir rendu ce travail possible.</p>
-  </section>
-
-  <p class="citation publication-citation">Takafumi Horiuchi et Katsuya Kanaoka. « Gaze-based Unintended Contact Prevention for Human-Operated Robots ». The 39th Annual Conference of the Robotics Society of Japan, 2021, 2J2-07. <a class="ext" href="https://ac.rsj-web.org/2021/material/Detailed_RSJ2021_pg_0831.pdf">Programme du congrès</a></p>
 
   <nav aria-label="Navigation du portfolio">
     <ul>

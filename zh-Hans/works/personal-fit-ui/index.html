@@ -5,10 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="../../../theme.js"></script>
 <script>document.documentElement.classList.add("ascii-load-pending");setTimeout(()=>{if(!document.documentElement.dataset.asciiLoad)document.documentElement.classList.remove("ascii-load-pending")},2500);</script>
-<!-- This work alone is written in Japanese first: /ja/ is the source of record
-     and every other language is translated from it (owner's instruction,
-     2026-08-23). The mock renders live under the English tree, one file per
-     language, and are referenced from here rather than copied. -->
 <title>以约束驱动设计，实现界面个性化 — 堀内贵文</title>
 <meta name="description" content="一个车载导航概念验证原型：结合认知、感官和身体特性与设计知识来生成界面，通过实现和比较以约束驱动的设计，探索个性化的潜力，以及可以留给生成式 AI 的决策空间。">
 <link rel="canonical" href="https://takafumihoriuchi.github.io/zh-Hans/works/personal-fit-ui/">
@@ -60,7 +56,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -72,9 +69,7 @@
       "image": "https://takafumihoriuchi.github.io/works/personal-fit-ui/assets/og.png",
       "datePublished": "2026-08",
       "inLanguage": "zh-Hans",
-      "author": {
-        "@id": "https://takafumihoriuchi.github.io/#person"
-      }
+      "author": { "@id": "https://takafumihoriuchi.github.io/#person" }
     }
   ]
 }
@@ -135,8 +130,8 @@
     <p>AI 在允许的边界内生成界面，再由独立的检查步骤核查是否符合要求。输出包括为该人物画像定制的界面，以及改了哪些地方、为何改动的说明。</p>
 
     <figure class="concept-figure line-art">
-      <a class="concept-figure__desktop" href="assets/personal-fit-ui-structure-zh-Hans.svg"><img src="assets/personal-fit-ui-structure-zh-Hans.svg" width="1400" height="1080" loading="lazy" decoding="async" alt="输入个人的认知特点，参照界面的基本规则与「按特点推荐界面」的知识来生成的构想。生成式 AI 提出具体方案，再通过独立步骤检查要求，输出适合该使用者的界面与变更理由。"></a>
-      <a class="concept-figure__mobile" href="assets/personal-fit-ui-structure-mobile-zh-Hans.svg"><img src="assets/personal-fit-ui-structure-mobile-zh-Hans.svg" width="480" height="1641" loading="lazy" decoding="async" alt="输入个人的认知特点，参照界面的基本规则与「按特点推荐界面」的知识来生成的构想。生成式 AI 提出具体方案，再通过独立步骤检查要求，输出适合该使用者的界面与变更理由。"></a>
+      <a class="concept-figure__desktop" href="../../../works/personal-fit-ui/assets/personal-fit-ui-structure.svg"><img src="../../../works/personal-fit-ui/assets/personal-fit-ui-structure.svg" width="1400" height="815" loading="lazy" decoding="async" alt="输入个人的认知特点，参照界面的基本规则与「按特点推荐界面」的知识来生成的构想。生成式 AI 提出具体方案，再通过独立步骤检查要求，输出适合该使用者的界面与变更理由。"></a>
+      <a class="concept-figure__mobile" href="../../../works/personal-fit-ui/assets/personal-fit-ui-structure-mobile.svg"><img src="../../../works/personal-fit-ui/assets/personal-fit-ui-structure-mobile.svg" width="480" height="1414" loading="lazy" decoding="async" alt="输入个人的认知特点，参照界面的基本规则与「按特点推荐界面」的知识来生成的构想。生成式 AI 提出具体方案，再通过独立步骤检查要求，输出适合该使用者的界面与变更理由。"></a>
       <figcaption><strong>图 1｜结合个人信息与设计知识生成界面的构想。</strong>因人而异的输入与设计者预先准备的知识分开处理。本次概念验证使用了虚构人物画像，除认知特性外，还包含感官和身体特性。</figcaption>
     </figure>
 
@@ -157,7 +152,7 @@
     <p>想象一下，第一次坐进一辆新车的驾驶座。车辆停稳时，AI 助手会询问你平时使用界面的经历。你不必逐项调整专业设置，只需描述遇到的困难，以及哪些方式更适合自己。</p>
 
     <figure class="journey-figure line-art">
-      <a href="assets/personal-fit-ui-journey-zh-Hans.svg"><img src="assets/personal-fit-ui-journey-zh-Hans.svg" width="1200" height="1220" loading="lazy" decoding="async" alt="首次驾驶前的未来用户设置流程。停车时选择开始，回答 AI 的询问，纠正 AI 的理解，试用生成的界面，并以确认过的界面开始使用。"></a>
+      <a href="../../../works/personal-fit-ui/assets/personal-fit-ui-journey.svg"><img src="../../../works/personal-fit-ui/assets/personal-fit-ui-journey.svg" width="1200" height="1030" loading="lazy" decoding="async" alt="首次驾驶前的未来用户设置流程。停车时选择开始，回答 AI 的询问，纠正 AI 的理解，试用生成的界面，并以确认过的界面开始使用。"></a>
       <figcaption><strong>图 2｜从初次上车到开始使用界面的旅程构想。</strong> 使用者回答问题，确认或纠正 AI 的理解，接收生成的界面，并在车辆静止时试用。</figcaption>
     </figure>
 
@@ -193,11 +188,11 @@
 
   <section>
     <h2>实现 —— 把须守住的条件与交给 AI 的判断分开</h2>
-    <p>本次实现的是这样一套机制：接收个人的特点信息，生成界面，再检查、绘制并对比。作为替代对话询问的输入，定义了十三种特点各异的虚构人物画像。</p>
+    <p>本次我实现了从接收个人特性信息，到生成、检查、渲染和比较界面的整套流程。作为对话访谈的替代输入，我定义了 13 个特性各异的虚构人物画像。</p>
     <p>选择车载导航作为验证题材，是因为画面面积、操作对象的大小、可显示的信息量、行驶中的操作等条件都能被具体地处理。</p>
 
     <h3>以约束驱动设计的方法</h3>
-    <p>在本项目中，以约束驱动设计是指：人来定义要求及其适用条件，AI 在这些边界内提出方案。</p>
+    <p>在本项目中，以约束驱动设计是指：<strong>人来定义要求及其适用条件，AI 在这些边界内提出方案</strong>。</p>
     <p>在基于规则的参数化变更中，输入与取值或选项的对应是事先定好的。本次构想不去填满全部对应，而是定下允许的范围与判断依据，把尚未确定的具体取值与表述留给生成式 AI 裁量。实现上把由计算决定的部分与由生成式 AI 决定的部分组合起来。</p>
 
     <div class="table-wrap" tabindex="0" role="region" aria-label="依据确凿程度不同，在实现中的处理方式">
@@ -231,11 +226,11 @@
     <figure class="compare line-art">
       <div>
         <p class="compare-label">通用默认界面</p>
-        <a href="assets/ps-12-before-zh-Hans.svg"><img src="assets/ps-12-before-zh-Hans.svg" width="772" height="434" loading="lazy" decoding="async" alt="通用默认界面。目的地设置画面中部排列着 7 个条目，底部有 4 个固定按钮。"></a>
+        <a href="../../../works/personal-fit-ui/assets/ps-12-before-zh-Hans.svg"><img src="../../../works/personal-fit-ui/assets/ps-12-before-zh-Hans.svg" width="772" height="434" loading="lazy" decoding="async" alt="通用默认界面。目的地设置画面中部排列着 7 个条目，底部有 4 个固定按钮。"></a>
       </div>
       <div>
         <p class="compare-label">输入个人特点后生成的界面</p>
-        <a href="assets/ps-12-after-zh-Hans.svg"><img src="assets/ps-12-after-zh-Hans.svg" width="772" height="434" loading="lazy" decoding="async" alt="输入手指操作特点后的生成结果。中部条目变为 4 个，各触控区域更大。底部的固定按钮为 4 个。"></a>
+        <a href="../../../works/personal-fit-ui/assets/ps-12-after-zh-Hans.svg"><img src="../../../works/personal-fit-ui/assets/ps-12-after-zh-Hans.svg" width="772" height="434" loading="lazy" decoding="async" alt="输入手指操作特点后的生成结果。中部条目变为 4 个，各触控区域更大。底部的固定按钮为 4 个。"></a>
       </div>
       <figcaption><strong>图3｜重新分配操作对象大小与单屏显示量的例子。</strong> 「画面会随个人输入而变化」这一点得到了展示。不过这一变化源自身体特点，并不能说明贴合认知特点的界面是有效的。</figcaption>
     </figure>
@@ -247,11 +242,11 @@
     <figure class="compare line-art">
       <div>
         <p class="compare-label">通用默认界面</p>
-        <a href="assets/ps-01-before-zh-Hans.svg"><img src="assets/ps-01-before-zh-Hans.svg" width="772" height="434" loading="lazy" decoding="async" alt="通用默认界面。目的地设置画面中部排列着 7 个条目。"></a>
+        <a href="../../../works/personal-fit-ui/assets/ps-01-before-zh-Hans.svg"><img src="../../../works/personal-fit-ui/assets/ps-01-before-zh-Hans.svg" width="772" height="434" loading="lazy" decoding="async" alt="通用默认界面。目的地设置画面中部排列着 7 个条目。"></a>
       </div>
       <div>
         <p class="compare-label">输入个人特点后生成的界面</p>
-        <a href="assets/ps-01-after-zh-Hans.svg"><img src="assets/ps-01-after-zh-Hans.svg" width="772" height="434" loading="lazy" decoding="async" alt="输入基准人物画像信息后的生成结果。中部的 7 个条目与布局几乎相同，文字略大一些。"></a>
+        <a href="../../../works/personal-fit-ui/assets/ps-01-after-zh-Hans.svg"><img src="../../../works/personal-fit-ui/assets/ps-01-after-zh-Hans.svg" width="772" height="434" loading="lazy" decoding="async" alt="输入基准人物画像信息后的生成结果。中部的 7 个条目与布局几乎相同，文字略大一些。"></a>
       </div>
       <figcaption><strong>图4｜即便输入个人信息，结构也几乎没有变化的例子。</strong> 仅凭变化之小，无法判断它对这个人是否更好用。</figcaption>
     </figure>

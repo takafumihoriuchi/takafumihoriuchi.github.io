@@ -28,6 +28,7 @@
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="stylesheet" href="../../../style.css">
 <link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/masters-project-piano-action/page.css?v=20260904-6">
 <script src="../../../works/home-mark.js" defer></script>
 <meta property="og:type" content="article">
@@ -55,7 +56,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -68,9 +70,7 @@
       "image": "https://takafumihoriuchi.github.io/works/masters-project-piano-action/assets/og.jpg",
       "datePublished": "2020-01",
       "inLanguage": "fr",
-      "author": {
-        "@id": "https://takafumihoriuchi.github.io/#person"
-      }
+      "author": { "@id": "https://takafumihoriuchi.github.io/#person" }
     }
   ]
 }
@@ -95,7 +95,8 @@
 
   <header>
     <h1>Analyse du mouvement de la mécanique de piano</h1>
-    <p class="dateline">janvier 2020</p>
+    <p class="work-subtitle">Nous avons animé un modèle 3D pour étudier comment le mouvement du doigt sur la touche se transforme en vitesse du marteau et en force exercée sur la corde.</p>
+    <p class="dateline">Janvier 2020</p>
   </header>
 
   <ascii-hero data-scene="piano-action" dir="ltr" translate="no" aria-hidden="true">
@@ -116,15 +117,126 @@
 
   <section>
     <h2>Présentation</h2>
-    <p class="lead">La mécanique d’un piano à queue est le système de leviers qui transmet l’enfoncement d’une touche à un marteau, lequel se lève pour frapper une corde et la mettre en vibration. Ce projet a recréé cette mécanique sous forme de modèle 3D dans SolidWorks* et utilisé l’analyse du mouvement pour étudier comment l’action sur la touche se traduit en vitesse du marteau et en force de réaction au niveau de la corde.</p>
-    <p>La mécanique a été modélisée de toutes pièces à partir d’images de référence, puis étudiée selon deux relations : entre la vitesse descendante de la touche et la vitesse ascendante du marteau, et entre la force appliquée à la touche et la force de réaction au niveau de la corde. Les résultats de simulation ont été comparés aux valeurs théoriques calculées à partir des dimensions du modèle et de la position de ses pivots, afin de vérifier la transmission du mouvement et des forces.</p>
-    <p class="citation">* SolidWorks est un logiciel de CAO 3D proposant des outils d’analyse structurelle des pièces et d’analyse du mouvement des mécanismes.</p>
+    <p class="lead">Lorsqu’on enfonce une touche de piano, le mouvement se transmet par une série de leviers et propulse un marteau qui frappe la corde. En équipe de trois, nous avons reconstitué cette mécanique de piano dans SolidWorks à partir d’un dessin en coupe, puis analysé son mouvement pour étudier comment l’action du doigt se transforme en vitesse du marteau et en force exercée sur la corde. Dans l’analyse, le marteau se déplaçait environ 4,17 fois plus vite que la touche et, pour une force de 15&nbsp;N appliquée à celle-ci, la corde exerçait une force de réaction maximale de 31&nbsp;N. Les deux résultats étaient proches des valeurs calculées à partir des dimensions des pièces.</p>
 
-    <hr class="section-break">
+    <figure class="paper-figure model-figure">
+      <img src="../../../works/masters-project-piano-action/assets/model.webp" width="904" height="600" decoding="async" alt="Modèle 3D d’une mécanique de piano représentée avec une texture de bois. Derrière la longue touche qui s’étend vers l’avant à droite sont assemblés le chevalet, le bâton d’échappement, le marteau et l’étouffoir. L’ensemble repose sur un châssis.">
+      <figcaption>Modèle 3D de la mécanique de piano assemblé dans SolidWorks. La longue pièce qui s’étend vers l’avant à droite est la touche&nbsp;: une pression à son extrémité soulève le marteau à l’arrière.</figcaption>
+    </figure>
+
+    <dl class="work-facts">
+      <dt>Type de projet</dt>
+      <dd>Projet de master</dd>
+      <dt>Date</dt>
+      <dd>Janvier 2020</dd>
+      <dt>Équipe</dt>
+      <dd>Équipe de trois personnes. Nous avons réalisé ensemble le modèle, les analyses et les diapositives.</dd>
+      <dt>Méthodes et outils</dt>
+      <dd>Modélisation et analyse du mouvement dans SolidWorks (CAO 3D), comparaison avec des calculs fondés sur les dimensions</dd>
+      <dt>Livrables</dt>
+      <dd>Modèle 3D, deux analyses et 17 diapositives de présentation en anglais</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Question — comment l’action du doigt se transforme-t-elle au niveau du marteau&nbsp;?</h2>
+    <p>La personne qui joue ne voit que la touche s’abaisser. Pour étudier la transformation qui se produit derrière elle, nous avons examiné deux couples d’entrée et de sortie.</p>
+
+    <div class="figure-pair bleed">
+      <figure class="paper-figure">
+        <a href="../../../works/masters-project-piano-action/assets/question-velocity.webp"><img src="../../../works/masters-project-piano-action/assets/question-velocity.webp" width="1414" height="620" loading="lazy" decoding="async" alt="Vue latérale d’une mécanique de piano. À l’extrémité de la touche, tout à droite, une flèche rouge pointe vers le bas et porte l’indication v key. Sur la tête du marteau, en haut à gauche, une flèche rouge pointe vers le haut et porte l’indication v hammer."></a>
+        <figcaption>Analyse 1&nbsp;: vitesse. Pour une vitesse donnée d’abaissement de l’extrémité de la touche (<em>v</em><sub>key</sub>), à quelle vitesse le marteau monte-t-il (<em>v</em><sub>hammer</sub>)&nbsp;?</figcaption>
+      </figure>
+      <figure class="paper-figure">
+        <a href="../../../works/masters-project-piano-action/assets/question-force.webp"><img src="../../../works/masters-project-piano-action/assets/question-force.webp" width="1452" height="678" loading="lazy" decoding="async" alt="Vue latérale de la touche enfoncée et du marteau en contact avec la corde située au-dessus. Une flèche rouge indiquée F key pointe vers le bas à l’extrémité de la touche. Une flèche rouge indiquée V string pointe vers le haut au point de contact entre le marteau et la corde."></a>
+        <figcaption>Analyse 2&nbsp;: force. Pour une force donnée exercée sur la touche (<em>F</em><sub>key</sub>), avec quelle force la corde frappée par le marteau réagit-elle (<em>V</em><sub>string</sub>)&nbsp;?</figcaption>
+      </figure>
+    </div>
+
+    <p>Nous avons comparé les deux résultats à des valeurs calculées en ramenant la mécanique à une série de leviers simples.</p>
+  </section>
+
+  <section>
+    <h2>Modèle — du tracé du dessin en coupe à une mécanique mobile</h2>
+    <p>Sans utiliser de données CAO existantes, nous avons créé une à une les neuf pièces mobiles et le châssis à partir d’un dessin en coupe. Pour étudier le mouvement, nous devions en effet définir nous-mêmes le pivot de chaque pièce et son point de contact avec la pièce suivante.</p>
+
+    <figure class="paper-figure">
+      <a href="../../../works/masters-project-piano-action/assets/modeling-process.webp"><img src="../../../works/masters-project-piano-action/assets/modeling-process.webp" width="1424" height="932" loading="lazy" decoding="async" alt="Capture de SolidWorks : le dessin en coupe de référence d’une mécanique de piano apparaît en haut à gauche. Au centre, une copie semi-transparente du dessin sert de fond pour modéliser les pièces 3D sur ses contours. Une liste des pièces et des charnières figure à gauche."></a>
+      <figcaption>Le dessin en coupe (en haut à gauche) sert de fond semi-transparent sur lequel les pièces sont modélisées.</figcaption>
+    </figure>
+
+    <p>Disposer les pièces ne suffit pas à faire bouger le modèle. Nous avons défini leurs relations à l’aide de contraintes fixes et de rotation. Les 54 degrés de liberté sont réduits de 12 par la fixation de deux pièces et de 35 par les liaisons pivot de sept pièces. Il en reste donc 7.</p>
+    <p class="formula" role="math" aria-label="54 moins 12 moins 35 égale 7">54 − 12 − 35 = 7</p>
+
+    <figure class="paper-figure">
+      <a href="../../../works/masters-project-piano-action/assets/constraints-overview.webp"><img src="../../../works/masters-project-piano-action/assets/constraints-overview.webp" width="1492" height="808" loading="lazy" decoding="async" alt="Modèle 3D portant les noms des pièces : étouffoir, tige, marteau, levier de répétition, bâton d’échappement, chevalet, touche, pilote, levier d’étouffoir et châssis. En haut à droite, le diagnostic de SolidWorks indique 54 degrés de liberté pour 9 pièces mobiles, moins 35 pour 7 liaisons pivot et moins 12 pour 2 pièces fixes. Les degrés de liberté estimés et réels sont tous deux de 7, avec 0 contrainte redondante."></a>
+      <figcaption>Noms des pièces et diagnostic des contraintes dans SolidWorks. Le diagnostic indiquait 7 degrés de liberté, comme dans le calcul manuel, et 0 contrainte redondante.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Vitesse — le marteau se déplace environ quatre fois plus vite que la touche</h2>
+    <p>Juste après l’application d’une force descendante de 5&nbsp;N à l’extrémité de la touche, celle-ci atteint 1&nbsp;027&nbsp;mm/s et le marteau 4&nbsp;284&nbsp;mm/s. Le marteau se déplace environ 4,17 fois plus vite que la touche.</p>
+
+    <figure class="paper-figure line-art keeps-colour">
+      <a href="../../../works/masters-project-piano-action/assets/velocity-graphs.webp"><img src="../../../works/masters-project-piano-action/assets/velocity-graphs.webp" width="1600" height="884" loading="lazy" decoding="async" alt="Deux graphiques superposés représentent la vitesse en fonction du temps : la touche en haut et le marteau en bas. Chacun présente juste après 1,0 seconde un pic aigu entouré en rouge. Les valeurs indiquées sont de 1 027 millimètres par seconde pour la touche et de 4 284 millimètres par seconde pour le marteau."></a>
+      <figcaption>Vitesses obtenues par l’analyse, tirées de la diapositive 13 de la présentation. La touche est en haut, le marteau en bas.</figcaption>
+    </figure>
+
+    <p>Nous avons également calculé ce rapport à partir des dimensions. Nous avons ramené la mécanique à trois corps rigides&nbsp;: la touche, le mécanisme intermédiaire et le marteau. Pour chacun, nous avons mesuré sur le modèle 3D les rayons entre le pivot et les points où le mouvement est reçu et transmis. Le produit des rapports «&nbsp;rayon de sortie ÷ rayon d’entrée&nbsp;» pour les trois étapes donne le rapport des vitesses.</p>
+    <p class="formula formula-long formula-wrap" role="math" aria-label="La vitesse du marteau divisée par celle de la touche est égale au produit de 88, 78 et 111 divisé par le produit de 200, 53 et 16, soit environ 4,49."><span>v<sub>hammer</sub> / v<sub>key</sub></span> <span>= (88 × 78 × 111) / (200 × 53 × 16)</span> <span>≈ 4.49</span></p>
+
+    <figure class="paper-figure">
+      <a href="../../../works/masters-project-piano-action/assets/analysis-1-comparison.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-1-comparison.webp" width="1500" height="720" loading="lazy" decoding="async" alt="Vue latérale du modèle 3D, sur laquelle des cercles bleus représentent la rotation des trois corps rigides. Des pointillés rouges indiquent les rayons entre chaque pivot et les points d’entrée et de sortie. Les valeurs indiquées sont r1 : 200 millimètres, r1 prime : 88 millimètres, r2 : 53 millimètres, r2 prime : 78 millimètres, r3 : 16 millimètres et r3 prime : 111 millimètres."></a>
+      <figcaption>Les six rayons utilisés dans le calcul. Les rayons portant une prime correspondent à la sortie du mouvement, les autres à son entrée.</figcaption>
+    </figure>
+
+    <dl class="piano-stats">
+      <div><dt>Touche (analyse)</dt><dd>1,027<small>mm/s</small></dd></div>
+      <div><dt>Marteau (analyse)</dt><dd>4,284<small>mm/s</small></dd></div>
+      <div><dt>Marteau (calcul)</dt><dd>4,614<small>mm/s</small></dd></div>
+    </dl>
+
+    <p>Selon le calcul, le marteau atteint 4&nbsp;614&nbsp;mm/s, soit environ 4,49 fois la vitesse de la touche. La vitesse obtenue par l’analyse était inférieure d’environ 7&nbsp;%.</p>
+  </section>
+
+  <section>
+    <h2>Force — une pression de 15&nbsp;N sur la touche produit une réaction maximale de 31&nbsp;N au niveau de la corde</h2>
+    <p>Nous avons appliqué une force descendante de 15&nbsp;N à la surface de la touche et analysé la force de réaction de la corde à l’impact du marteau. Cette force ne présente un pic qu’au moment de l’impact, atteignant 31&nbsp;N.</p>
+
+    <div class="figure-pair force-pair bleed">
+      <figure class="paper-figure">
+        <a href="../../../works/masters-project-piano-action/assets/analysis-2-lever.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-2-lever.webp" width="1240" height="522" loading="lazy" decoding="async" alt="Vue latérale du modèle 3D. Une ligne rouge le long de la touche indique dk = 195 mm et une autre le long du manche du marteau indique dh = 94 mm. Une flèche F key pointe vers le bas à l’extrémité de la touche et une flèche V string vers le haut à la tête du marteau."></a>
+        <figcaption>Les deux longueurs de bras de levier utilisées pour le calcul&nbsp;: 195&nbsp;mm côté touche et 94&nbsp;mm côté marteau.</figcaption>
+      </figure>
+      <figure class="paper-figure line-art keeps-colour">
+        <a href="../../../works/masters-project-piano-action/assets/reaction-force-graph.webp"><img src="../../../works/masters-project-piano-action/assets/reaction-force-graph.webp" width="712" height="522" loading="lazy" decoding="async" alt="Graphique de la force de réaction au niveau de la corde au cours du temps, avec un pic étroit de 31 newtons à 1,07 seconde. La force est proche de zéro à tout autre moment."></a>
+        <figcaption>Force de réaction au niveau de la corde obtenue par l’analyse.</figcaption>
+      </figure>
+    </div>
+
+    <p>Le calcul par équilibre des moments donne une force de réaction de 31,1&nbsp;N. Il suppose que le produit de la force appliquée par la longueur du bras de levier côté touche est égal au produit de la force de réaction par la longueur du bras côté marteau.</p>
+    <p class="formula formula-long formula-wrap" role="math" aria-label="La force de réaction de la corde est égale à 15 fois 195 divisé par 94, soit 31,1 newtons"><span>V<sub>string</sub></span> <span>= (15 × 195) / 94</span> <span>= 31.1 N</span></p>
+
+    <dl class="piano-stats">
+      <div><dt>Force appliquée à la touche</dt><dd>15<small>N</small></dd></div>
+      <div><dt>Force de réaction de la corde (analyse)</dt><dd>31<small>N</small></dd></div>
+      <div><dt>Force de réaction de la corde (calcul)</dt><dd>31.1<small>N</small></dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Ce que j’ai retenu du projet</h2>
+    <p>La touche d’un piano est un outil qui transforme le mouvement du doigt en un mouvement plus rapide du marteau. Cette transformation dépend de la position des points d’appui et de la longueur des bras de levier. La forme et les données chiffrées permettent d’expliquer comment un outil répond à l’action de son utilisateur.</p>
+    <p>Plutôt que de me fier aux seules sensations, j’utilise un modèle mobile pour vérifier la relation entre les gestes d’une personne et le comportement d’un objet. Cette démarche est au fondement de ma façon de concevoir des objets qui relient la technique à l’expérience humaine.</p>
+  </section>
+
+  <section class="work-materials">
+    <h2>Documents</h2>
 
     <figure class="deck-figure bleed">
       <ol class="deck" tabindex="0" role="group" aria-label="Analyse du mouvement de la mécanique de piano : 17 diapositives originales en anglais. Faire défiler horizontalement.">
-        <li><a href="../../../works/masters-project-piano-action/assets/slide-01.webp"><img src="../../../works/masters-project-piano-action/assets/slide-01.webp" width="1600" height="1200" alt="Diapositive de titre : Motion Analysis of the Piano Action, analyse du mouvement de la mécanique de piano."></a></li>
+        <li><a href="../../../works/masters-project-piano-action/assets/slide-01.webp"><img src="../../../works/masters-project-piano-action/assets/slide-01.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Diapositive de titre : Motion Analysis of the Piano Action, analyse du mouvement de la mécanique de piano."></a></li>
         <li><a href="../../../works/masters-project-piano-action/assets/slide-02.webp"><img src="../../../works/masters-project-piano-action/assets/slide-02.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Photographie de l’intérieur d’un piano à queue, présentant la rangée de mécanismes derrière les touches."></a></li>
         <li><a href="../../../works/masters-project-piano-action/assets/slide-03.webp"><img src="../../../works/masters-project-piano-action/assets/slide-03.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Modèle 3D montrant les mouvements conjoints des pièces de la mécanique lorsqu’une touche est enfoncée."></a></li>
         <li><a href="../../../works/masters-project-piano-action/assets/slide-04.webp"><img src="../../../works/masters-project-piano-action/assets/slide-04.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Coupe de la mécanique montrant comment l’enfoncement d’une touche fait monter le marteau jusqu’à la corde."></a></li>
@@ -142,132 +254,11 @@
         <li><a href="../../../works/masters-project-piano-action/assets/slide-16.webp"><img src="../../../works/masters-project-piano-action/assets/slide-16.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Comparaison entre la force de réaction maximale au niveau de la corde, de 31 newtons, et la valeur théorique de 31,1 newtons obtenue par le principe du levier."></a></li>
         <li><a href="../../../works/masters-project-piano-action/assets/slide-17.webp"><img src="../../../works/masters-project-piano-action/assets/slide-17.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Liste de références sur les modèles mécaniques de la mécanique de piano."></a></li>
       </ol>
-      <figcaption>Diapositives de la présentation originale en anglais, conservées comme document du projet. Les analyses et leurs limites sont expliquées en français ci-dessous.</figcaption>
-    </figure>
-  </section>
-
-  <hr class="section-break">
-
-  <section>
-    <h2>Construire un modèle de mécanique de piano pour l’analyse</h2>
-    <h3>Comment l’enfoncement d’une touche fait frapper le marteau</h3>
-    <p>La mécanique de piano convertit le mouvement descendant d’une touche en mouvement ascendant d’un marteau. L’enfoncement de la touche met en mouvement le pilote, le chevalet, le bâton d’échappement et le levier de répétition, qui font monter le marteau jusqu’à la corde. Le pianiste n’effectue qu’un geste, mais plusieurs pièces de la mécanique tournent autour de pivots distincts et transmettent le mouvement par contact.</p>
-    <p>Le modèle 3D comprend la touche, le marteau, le bâton d’échappement, le chevalet, le levier de répétition, le pilote, l’étouffoir, son levier et le fil, ainsi que leur bâti de support. Modéliser le mouvement exigeait de définir le pivot de chaque pièce et ses points de contact avec les autres.</p>
-
-    <h3>Construire le modèle 3D à partir d’un dessin en coupe</h3>
-    <p>Chaque pièce a été modélisée de toutes pièces en 3D en retraçant son contour sur un dessin en coupe de la mécanique. Les pièces ont ensuite été assemblées avec des liaisons fixes et des liaisons pivot correspondant au mécanisme physique. La définition de ces relations a transformé la géométrie en un modèle d’analyse capable de bouger sous l’effet des forces appliquées.</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/modeling-process.webp"><img src="../../../works/masters-project-piano-action/assets/modeling-process.webp" width="1424" height="932" loading="lazy" decoding="async" alt="Capture de SolidWorks : dessin en coupe semi-transparent d’une mécanique de piano, avec les pièces 3D modélisées sur ses contours. La barre des tâches Windows et l’arbre des composants sont à gauche."></a>
-      <figcaption>Le dessin en coupe de référence a servi de fond semi-transparent pour tracer et modéliser les pièces dans SolidWorks.</figcaption>
+      <figcaption>Diapositives de présentation (17 au total, en anglais). Défilement horizontal.</figcaption>
     </figure>
 
-    <figure class="paper-figure model-figure">
-      <a href="../../../works/masters-project-piano-action/assets/solidworks-model.webp"><img src="../../../works/masters-project-piano-action/assets/solidworks-model.webp" width="1452" height="916" loading="lazy" decoding="async" alt="SolidWorks sous Windows : barre des tâches et arbre des composants à gauche, modèle 3D de la mécanique de piano au centre."></a>
-      <figcaption>Le modèle 3D achevé de la mécanique de piano dans SolidWorks.</figcaption>
-    </figure>
-
-    <h3>Vérifier les degrés de liberté de l’assemblage</h3>
-    <p>L’assemblage comporte neuf pièces mobiles, hors bâti fixe, soit 54 degrés de liberté avant application des contraintes. Fixer le pilote et le fil à d’autres pièces en supprime 12. Les liaisons pivot des sept pièces restantes en suppriment 35 autres, laissant 7 degrés de liberté à l’assemblage CAO :</p>
-    <p class="formula" role="math" aria-label="54 moins 12 moins 35 égale 7">54 − 12 − 35 = 7</p>
-    <p>Le diagnostic des contraintes de SolidWorks indiquait lui aussi 7 degrés de liberté estimés, 7 degrés de liberté réels et 0 contrainte redondante. Cela confirmait que les pièces et les contraintes définies pour ce projet avaient été assemblées comme prévu ; ce résultat n’établit pas le nombre de degrés de liberté de toute mécanique de piano physique.</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/constraints-overview.webp"><img src="../../../works/masters-project-piano-action/assets/constraints-overview.webp" width="1492" height="808" loading="lazy" decoding="async" alt="Modèle annoté de la mécanique et calcul de ses degrés de liberté : 54 moins 12 supprimés par les liaisons fixes, moins 35 supprimés par les liaisons pivot, soit 7."></a>
-      <figcaption>Noms des pièces et contraintes d’assemblage. Le diagnostic de SolidWorks indiquait 7 degrés de liberté et 0 contrainte redondante.<details class="figure-translation"><summary>Lire les indications de la figure en français</summary><p>Repères : <em>key</em> = touche ; <em>hammer</em> = marteau ; <em>jack</em> = bâton d’échappement ; <em>wippen</em> = chevalet ; <em>repetition lever</em> = levier de répétition ; <em>capstan</em> = pilote ; <em>damper</em> = étouffoir ; <em>damper lever</em> = levier d’étouffoir ; <em>wire</em> = fil ; <em>frame</em> = bâti. « DOF » signifie degrés de liberté.</p><p>Le diagnostic affiche : 9 pièces mobiles, soit 54 degrés de liberté ; 7 liaisons pivot en suppriment 35 et 2 liaisons fixes en suppriment 12. Total estimé : 7 ; total réel : 7 ; contraintes redondantes : 0.</p></details></figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>Deux analyses de l’action sur la touche</h2>
-    <p>Le modèle a fait l’objet de deux analyses distinctes. L’analyse 1 comparait la vitesse de la touche à celle du marteau. L’analyse 2 comparait la force appliquée à la touche à la force de réaction au niveau de la corde. Séparer ces relations entrée-sortie facilitait l’étude de cette chaîne complexe de liaisons à l’aide de rapports géométriques de vitesses et de l’équilibre des leviers.</p>
-    <p>Pour établir une comparaison, la mécanique a été simplifiée en éléments en rotation et analysée théoriquement. Une concordance entre les valeurs théoriques et simulées indiquerait que le mouvement du modèle était cohérent avec les dimensions et les contraintes spécifiées.</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/analysis-overview.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-overview.webp" width="1518" height="968" loading="lazy" decoding="async" alt="Deux schémas associant les vitesses de la touche et du marteau dans l’analyse 1, puis la force appliquée à la touche et la réaction au niveau de la corde dans l’analyse 2."></a>
-      <figcaption>Les deux comparaisons entrée-sortie : vitesse de la touche et vitesse du marteau dans l’analyse 1 ; force appliquée à la touche et force de réaction au niveau de la corde dans l’analyse 2.<details class="figure-translation"><summary>Lire les indications de la figure en français</summary><p>Analyse 1 : relation entre les vitesses linéaires de la touche (<em>v</em><sub>key</sub>, vers le bas) et du marteau (<em>v</em><sub>hammer</sub>, vers le haut). Analyse 2 : relation entre la force sur la touche (<em>F</em><sub>key</sub>) et la force de réaction au niveau de la corde (<em>V</em><sub>string</sub>).</p></details></figcaption>
-    </figure>
-
-    <h3>Analyse 1 : de la vitesse de la touche à celle du marteau</h3>
-    <p>Pour calculer les vitesses, la mécanique a été simplifiée en trois solides indéformables : la touche, un mécanisme intermédiaire centré sur le chevalet et le marteau. Considérer le mouvement comme une succession de contacts de ① à ③ permettait d’analyser la transmission en trois étapes de rotation.</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/analysis-1-components.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-1-components.webp" width="1206" height="532" loading="lazy" decoding="async" alt="La mécanique est divisée par couleurs en trois solides indéformables : ① la touche, ② le mécanisme intermédiaire centré sur le chevalet et ③ le marteau."></a>
-      <figcaption>Le modèle simplifié comprend trois solides indéformables : ① la touche, ② le mécanisme intermédiaire et ③ le marteau.</figcaption>
-    </figure>
-
-    <p>Tous les points d’un solide indéformable ont la même vitesse angulaire. Si <em>r</em> est la distance au pivot et <em>v</em> la vitesse linéaire au point considéré, alors <em>v</em> = <em>ωr</em>. En supposant que la vitesse se transmet sans perte entre les solides à chaque point de contact, on obtient la vitesse du marteau en multipliant les rapports des rayons de sortie et d’entrée des trois étapes, puis en multipliant ce produit par la vitesse de la touche.</p>
-    <p class="formula formula-long" role="math" aria-label="La vitesse du marteau est égale au produit de r un prime, r deux prime et r trois prime, divisé par le produit de r un, r deux et r trois, puis multiplié par la vitesse de la touche">v<sub>hammer</sub> = (r<sub>1</sub>′ r<sub>2</sub>′ r<sub>3</sub>′ / r<sub>1</sub> r<sub>2</sub> r<sub>3</sub>) v<sub>key</sub></p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/analysis-1-radii.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-1-radii.webp" width="1300" height="754" loading="lazy" decoding="async" alt="Schéma des distances entre les trois pivots et leurs points d’entrée et de sortie, notées r1, r1 prime, r2, r2 prime, r3 et r3 prime."></a>
-      <figcaption>Les rayons sont les distances entre chaque pivot et ses points d’entrée et de sortie. Le produit des trois rapports rayon de sortie/rayon d’entrée donne le rapport global des vitesses. Dans la formule, <em>hammer</em> désigne le marteau et <em>key</em> la touche.</figcaption>
-    </figure>
-
-    <h4>Conditions d’entrée et résultats</h4>
-    <p>Dans SolidWorks Motion Analysis, une force descendante de 5 N a été appliquée à l’extrémité de la touche. Les vitesses linéaires de cette extrémité et du marteau ont été enregistrées. Juste après le début de l’application de la force, leurs vitesses maximales étaient respectivement de 1 027 mm/s et de 4 284 mm/s, soit un rapport simulé de la vitesse du marteau à celle de la touche d’environ 4,17.</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/slide-13.webp"><img src="../../../works/masters-project-piano-action/assets/slide-13.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Vitesses de la touche et du marteau en fonction du temps, avec des maxima de 1 027 et 4 284 millimètres par seconde juste après l’application de la force."></a>
-      <figcaption>Les vitesses de la touche et du marteau atteignent toutes deux leur maximum juste après l’application de la force. Le marteau atteint la vitesse la plus élevée.<details class="figure-translation"><summary>Lire les indications de la figure en français</summary><p>Les deux graphiques représentent la vitesse en millimètres par seconde en fonction du temps en secondes. <em>v</em><sub>key</sub> désigne la vitesse de la touche, dont le maximum est de 1 027 mm/s ; <em>v</em><sub>hammer</sub> désigne celle du marteau, dont le maximum est de 4 284 mm/s. Cette figure provient de la présentation originale en anglais.</p></details></figcaption>
-    </figure>
-
-    <table class="results-table">
-      <caption>Vitesses maximales dans l’analyse 1</caption>
-      <thead>
-        <tr><th scope="col">Grandeur et méthode</th><th scope="col">Vitesse</th></tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row">Touche (simulation)</th><td>1 027 mm/s</td></tr>
-        <tr><th scope="row">Marteau (théorie)</th><td>4 614 mm/s</td></tr>
-        <tr><th scope="row">Marteau (simulation)</th><td>4 284 mm/s</td></tr>
-      </tbody>
-    </table>
-
-    <h4>Comparaison avec la théorie</h4>
-    <p>Les rayons mesurés étaient <em>r</em><sub>1</sub> = 200 mm, <em>r</em><sub>1</sub>′ = 88 mm, <em>r</em><sub>2</sub> = 53 mm, <em>r</em><sub>2</sub>′ = 78 mm, <em>r</em><sub>3</sub> = 16 mm et <em>r</em><sub>3</sub>′ = 111 mm. Ces valeurs donnent un rapport idéalisé des vitesses d’environ 4,49. Pour une vitesse de touche de 1 027 mm/s, la vitesse prévue du marteau est de 4 614 mm/s.</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/analysis-1-comparison.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-1-comparison.webp" width="1500" height="720" loading="lazy" decoding="async" alt="Les six rayons utilisés pour calculer le rapport des vitesses, indiqués sur le modèle 3D SolidWorks."></a>
-      <figcaption>Les six rayons mesurés sur le modèle 3D, utilisés pour calculer la vitesse théorique du marteau de 4 614 mm/s.</figcaption>
-    </figure>
-
-    <p>La vitesse simulée du marteau, 4 284 mm/s, était inférieure d’environ 7 % à la valeur théorique, tout en présentant un degré d’amplification comparable. Le calcul théorique utilise trois solides indéformables idéalisés, tandis que la simulation représente les pièces individuellement. L’écart numérique ne suffit pas à en établir la cause.</p>
-
-    <h3>Analyse 2 : de la force sur la touche à la réaction au niveau de la corde</h3>
-    <p>Dans la seconde analyse, une force descendante de 15 N a été appliquée à la surface de la touche, et la force de réaction au niveau de la corde a été enregistrée lors de l’impact. La force sur la touche, <em>F</em><sub>key</sub>, commençait à augmenter à 1,0 seconde et atteignait 15 N. La force de réaction, <em>V</em><sub>string</sub>, atteignait un pic de 31 N au moment de la frappe.</p>
-
-    <figure class="paper-figure graph-figure line-art">
-      <a href="assets/force-key-graph-fr.svg"><img src="assets/force-key-graph-fr.svg" width="1060" height="750" loading="lazy" decoding="async" alt="Graphique illustratif de la force F key appliquée à la touche au cours du temps. Elle commence à augmenter à 1 seconde, reste à 15 newtons, puis revient à zéro."></a>
-      <figcaption>La force appliquée à la touche, <em>F</em><sub>key</sub>, commence à 1,0 seconde et atteint 15 N.</figcaption>
-    </figure>
-
-    <figure class="paper-figure graph-figure line-art">
-      <a href="assets/force-string-graph-fr.svg"><img src="assets/force-string-graph-fr.svg" width="1060" height="750" loading="lazy" decoding="async" alt="Graphique illustratif de la force de réaction V string au niveau de la corde au cours du temps, avec un pic de 31 newtons à l’impact."></a>
-      <figcaption>La force de réaction au niveau de la corde, <em>V</em><sub>string</sub>, atteint un pic de 31 N lors de l’impact.</figcaption>
-    </figure>
-
-    <p>Un calcul simplifié d’équilibre des leviers a été effectué pour comparaison, à partir des longueurs des bras de levier du côté de la touche et du marteau.</p>
-    <p class="formula formula-long" role="math" aria-label="La valeur de comparaison par équilibre des leviers est égale à 15 fois 195 divisé par 94, soit 31,1 newtons">V<sub>string</sub> = (15 × 195) / 94 = 31.1 N</p>
-    <p>Avec des bras de levier de 195 mm du côté de l’entrée et de 94 mm du côté de la corde, le calcul d’équilibre statique donne une valeur de comparaison de 31,1 N. Celle-ci dépasse de 0,1 N le pic simulé de 31 N. Les conditions permettant d’appliquer ce calcul statique au pic instantané de force de réaction lors de l’impact restent à confirmer. Dans la formule, <em>string</em> désigne la corde.</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/analysis-2-lever.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-2-lever.webp" width="1240" height="522" loading="lazy" decoding="async" alt="Schéma d’équilibre des forces : bras de levier de 195 millimètres du côté de la touche et de 94 millimètres du côté de la corde."></a>
-      <figcaption>La comparaison par équilibre statique des leviers, avec une force d’entrée de 15 N sur la touche et les longueurs des bras de levier, donne 31,1 N, une valeur proche du pic simulé de 31 N.<details class="figure-translation"><summary>Lire les indications de la figure en français</summary><p><em>F</em><sub>key</sub> est la force appliquée à la touche ; <em>V</em><sub>string</sub> est la force de réaction au niveau de la corde. Les bras de levier indiqués sont <em>d</em><sub>k</sub> = 195 mm du côté de la touche et <em>d</em><sub>h</sub> = 94 mm du côté du marteau.</p></details></figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>Comparer simulation et théorie</h2>
-    <h3>Résultats des deux comparaisons</h3>
-    <p>Dans l’analyse 1, la vitesse théorique du marteau était de 4 614 mm/s, contre 4 284 mm/s dans la simulation. Dans l’analyse 2, la valeur de comparaison issue de l’équilibre statique des leviers était de 31,1 N, contre un pic simulé de 31 N. Les deux comparaisons ont montré une concordance étroite entre le modèle 3D et les calculs théoriques.</p>
-
-    <h3>Interpréter les écarts</h3>
-    <p>Le calcul théorique réduit la mécanique à trois solides indéformables et suppose une transmission du mouvement et des forces sans perte à leurs points de contact. La simulation représente au contraire les pièces individuellement. Ces différences de représentation comptent pour interpréter les résultats, mais attribuer l’écart résiduel à des pertes d’énergie ou à la déformation des matériaux exige de confirmer les paramètres de la simulation.</p>
-
-    <h3>Conclusion</h3>
-    <p>La simulation 3D concordait étroitement avec les comparaisons théoriques pour la vitesse du marteau et la force de réaction au niveau de la corde. Dans le cadre de ces comparaisons, le modèle construit à partir d’un dessin en coupe reproduisait la transmission du mouvement et des forces attendue pour la géométrie et les contraintes spécifiées.</p>
-    <p>Le projet reliait plusieurs étapes de modélisation : interpréter un dessin en coupe, traduire les relations entre pièces en contraintes de CAO et simplifier l’assemblage en un modèle mécanique adapté à chaque analyse.</p>
+    <p class="citation">Projet réalisé par Horiuchi, Hou et Sun, selon les noms figurant sur la diapositive de titre.</p>
+    <p class="citation">Selon les diapositives, le dessin en coupe utilisé comme modèle provient de l’ouvrage d’Arthur A. Reblitz, «&nbsp;Piano Servicing, Tuning, and Rebuilding&nbsp;: For the Professional, the Student, and the Hobbyist&nbsp;», Vestal Press, 1997. Les autres références figurent sur la diapositive 17.</p>
   </section>
 
   <nav aria-label="Navigation du portfolio">

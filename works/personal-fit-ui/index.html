@@ -5,11 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="../../theme.js"></script>
 <script>document.documentElement.classList.add("ascii-load-pending");setTimeout(()=>{if(!document.documentElement.dataset.asciiLoad)document.documentElement.classList.remove("ascii-load-pending")},2500);</script>
-<!-- This work alone is written in Japanese first: /ja/ is the source of record
-     and every other language, this one included, is translated from it (owner's
-     instruction, 2026-08-23). The mock renders live in this directory's assets
-     and are referenced by all fourteen languages, one file per language, never
-     copied into a language tree. -->
 <title>Personalizing Interfaces Through Constraint-Driven Design — Takafumi Horiuchi</title>
 <meta name="description" content="A car-navigation proof of concept that generates interfaces from cognitive, sensory, and physical characteristics and design knowledge. Implementing and comparing constraint-driven designs explored the potential of personalization and the scope for generative AI decisions.">
 <link rel="canonical" href="https://takafumihoriuchi.github.io/works/personal-fit-ui/">
@@ -34,7 +29,7 @@
 <link rel="stylesheet" href="../../style.css">
 <link rel="stylesheet" href="../figures.css">
 <link rel="stylesheet" href="page.css">
-<script src="../../works/home-mark.js" defer></script>
+<script src="../home-mark.js" defer></script>
 <script src="../figures.js" defer></script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Takafumi Horiuchi">
@@ -61,7 +56,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -134,8 +130,8 @@
     <p>The AI generates an interface within the permitted boundaries, and a separate check validates it against the requirements. The output includes the tailored interface and an explanation of what changed and why.</p>
 
     <figure class="concept-figure line-art">
-      <a class="concept-figure__desktop" href="assets/personal-fit-ui-structure-en.svg"><img src="assets/personal-fit-ui-structure-en.svg" width="1400" height="1080" loading="lazy" decoding="async" alt="Concept diagram: cognitive characteristics are combined with basic interface rules and research-based recommendations. Generative AI proposes an interface, a separate step checks the requirements, and the output includes the tailored interface and reasons for the changes."></a>
-      <a class="concept-figure__mobile" href="assets/personal-fit-ui-structure-mobile-en.svg"><img src="assets/personal-fit-ui-structure-mobile-en.svg" width="480" height="1641" loading="lazy" decoding="async" alt="Concept diagram: cognitive characteristics are combined with basic interface rules and research-based recommendations. Generative AI proposes an interface, a separate step checks the requirements, and the output includes the tailored interface and reasons for the changes."></a>
+      <a class="concept-figure__desktop" href="assets/personal-fit-ui-structure-en.svg"><img src="assets/personal-fit-ui-structure-en.svg" width="1400" height="815" loading="lazy" decoding="async" alt="Concept diagram: cognitive characteristics are combined with basic interface rules and research-based recommendations. Generative AI proposes an interface, a separate step checks the requirements, and the output includes the tailored interface and reasons for the changes."></a>
+      <a class="concept-figure__mobile" href="assets/personal-fit-ui-structure-mobile-en.svg"><img src="assets/personal-fit-ui-structure-mobile-en.svg" width="480" height="1414" loading="lazy" decoding="async" alt="Concept diagram: cognitive characteristics are combined with basic interface rules and research-based recommendations. Generative AI proposes an interface, a separate step checks the requirements, and the output includes the tailored interface and reasons for the changes."></a>
       <figcaption><strong>Figure 1 | Generating an interface from personal information and design knowledge.</strong> The information that varies by person is separate from the knowledge prepared by the designer. The proof of concept used fictional personas that included sensory and physical characteristics as well as cognitive characteristics.</figcaption>
     </figure>
 
@@ -147,16 +143,16 @@
 
     <h3>Knowledge B: connecting human characteristics to recommended interfaces</h3>
     <p>This set connects research on human characteristics to principles for presenting information and then to interface design. For example, difficulty holding information in mind while completing a task suggests reducing memory demands, which can lead to keeping necessary information on screen.</p>
-    <p>Research findings do not necessarily provide specific design values for a car navigation interface. I distinguish what the research establishes from the design judgments I draw from it. Improvements that benefit everyone are included in the basic rules, rather than counted as outcomes of personalization.</p>
+    <p>Research findings do not necessarily provide specific design values for a car navigation interface. <strong>I distinguish what the research establishes from the design judgments I draw from it.</strong> Improvements that benefit everyone are included in the basic rules, rather than counted as outcomes of personalization.</p>
   </section>
 
   <section>
     <h2>Proposed experience: finding a suitable interface before the first drive</h2>
-    <p class="note">Future concept: conversational setup has not been implemented in this proof of concept.</p>
+    <p class="note"><strong>Future concept:</strong> conversational setup has not been implemented in this proof of concept.</p>
     <p>Imagine sitting in the driver’s seat of a new car for the first time. While the car is stationary, an AI agent asks about your usual experiences. Instead of navigating technical settings, you describe what you find difficult and what works well for you.</p>
 
     <figure class="journey-figure line-art">
-      <a href="assets/personal-fit-ui-journey-en.svg"><img src="assets/personal-fit-ui-journey-en.svg" width="1200" height="1220" loading="lazy" decoding="async" alt="Proposed setup journey before the first drive. While the car is stationary, the user chooses to begin, answers questions, corrects the AI’s understanding, tries the generated interface, and starts using the confirmed design."></a>
+      <a href="assets/personal-fit-ui-journey-en.svg"><img src="assets/personal-fit-ui-journey-en.svg" width="1200" height="1030" loading="lazy" decoding="async" alt="Proposed setup journey before the first drive. While the car is stationary, the user chooses to begin, answers questions, corrects the AI’s understanding, tries the generated interface, and starts using the confirmed design."></a>
       <figcaption><strong>Figure 2 | A proposed journey from first getting into the car to starting to use the interface.</strong> The user answers questions, confirms or corrects the AI’s understanding, receives a generated interface, and tries it while the car is stationary.</figcaption>
     </figure>
 
@@ -196,7 +192,7 @@
     <p>I chose car navigation because it provides concrete requirements to work with: screen area, touch-target size, the amount of information displayed, and which interactions are permitted while driving.</p>
 
     <h3>The constraint-driven design approach</h3>
-    <p>In this project, constraint-driven design means that people define the requirements and when they apply, and AI proposes solutions within those boundaries.</p>
+    <p>In this project, constraint-driven design means that <strong>people define the requirements and when they apply, and AI proposes solutions within those boundaries</strong>.</p>
     <p>A rule-based, parametric approach defines in advance which value or option corresponds to each input. Here, I defined the permitted ranges and the evidence supporting each decision, leaving generative AI to choose values and wording that had not already been fixed. The implementation combines calculated values with AI-generated decisions.</p>
 
     <div class="table-wrap" tabindex="0" role="region" aria-label="How evidence informs implementation">
@@ -222,11 +218,11 @@
   <section>
     <h2>Interface comparison: a clear layout change and a largely unchanged layout</h2>
     <p>The comparison uses a shared default interface generated without personal characteristics as input. I compared this with interfaces generated from personal characteristics, using the same feature set.</p>
-    <p class="note">The images below are prototype outputs, not before-and-after redesigns of a commercial navigation system. The personas are fictional inputs used to examine the effects of particular characteristics; they do not represent real users.</p>
+    <p class="note"><strong>The images below are prototype outputs, not before-and-after redesigns of a commercial navigation system.</strong> The personas are fictional inputs used to examine the effects of particular characteristics; they do not represent real users.</p>
 
     <h3>Larger touch targets</h3>
     <h4>PS-12: a persona with difficulty making precise touch inputs</h4>
-    <p>PS-12 has the same age, cognitive characteristics, and sensory characteristics as the PS-01 baseline; only manual dexterity differs. In the images, the touch targets are larger and the number of items in the center of the screen decreases from seven to four. This count excludes the fixed buttons along the bottom.</p>
+    <p>For PS-12, I changed the manual dexterity input but kept the same age and cognitive and sensory characteristics as the baseline persona, PS-01. In the generated interface shown here, each touch target is larger, and the number of items in the center of the screen drops from seven to four. These counts exclude the fixed buttons along the bottom.</p>
     <figure class="compare line-art">
       <div>
         <p class="compare-label">Shared default interface</p>
@@ -266,7 +262,7 @@
 
     <h3>The implemented design space was narrow</h3>
     <p>Once minimum text and touch-target sizes, screen area, and limits on displayed information were applied, few layout options remained. Many parts of the implementation were also determined by calculations or fixed structures, leaving the AI little room to choose among valid alternatives.</p>
-    <p>There was still flexibility in wording, but these differences were less visible than layout changes, and the visual assessment could not fully capture their value. I concluded that evaluating generative AI requires a range of valid proposals whose differences matter to the user’s experience.</p>
+    <p>There was still flexibility in wording, but these differences were less visible than layout changes, and the visual assessment could not fully capture their value. I concluded that evaluating generative AI requires <strong>a range of valid proposals whose differences matter to the user’s experience</strong>.</p>
     <p>This finding applies to the rules I collected, the interface parameters I selected, and the range of designs supported by this implementation. It does not establish a general limit of car navigation or personalized interfaces.</p>
     <p>I did not directly review the full text of every relevant JIS, ISO, or other standard. I assembled the design knowledge from available papers, official guidance, public data, and the full text or previews of some standards. The scope of these sources may have affected the design options available. Further review is needed to determine whether the standards would open up more options or impose additional restrictions.</p>
 
@@ -287,7 +283,7 @@
         </tbody>
       </table>
     </div>
-    <p>The AI identified problems, I evaluated them, and the decisions were reflected in the design. This iterative process clarified which requirements should apply to everyone and where an interface could be personalized.</p>
+    <p>The AI identified problems, I evaluated them, and the decisions were reflected in the design. This iterative process clarified <strong>which requirements should apply to everyone and where an interface could be personalized</strong>.</p>
   </section>
 
   <section>
@@ -302,7 +298,7 @@
   <details class="references">
     <summary>References</summary>
     <ol>
-      <li id="ref-nhtsa">NHTSA, Visual-Manual NHTSA Driver Distraction Guidelines for In-Vehicle Electronic Devices (2013). These are voluntary guidelines. See VI.E for the eye-glance acceptance criteria and I.C and other sections for the discussion of attention and risk. This does not imply that the proof of concept has been certified as meeting that test. <a class="ext" href="https://www.federalregister.gov/documents/2013/04/26/2013-09883/visual-manual-nhtsa-driver-distraction-guidelines-for-in-vehicle-electronic-devices">Read the document in the Federal Register</a></li>
+      <li id="ref-nhtsa">NHTSA, <cite>Visual-Manual NHTSA Driver Distraction Guidelines for In-Vehicle Electronic Devices</cite> (2013). These are voluntary guidelines. See VI.E for the eye-glance acceptance criteria and I.C and other sections for the discussion of attention and risk. This does not imply that the proof of concept has been certified as meeting that test. <a class="ext" href="https://www.federalregister.gov/documents/2013/04/26/2013-09883/visual-manual-nhtsa-driver-distraction-guidelines-for-in-vehicle-electronic-devices">Read the document in the Federal Register</a></li>
     </ol>
   </details>
 

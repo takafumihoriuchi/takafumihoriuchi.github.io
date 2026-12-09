@@ -52,7 +52,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -66,13 +67,8 @@
       "datePublished": "2021-07-01",
       "inLanguage": "eo",
       "author": [
-        {
-          "@id": "https://takafumihoriuchi.github.io/#person"
-        },
-        {
-          "@type": "Person",
-          "name": "Katsuya Kanaoka"
-        }
+        { "@id": "https://takafumihoriuchi.github.io/#person" },
+        { "@type": "Person", "name": "Katsuya Kanaoka" }
       ],
       "publisher": {
         "@type": "Organization",
@@ -83,9 +79,10 @@
 }
 </script>
 <link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/masters-thesis-hmi-design/page.css">
 <script src="../../../works/home-mark.js" defer></script>
-<script defer src="../../../works/figures.js"></script>
+<script src="../../../works/figures.js" defer></script>
 <script type="module" src="/ascii/ascii-hero.js?v=20260930-2"></script>
 </head>
 <body>
@@ -105,7 +102,8 @@
 
   <header>
     <h1>Magistra disertaĵo pri la dezajno de homa–robota interago</h1>
-    <p class="dateline">julio 2021</p>
+    <p class="work-subtitle">Kolizioevita sistemo, kiu uzas la vidkampon de la funkciigisto por difini, kie la roboto rajtas tuŝi</p>
+    <p class="dateline">Julio 2021</p>
   </header>
 
   <ascii-hero data-scene="masters-thesis" dir="ltr" translate="no" aria-hidden="true">
@@ -119,9 +117,101 @@
 
   <section>
     <h2>Superrigardo</h2>
-    <p class="lead">Ĉe grandaj robotoj regataj de homoj, nur mediaj sensiloj povas malfacile distingi intencan alproksimiĝon al laborobjekto de neintenca alproksimiĝo al pretervidita obstaklo. Mi dezajnis sistemon por preventi koliziojn, kiu uzas la taksitan vidkampon de la funkciigisto kiel indikon de intencita tuŝo, malrapidigante aŭ haltigante la brakon kiam ĝi alproksimiĝas al objektoj ekster tiu kampo.</p>
-    <p>Objektoj ne bezonas esti klasifikitaj anticipe kiel «manipuleblaj» aŭ «protektendaj»; la klasifiko ĝisdatiĝas kiam la funkciigisto ĉirkaŭrigardas. En la prototipo mi uzis la orientiĝon de kapaparato kiel proksimuman indikilon de rigardodirekto. Mi realigis la sistemon sur pezlaboranta humanoida roboto alta je 1,9 metroj kaj konfirmis la celitan konduton en kvin demonstraj provoj. La <a class="ext" href="https://youtu.be/-DvWxzJvK3I">demonstra filmeto</a> montras la sistemon funkcianta.</p>
-    <p>Mi faris ĉi tiun esploron dum staĝo ĉe Jinki Ittai Co., Ltd. por mia magistra disertaĵo en Design &amp; Engineering ĉe Politecnico di Milano. Mi prezentis ĝin ĉe la <a class="ext" href="https://ac.rsj-web.org/2021/material/Detailed_RSJ2021_pg_0831.pdf">39-a Jara Konferenco de la Robotika Societo de Japanio (RSJ2021)</a>.</p>
+    <p class="lead">Grandaj robotoj kun enŝipaj funkciigistoj devas tuŝi la objektojn, pri kiuj ili laboras, sed ne aliajn homojn aŭ ekipaĵojn. Mi proponis kolizioevitan sistemon, kiu faras tiun distingon laŭ la aktuala vidkampo de la funkciigisto, anstataŭ postuli antaŭan registradon de ĉiu objekto. La brako povas tuŝi sen limigo objekton, kiun la funkciigisto rigardas. Alproksimiĝante al objekto, kiun la funkciigisto ne rigardas, ĝi malrapidiĝas kaj haltas antaŭ ol tuŝi ĝin.</p>
+    <p>Mi realigis la prototipan sistemon sur humanoida pezlaboranta roboto, 1,9 m alta kaj 600 kg peza. En ĉiuj kvin demonstraj provoj mi konfirmis, ke ĝi kondutis laŭ la dezajno.</p>
+
+    <figure class="video-embed">
+      <iframe src="https://www.youtube-nocookie.com/embed/-DvWxzJvK3I" title="Demonstracia video de la vidkamp-bazita kolizioevita sistemo" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      <figcaption>Demonstracia video de la fizika roboto: la brako haltas antaŭ objekto ekster la vidkampo de la funkciigisto, kiu povas daŭrigi la funkciigon post kiam la objekto eniras la vidkampon.</figcaption>
+    </figure>
+
+    <dl class="work-facts">
+      <dt>Speco de projekto</dt>
+      <dd>Magistra disertaĵo (Design &amp; Engineering ĉe Politecnico di Milano)</dd>
+      <dt>Dato</dt>
+      <dd>2021, dum mia esplora staĝo ĉe Jinki Ittai Co., Ltd.</dd>
+      <dt>Mia rolo</dt>
+      <dd>Difino de la problemo, dezajno de la interago, realigo de la prototipa sistemo kaj kontrolado per demonstraj provoj. La roboton mem evoluigis Jinki Ittai Co., Ltd.</dd>
+      <dt>Sistemaj komponantoj</dt>
+      <dd>Humanoida pezlaboranta roboto, lidaro, VR-kapaparato, Unity</dd>
+      <dt>Prezento</dt>
+      <dd><a class="ext" href="https://ac.rsj-web.org/2021/material/Detailed_RSJ2021_pg_0831.pdf">La 39-a jara konferenco de The Robotics Society of Japan <span class="no-break">(RSJ2021)</span></a></dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Problemo — antaŭa registrado por sekureco limigas laboron surloke</h2>
+    <p>Robotoj regataj de homoj estas bezonataj en medioj ne preparitaj por aŭtonoma funkciado. Ĉe konstruejoj kaj katastrofejoj ŝanĝiĝas la lokoj de homoj kaj ekipaĵoj, kaj la objektoj, kiujn la roboto rajtas tuŝi, varias laŭ la tasko. Ne eblas bari la tutan ĉirkaŭaĵon.</p>
+    <p>Tradiciaj kolizioevitaj sistemoj postulis, ke ĉirkaŭaj objektoj estu klasifikitaj anticipe kiel «manipuleblaj» aŭ «protektendaj». Sen registrado la roboto evitus ĉian tuŝon; registri ĉiun objekton postulis lokspecifan agordadon kaj kalibradon. Tiu preparado igis la robotojn malpli praktikaj por uzo en diversaj lokoj.</p>
+  </section>
+
+  <section>
+    <h2>Ideo: uzi rigardodirekton por difini, kiam tuŝo estas permesata</h2>
+    <p>Roboto regata de homo jam havas en sia kontrolbuklo iun, kiu taksas la situacion. Mi pensis, ke doni al la maŝino indikon pri la aktuala atento de tiu homo povus helpi ĝin dedukti, ĉu tiu intencas tuŝi objekton dum tasko, sen antaŭa registrado de objektoj.</p>
+    <p>Mi uzis la centran vidkampon de la funkciigisto kiel limon. Objektoj ene de ĝi estas klasifikataj kiel «manipuleblaj», surbaze de la supozo, ke la funkciigisto konscias pri ili. Objektoj ekster ĝi estas klasifikataj kiel «protektendaj», ĉar ili eble estis preterviditaj.</p>
+    <p>La sistemo ne uzas rigardodirekton por doni ordonojn al la roboto. Ĝi uzas la regionon, pri kiu la funkciigisto supozeble konscias, por difini, kie la roboto rajtas moviĝi.</p>
+
+    <figure class="paper-figure line-art figure-1">
+      <a href="../../../works/masters-thesis-hmi-design/assets/figure-1.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-1.webp" width="1136" height="1060" loading="lazy" decoding="async" alt="Supra vido de la roboto kaj la centra vidkampo de la funkciigisto. Celo A, ene de la taksita vidregiono, estas blanka cirklo. Celoj B, C kaj D, ekster ĝi, estas malhelaj kvadratoj. Unu homo staras ene de la regiono kaj alia ekster ĝi."></a>
+      <figcaption>Celo A estas manipulebla, ĉar ĝi troviĝas ene de la centra vidkampo de la funkciigisto. Celoj B, C kaj D troviĝas ekstere kaj estas protektendaj. Homoj ĉiam estas klasifikataj kiel protektendaj, ĉu ili troviĝas ene aŭ ekster la vidkampo.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Dezajno de la konduto — nek subitaj haltoj nek subitaj ekmovoj</h2>
+    <p>Mi ne traktis la limon de la vidkampo kiel simplan ŝaltilon. Mi difinis kvin regulojn, por ke la funkciigisto povu antaŭvidi la sekvan movon de la roboto.</p>
+    <ol class="work-list">
+      <li>La brako povas tuŝi sen limigo objektojn en la centra vidkampo de la funkciigisto.</li>
+      <li>Alproksimiĝante al objekto ekster la vidkampo, la brako iom post iom malrapidiĝas kaj haltas antaŭ ol tuŝi ĝin.</li>
+      <li>Kiam la funkciigisto rigardas al la haltinta brako, la limigo iom post iom malaperas.</li>
+      <li>Se la funkciigisto deturnas la rigardon de objekto, kiun la brako jam tuŝas, la laboro ne haltas.</li>
+      <li>La roboto ne rajtas alproksimiĝi al homo, ĉu la funkciigisto rigardas tiun homon aŭ ne.</li>
+    </ol>
+    <p>Mi enkondukis la kvaran regulon, ĉar interrompo de la movo dum kaptado nur pro tio, ke la funkciigisto deturnis la rigardon, povus malstabiligi la operacion. La celo ne estis malrapidigi ĉiun agon por sekureco. La celo estis ebligi plenan uzon de la forto de la roboto tie, kie la funkciigisto konscias pri la ĉirkaŭaĵo, kaj protekti nur la regionon, kiun ties atento ne atingas.</p>
+
+    <figure class="paper-figure line-art figure-2">
+      <a href="../../../works/masters-thesis-hmi-design/assets/figure-2.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-2.webp" width="956" height="1326" loading="lazy" decoding="async" alt="Kontrola fludiagramo komenciĝanta per senlima moviĝo. Decidoj kontrolas, ĉu objekto estas proksima, ĉu ĝi estas homo, ĉu la manipulilo moviĝas al la homo kaj ĉu la objekto estas ene de la vidregiono. La rezultoj kondukas al preciza moviĝo, laŭgrada haltado aŭ ŝlosado."></a>
+      <figcaption>La decida fluo. Nur unu decido uzas informon pri la stato de la funkciigisto: ĉu la celo troviĝas en la vidregiono. Ĉiuj aliaj branĉoj baziĝas sur sensildatumoj.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Prototipo — unue kontroli la moviĝon de la fizika roboto en virtuala spaco</h2>
+    <p>Lidara sensilo sur la roboto kaptis la ĉirkaŭaĵon kiel punktonubon, kiun mi reprezentis en la virtuala medio per vokseloj kun koliziodetekto. En tiu spaco moviĝas cifereca ĝemelo, sinkronigita kun la fizika roboto. Kiam la brako de la cifereca ĝemelo alproksimiĝas al vokselo ekster la vidkampo, la sistemo sendas averton al la fizika roboto, kies brako malrapidiĝas kaj haltas.</p>
+    <p>Mi reprezentis la centran vidkampon de la funkciigisto kiel vidvolumenon de 60° horizontale kaj 55° vertikale. En ĉi tiu prototipo mi proksimumigis ĝian orientiĝon per la antaŭa direkto de la VR-kapaparato portata de la funkciigisto.</p>
+
+    <figure class="paper-figure">
+      <a href="../../../works/masters-thesis-hmi-design/assets/figure-5.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-5.webp" width="1400" height="1179" loading="lazy" decoding="async" alt="Virtuala laborspaco rekonstruita per flavaj vokseloj. Duontravidebla ruĝa regiono markas la centran vidkampon de la funkciigisto, kaj la blanka cifereca ĝemelo etendiĝas al obstaklo ekster tiu regiono."></a>
+      <figcaption>Virtuala spaco. La flavaj vokseloj reprezentas la skanitan ĉirkaŭaĵon, la ruĝa regiono markas la centran vidkampon de la funkciigisto, kaj la blanka roboto estas la cifereca ĝemelo. Ĝia brako alproksimiĝas al obstaklo ekster la vidkampo.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Taksado — en ĉiuj kvin provoj la roboto kondutis laŭ la reguloj</h2>
+    <p>La funkciigisto alproksimigis la brakon al stango rigardante flanken. Post konfirmo, ke aperis averto kaj la brako haltis, la funkciigisto turnis la vizaĝon al la brako por forigi la limigon, poste kaptis la pilkon sur la stango tenante ĝin en la vidkampo. Tiu sinsekvo estis provita kvin fojojn: kvar fojojn de sperta funkciigisto kaj unu fojon de funkciigisto enŝipiĝinta nur la duan fojon. En ĉiuj provoj la roboto kondutis laŭ la reguloj.</p>
+
+    <div class="figure-pair bleed">
+      <figure>
+        <a href="../../../works/masters-thesis-hmi-design/assets/figure-3.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-3.webp" width="1400" height="955" loading="lazy" decoding="async" alt="La funkciigisto sidas en la supra kadro de la roboto kaj rigardas flanken. La robota mano haltis antaŭ blua kaj flava pilko sur flava stango; la restanta distanco estas markita."></a>
+        <figcaption>Alproksimiĝante al objekto, kiun la funkciigisto ne rigardas, la brako haltas antaŭ ol tuŝi ĝin.</figcaption>
+      </figure>
+      <figure>
+        <a href="../../../works/masters-thesis-hmi-design/assets/figure-4.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-4.webp" width="1400" height="875" loading="lazy" decoding="async" alt="Vido de malsupre: la funkciigisto rigardas la bluan kaj flavan pilkon, dum la robota mano kaptas ĝin supre sur la flava stango."></a>
+        <figcaption>Objekton en la vidkampo oni povas tuŝi per la sama movo.</figcaption>
+      </figure>
+    </div>
+
+    <p class="work-note">Ĉi tiu prepara taksado kontrolis, ĉu la fizika roboto permesas aŭ malhelpas tuŝon laŭ la orientiĝo de la vidkampo de la funkciigisto, kiel projektite.</p>
+  </section>
+
+  <section>
+    <h2>Kion mi lernis</h2>
+    <p>En ĉi tiu esploro mi ne projektis la unuopajn movojn de la roboto, sed la rilaton inter la situacia konscio de la homo kaj tio, kion la maŝino rajtas fari. Eĉ ĉe la sama objekto, la permesata konduto de la roboto ŝanĝiĝas laŭ tio, ĉu la funkciigisto konscias pri ĝi.</p>
+    <p>Determini la konduton de teknologio laŭ la stato de la homo: tiu ideo fariĝis la deirpunkto por miaj postaj verkoj.</p>
+  </section>
+
+  <section class="work-materials">
+    <h2>Materialoj</h2>
 
     <!-- The defence deck, rendered to still images rather than embedded as the
          41 MB PDF it was exported from or as the Keynote HTML export, which
@@ -132,14 +222,12 @@
          Slides carry their text as pixels, which the rest of this site refuses
          to do (OPERATIONS.md §2). The exception holds because the deck is a
          reproduction of an artefact, not the page's own prose: every claim it
-         makes is also written out in the sections below, in HTML a translator
+         makes is also written out in the sections above, in HTML a translator
          and a crawler can both read. Each slide links to its own full-size
          image so its smaller type stays reachable. -->
-    <hr class="section-break">
-
     <figure class="deck-figure bleed">
       <ol class="deck" tabindex="0" role="group" aria-label="Prezentaj lumbildoj en la angla. Rulumu horizontale.">
-        <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-01.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-01.webp" width="1600" height="1200" alt="Titola lumbildo. «Awareness-Based Collision Prevention for Human-Controlled Robotic Manipulation», magistra programo Design &amp; Engineering ĉe Politecnico di Milano, 2020–2021."></a></li>
+        <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-01.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-01.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Titola lumbildo. «Awareness-Based Collision Prevention for Human-Controlled Robotic Manipulation», magistra programo Design &amp; Engineering ĉe Politecnico di Milano, 2020–2021."></a></li>
         <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-02.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-02.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Fono: la disertaĵa temo ekestis dum esplora staĝo ĉe Jinki Ittai Co., Ltd., kiu evoluigas pezlaborantajn humanoidajn robotojn regatajn per ĉef–sekvanta kontrolsistemo."></a></li>
         <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-03.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-03.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Komparo inter aŭtonomaj robotoj kaj robotoj regataj de homoj: aŭtonomaj robotoj efike laboras en speciale aranĝitaj, baritaj medioj; robotoj regataj de homoj laboras apud homoj en malpli antaŭvideblaj medioj."></a></li>
         <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-04.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-04.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Statistikoj el Eŭropo, Usono kaj Japanio indikas, ke kontakto kun moviĝantaj objektoj kaŭzas signifan parton de akcidentoj ĉe konstruejoj."></a></li>
@@ -155,92 +243,12 @@
         <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-14.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-14.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Sekvaj paŝoj: detekti homojn en la laborspaco, esplori aliajn manierojn taksi rigardodirekton kaj fari kvantajn taksojn en realaj laborkondiĉoj."></a></li>
         <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-15.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-15.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Konkludo: la esplortemo, la kontribuo kaj noveco de la metodo, kaj la taksado de la prototipo."></a></li>
       </ol>
-    </figure>
-  </section>
-
-  <hr class="section-break">
-
-  <section>
-    <h2>Problemo: sekureca agordado povas limigi laboron surloke</h2>
-    <p>Robotoj regataj de homoj estas bezonataj en medioj ne preparitaj por aŭtonoma funkciado. Ĉe konstruejoj kaj katastrofejoj ŝanĝiĝas la lokoj de homoj kaj ekipaĵoj, same kiel la objektoj, kiujn la roboto devas tuŝi. Por utiligi la forton de maŝino, funkciigistoj devas povi labori kun tiuj objektoj evitante neintencan tuŝon.</p>
-    <p>Ekzistantaj aliroj por eviti koliziojn inkluzivas kovri roboton per proksimecsensiloj kaj rekonstrui ĝian ĉirkaŭaĵon en virtuala spaco per profundsensiloj. En la aliroj ekzamenitaj ĉi tie, objektoj devis esti klasifikitaj anticipe kiel «manipuleblaj» aŭ «protektendaj». Sen tiu klasifiko la roboto evitus ĉian tuŝon; klasifiki ĉiun objekton postulis lokspecifan agordadon kaj kalibradon. Tiu preparado igis la robotojn malpli praktikaj por uzo en diversaj lokoj.</p>
-  </section>
-
-  <section>
-    <h2>Ideo: uzi rigardodirekton por difini, kiam tuŝo estas permesata</h2>
-    <p>Roboto regata de homo jam havas en sia regbuklo iun, kiu taksas la situacion. Mi demandis min, ĉu doni al la maŝino indikon pri la atento de tiu homo povus helpi ĝin dedukti intencitan tuŝon dum tasko, sen antaŭa registrado de objektoj.</p>
-    <p>Mi uzis la centran vidkampon de la funkciigisto kiel limon. Objektoj ene de ĝi estas klasifikataj kiel «manipuleblaj», surbaze de la supozo, ke la funkciigisto konscias pri ili. Objektoj ekster ĝi estas klasifikataj kiel «protektendaj», ĉar ili eble estis preterviditaj. La dezajno postulas ĉiam protekti homojn, sendepende de rigardodirekto.</p>
-    <p>La sistemo ne uzas rigardodirekton por rekte doni ordonojn. Ĝi transformas la regionon, en kiu oni supozas ke la funkciigisto konscias pri objektoj, en kondiĉojn pri la moviĝo de la roboto.</p>
-
-    <figure class="paper-figure line-art figure-1">
-      <a href="../../../works/masters-thesis-hmi-design/assets/figure-1.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-1.webp" width="1136" height="1060" loading="lazy" decoding="async" alt="Supra vido de la roboto kaj la centra vidkampo de la funkciigisto. Celo A, ene de la taksita vidregiono, estas blanka cirklo. Celoj B, C kaj D, ekster ĝi, estas malhelaj kvadratoj. Unu homo staras ene de la regiono kaj alia ekster ĝi."></a>
-      <figcaption>Laŭ la proponitaj reguloj, celo A estas manipulebla, ĉar ĝi troviĝas ene de la centra vidkampo de la funkciigisto. Celoj B, C kaj D troviĝas ekstere kaj estas protektendaj. Homoj ĉiam estas klasifikataj kiel protektendaj, sendepende de sia pozicio aŭ la rigardodirekto de la funkciigisto. Tamen homdetekto ne estis realigita en ĉi tiu prototipo.</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>Dezajno de interagado</h2>
-    <p>La sistemo traktas rigardodirekton kiel pli ol nur ŝaltilon. Kiam la brako alproksimiĝas al objekto ekster la vidkampo de la funkciigisto, ĝi iom post iom malrapidiĝas laŭ la distanco kaj haltas antaŭ tuŝo. Rigardi al la objekto tiam iom post iom nuligas la limigon. Mi dezajnis tiujn transirojn por eviti abruptajn haltojn kaj ekmovojn kaj faciligi antaŭvidon de ŝanĝoj.</p>
-    <p>Mallonge forrigardi de objekto jam tuŝata de la roboto ne interrompas la taskon. Haltigi tenadon aŭ manipuladon nur ĉar la funkciigisto forrigardas povus igi la operacion malpli stabila. La dezajno aparte traktas alproksimiĝon al homoj: ĝi devas resti limigita sendepende de la rigardodirekto. Homdetekto ne estis realigita en ĉi tiu prototipo.</p>
-    <p>La celo estis konservi la kapablojn de la roboto tie, kie la funkciigisto konscias pri la ĉirkaŭaĵo, kaj limigi moviĝon tie, kien ties atento eble ne atingas. Tio celis ekvilibrigi sekurecon kaj facilecon de funkciigo sen malrapidigi ĉiun agon.</p>
-
-    <figure class="paper-figure line-art figure-2">
-      <a href="../../../works/masters-thesis-hmi-design/assets/figure-2.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-2.webp" width="956" height="1326" loading="lazy" decoding="async" alt="Kontrola fludiagramo komenciĝanta per senlima moviĝo. Decidoj kontrolas, ĉu objekto estas proksima, ĉu ĝi estas homo, ĉu la manipulilo moviĝas al la homo kaj ĉu la objekto estas ene de la vidregiono. La rezultoj kondukas al preciza moviĝo, laŭgrada haltado aŭ ŝlosado."></a>
-      <figcaption>Nur unu decido en la fludiagramo uzas aktivan enigon de la funkciigisto: ĉu la celo troviĝas en la vidregiono. Ĉiuj aliaj branĉoj baziĝas sur pasivaj sensildatumoj.</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>Celataj aplikoj</h2>
-    <p>La celataj lokoj estis konstruejoj kaj katastrofejoj, kie maŝinoj aplikas grandajn fortojn proksime al homoj. Tiujn mediojn estas malfacile tute ĉirkaŭbari, kaj registri ĉiun objekton anticipe estas nepraktike. Refari la sekurecajn agordojn post ĉiu ŝanĝo de aranĝo malpliigus la adapteblecon de la sistemo kaj malrapidigus ĝian ekuzon en urĝaj situacioj.</p>
-    <p>Klasifiko laŭ rigardodirekto uzas la konscion de la funkciigisto en ĉiu momento anstataŭ fiksan klasifikon de la medio. Ĝi povus redukti preparadon de la loko, samtempe limigante alproksimiĝon al preterviditaj objektoj. Tamen ĉi tiu studo konfirmis nur, ke la sistemo kondutis laŭ la specifo; ĝi ne taksis, ĉu la aliro reduktis akcidentojn en reala uzo.</p>
-  </section>
-
-  <section>
-    <h2>Prototipo kaj prepara taksado</h2>
-
-    <h3>Realigo</h3>
-    <p>Mi realigis la sistemon sur roboto kun la formo de homa supra korpo, alta je 1,9 metroj, pezanta 600 kg kaj havanta 30 gradojn de libereco. La funkciigisto portas VR-kapaparaton, kiu sinkronigas la vidon kaj kapan orientiĝon de la roboto kun la movoj de la funkciigisto.</p>
-    <p>Lidara sensilo sur la roboto kaptis la laborspacon kiel punktonubon, kiu estis reprezentita en la virtuala medio per vokseloj kun koliziodetekto. Cifereca ĝemelo sinkronigis la virtualan roboton kun la fizika maŝino. Mi reprezentis la centran vidkampon de la funkciigisto kiel vidvolumenon de 60° × 55°, uzante la antaŭenan direkton de la kapaparato por proksimumi ĝian orientiĝon. Kiam la brako alproksimiĝis al vokselo ekster tiu regiono, la sistemo sendis averton al la fizika roboto por malrapidigi aŭ haltigi ĝian moviĝon.</p>
-
-    <figure class="paper-figure">
-      <img src="../../../works/masters-thesis-hmi-design/assets/figure-5.webp" width="1400" height="1179" loading="lazy" decoding="async" alt="Virtuala laborspaco rekonstruita per flavaj vokseloj. Duontravidebla ruĝa regiono markas la centran vidkampon de la funkciigisto, kaj la blanka cifereca ĝemelo etendiĝas al obstaklo ekster tiu regiono.">
-      <figcaption>La virtuala medio enhavas la ciferecan ĝemelon de la roboto kaj la skanitan punktonubon. La sceno montras obstaklojn ekster la taksita centra vidkampo de la funkciigisto.</figcaption>
+      <figcaption>Prezentaj lumbildoj de la magistra disertaĵo (entute 15, en la angla). Oni povas rulumi horizontale.</figcaption>
     </figure>
 
-    <h3>Prepara taksado</h3>
-    <p>Ĉiu provo sekvis la saman sinsekvon: alproksimiĝi al celo ekster la taksita vidkampo de la funkciigisto, post la halto de la brako turni la kapaparaton al ĝi por nuligi la limigon, kaj poste kapti la pilkon. Sperta funkciigisto faris kvar el la kvin provoj; la restan faris funkciigisto, kiu uzis la pilotejon nur la duan fojon. En ĉiu provo la brako haltis dum la celo estis ekster la taksita vidkampo kaj povis rekomenci kiam ĝi eniris tiun regionon. Tiuj provoj kontrolis, ĉu la celita konduto funkcias sur la fizika roboto. Ili ne taksis ĝian efikecon per studo kun uzantoj.</p>
-
-    <figure class="paper-figure">
-      <img src="../../../works/masters-thesis-hmi-design/assets/figure-3.webp" width="1400" height="955" loading="lazy" decoding="async" alt="La funkciigisto sidas en la supra kadro de la roboto kaj rigardas flanken. La robota mano haltis antaŭ blua kaj flava pilko sur flava stango; la restanta distanco estas markita.">
-      <figcaption>La celo troviĝas ekster la taksita vidkampo de la funkciigisto, kaj la brako haltas antaŭ ol atingi ĝin.</figcaption>
-    </figure>
-
-    <figure class="paper-figure">
-      <img src="../../../works/masters-thesis-hmi-design/assets/figure-4.webp" width="1400" height="875" loading="lazy" decoding="async" alt="Vido de malsupre: la funkciigisto rigardas la bluan kaj flavan pilkon, dum la robota mano kaptas ĝin supre sur la flava stango.">
-      <figcaption>Kiam la celo eniras la taksitan vidkampon de la funkciigisto, la sama moviĝo povas daŭri sen limigo.</figcaption>
-    </figure>
+    <p class="citation">Takafumi Horiuchi kaj Katsuya Kanaoka. “Gaze-based Unintended Contact Prevention for Human-Operated Robots.” The 39th Annual Conference of the Robotics Society of Japan, 2021, 2J2-07. <a class="ext" href="https://ac.rsj-web.org/2021/material/Detailed_RSJ2021_pg_0831.pdf">Konferenca programo</a></p>
+    <p class="citation">Mi faris ĉi tiun esploron dum staĝo ĉe Jinki Ittai Co., Ltd., kiel parto de la magistra programo Design &amp; Engineering ĉe Politecnico di Milano. Mi kore dankas ambaŭ organizojn pro tio, ke ili ebligis ĝin.</p>
   </section>
-
-  <section>
-    <h2>Limigoj kaj sekvaj paŝoj</h2>
-    <p>La prototipo ne inkluzivis homdetekton. Kvankam la dezajno postulas ĉiam protekti homojn, sistemo por reala uzo bezonus fidindan manieron identigi ilin. La prototipo ankaŭ uzis la antaŭenan direkton de la kapaparato kiel proksimuman indikilon de rigardodirekto, do ĝi ne povis detekti okulmovojn sendependajn de kapmovoj.</p>
-    <p>Fiksa kamerao aŭ inteligentaj okulvitroj kun okulspurado ŝanĝus la postulojn pri portata ekipaĵo kaj la precizecon de rigardotakso. Etendi la sistemon al movebla roboto ankaŭ postulus prilaboradon de punktonuboj, kiu enkalkulas ŝanĝojn de la propra pozicio de la roboto.</p>
-    <p>La taksado limiĝis al kvalitaj kontroloj en kvin demonstraj provoj. Taksi sekurecon, taskorapidon kaj la laborŝarĝon de la funkciigisto postulus kvantajn komparojn kun konvenciaj metodoj en realaj laborkondiĉoj.</p>
-  </section>
-
-  <section>
-    <h2>Kion mi lernis</h2>
-    <p>Ĉi tiu esploro uzis la taksitan vidkampon de la funkciigisto por difini, kiujn maŝinajn agojn permesi. La konduto de la roboto rilate al la sama objekto ŝanĝiĝis laŭ la ŝajna konscio de la funkciigisto pri ĝi. Mi koncentriĝis pri la rilato inter tiu ŝajna konscio kaj la amplekso de maŝinaj agoj, pli ol pri unuopaj movoj.</p>
-    <p>Tiu perspektivo ankoraŭ formas la laborojn en <a href="../../">mia verkaro</a>: kompreni la staton de homo, transformi ĝin en limigojn respektendajn de la sistemo, kaj lasi maŝinojn aŭ AI labori ene de tiuj limoj. Mia magistra esploro estis la deirpunkto de tiu aliro.</p>
-  </section>
-
-  <section>
-    <h2>Dankoj</h2>
-    <p>Mi faris ĉi tiun esploron dum staĝo ĉe Jinki Ittai Co., Ltd., kiel parto de la magistra programo Design &amp; Engineering ĉe Politecnico di Milano. Mi dankas ambaŭ organizojn pro tio, ke ili ebligis ĝin.</p>
-  </section>
-
-  <p class="citation publication-citation">Takafumi Horiuchi kaj Katsuya Kanaoka. “Gaze-based Unintended Contact Prevention for Human-Operated Robots.” The 39th Annual Conference of the Robotics Society of Japan, 2021, 2J2-07. <a class="ext" href="https://ac.rsj-web.org/2021/material/Detailed_RSJ2021_pg_0831.pdf">Konferenca programo</a></p>
 
   <nav aria-label="Navigado de la verkaro">
     <ul>

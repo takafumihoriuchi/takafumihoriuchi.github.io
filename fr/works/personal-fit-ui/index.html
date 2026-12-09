@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="../../../theme.js"></script>
 <script>document.documentElement.classList.add("ascii-load-pending");setTimeout(()=>{if(!document.documentElement.dataset.asciiLoad)document.documentElement.classList.remove("ascii-load-pending")},2500);</script>
-<!-- French localization follows the reviewed English source for the October 2026 update. Localized diagrams are stored alongside this page. -->
 <title>Personnaliser les interfaces par la conception sous contraintes — Takafumi Horiuchi</title>
 <meta name="description" content="Une preuve de concept appliquée à la navigation automobile qui génère des interfaces à partir de caractéristiques cognitives, sensorielles et physiques et de connaissances de conception. La réalisation et la comparaison d’interfaces sous contraintes explorent les possibilités de personnalisation et la marge de décision de l’IA générative.">
 <link rel="canonical" href="https://takafumihoriuchi.github.io/fr/works/personal-fit-ui/">
@@ -57,7 +56,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -110,7 +110,7 @@
   <section>
     <h2>Vue d’ensemble</h2>
     <p class="lead">Ce projet propose un système qui reçoit des informations sur les caractéristiques cognitives utiles à l’utilisation d’une interface et génère une interface adaptée à la personne. Il combine des principes de conception d’interfaces, des exigences de sécurité et d’accessibilité et des recherches sur les caractéristiques humaines.</p>
-    <p>Dans l’approche que j’appelle « conception sous contraintes », les personnes définissent les exigences et leurs conditions d’application ; l’IA générative élabore ensuite des propositions concrètes dans ce cadre. En prenant la navigation automobile comme cas d’étude, j’ai réalisé une preuve de concept qui génère des interfaces pour treize personas fictifs — incluant des caractéristiques sensorielles et physiques — et vérifie leur conformité aux exigences dans une étape distincte.</p>
+    <p>J’ai utilisé la conception sous contraintes&nbsp;: les personnes définissent les exigences à respecter et leurs conditions d’application, puis l’IA générative élabore des propositions concrètes dans ce cadre. J’ai réalisé une preuve de concept appliquée à la navigation automobile, qui génère des interfaces à partir de 13 personas fictifs comprenant des caractéristiques sensorielles et physiques, puis vérifie leur conformité aux exigences dans une étape distincte.</p>
     <p>La comparaison a révélé une modification nette de la disposition de l’écran en réponse à une caractéristique physique, tandis que la plupart des résultats changeaient peu visuellement. L’utilisabilité et la sécurité n’ont pas été évaluées auprès d’utilisateurs. Ce travail a permis de repérer les décisions pouvant être confiées à l’IA générative et les exigences qui réduisaient les possibilités de personnalisation.</p>
   </section>
 
@@ -130,8 +130,8 @@
     <p>L’IA génère une interface dans les limites autorisées ; une étape distincte vérifie ensuite sa conformité aux exigences. Le résultat comprend l’interface personnalisée et une explication des changements et de leurs raisons.</p>
 
     <figure class="concept-figure line-art">
-      <a class="concept-figure__desktop" href="assets/personal-fit-ui-structure-fr.svg"><img src="assets/personal-fit-ui-structure-fr.svg" width="1400" height="1034" loading="lazy" decoding="async" alt="Schéma de principe : les caractéristiques cognitives sont combinées aux règles de base de conception d’interfaces et à des recommandations issues de la recherche. L’IA générative propose une interface, puis une étape distincte vérifie les exigences. Le résultat comprend l’interface personnalisée et les raisons des changements."></a>
-      <a class="concept-figure__mobile" href="assets/personal-fit-ui-structure-mobile-fr.svg"><img src="assets/personal-fit-ui-structure-mobile-fr.svg" width="480" height="1768" loading="lazy" decoding="async" alt="Schéma de principe : les caractéristiques cognitives sont combinées aux règles de base de conception d’interfaces et à des recommandations issues de la recherche. L’IA générative propose une interface, puis une étape distincte vérifie les exigences. Le résultat comprend l’interface personnalisée et les raisons des changements."></a>
+      <a class="concept-figure__desktop" href="../../../works/personal-fit-ui/assets/personal-fit-ui-structure.svg"><img src="../../../works/personal-fit-ui/assets/personal-fit-ui-structure.svg" width="1400" height="815" loading="lazy" decoding="async" alt="Schéma de principe : les caractéristiques cognitives sont combinées aux règles de base de conception d’interfaces et à des recommandations issues de la recherche. L’IA générative propose une interface, puis une étape distincte vérifie les exigences. Le résultat comprend l’interface personnalisée et les raisons des changements."></a>
+      <a class="concept-figure__mobile" href="../../../works/personal-fit-ui/assets/personal-fit-ui-structure-mobile.svg"><img src="../../../works/personal-fit-ui/assets/personal-fit-ui-structure-mobile.svg" width="480" height="1414" loading="lazy" decoding="async" alt="Schéma de principe : les caractéristiques cognitives sont combinées aux règles de base de conception d’interfaces et à des recommandations issues de la recherche. L’IA générative propose une interface, puis une étape distincte vérifie les exigences. Le résultat comprend l’interface personnalisée et les raisons des changements."></a>
       <figcaption><strong>Figure 1 | Générer une interface à partir d’informations personnelles et de connaissances de conception.</strong> L’entrée, qui change d’une personne à l’autre, est séparée des connaissances que le concepteur prépare à l’avance. Dans la preuve de concept, l’entrée comprenait, outre les caractéristiques cognitives, les caractéristiques sensorielles et physiques.</figcaption>
     </figure>
 
@@ -152,8 +152,8 @@
     <p>Imaginez-vous pour la première fois au volant d’une nouvelle voiture. Alors que le véhicule est à l’arrêt, un agent d’IA vous interroge sur vos expériences habituelles avec les interfaces. Au lieu de parcourir des réglages techniques, on raconte ce qui pose habituellement problème et ce que l’on trouve facile à utiliser.</p>
 
     <figure class="journey-figure line-art">
-      <a href="assets/personal-fit-ui-journey-fr.svg"><img src="assets/personal-fit-ui-journey-fr.svg" width="1200" height="1232" loading="lazy" decoding="async" alt="Parcours envisagé avant le premier trajet : à l’arrêt, la personne choisit de commencer, répond aux questions de l’IA, corrige sa compréhension, essaie l’interface générée et commence à utiliser l’interface qu’elle a confirmée."></a>
-      <figcaption>Figure 2 | Parcours envisagé entre la première installation au volant et le début de l’utilisation de l’interface. La personne répond aux questions, confirme ou corrige la compréhension de l’IA, reçoit une interface générée et l’essaie à l’arrêt.</figcaption>
+      <a href="../../../works/personal-fit-ui/assets/personal-fit-ui-journey.svg"><img src="../../../works/personal-fit-ui/assets/personal-fit-ui-journey.svg" width="1200" height="1030" loading="lazy" decoding="async" alt="Parcours envisagé avant le premier trajet : à l’arrêt, la personne choisit de commencer, répond aux questions de l’IA, corrige sa compréhension, essaie l’interface générée et commence à utiliser l’interface qu’elle a confirmée."></a>
+      <figcaption><strong>Figure 2 | Parcours envisagé entre la première installation au volant et le début de l’utilisation de l’interface.</strong> La personne répond aux questions, confirme ou corrige la compréhension de l’IA, reçoit une interface générée et l’essaie à l’arrêt.</figcaption>
     </figure>
 
     <ol class="journey-steps">
@@ -222,15 +222,15 @@
 
     <h3>Un cas où les cibles tactiles ont grandi</h3>
     <h4>PS-12 — un persona dont une caractéristique physique rend difficiles les gestes tactiles fins</h4>
-    <p>L’âge et les caractéristiques cognitives et sensorielles sont ceux de la référence PS-01 ; seule la motricité fine des doigts change. Sur les images présentées, chaque cible tactile a grandi et les éléments alignés au centre de l’écran passent de sept à quatre. Les boutons fixes du bas ne sont pas comptés dans ce total.</p>
+    <p>Pour PS-12, j’ai conservé l’âge et les caractéristiques cognitives et sensorielles du persona de référence PS-01, mais modifié les caractéristiques de motricité fine. Dans l’image présentée, chaque cible tactile est plus grande et le nombre d’éléments au centre de l’écran passe de 7 à 4. Les boutons fixes en bas ne sont pas compris dans ce décompte.</p>
     <figure class="compare line-art">
       <div>
         <p class="compare-label">Interface par défaut commune</p>
-        <a href="assets/ps-12-before-fr.svg"><img src="assets/ps-12-before-fr.svg" width="772" height="434" loading="lazy" decoding="async" alt="L’interface par défaut commune. Sept éléments s’alignent au centre de l’écran de choix de destination, avec quatre boutons fixes en bas."></a>
+        <a href="../../../works/personal-fit-ui/assets/ps-12-before-fr.svg"><img src="../../../works/personal-fit-ui/assets/ps-12-before-fr.svg" width="772" height="434" loading="lazy" decoding="async" alt="L’interface par défaut commune. Sept éléments s’alignent au centre de l’écran de choix de destination, avec quatre boutons fixes en bas."></a>
       </div>
       <div>
         <p class="compare-label">Interface générée à partir des caractéristiques personnelles</p>
-        <a href="assets/ps-12-after-fr.svg"><img src="assets/ps-12-after-fr.svg" width="772" height="434" loading="lazy" decoding="async" alt="La sortie générée avec la motricité fine en entrée. Le centre compte quatre éléments, chacun doté d’une zone tactile plus grande. En bas, toujours quatre boutons fixes."></a>
+        <a href="../../../works/personal-fit-ui/assets/ps-12-after-fr.svg"><img src="../../../works/personal-fit-ui/assets/ps-12-after-fr.svg" width="772" height="434" loading="lazy" decoding="async" alt="La sortie générée avec la motricité fine en entrée. Le centre compte quatre éléments, chacun doté d’une zone tactile plus grande. En bas, toujours quatre boutons fixes."></a>
       </div>
       <figcaption><strong>Figure 3 | Rééquilibrer la taille des cibles tactiles et le nombre d’éléments affichés sur un même écran.</strong> Que l’écran change selon l’entrée personnelle a pu être montré. Mais ce changement tient à une caractéristique physique ; ce n’est pas un résultat démontrant l’efficacité d’une interface ajustée aux caractéristiques cognitives.</figcaption>
     </figure>
@@ -242,11 +242,11 @@
     <figure class="compare line-art">
       <div>
         <p class="compare-label">Interface par défaut commune</p>
-        <a href="assets/ps-01-before-fr.svg"><img src="assets/ps-01-before-fr.svg" width="772" height="434" loading="lazy" decoding="async" alt="L’interface par défaut commune. Sept éléments s’alignent au centre de l’écran de choix de destination."></a>
+        <a href="../../../works/personal-fit-ui/assets/ps-01-before-fr.svg"><img src="../../../works/personal-fit-ui/assets/ps-01-before-fr.svg" width="772" height="434" loading="lazy" decoding="async" alt="L’interface par défaut commune. Sept éléments s’alignent au centre de l’écran de choix de destination."></a>
       </div>
       <div>
         <p class="compare-label">Interface générée à partir des caractéristiques personnelles</p>
-        <a href="assets/ps-01-after-fr.svg"><img src="assets/ps-01-after-fr.svg" width="772" height="434" loading="lazy" decoding="async" alt="La sortie générée à partir des informations du persona de référence. Les sept éléments du centre et leur disposition sont pratiquement identiques ; le texte est à peine plus grand."></a>
+        <a href="../../../works/personal-fit-ui/assets/ps-01-after-fr.svg"><img src="../../../works/personal-fit-ui/assets/ps-01-after-fr.svg" width="772" height="434" loading="lazy" decoding="async" alt="La sortie générée à partir des informations du persona de référence. Les sept éléments du centre et leur disposition sont pratiquement identiques ; le texte est à peine plus grand."></a>
       </div>
       <figcaption><strong>Figure 4 | Un cas où l’entrée d’informations personnelles n’a presque rien changé à la composition.</strong> L’ampleur du changement visuel ne suffit pas à déterminer si l’interface est plus facile à utiliser pour cette personne.</figcaption>
     </figure>
@@ -283,7 +283,7 @@
         </tbody>
       </table>
     </div>
-    <p>L’IA repérait les problèmes, je les évaluais, puis les décisions étaient intégrées à la conception. Ce processus itératif a précisé quelles exigences devaient s’appliquer à tous et quels aspects d’une interface pouvaient être personnalisés.</p>
+    <p>L’IA repérait les problèmes, je les évaluais, puis les décisions étaient intégrées à la conception. Ce processus itératif a précisé <strong>quelles exigences devaient s’appliquer à tous et quels aspects d’une interface pouvaient être personnalisés</strong>.</p>
   </section>
 
   <section>

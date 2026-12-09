@@ -28,6 +28,7 @@
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="stylesheet" href="../../../style.css">
 <link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/masters-project-piano-action/page.css?v=20260904-6">
 <script src="../../../works/home-mark.js" defer></script>
 <meta property="og:type" content="article">
@@ -55,7 +56,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -68,9 +70,7 @@
       "image": "https://takafumihoriuchi.github.io/works/masters-project-piano-action/assets/og.jpg",
       "datePublished": "2020-01",
       "inLanguage": "es",
-      "author": {
-        "@id": "https://takafumihoriuchi.github.io/#person"
-      }
+      "author": { "@id": "https://takafumihoriuchi.github.io/#person" }
     }
   ]
 }
@@ -95,7 +95,8 @@
 
   <header>
     <h1>Análisis del movimiento del mecanismo de un piano</h1>
-    <p class="dateline">enero de 2020</p>
+    <p class="work-subtitle">Con un modelo 3D en movimiento, estudiamos cómo la pulsación de una tecla se transforma en velocidad del macillo y fuerza sobre la cuerda</p>
+    <p class="dateline">Enero de 2020</p>
   </header>
 
   <ascii-hero data-scene="piano-action" dir="ltr" translate="no" aria-hidden="true">
@@ -116,15 +117,126 @@
 
   <section>
     <h2>Visión general</h2>
-    <p class="lead">El mecanismo de un piano de cola es el sistema de palancas que transmite la pulsación de una tecla a un macillo, que asciende hasta golpear una cuerda y hacerla vibrar. Este proyecto recreó el mecanismo como un modelo 3D en SolidWorks* y utilizó el análisis del movimiento para examinar cómo la acción sobre la tecla se traduce en velocidad del macillo y fuerza de reacción en la cuerda.</p>
-    <p>El mecanismo se modeló desde cero a partir de imágenes de referencia y se estudió mediante dos análisis: la relación entre la velocidad de descenso de la tecla y la de ascenso del macillo, y la relación entre la fuerza aplicada a la tecla y la fuerza de reacción de la cuerda. Los resultados de la simulación se compararon con valores teóricos calculados a partir de las dimensiones y los puntos de giro del modelo para comprobar cómo transmitía el movimiento y la fuerza.</p>
-    <p class="citation">* SolidWorks es un sistema de CAD 3D con herramientas de análisis estructural de piezas y de análisis del movimiento de mecanismos.</p>
+    <p class="lead">Al pulsar una tecla del piano, el movimiento se transmite a través de varias palancas y hace que el macillo se eleve y golpee la cuerda. En un equipo de tres personas, reconstruimos este mecanismo, conocido como acción del piano, en un modelo 3D de SolidWorks a partir de un dibujo en sección. Mediante un análisis del movimiento, estudiamos cómo la acción del dedo se transforma en velocidad del macillo y fuerza sobre la cuerda. En el análisis, el macillo se movió unas 4,17 veces más rápido que la tecla y, al aplicar 15 N a la tecla, la cuerda ejerció una fuerza de reacción máxima de 31 N. Ambos resultados se acercaron a los valores calculados a partir de las dimensiones de las piezas.</p>
 
-    <hr class="section-break">
+    <figure class="paper-figure model-figure">
+      <img src="../../../works/masters-project-piano-action/assets/model.webp" width="904" height="600" decoding="async" alt="Modelo 3D de un mecanismo de piano representado con textura de veta de madera. La tecla se extiende hacia la parte delantera derecha; detrás están ensamblados el balancín, el escape, el macillo y el apagador. El conjunto está montado sobre un bastidor.">
+      <figcaption>Modelo 3D del mecanismo del piano ensamblado en SolidWorks. La pieza larga que se extiende hacia la parte delantera derecha es la tecla. Al pulsar su extremo, se eleva el macillo situado al fondo.</figcaption>
+    </figure>
+
+    <dl class="work-facts">
+      <dt>Tipo de proyecto</dt>
+      <dd>Proyecto de máster</dd>
+      <dt>Fecha</dt>
+      <dd>Enero de 2020</dd>
+      <dt>Equipo</dt>
+      <dd>Equipo de tres personas. Construimos el modelo, realizamos los análisis y preparamos las diapositivas conjuntamente.</dd>
+      <dt>Métodos y herramientas</dt>
+      <dd>Modelado y análisis del movimiento en SolidWorks (CAD 3D), con comprobación de los resultados mediante cálculos basados en las dimensiones</dd>
+      <dt>Entregables</dt>
+      <dd>Modelo 3D, dos análisis y 17 diapositivas de presentación en inglés</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>La pregunta — ¿Cómo se transforma la acción del dedo en el movimiento del macillo?</h2>
+    <p>Quien toca solo ve descender la tecla. Para estudiar la transformación que ocurre detrás, la dividimos en dos pares de entrada y salida.</p>
+
+    <div class="figure-pair bleed">
+      <figure class="paper-figure">
+        <a href="../../../works/masters-project-piano-action/assets/question-velocity.webp"><img src="../../../works/masters-project-piano-action/assets/question-velocity.webp" width="1414" height="620" loading="lazy" decoding="async" alt="Vista lateral del mecanismo de un piano. En el extremo derecho de la tecla hay una flecha descendente con la etiqueta v key; en la cabeza del macillo, arriba a la izquierda, hay una flecha ascendente con la etiqueta v hammer. Las flechas y las etiquetas están en rojo."></a>
+        <figcaption>Análisis 1 — Velocidad. ¿A qué velocidad sube el macillo (<em>v</em><sub>hammer</sub>) en relación con la velocidad a la que baja el extremo de la tecla (<em>v</em><sub>key</sub>)?</figcaption>
+      </figure>
+      <figure class="paper-figure">
+        <a href="../../../works/masters-project-piano-action/assets/question-force.webp"><img src="../../../works/masters-project-piano-action/assets/question-force.webp" width="1452" height="678" loading="lazy" decoding="async" alt="Vista lateral del mecanismo con la tecla pulsada y el macillo en contacto con la cuerda situada encima. En el extremo de la tecla hay una flecha descendente con la etiqueta F key; en el punto de contacto entre el macillo y la cuerda hay una flecha ascendente con la etiqueta V string. Las flechas y las etiquetas están en rojo."></a>
+        <figcaption>Análisis 2 — Fuerza. ¿Con qué fuerza (<em>V</em><sub>string</sub>) responde la cuerda al golpe del macillo en relación con la fuerza aplicada a la tecla (<em>F</em><sub>key</sub>)?</figcaption>
+      </figure>
+    </div>
+
+    <p>Comparamos ambos resultados con valores calculados al sustituir el mecanismo por palancas simples.</p>
+  </section>
+
+  <section>
+    <h2>Modelo — Del trazado de una sección a un mecanismo en movimiento</h2>
+    <p>Sin utilizar datos CAD existentes, creamos una a una las nueve piezas móviles y el bastidor, usando un dibujo en sección como plantilla. Para estudiar el movimiento, teníamos que determinar dónde pivotaba cada pieza y dónde entraba en contacto con la siguiente.</p>
+
+    <figure class="paper-figure">
+      <a href="../../../works/masters-project-piano-action/assets/modeling-process.webp"><img src="../../../works/masters-project-piano-action/assets/modeling-process.webp" width="1424" height="932" loading="lazy" decoding="async" alt="Captura de SolidWorks. Arriba a la izquierda aparece el dibujo en sección de referencia del mecanismo de piano. En el centro, una copia semitransparente del dibujo sirve de plantilla, con las piezas 3D modeladas sobre sus contornos. A la izquierda aparece una lista de piezas y bisagras."></a>
+      <figcaption>Usamos una copia semitransparente del dibujo en sección (arriba a la izquierda) como plantilla para modelar las piezas sobre ella.</figcaption>
+    </figure>
+
+    <p>No bastaba con colocar las piezas para que el modelo se moviera. Definimos la relación entre ellas mediante restricciones fijas y de rotación. De los 54 grados de libertad, la fijación de dos piezas elimina 12 y las articulaciones de rotación de otras siete eliminan 35, por lo que quedan 7.</p>
+    <p class="formula" role="math" aria-label="54 menos 12 menos 35 es igual a 7">54 − 12 − 35 = 7</p>
+
+    <figure class="paper-figure">
+      <a href="../../../works/masters-project-piano-action/assets/constraints-overview.webp"><img src="../../../works/masters-project-piano-action/assets/constraints-overview.webp" width="1492" height="808" loading="lazy" decoding="async" alt="Modelo 3D con los nombres de las piezas: apagador, alambre, macillo, palanca de repetición, escape, balancín, tecla, tornillo de regulación, palanca del apagador y bastidor. Arriba a la derecha, el diagnóstico de SolidWorks muestra 54 grados de libertad para 9 piezas móviles, menos 35 por 7 articulaciones de rotación y menos 12 por 2 piezas fijas. Los grados de libertad estimados y reales son 7 en ambos casos, con 0 restricciones redundantes."></a>
+      <figcaption>Nombres de las piezas y diagnóstico de restricciones de SolidWorks. El diagnóstico indicó 7 grados de libertad, como en el cálculo manual, y 0 restricciones redundantes.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Velocidad — El macillo se mueve unas cuatro veces más rápido que la tecla</h2>
+    <p>Al aplicar una fuerza descendente de 5 N al extremo de la tecla, este alcanzó justo después una velocidad de 1027 mm/s y el macillo, de 4284 mm/s. El macillo se movió unas 4,17 veces más rápido que la tecla.</p>
+
+    <figure class="paper-figure line-art keeps-colour">
+      <a href="../../../works/masters-project-piano-action/assets/velocity-graphs.webp"><img src="../../../works/masters-project-piano-action/assets/velocity-graphs.webp" width="1600" height="884" loading="lazy" decoding="async" alt="Dos gráficos de velocidad en función del tiempo, uno sobre otro. El superior corresponde a la tecla y el inferior al macillo. Ambos presentan un pico pronunciado justo después de 1,0 segundos, rodeado en rojo. Los valores indicados son 1027 milímetros por segundo para la tecla y 4284 milímetros por segundo para el macillo."></a>
+      <figcaption>Velocidades obtenidas en el análisis, extraídas de la diapositiva 13 de la presentación. Arriba, la tecla; abajo, el macillo.</figcaption>
+    </figure>
+
+    <p>También calculamos esta relación a partir de las dimensiones. Sustituimos el mecanismo por tres cuerpos rígidos —la tecla, el mecanismo intermedio y el macillo— y medimos en el modelo 3D los radios desde cada punto de apoyo hasta los puntos donde se recibe y se transmite el movimiento. El producto de los cocientes entre el radio de salida y el de entrada de las tres etapas da la relación de velocidades.</p>
+    <p class="formula formula-long formula-wrap" role="math" aria-label="La velocidad del macillo dividida por la velocidad de la tecla es igual al producto de 88, 78 y 111 dividido por el producto de 200, 53 y 16, aproximadamente 4,49."><span>v<sub>hammer</sub> / v<sub>key</sub></span> <span>= (88 × 78 × 111) / (200 × 53 × 16)</span> <span>≈ 4.49</span></p>
+
+    <figure class="paper-figure">
+      <a href="../../../works/masters-project-piano-action/assets/analysis-1-comparison.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-1-comparison.webp" width="1500" height="720" loading="lazy" decoding="async" alt="Vista lateral del modelo 3D con círculos azules que representan la rotación de los tres cuerpos rígidos. Los radios desde los puntos de apoyo hasta cada punto se indican con líneas rojas discontinuas: r1 es 200 milímetros, r1 prima es 88 milímetros, r2 es 53 milímetros, r2 prima es 78 milímetros, r3 es 16 milímetros y r3 prima es 111 milímetros."></a>
+      <figcaption>Los seis radios utilizados en el cálculo. Los radios marcados con prima corresponden al lado que transmite el movimiento; los que no llevan prima, al lado que lo recibe.</figcaption>
+    </figure>
+
+    <dl class="piano-stats">
+      <div><dt>Tecla (análisis)</dt><dd>1,027<small>mm/s</small></dd></div>
+      <div><dt>Macillo (análisis)</dt><dd>4,284<small>mm/s</small></dd></div>
+      <div><dt>Macillo (cálculo)</dt><dd>4,614<small>mm/s</small></dd></div>
+    </dl>
+
+    <p>Según el cálculo, la velocidad del macillo es de 4614 mm/s, unas 4,49 veces la de la tecla. El valor obtenido en el análisis fue aproximadamente un 7 % menor.</p>
+  </section>
+
+  <section>
+    <h2>Fuerza — Al pulsar la tecla con 15 N, la cuerda ejerce una fuerza de reacción máxima de 31 N</h2>
+    <p>Aplicamos una fuerza descendente de 15 N a la superficie de la tecla y analizamos la fuerza de reacción de la cuerda al recibir el golpe del macillo. La fuerza alcanzó un máximo de 31 N en un pico pronunciado que se produjo solo en el instante del impacto.</p>
+
+    <div class="figure-pair force-pair bleed">
+      <figure class="paper-figure">
+        <a href="../../../works/masters-project-piano-action/assets/analysis-2-lever.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-2-lever.webp" width="1240" height="522" loading="lazy" decoding="async" alt="Vista lateral del modelo 3D. Una línea roja a lo largo de la tecla lleva la indicación dk = 195 mm y otra a lo largo del mango del macillo, dh = 94 mm. En el extremo de la tecla hay una flecha descendente con la etiqueta F key y, en la cabeza del macillo, una flecha ascendente con la etiqueta V string."></a>
+        <figcaption>Las longitudes de los dos brazos de palanca utilizados en el cálculo: 195 mm en el lado de la tecla y 94 mm en el del macillo.</figcaption>
+      </figure>
+      <figure class="paper-figure line-art keeps-colour">
+        <a href="../../../works/masters-project-piano-action/assets/reaction-force-graph.webp"><img src="../../../works/masters-project-piano-action/assets/reaction-force-graph.webp" width="712" height="522" loading="lazy" decoding="async" alt="Gráfico de la fuerza de reacción de la cuerda a lo largo del tiempo, con un único pico estrecho de 31 newtons en el segundo 1,07. El resto del tiempo, la fuerza es prácticamente 0."></a>
+        <figcaption>Fuerza de reacción de la cuerda obtenida en el análisis.</figcaption>
+      </figure>
+    </div>
+
+    <p>Según el cálculo del equilibrio de la palanca, la fuerza de reacción es de 31,1 N. Para ello, igualamos el producto de la longitud del brazo del lado de la tecla y la fuerza aplicada al producto de la longitud del brazo del lado del macillo y la fuerza de reacción.</p>
+    <p class="formula formula-long formula-wrap" role="math" aria-label="La fuerza de reacción de la cuerda es igual a 15 por 195 dividido por 94, es decir, 31,1 newtons"><span>V<sub>string</sub></span> <span>= (15 × 195) / 94</span> <span>= 31.1 N</span></p>
+
+    <dl class="piano-stats">
+      <div><dt>Fuerza aplicada a la tecla</dt><dd>15<small>N</small></dd></div>
+      <div><dt>Fuerza de reacción de la cuerda (análisis)</dt><dd>31<small>N</small></dd></div>
+      <div><dt>Fuerza de reacción de la cuerda (cálculo)</dt><dd>31.1<small>N</small></dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Lo que aprendí de este proyecto</h2>
+    <p>La tecla de un piano es una herramienta que transforma el movimiento del dedo en un movimiento rápido del macillo. La posición de los puntos de apoyo y la longitud de los brazos de palanca determinan cómo se produce esa transformación. La forma y las cifras permiten explicar cómo responde una herramienta a la acción de una persona.</p>
+    <p>En lugar de depender solo de la intuición, utilizo modelos que pueden ponerse en movimiento para comprobar la relación entre la acción física de una persona y el comportamiento de un objeto. Este enfoque es una base de mi forma de diseñar, que conecta la tecnología con la experiencia humana.</p>
+  </section>
+
+  <section class="work-materials">
+    <h2>Materiales del proyecto</h2>
 
     <figure class="deck-figure bleed">
       <ol class="deck" tabindex="0" role="group" aria-label="Análisis del movimiento del mecanismo de un piano: 17 diapositivas en inglés. Desplazamiento horizontal.">
-        <li><a href="../../../works/masters-project-piano-action/assets/slide-01.webp"><img src="../../../works/masters-project-piano-action/assets/slide-01.webp" width="1600" height="1200" alt="Diapositiva de título: «Motion Analysis of the Piano Action»."></a></li>
+        <li><a href="../../../works/masters-project-piano-action/assets/slide-01.webp"><img src="../../../works/masters-project-piano-action/assets/slide-01.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Diapositiva de título: «Motion Analysis of the Piano Action»."></a></li>
         <li><a href="../../../works/masters-project-piano-action/assets/slide-02.webp"><img src="../../../works/masters-project-piano-action/assets/slide-02.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Fotografía del interior de un piano de cola que presenta la fila de mecanismos situada detrás de las teclas."></a></li>
         <li><a href="../../../works/masters-project-piano-action/assets/slide-03.webp"><img src="../../../works/masters-project-piano-action/assets/slide-03.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Modelo 3D que muestra cómo se mueven conjuntamente las piezas del mecanismo al pulsar una tecla."></a></li>
         <li><a href="../../../works/masters-project-piano-action/assets/slide-04.webp"><img src="../../../works/masters-project-piano-action/assets/slide-04.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Modelo en sección del mecanismo del piano que muestra cómo la pulsación de una tecla eleva el macillo para golpear la cuerda."></a></li>
@@ -142,131 +254,11 @@
         <li><a href="../../../works/masters-project-piano-action/assets/slide-16.webp"><img src="../../../works/masters-project-piano-action/assets/slide-16.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Comparación entre la fuerza máxima de reacción de la cuerda de 31 newtons y el valor teórico de 31,1 newtons obtenido mediante el principio de la palanca."></a></li>
         <li><a href="../../../works/masters-project-piano-action/assets/slide-17.webp"><img src="../../../works/masters-project-piano-action/assets/slide-17.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Lista de referencias sobre modelos mecánicos del mecanismo del piano."></a></li>
       </ol>
-    </figure>
-  </section>
-
-  <hr class="section-break">
-
-  <section>
-    <h2>Construcción de un modelo del mecanismo para el análisis</h2>
-    <h3>Cómo una pulsación hace que el macillo golpee la cuerda</h3>
-    <p>El mecanismo del piano convierte el movimiento descendente de una tecla en el movimiento ascendente de un macillo. Al pulsar una tecla, el pilotín, la báscula, la palanca de escape y la palanca de repetición se mueven conjuntamente y elevan el macillo hasta que golpea la cuerda. El pianista realiza una sola pulsación, pero dentro del mecanismo varias piezas giran alrededor de distintos ejes y transmiten el movimiento por contacto.</p>
-    <p>El modelo 3D incluye la tecla, el macillo, la palanca de escape, la báscula, la palanca de repetición, el pilotín, el apagador, la palanca del apagador y el alambre, junto con su bastidor de soporte. Para modelar el movimiento, hubo que definir el punto de giro de cada pieza y sus puntos de contacto con las demás.</p>
-
-    <h3>Construcción del modelo 3D a partir de un dibujo en sección</h3>
-    <p>Cada pieza se modeló desde cero en 3D trazando su contorno sobre un dibujo en sección del mecanismo del piano. Después se ensamblaron las piezas mediante uniones fijas y articulaciones de giro correspondientes al mecanismo físico. Definir estas relaciones convirtió la geometría en un modelo de análisis capaz de moverse bajo las fuerzas aplicadas.</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/modeling-process.webp"><img src="../../../works/masters-project-piano-action/assets/modeling-process.webp" width="1424" height="932" loading="lazy" decoding="async" alt="Captura de SolidWorks que muestra un dibujo semitransparente en sección de un mecanismo de piano, con las piezas 3D modeladas sobre sus contornos. A la izquierda aparecen la barra de tareas de Windows y el árbol de componentes."></a>
-      <figcaption>Se utilizó un dibujo de referencia en sección como fondo semitransparente para trazar y modelar las piezas en SolidWorks.</figcaption>
+      <figcaption>Diapositivas de la presentación (17 en total, en inglés). Se pueden desplazar horizontalmente.</figcaption>
     </figure>
 
-    <figure class="paper-figure model-figure">
-      <a href="../../../works/masters-project-piano-action/assets/solidworks-model.webp"><img src="../../../works/masters-project-piano-action/assets/solidworks-model.webp" width="1452" height="916" loading="lazy" decoding="async" alt="SolidWorks en Windows, con la barra de tareas y el árbol de componentes a la izquierda y el modelo 3D del mecanismo del piano en el centro."></a>
-      <figcaption>Modelo 3D completo del mecanismo del piano en SolidWorks.</figcaption>
-    </figure>
-
-    <h3>Verificación de los grados de libertad del ensamblaje</h3>
-    <p>El ensamblaje contiene nueve piezas móviles, sin contar el bastidor fijo, con un total de 54 grados de libertad antes de aplicar restricciones. Fijar el pilotín y el alambre a otras piezas elimina 12 grados de libertad. Las articulaciones de giro de las siete piezas restantes eliminan otros 35, de modo que el ensamblaje CAD queda con 7 grados de libertad:</p>
-    <p class="formula" role="math" aria-label="54 menos 12 menos 35 es igual a 7">54 − 12 − 35 = 7</p>
-    <p>El diagnóstico de restricciones de SolidWorks también indicó 7 grados de libertad estimados y 7 reales, con 0 restricciones redundantes. Esto confirmó que las piezas y las restricciones definidas para este proyecto se habían ensamblado según lo previsto; no determina los grados de libertad de todos los mecanismos de piano físicos.</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/constraints-overview.webp"><img src="../../../works/masters-project-piano-action/assets/constraints-overview.webp" width="1492" height="808" loading="lazy" decoding="async" alt="Modelo rotulado del mecanismo del piano y cálculo de sus grados de libertad: a 54 se restan los 12 eliminados por uniones fijas y los 35 eliminados por articulaciones de giro, y quedan 7."></a>
-      <figcaption>Nombres de las piezas y restricciones del ensamblaje. El diagnóstico de SolidWorks indicó 7 grados de libertad y 0 restricciones redundantes.</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>Dos análisis de la acción sobre la tecla</h2>
-    <p>El modelo se estudió mediante dos análisis independientes. El análisis 1 comparó la velocidad de la tecla con la del macillo. El análisis 2 comparó la fuerza aplicada a la tecla con la fuerza de reacción de la cuerda. Separar estas relaciones entre entrada y salida facilitó el estudio del complejo sistema de palancas mediante relaciones geométricas de velocidades y equilibrio de palancas.</p>
-    <p>Para establecer una comparación, el mecanismo se simplificó en elementos giratorios y se analizó teóricamente. La concordancia entre los valores teóricos y simulados indicaría que el movimiento del modelo era coherente con las dimensiones y restricciones especificadas.</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/analysis-overview.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-overview.webp" width="1518" height="968" loading="lazy" decoding="async" alt="Dos diagramas relacionan las velocidades de la tecla y del macillo en el análisis 1, y la fuerza aplicada a la tecla y la fuerza de reacción de la cuerda en el análisis 2."></a>
-      <figcaption>Las dos comparaciones entre entrada y salida: velocidad de la tecla frente a velocidad del macillo en el análisis 1, y fuerza aplicada a la tecla frente a fuerza de reacción de la cuerda en el análisis 2.</figcaption>
-    </figure>
-
-    <h3>Análisis 1: de la velocidad de la tecla a la del macillo</h3>
-    <p>Para calcular las velocidades, el mecanismo se simplificó en tres cuerpos rígidos: la tecla, un mecanismo intermedio centrado en la báscula y el macillo. Tratar el movimiento como una secuencia de contactos de ① a ③ permitió analizar el conjunto como tres etapas de rotación.</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/analysis-1-components.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-1-components.webp" width="1206" height="532" loading="lazy" decoding="async" alt="El mecanismo del piano se divide por colores en tres cuerpos rígidos: ① la tecla, ② el mecanismo intermedio centrado en la báscula y ③ el macillo."></a>
-      <figcaption>El modelo simplificado consta de tres cuerpos rígidos: ① la tecla, ② el mecanismo intermedio y ③ el macillo.</figcaption>
-    </figure>
-
-    <p>Todos los puntos de un cuerpo rígido comparten la misma velocidad angular. Si <em>r</em> es la distancia al eje de giro y <em>v</em> la velocidad lineal en ese punto, entonces <em>v</em> = <em>ωr</em>. Suponiendo que la velocidad se transmite entre los cuerpos sin pérdidas en cada punto de contacto, la velocidad del macillo puede calcularse multiplicando los cocientes entre los radios de salida y entrada de las tres etapas y, después, multiplicando ese producto por la velocidad de la tecla.</p>
-    <p class="formula formula-long" role="math" aria-label="La velocidad del macillo es igual a r uno prima por r dos prima por r tres prima, dividido por r uno por r dos por r tres, multiplicado por la velocidad de la tecla">v<sub>hammer</sub> = (r<sub>1</sub>′ r<sub>2</sub>′ r<sub>3</sub>′ / r<sub>1</sub> r<sub>2</sub> r<sub>3</sub>) v<sub>key</sub></p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/analysis-1-radii.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-1-radii.webp" width="1300" height="754" loading="lazy" decoding="async" alt="Diagrama con las distancias de cada uno de los tres ejes de giro a sus puntos de entrada y salida, rotuladas r1, r1 prima, r2, r2 prima, r3 y r3 prima."></a>
-      <figcaption>La distancia de cada eje de giro a sus puntos de entrada y salida define los radios. El producto de los tres cocientes entre radios de salida y entrada da la relación total de velocidades.</figcaption>
-    </figure>
-
-    <h4>Condiciones de entrada y resultados</h4>
-    <p>En SolidWorks Motion Analysis se aplicó una fuerza descendente de 5 N al extremo de la tecla. Se registraron las velocidades lineales del extremo de la tecla y del macillo. Inmediatamente después de iniciarse la fuerza, sus velocidades máximas fueron de 1027 mm/s y 4284 mm/s, respectivamente, lo que da una relación simulada entre la velocidad del macillo y la de la tecla de aproximadamente 4,17.</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/slide-13.webp"><img src="../../../works/masters-project-piano-action/assets/slide-13.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Velocidades de la tecla y del macillo a lo largo del tiempo, con máximos de 1027 y 4284 milímetros por segundo, respectivamente, justo después de aplicar la fuerza."></a>
-      <figcaption>Las velocidades de la tecla y del macillo alcanzan su máximo justo después de aplicar la fuerza. El macillo alcanza la velocidad más alta.</figcaption>
-    </figure>
-
-    <table class="results-table">
-      <caption>Velocidades máximas en el análisis 1</caption>
-      <thead>
-        <tr><th scope="col">Magnitud y método</th><th scope="col">Velocidad</th></tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row">Tecla (simulación)</th><td>1027 mm/s</td></tr>
-        <tr><th scope="row">Macillo (teoría)</th><td>4614 mm/s</td></tr>
-        <tr><th scope="row">Macillo (simulación)</th><td>4284 mm/s</td></tr>
-      </tbody>
-    </table>
-
-    <h4>Comparación con la teoría</h4>
-    <p>Los radios medidos fueron <em>r</em><sub>1</sub> = 200 mm, <em>r</em><sub>1</sub>′ = 88 mm, <em>r</em><sub>2</sub> = 53 mm, <em>r</em><sub>2</sub>′ = 78 mm, <em>r</em><sub>3</sub> = 16 mm y <em>r</em><sub>3</sub>′ = 111 mm. Sustituyendo estos valores se obtiene una relación idealizada de velocidades de aproximadamente 4,49. Para una velocidad de la tecla de 1027 mm/s, la velocidad prevista del macillo es de 4614 mm/s.</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/analysis-1-comparison.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-1-comparison.webp" width="1500" height="720" loading="lazy" decoding="async" alt="Los seis radios utilizados para calcular la relación de velocidades, señalados en el modelo 3D de SolidWorks."></a>
-      <figcaption>Los seis radios medidos en el modelo 3D, utilizados para calcular la velocidad teórica del macillo de 4614 mm/s.</figcaption>
-    </figure>
-
-    <p>La velocidad simulada del macillo de 4284 mm/s fue aproximadamente un 7 % inferior al valor teórico, aunque mostró un grado de amplificación de velocidad similar. El cálculo teórico utiliza tres cuerpos rígidos idealizados, mientras que la simulación representa las piezas individuales. La diferencia numérica, por sí sola, no permite determinar su causa.</p>
-
-    <h3>Análisis 2: de la fuerza sobre la tecla a la fuerza de reacción de la cuerda</h3>
-    <p>En el segundo análisis se aplicó una fuerza descendente de 15 N a la superficie de la tecla y se registró la fuerza de reacción de la cuerda en el impacto. La fuerza sobre la tecla, <em>F</em><sub>key</sub>, comenzó a aumentar en el segundo 1,0 y alcanzó 15 N. La fuerza de reacción, <em>V</em><sub>string</sub>, alcanzó un máximo de 31 N cuando el macillo golpeó la cuerda.</p>
-
-    <figure class="paper-figure graph-figure line-art">
-      <a href="assets/force-key-graph-es.svg"><img src="assets/force-key-graph-es.svg" width="1060" height="750" loading="lazy" decoding="async" alt="Gráfico ilustrativo de la fuerza sobre la tecla, F key, a lo largo del tiempo. Comienza a aumentar en el segundo 1, se mantiene en 15 newtons y vuelve a cero."></a>
-      <figcaption>La fuerza aplicada a la tecla, <em>F</em><sub>key</sub>, comienza en el segundo 1,0 y alcanza 15 N.</figcaption>
-    </figure>
-
-    <figure class="paper-figure graph-figure line-art">
-      <a href="assets/force-string-graph-es.svg"><img src="assets/force-string-graph-es.svg" width="1060" height="750" loading="lazy" decoding="async" alt="Gráfico ilustrativo de la fuerza de reacción de la cuerda, V string, a lo largo del tiempo, con un máximo de 31 newtons en el impacto."></a>
-      <figcaption>La fuerza de reacción de la cuerda, <em>V</em><sub>string</sub>, alcanza un máximo de 31 N en el impacto.</figcaption>
-    </figure>
-
-    <p>Como comparación, se realizó un cálculo simplificado de equilibrio de palancas utilizando las longitudes de los brazos de los lados de la tecla y del macillo.</p>
-    <p class="formula formula-long" role="math" aria-label="El valor de comparación mediante equilibrio de palancas es igual a 15 por 195 dividido por 94, es decir, 31,1 newtons">V<sub>string</sub> = (15 × 195) / 94 = 31.1 N</p>
-    <p>Con brazos de 195 mm en el lado de entrada y 94 mm en el lado de la cuerda, el cálculo estático de equilibrio de palancas da un valor de comparación de 31,1 N. Es 0,1 N superior al máximo simulado de 31 N. Aún deben confirmarse las condiciones en las que este cálculo estático puede aplicarse al máximo instantáneo de la fuerza de reacción durante el impacto.</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/analysis-2-lever.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-2-lever.webp" width="1240" height="522" loading="lazy" decoding="async" alt="Diagrama de equilibrio de fuerzas que muestra un brazo de 195 milímetros en el lado de la fuerza aplicada a la tecla y uno de 94 milímetros en el lado de la cuerda."></a>
-      <figcaption>La comparación estática mediante equilibrio de palancas, con una fuerza de 15 N sobre la tecla y las longitudes de los brazos, da 31,1 N, próximo al máximo simulado de 31 N.</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>Comparación de la simulación con la teoría</h2>
-    <h3>Resultados de las dos comparaciones</h3>
-    <p>En el análisis 1, la velocidad teórica del macillo fue de 4614 mm/s, frente a 4284 mm/s en la simulación. En el análisis 2, el valor de comparación estático obtenido por equilibrio de palancas fue de 31,1 N, frente a un máximo simulado de 31 N. Ambas comparaciones mostraron una concordancia estrecha entre el modelo 3D y los cálculos teóricos.</p>
-
-    <h3>Interpretación de las diferencias</h3>
-    <p>El cálculo teórico reduce el mecanismo a tres cuerpos rígidos y supone que el movimiento y la fuerza se transmiten por sus puntos de contacto sin pérdidas. La simulación, en cambio, representa los componentes individuales. Estas diferencias de representación son importantes para interpretar los resultados, pero atribuir la discrepancia restante a pérdidas de energía o a la deformación de materiales requiere confirmar los ajustes de la simulación.</p>
-
-    <h3>Conclusión</h3>
-    <p>Los resultados de la simulación 3D concordaron estrechamente con los valores teóricos de la velocidad del macillo y la fuerza de reacción de la cuerda. Dentro del alcance de estas comparaciones, el modelo construido a partir de un dibujo en sección reprodujo la transmisión de movimiento y fuerza esperada según la geometría y las restricciones especificadas.</p>
-    <p>El proyecto conectó varias etapas del modelado: interpretar un dibujo en sección, traducir las relaciones entre piezas a restricciones CAD y simplificar el ensamblaje en un modelo mecánico adecuado para cada análisis.</p>
+    <p class="citation">El trabajo fue realizado por Horiuchi, Hou y Sun, según figuran en la portada de las diapositivas.</p>
+    <p class="citation">Según las diapositivas, el dibujo en sección utilizado como plantilla procede de Arthur A. Reblitz, «Piano Servicing, Tuning, and Rebuilding: For the Professional, the Student, and the Hobbyist», Vestal Press, 1997. Las demás referencias figuran en la diapositiva 17.</p>
   </section>
 
   <nav aria-label="Navegación del portafolio">

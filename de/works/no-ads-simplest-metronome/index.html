@@ -52,7 +52,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -65,14 +66,13 @@
       "image": "https://takafumihoriuchi.github.io/works/no-ads-simplest-metronome/assets/og.jpg",
       "datePublished": "2026-09",
       "inLanguage": "de",
-      "author": {
-        "@id": "https://takafumihoriuchi.github.io/#person"
-      }
+      "author": { "@id": "https://takafumihoriuchi.github.io/#person" }
     }
   ]
 }
 </script>
 <link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/no-ads-simplest-metronome/page.css">
 <script src="../../../works/home-mark.js" defer></script>
 <script src="../../../works/figures.js" defer></script>
@@ -96,6 +96,7 @@
 
   <header>
     <h1>Ein Metronom<wbr> mit Puls</h1>
+    <p class="work-subtitle">Ein iPhone-Metronom mit nur einer Bildschirmansicht, dessen pulsierender Kreis den Takt sichtbar macht</p>
     <p class="dateline">September 2026</p>
   </header>
 
@@ -127,24 +128,49 @@
         <span class="device__stopped" aria-hidden="true"></span>
         <label class="device__button" for="device-stop"></label>
       </div>
-      <figcaption>Diese interaktive Ansicht verwendet dieselben Gleichungen wie die App und läuft mit 120 BPM und vier Schlägen pro Takt. Durch Antippen des Kreises lässt sie sich anhalten.</figcaption>
+      <figcaption>Diese Animation auf der Seite verwendet dieselbe Formel wie die App (120&nbsp;BPM, 4 Schläge pro Takt). Antippen des Kreises hält sie an.</figcaption>
       <p class="device__sound" hidden><button class="sound-toggle" type="button"><span class="sound-toggle__box"><span class="sound-toggle__on">Ton einschalten</span><span class="sound-toggle__off">Ton ausschalten</span></span></button></p>
     </figure>
 
-    <p>Ich habe die App für mein eigenes Üben auf dem Tenorsaxofon entwickelt. Man öffnet sie und kann sofort beginnen; der Puls bleibt sichtbar, selbst wenn die Klicks schwer zu hören sind. Planung, Gestaltung, Implementierung in SwiftUI und Klangsynthese habe ich selbst übernommen.</p>
+    <p>Ich habe die App für meine eigenen Übungen auf dem Tenorsaxofon entwickelt. Nach dem Öffnen kann man das Metronom sofort starten und den Takt auch dann sehen, wenn die Klicks schwer zu hören sind.</p>
+
+    <dl class="work-facts">
+      <dt>Art</dt>
+      <dd>iPhone-App (Einzelprojekt)</dd>
+      <dt>Zeitraum</dt>
+      <dd>September 2026</dd>
+      <dt>Aufgaben</dt>
+      <dd>Planung, Gestaltung, Implementierung und Synthese der Klicks</dd>
+      <dt>Methoden und Werkzeuge</dt>
+      <dd>SwiftUI (ohne externe Bibliotheken), selbst entwickeltes Abstimmungspanel und Seite zum Klangvergleich</dd>
+      <dt>Verfügbarkeit</dt>
+      <dd><a class="ext" href="https://apps.apple.com/jp/app/id6817134229">App Store</a> (seit dem 16. Oktober 2026)</dd>
+    </dl>
 
     <aside class="mn-download" aria-label="App herunterladen">
-      <p class="mn-download__message">Am 16. Oktober 2026 habe ich No Ads Simplest Metronome im App Store veröffentlicht. Sie können die App auf Ihrem iPhone ausprobieren.</p>
+      <p class="mn-download__message">Am 16. Oktober 2026 habe ich „Ein Metronom mit Puls“ im App Store veröffentlicht. Die App kann auf dem iPhone ausprobiert werden.</p>
       <div class="mn-download__actions">
-        <!-- Official Apple de badge, unchanged. -->
+        <!-- Apple-provided Japanese badge, unchanged. -->
         <a class="mn-download__badge" href="https://apps.apple.com/jp/app/id6817134229">
-          <img src="../practice-log-n-share/assets/app-store-badge-de.svg" width="132" height="44" alt="Im App Store laden">
+          <img src="../../../works/practice-log-n-share/assets/app-store-badge-en.svg" width="120" height="44" alt="Im App Store laden">
         </a>
         <a class="mn-download__qr" href="https://apps.apple.com/jp/app/id6817134229">
           <img src="../../../works/no-ads-simplest-metronome/assets/app-store-qr.png" width="123" height="123" alt="QR-Code zu No Ads Simplest Metronome im App Store">
         </a>
       </div>
     </aside>
+
+    <!-- The product page as captured on the date in the caption (ja-JP, 1280px
+         wide, top 928px). The link goes to the store, not to a larger copy. -->
+    <figure class="store-page">
+      <a href="https://apps.apple.com/jp/app/id6817134229">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../../../works/no-ads-simplest-metronome/assets/app-store-page-ja-dark.webp">
+          <img src="../../../works/no-ads-simplest-metronome/assets/app-store-page-ja.webp" width="1600" height="1160" loading="lazy" decoding="async" alt="Die Produktseite im App Store zeigt das App-Icon und den Namen „広告のないシンプルなメトロノーム“ (Einfaches Metronom ohne Werbung), eine Durchschnittsbewertung von 5,0 bei vier Bewertungen sowie Takafumi Horiuchi als Entwickler. Außerdem sind ein Vorschauvideo und drei Screenshots zu sehen.">
+        </picture>
+      </a>
+      <figcaption>Die Produktseite im App Store (Stand: 8. Dezember 2026). Der aktuelle Name lautet „広告のないシンプルなメトロノーム“ (Einfaches Metronom ohne Werbung).</figcaption>
+    </figure>
   </section>
 
   <section>
@@ -160,7 +186,7 @@
         </div>
         <div class="touch-map__note touch-map__note--dots">
           <dt>Taktpunkte</dt>
-          <dd>Antippen fügt einen Schlag hinzu, von einem bis zu sieben Schlägen pro Takt. Durch Wischen lassen sich Schläge hinzufügen oder entfernen.</dd>
+          <dd>Antippen fügt einen Schlag hinzu (1–7 Schläge pro Takt). Durch Ziehen über die Punkte lassen sich Schläge hinzufügen oder entfernen.</dd>
         </div>
         <div class="touch-map__note touch-map__note--circle">
           <dt>Kreis</dt>
@@ -177,18 +203,18 @@
 
   <section>
     <h2>Pulsieren: Zeitpunkt und Stärke jedes Klicks sichtbar machen</h2>
-    <p>Das Pulsieren des Kreises wird anhand der von iOS gemeldeten Ausgabelatenz auf den Klick abgestimmt. Bluetooth-Kopfhörer können eine Verzögerung von etwa 0,1–0,3 Sekunden verursachen. Die Ausdehnung ist proportional zur Lautstärke des Klicks: Der erste Schlag hat einen höheren, lauteren Klick und einen deutlich größeren Puls.</p>
+    <p>Ich nutze die von iOS gemeldete Audioausgabelatenz, um die Anzeige des Kreises auf den hörbaren Klick abzustimmen. Bei Bluetooth-Ohrhörern kann die Verzögerung etwa 0,1–0,3 Sekunden betragen. Der Kreis dehnt sich proportional zur Lautstärke des Klicks aus. Beim ersten Schlag ist der Klick höher und lauter, und der Kreis dehnt sich besonders weit aus.</p>
 
     <figure class="diagram">
       <picture>
         <source media="(max-width: 36rem)" srcset="../../../works/no-ads-simplest-metronome/assets/pulse-narrow.svg" width="420" height="188">
         <img src="../../../works/no-ads-simplest-metronome/assets/pulse.svg" width="720" height="231" loading="lazy" decoding="async" alt="Diagramm der Klicks und der Kreisgröße über einen Takt mit vier Schlägen. Der Kreis dehnt sich mit jedem Klick aus: beim ersten Schlag auf das 1,25-Fache seiner Ruhegröße, bei den Schlägen 2–4 auf das 1,15-Fache. Anschließend wird er kurz kleiner als seine Ruhegröße, bevor er sich stabilisiert.">
       </picture>
-      <figcaption>Klicks (gefüllte Flächen) und Kreisgröße (Linie) über einen Takt bei 120 BPM mit vier Schlägen. Der Kreis erreicht seine maximale Größe 0,02 Sekunden nach Beginn des Klicks, zieht sich anschließend kurz unter seine Ruhegröße zusammen und kommt wie Wackelpudding zur Ruhe.</figcaption>
+      <figcaption>Klicks (Fläche) und Kreisgröße (Linie) über einen Takt mit vier Schlägen bei 120&nbsp;BPM. Der Kreis erreicht 0,02 Sekunden nach dem Klick seine größte Ausdehnung, zieht sich dann wie Wackelpudding kurz etwas zu weit zusammen und kommt zur Ruhe.</figcaption>
     </figure>
 
-    <p>Der Audio-Thread plant jeden Schlag mit samplegenauer Präzision. Die Zeitberechnung vermeidet kumulative Fehler und hält die Abweichung selbst nach einer Stunde kontinuierlicher Wiedergabe innerhalb von 0,5 Samples.</p>
-    <p class="note">Der Geltungsbereich und die Berechnungsbedingungen der Angabe von 0,5 Samples müssen noch bestätigt werden. Sie ist weder als Maß dafür zu verstehen, wann der Schall die hörende Person erreicht, noch als Maß für die Synchronisation mit der Anzeige.</p>
+    <p>Der Audio-Thread plant jeden Schlag mit samplegenauer Präzision. Die Zeitberechnung vermeidet kumulative Fehler: In einem Test mit den berechneten Schlägen für eine Stunde (44,1&nbsp;kHz, 137&nbsp;BPM) lag jeder Schlagbeginn höchstens 0,5 Samples (etwa 0,01 Millisekunden) vom idealen Zeitpunkt entfernt.</p>
+    <p class="work-note">Dieser Wert bezieht sich auf die Berechnung der Position, an der die Klicks in den Audiostrom geschrieben werden.</p>
   </section>
 
   <section>
@@ -200,28 +226,28 @@
         <source media="(max-width: 36rem)" srcset="../../../works/no-ads-simplest-metronome/assets/jelly-narrow.svg" width="420" height="334">
         <img src="../../../works/no-ads-simplest-metronome/assets/jelly.svg" width="720" height="146" loading="lazy" decoding="async" alt="Sechs Bilder der Kreiskontur nach einmaligem Antippen am oberen Rand. Bei 0,03 Sekunden wird die Oberseite eingedrückt, bei 0,08 Sekunden beginnt sie zurückzufedern, bei 0,17 und 0,3 Sekunden verformt sich der Kreis leicht vertikal und horizontal, und bei 1,3 Sekunden ist er wieder rund.">
       </picture>
-      <figcaption>Die Kontur des Kreises nach einmaligem Antippen am oberen Rand, gezeichnet mit denselben Gleichungen wie in der App. Die gepunktete Kontur ist ein idealer Kreis.</figcaption>
+      <figcaption>Die Kreiskontur nach einmaligem Antippen am oberen Rand, mit derselben Formel wie in der App gezeichnet. Die gepunktete Linie zeigt einen perfekten Kreis.</figcaption>
     </figure>
 
     <figure class="tuning">
       <a href="../../../works/no-ads-simplest-metronome/assets/screen-jelly-tuning.webp"><img class="tuning__screen" src="../../../works/no-ads-simplest-metronome/assets/screen-jelly-tuning.webp" width="880" height="1912" loading="lazy" decoding="async" alt="Eine Entwicklungsversion der App. Im Tap-Tempo-Modus ist der Kreis grau. Darunter befindet sich ein japanischsprachiges Bedienfeld zur Abstimmung des Nachschwingens mit Schiebereglern und Erklärungen, darunter „Elastizität (Schwingungsgeschwindigkeit): 3,6 Schwingungen pro Sekunde“ und „Viskosität (Abklingen der Schwingungen): 0,10“."></a>
-      <figcaption>Das Nachschwingen habe ich über ein Bedienfeld abgestimmt, das nur in der Entwicklungsversion verfügbar ist. Mit Schiebereglern passte ich zehn Parameter an, darunter Elastizität und Viskosität, und tippte dabei auf den Kreis, um die Wirkung zu spüren. Ich verglich Voreinstellungen namens „Pudding“, „Warabi-Mochi“ und „flüssiger“ und wählte schließlich „Wackelpudding“ als Standard: ein lebhaftes Federn, das nach etwa 0,9 Sekunden abklingt.</figcaption>
+      <figcaption>Das Schwingungsverhalten habe ich mit einem Abstimmungspanel festgelegt, das nur in der Entwicklungsversion der App enthalten war. Während ich zehn Werte wie Elastizität und Viskosität mit Schiebereglern veränderte, prüfte ich das Ergebnis durch Antippen des Kreises. Ich verglich auch die Varianten „Pudding“, „Warabi-Mochi“ und „Flüssiger“. Als Standard wählte ich „Wackelpudding“, der gut zurückfedert und nach etwa 0,9 Sekunden zur Ruhe kommt.</figcaption>
     </figure>
 
-    <p>Während des Tippens bleibt die App bewusst stumm. Ein Ton als Reaktion auf jedes Tippen wäre über Bluetooth hörbar verzögert und würde sich mit den Metronomklicks überlagern. Sobald man aufhört zu tippen, setzen die Klicks im gewählten Tempo fast unhörbar ein und werden über sechs Sekunden bis zur üblichen Lautstärke eingeblendet.</p>
+    <p>Während des Tippens bleibt die App bewusst stumm. Würde jeder Tipp einen Ton auslösen, wäre dieser über Bluetooth verzögert zu hören und würde sich mit dem Metronomklick überlagern. Wenn man aufhört zu tippen, beginnen die Klicks im eingestellten Tempo ganz leise und erreichen über sechs Sekunden ihre normale Lautstärke.</p>
 
     <figure class="diagram">
       <picture>
         <source media="(max-width: 36rem)" srcset="../../../works/no-ads-simplest-metronome/assets/handover-narrow.svg" width="420" height="194">
         <img src="../../../works/no-ads-simplest-metronome/assets/handover.svg" width="720" height="217" loading="lazy" decoding="async" alt="Nach fünf Tippereignissen werden die Vibrationspunkte allmählich kleiner, während die Klickbalken über sechs Sekunden von einem fast unhörbaren Pegel aus anwachsen.">
       </picture>
-      <figcaption>Fünfmaliges Tippen bei 120 BPM, gefolgt von einer Pause. Von unten nach oben: Tippereignisse, Vibration (kleinere Markierungen bedeuten schwächere Vibration) und Klicks (höhere Markierungen bedeuten lautere Klicks). Der Pegel steigt in Dezibel gleichmäßig an, sodass kein abrupter Sprung von einem leisen Ton entsteht.</figcaption>
+      <figcaption>Fünfmaliges Tippen bei 120&nbsp;BPM mit anschließender Pause. Von unten nach oben: Tippereignisse, Vibrationen (je kleiner der Punkt, desto schwächer) und Klicks (je höher der Balken, desto lauter). Die Lautstärke steigt gleichmäßig in Dezibel, sodass die leisen Klicks nicht plötzlich laut werden.</figcaption>
     </figure>
   </section>
 
   <section>
     <h2>Klang: Eine Tonhöhe wählen, die sich gegen das Saxofon durchsetzt</h2>
-    <p>Die Klicks werden aus Sinuswellen synthetisiert, ohne aufgezeichnete Audiodateien. Ich erstellte eine Vergleichsseite und verglich die Klänge dreimal über den iPhone-Lautsprecher, während ich Tenorsaxofon spielte. Ich wählte 1875 Hz und 1250 Hz, das 1,25-Fache der ursprünglichen Frequenzen. Sie liegen oberhalb des Bereichs, in dem die Energie des Saxofons am stärksten ist, und unterhalb des Bereichs, der häufig schrill klingt.</p>
+    <p>Ich synthetisiere die Klicks aus Sinuswellen, statt Audiodateien zu verwenden. Dafür habe ich eine Seite zum Klangvergleich erstellt und die Klänge dreimal über den iPhone-Lautsprecher verglichen, während ich Tenorsaxofon spielte. Ich entschied mich für 1875&nbsp;Hz und 1250&nbsp;Hz, das 1,25-Fache der ursprünglichen Frequenzen. Sie liegen oberhalb des Bereichs, in dem das Saxofon am stärksten klingt, und unterhalb des Bereichs, der häufig schrill klingt.</p>
 
     <figure class="diagram">
       <picture>
@@ -244,13 +270,13 @@
       <dt>Einstellungsseite</dt>
       <dd>Alles geschieht auf einer einzigen Bildschirmansicht.</dd>
       <dt>Klangwahl</dt>
-      <dd>Zwei Klänge reichen aus: einer für betonte und einer für unbetonte Schläge. Mehr Optionen erschweren die Entscheidung.</dd>
+      <dd>Zwei Töne reichen aus: einer für betonte und einer für unbetonte Schläge. Auswahlmöglichkeiten führen zu Unsicherheit.</dd>
       <dt>Lautstärkeregler</dt>
       <dd>Die Lautstärketasten des Geräts reichen aus.</dd>
       <dt>Heller Modus</dt>
       <dd>Eine einzige Bildschirmansicht mit schwarzem Hintergrund.</dd>
-      <dt>Acht oder mehr Schläge pro Takt</dt>
-      <dd>12/8 lässt sich in vier und 9/8 in drei Schlägen zählen.</dd>
+      <dt>8 oder mehr Schläge pro Takt</dt>
+      <dd>Einen 12/8-Takt in vier, einen 9/8-Takt in drei Schlägen zählen.</dd>
       <dt>Unterteilungen (Achtel, Triolen, Sechzehntel)</dt>
       <dd>Sie sind für die Kernfunktion der App nicht unerlässlich, wären aber die erste Erweiterung, die ich in Betracht ziehen würde.</dd>
       <dt>Tempo per Tastatur eingeben</dt>
@@ -258,7 +284,7 @@
     </dl>
   </section>
 
-  <p class="colophon">Die App wurde in SwiftUI ohne externe Bibliotheken entwickelt und läuft auf iPhones ab iOS 17. Ihr englischer Name lautet No Ads Simplest Metronome. Eine vollständige Anleitung und die Datenschutzerklärung stehen auf der <a class="ext" href="https://simplest-metronome.pages.dev/en/" hreflang="en">englischsprachigen Supportseite</a>.</p>
+  <p class="colophon">Die App wurde in SwiftUI ohne externe Bibliotheken entwickelt und läuft auf iPhones ab iOS&nbsp;17. Ihr englischer Name im App Store lautet Simple Metronome with No Ads. Eine vollständige Anleitung und die Datenschutzerklärung stehen auf der <a class="ext" href="https://simplest-metronome.pages.dev/ja/">Supportseite</a>.</p>
 
   <nav aria-label="Portfolio-Navigation">
     <ul>

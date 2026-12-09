@@ -26,7 +26,8 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../style.css?v=20261209">
+<link rel="stylesheet" href="../style.css?v=20261209-2">
+<link rel="preload" href="../fonts/th-grid.woff2" as="font" type="font/woff2" crossorigin>
 <script src="../works/home-mark.js" defer></script>
 <!-- It measures the open works panel so that it ends on a card edge, and does
      nothing else: no text, no markup, no behaviour the panel does not already
@@ -55,7 +56,8 @@
   "description": "Industrial Design x AI",
   "sameAs": [
     "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-    "https://github.com/takafumihoriuchi"
+    "https://github.com/takafumihoriuchi",
+    "https://note.com/lovely_donkey395"
   ]
 }
 </script>
@@ -78,11 +80,12 @@
 
   <header>
     <div class="identity home-identity" dir="ltr">
-      <h1>堀内贵文<span class="role-group"><span class="identity-separator">  |  </span><span class="role">工业设计 × AI</span></span></h1>
+      <h1><span class="name">堀内贵文</span><span class="role-group"><span class="identity-separator">  |  </span><span class="role">工业设计 × AI</span></span></h1>
       <nav aria-label="其他平台的主页">
         <ul>
           <li><a class="ext" rel="me" href="https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/">LinkedIn</a></li>
           <li><a class="ext" rel="me" href="https://github.com/takafumihoriuchi">GitHub</a></li>
+          <li><a class="ext" rel="me" href="https://note.com/lovely_donkey395">note</a></li>
         </ul>
       </nav>
     </div>
@@ -102,12 +105,12 @@
 
   <div class="home-intro">
     <p>在学习计算机科学之后，我于2021年完成了米兰理工大学（Politecnico di Milano）Design &amp; Engineering专业的学业。此后，我作为战略咨询顾问，参与了民营企业的业务变革与新项目启动支持、政府机构的委员会运营，以及脑与神经科学领域基础研究的商业应用等工作。</p>
-    <p>在研究与自主项目中，我关注人的认知与身体交互，致力于将技术与人的体验连接起来的设计与原型制作。这个作品集网站介绍了这一过程及其成果（截至<span class="no-break">2026年10月</span>）。</p>
+    <p>在研究与自主项目中，我关注人的认知与身体交互，通过设计与原型制作，将技术与人的体验联系起来。这个作品集网站介绍了这一过程及其成果（截至<span class="no-break">2026年12月</span>）。</p>
   </div>
 
   <section>
     <h2>近期自主项目</h2>
-    <!-- This list takes the same control the section
+    <!-- This list uses the same expandable control as the section
          below it does: the same checkbox, panel and label, and every rule and
          measurement that governs them. Only the id differs — two labels cannot
          point at one checkbox. The note under the next heading is where the
@@ -116,57 +119,30 @@
     <div class="works-panel">
       <ul class="works">
         <li>
-          <a class="work" href="works/arpeggicho/">
-            <picture><source media="(prefers-color-scheme: dark)" srcset="../works/arpeggicho/assets/thumb-dark.webp"><img src="../works/arpeggicho/assets/thumb.webp" width="360" height="239" alt="两个 Arpeggicho 界面：左侧显示 C 和 E；右侧显示 C、E、G，并标注为 C 大三和弦。"></picture>
-            <span>
-              <span class="work-title">Arpeggicho：将琶音转化为和弦（2026年10月）</span>
-              <span class="work-desc">我开发了一套系统，将演奏中的琶音（分解和弦）逐音录下，并实时叠加播放为和弦。</span>
-            </span>
-          </a>
+          <a class="work" href="works/homepod-homepod-mini-autosync/"><img src="../works/homepod-homepod-mini-autosync/assets/thumb.webp" width="360" height="239" alt=""><span><span class="work-title">HomePod 同步播放应用：Pods Synchronizer<span class="no-break">（2026年12月）</span></span><span class="work-desc">两台 HomePod 因型号不同而无法组成立体声组合，只需在其中一台上开始播放，另一台就会同步播放。这款 Mac 菜单栏应用通过一个高度为16点的图标显示两台设备的状态。</span></span></a>
         </li>
         <li>
           <a class="work" href="works/practice-log-n-share/">
             <picture><source media="(prefers-color-scheme: dark)" srcset="../works/practice-log-n-share/assets/thumb-dark.webp"><img src="../works/practice-log-n-share/assets/thumb.webp" width="360" height="239" alt=""></picture>
-            <span>
-              <span class="work-title">Practice Log n Share（2026年9月）</span>
-              <span class="work-desc">轻点一下记录练习，上课时把记录展示给老师。为了自己的萨克斯练习，我策划、设计并开发了这款 iPhone 应用。</span>
-            </span>
+            <span><span class="work-title">练习记录应用：Practice Log n Share<span class="no-break">（2026年9月）</span></span><span class="work-desc">练习时轻点一下即可记录，上课时把记录界面展示给老师。为了自己的萨克斯练习，我策划、设计并开发了这款 iPhone 应用。</span></span>
           </a>
         </li>
         <li>
           <a class="work" href="works/no-ads-simplest-metronome/">
             <picture><source media="(prefers-color-scheme: dark)" srcset="../works/no-ads-simplest-metronome/assets/thumb-dark.webp"><img src="../works/no-ads-simplest-metronome/assets/thumb.webp" width="360" height="239" alt=""></picture>
-            <span>
-              <span class="work-title">会搏动的节拍器 (2026年9月)</span>
-              <span class="work-desc">我设计并开发了一款所有操作都集中在同一页面的 iPhone 节拍器，没有广告，也没有单独的设置页面。圆形的搏动与节拍声同步，并反映声音的强弱。</span>
-            </span>
+            <span><span class="work-title">节拍器应用<span class="no-break">（2026年9月）</span></span><span class="work-desc">屏幕上的圆形图案随节拍声的时机和强弱跳动。我设计并开发了这款仅有一个页面的 iPhone 节拍器，没有广告，也没有设置页面。</span></span>
           </a>
         </li>
         <li>
-          <a class="work" href="works/foot-furniture-interaction/">
-            <picture><source media="(prefers-color-scheme: dark)" srcset="../works/foot-furniture-interaction/assets/thumb.svg#dark"><img src="../works/foot-furniture-interaction/assets/thumb.svg#light" width="360" height="239" alt=""></picture>
-            <span>
-              <span class="work-title">Foot-Furniture Interaction（2026年10月）</span>
-              <span class="work-desc">即使知道那里有家具，还是会撞到小脚趾。这一日常经历促成了目前处于概念阶段的项目：探索认知工程如何为家具设计与制作提供思路。</span>
-            </span>
+          <a class="work" href="works/simple-tuner-with-no-ads/">
+            <picture><source media="(prefers-color-scheme: dark)" srcset="../works/simple-tuner-with-no-ads/assets/thumb-dark.webp"><img src="../works/simple-tuner-with-no-ads/assets/thumb.webp" width="360" height="239" alt=""></picture>
+            <span><span class="work-title">调音器应用<span class="no-break">（2026年10月）</span></span><span class="work-desc">每个半音对应一条横线，像五线谱一样流动；当音符的符头落在所演奏音符的横线上时，就表示音准正确。我设计并开发了这款 iPhone 调音器，没有广告，也没有设置页面。</span></span>
           </a>
         </li>
         <li>
-          <a class="work" href="works/personal-fit-ui/">
-            <img src="works/personal-fit-ui/assets/thumb-zh-Hans.svg" width="360" height="239" alt="">
-            <span>
-              <span class="work-title">以约束驱动设计，实现界面个性化（2026年8月）</span>
-              <span class="work-desc">我探索了如何在科学依据与设计约束的范围内，生成适应认知、感官和身体特性的界面。通过车载导航概念验证原型，生成界面并逐项核对需求，考察这种方法的潜力与局限。尚未通过用户研究评估可用性与安全性。</span>
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="work" href="works/my-own-pokemon-generation/">
-            <img src="../works/my-own-pokemon-generation/assets/thumb.webp" width="360" height="239" alt="">
-            <span>
-              <span class="work-title">生成独一无二的宝可梦（2026年7月）</span>
-              <span class="work-desc">一个研究原型：在游戏过程中，根据玩家的话语生成新的宝可梦种类，让玩家与它相遇并捕捉它。我设计了 AI 在整个体验中必须遵守的约束。</span>
-            </span>
+          <a class="work" href="works/arpeggicho/">
+            <picture><source media="(prefers-color-scheme: dark)" srcset="../works/arpeggicho/assets/thumb-dark.webp"><img src="../works/arpeggicho/assets/thumb.webp" width="360" height="239" alt="两个 Arpeggicho 界面：左侧显示 C 和 E；右侧显示 C、E、G，并标注为 C 大三和弦。"></picture>
+            <span><span class="work-title">琶音转和弦应用：Arpeggicho<span class="no-break">（2026年10月）</span></span><span class="work-desc">我开发了一套系统，将演奏的音逐个录下，并实时叠加播放为和弦。</span></span>
           </a>
         </li>
       </ul>
@@ -175,7 +151,7 @@
   </section>
 
   <section>
-    <h2>过往学术研究</h2>
+    <h2>大学与研究生阶段的研究与设计项目</h2>
     <!-- The list opens with three entries and holds the rest behind the control
          below it. The mechanism is the checkbox and its label: no script decides
          what is shown, so the panel opens with JavaScript switched off, and with
@@ -191,48 +167,21 @@
     <div class="works-panel">
       <ul class="works">
         <li>
-          <a class="work" href="works/masters-thesis-hmi-design/">
-            <img src="../works/masters-thesis-hmi-design/assets/thumb.webp" width="360" height="239" alt="">
-            <span>
-              <span class="work-title">人与机器人交互设计硕士论文（2021年7月）</span>
-              <span class="work-desc">我提出并实现了一种防碰撞机制，利用头部朝向估计操作者的视野，并以此辅助确定机器人可以移动的区域，无需预先登记物体。在五次演示试验中，确认了系统按预期运行。</span>
-            </span>
-          </a>
+          <a class="work" href="works/masters-thesis-hmi-design/"><img src="../works/masters-thesis-hmi-design/assets/thumb.webp" width="360" height="239" alt=""><span><span class="work-title">人和机器人交互设计硕士论文<span class="no-break">（2021年7月）</span></span><span class="work-desc">根据头部朝向推算操作者的视野，并以此确定机器人可以移动的条件。我提出并实现了一种无需预先登记对象的避碰机制，在5次演示试验中确认了其按预期运行。</span></span></a>
         </li>
         <li>
-          <a class="work" href="works/masters-project-smart-codesign-vr/">
-            <img src="../works/masters-project-smart-codesign-vr/assets/thumb.webp" width="360" height="239" alt="">
-            <span>
-              <span class="work-title">供儿童制作交互物件原型的 VR 系统（2021年2月）</span>
-              <span class="work-desc">一个 VR 原型制作环境，让儿童组装并运行他们在 SNaP 桌游中构思的智能物件。他们通过环境、输入和输出三张卡片，定义物件的条件与行为。</span>
-            </span>
-          </a>
+          <a class="work" href="works/masters-project-smart-codesign-vr/"><img src="../works/masters-project-smart-codesign-vr/assets/thumb.webp" width="360" height="239" alt=""><span><span class="work-title">供儿童制作交互物件原型的 VR 系统<span class="no-break">（2021年2月）</span></span><span class="work-desc">儿童用桌游卡片构思智能物件，再在 VR 中亲手组装并运行，检验其效果。这一原型制作环境由我们4人团队设计并实现。</span></span></a>
         </li>
         <li>
-          <a class="work" href="works/masters-project-piano-action/">
-            <img src="../works/masters-project-piano-action/assets/thumb.webp" width="360" height="239" alt="">
-            <span>
-              <span class="work-title">钢琴击弦机的运动分析（2020年1月）</span>
-              <span class="work-desc">根据剖面图重建钢琴击弦机的三维模型，并结合理论计算与 SolidWorks 分析，考察琴键输入如何转化为琴槌速度与琴弦反作用力。</span>
-            </span>
-          </a>
+          <a class="work" href="works/masters-project-piano-action/"><img src="../works/masters-project-piano-action/assets/thumb.webp" width="360" height="239" alt=""><span><span class="work-title">钢琴击弦机的运动分析<span class="no-break">（2020年1月）</span></span><span class="work-desc">手指按下琴键的动作如何转化为琴槌速度与施加在琴弦上的力？我们3人团队根据剖面图重建三维模型，并比较了 SolidWorks 分析与基于尺寸的计算结果。</span></span></a>
         </li>
         <li>
-          <a class="work" href="works/masters-project-design-studio/">
-            <img src="../works/masters-project-design-studio/assets/thumb.webp" width="360" height="239" alt="">
-            <span>
-              <span class="work-title">三个设计工作室课程项目（2019–2020年）</span>
-              <span class="work-desc">在米兰理工大学的三个学期中完成的三项小组产品设计：共享空间咖啡机、焊工用电动送风过滤式呼吸器（PAPR），以及非接触式献血筛查设备。</span>
-            </span>
-          </a>
+          <a class="work" href="works/masters-project-design-studio/"><img src="../works/masters-project-design-studio/assets/thumb.webp" width="360" height="239" alt=""><span><span class="work-title">三个设计工作室课程项目<span class="no-break">（2019—2020年）</span></span><span class="work-desc">共用咖啡机、焊工用呼吸防护设备、献血前筛查终端：这是我们在米兰理工大学设计工作室课程的三个学期中，以团队形式设计的三款产品。</span></span></a>
         </li>
         <li>
           <a class="work" href="works/bachelors-thesis-constraint-programming/">
-            <img src="../works/bachelors-thesis-constraint-programming/assets/thumb.webp" width="360" height="239" alt="">
-            <span>
-              <span class="work-title">约束编程本科毕业论文（2019年6月）</span>
-              <span class="work-desc">我开发了一种方法，识别仿真过程中不可能再次成立的条件，并将其从搜索中移除。在评估模型中，这一方法保持仿真结果不变，同时将运行时间缩短了约一半。</span>
-            </span>
+            <picture><source media="(prefers-color-scheme: dark)" srcset="../works/bachelors-thesis-constraint-programming/assets/thumb-dark.webp"><img src="../works/bachelors-thesis-constraint-programming/assets/thumb.webp" width="360" height="239" alt=""></picture>
+            <span><span class="work-title">约束编程毕业论文<span class="no-break">（2019年6月）</span></span><span class="work-desc">在模拟过程中识别不再可能成立的条件，并将其排除在搜索之外。我在不改变结果的前提下减少了计算量，使评估模型的运行时间缩短了约一半。</span></span>
           </a>
         </li>
       </ul>

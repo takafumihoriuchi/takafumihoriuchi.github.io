@@ -55,7 +55,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -68,14 +69,13 @@
       "image": "https://takafumihoriuchi.github.io/works/no-ads-simplest-metronome/assets/og.jpg",
       "datePublished": "2026-09",
       "inLanguage": "ko",
-      "author": {
-        "@id": "https://takafumihoriuchi.github.io/#person"
-      }
+      "author": { "@id": "https://takafumihoriuchi.github.io/#person" }
     }
   ]
 }
 </script>
 <link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/no-ads-simplest-metronome/page.css">
 <script src="../../../works/home-mark.js" defer></script>
 <script src="../../../works/figures.js" defer></script>
@@ -98,7 +98,8 @@
 <main>
 
   <header>
-    <h1 style="word-break: keep-all;">고동치는<wbr> 메트로놈</h1>
+    <h1>고동치는<wbr> 메트로놈</h1>
+    <p class="work-subtitle">원의 고동으로 박자가 보이는 한 화면짜리 iPhone용 메트로놈</p>
     <p class="dateline">2026년 9월</p>
   </header>
 
@@ -134,20 +135,45 @@
       <p class="device__sound" hidden><button class="sound-toggle" type="button"><span class="sound-toggle__box"><span class="sound-toggle__on">소리 켜기</span><span class="sound-toggle__off">소리 끄기</span></span></button></p>
     </figure>
 
-    <p>테너 색소폰을 연습할 때 직접 쓰려고 만들었다. 열면 바로 시작할 수 있고, 소리를 듣기 어려운 상황에서도 박자가 눈에 보인다. 기획과 디자인, SwiftUI 구현, 클릭음 합성까지 모두 혼자 했다.</p>
+    <p>테너 색소폰을 연습할 때 직접 쓰려고 만들었다. 열면 바로 시작할 수 있고, 소리를 듣기 어려운 상황에서도 박자가 눈에 보인다.</p>
+
+    <dl class="work-facts">
+      <dt>종류</dt>
+      <dd>iPhone 앱(개인 제작)</dd>
+      <dt>시기</dt>
+      <dd>2026년 9월</dd>
+      <dt>담당</dt>
+      <dd>기획, 디자인, 구현, 클릭음 합성</dd>
+      <dt>방법·도구</dt>
+      <dd>SwiftUI(외부 라이브러리 없음), 직접 만든 조정 패널과 소리 비교 페이지</dd>
+      <dt>출시</dt>
+      <dd><a class="ext" href="https://apps.apple.com/jp/app/id6817134229">App Store</a>(2026년 10월 16일부터)</dd>
+    </dl>
 
     <aside class="mn-download" aria-label="앱 다운로드">
       <p class="mn-download__message">2026년 10월 16일 No Ads Simplest Metronome을 App Store에 출시했다. iPhone에서 직접 사용해 보세요.</p>
       <div class="mn-download__actions">
-        <!-- Apple-provided English badge, unchanged. -->
+        <!-- Apple-provided Japanese badge, unchanged. -->
         <a class="mn-download__badge" href="https://apps.apple.com/jp/app/id6817134229">
-          <img src="../../../works/practice-log-n-share/assets/app-store-badge-en.svg" width="132" height="44" alt="App Store에서 다운로드">
+          <img src="../../../works/practice-log-n-share/assets/app-store-badge-en.svg" width="120" height="44" alt="App Store에서 다운로드">
         </a>
         <a class="mn-download__qr" href="https://apps.apple.com/jp/app/id6817134229">
           <img src="../../../works/no-ads-simplest-metronome/assets/app-store-qr.png" width="123" height="123" alt="No Ads Simplest Metronome의 App Store 페이지로 연결되는 QR 코드">
         </a>
       </div>
     </aside>
+
+    <!-- The product page as captured on the date in the caption (ja-JP, 1280px
+         wide, top 928px). The link goes to the store, not to a larger copy. -->
+    <figure class="store-page">
+      <a href="https://apps.apple.com/jp/app/id6817134229">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../../../works/no-ads-simplest-metronome/assets/app-store-page-ja-dark.webp">
+          <img src="../../../works/no-ads-simplest-metronome/assets/app-store-page-ja.webp" width="1600" height="1160" loading="lazy" decoding="async" alt="App Store 제품 페이지. 앱 아이콘과 ‘広告のないシンプルなメトロノーム’(광고 없는 심플한 메트로놈)이라는 이름, 평점 5.0(4개), 개발자 이름 Takafumi Horiuchi, 미리보기 영상과 스크린샷 3장이 나란히 있다.">
+        </picture>
+      </a>
+      <figcaption>App Store 제품 페이지(2026년 12월 8일 기준). 현재 이름은 ‘広告のないシンプルなメトロノーム’(광고 없는 심플한 메트로놈)이다.</figcaption>
+    </figure>
   </section>
 
   <section>
@@ -163,7 +189,7 @@
         </div>
         <div class="touch-map__note touch-map__note--dots">
           <dt>박자 표시 점</dt>
-          <dd>탭하면 한 마디의 박자 수가 한 박씩 늘어난다(1–7박). 손가락으로 쓸어서 늘리거나 줄일 수도 있다.</dd>
+          <dd>탭하면 1박이 늘어난다(1–7박). 점을 따라 손가락을 움직여 늘리거나 줄일 수도 있다.</dd>
         </div>
         <div class="touch-map__note touch-map__note--circle">
           <dt>원</dt>
@@ -180,18 +206,18 @@
 
   <section>
     <h2>고동: 클릭음의 박자와 세기에 맞추기</h2>
-    <p>iOS가 보고하는 출력 지연을 이용해 원의 고동이 클릭음에 맞춰지도록 시점을 조정한다. Bluetooth 이어폰에서는 약 0.1–0.3초의 지연이 생길 수 있다. 원이 커지는 정도는 클릭음의 음량에 비례한다. 첫 박에서는 음높이와 음량이 모두 높은 클릭음과 함께 원도 눈에 띄게 크게 부푼다.</p>
+    <p>iOS가 보고하는 오디오 출력 지연을 이용해 클릭음이 들리는 시점에 맞춰 원을 표시한다. Bluetooth 이어폰에서는 약 0.1–0.3초의 지연이 생길 수 있다. 원이 부푸는 크기는 클릭음의 음량에 비례하며, 첫 박에서는 더 높고 큰 소리와 함께 유독 크게 부푼다.</p>
 
     <figure class="diagram">
       <picture>
         <source media="(max-width: 36rem)" srcset="../../../works/no-ads-simplest-metronome/assets/pulse-narrow.svg" width="420" height="188">
         <img src="../../../works/no-ads-simplest-metronome/assets/pulse.svg" width="720" height="231" loading="lazy" decoding="async" alt="한 마디 4박의 클릭음과 원의 크기를 나타낸 그래프. 클릭할 때마다 크기 곡선이 바로 올라가 첫 박에서는 1.25배, 2–4박에서는 1.15배에 도달하고, 1배 아래로 조금 내려갔다가 돌아온다.">
       </picture>
-      <figcaption>한 마디의 클릭음(채운 영역)과 원의 크기(선). 템포는 120&nbsp;BPM, 한 마디는 4박이다. 원은 클릭음이 시작된 뒤 0.02초에 가장 커지고, 원래 크기보다 조금 작아졌다가 젤리처럼 제자리로 돌아온다.</figcaption>
+      <figcaption>한 마디의 클릭음(채운 영역)과 원의 크기(선). 120 BPM, 4박자. 원은 소리가 난 뒤 0.02초 만에 최대 크기로 부풀고, 젤리처럼 원래 크기보다 조금 더 줄어들었다가 멈춘다.</figcaption>
     </figure>
 
-    <p>오디오 스레드가 각 박의 시점을 샘플 단위의 정밀도로 정한다. 시간 계산에서 오차가 누적되지 않도록 하여, 한 시간 연속 재생한 뒤에도 오차가 0.5샘플 이내에 머물도록 한다.</p>
-    <p class="note">0.5샘플이라는 수치의 적용 범위와 계산 조건은 추가 확인이 필요하다. 소리가 청취자에게 도달하는 시점이나 화면과의 동기화 정확도를 뜻하는 수치로 해석해서는 안 된다.</p>
+    <p>오디오 스레드가 각 박의 시점을 샘플 단위의 정밀도로 정한다. 시간 계산에서 오차가 누적되지 않도록 하여, 한 시간 분량의 박을 계산한 테스트(44.1 kHz, 137 BPM)에서는 모든 박의 시작 위치가 이상적인 시점에서 0.5샘플(약 0.01밀리초) 이내에 들었다.</p>
+    <p class="work-note">이 값은 오디오에 클릭음을 써 넣을 위치의 계산을 확인한 것이다.</p>
   </section>
 
   <section>
@@ -218,13 +244,13 @@
         <source media="(max-width: 36rem)" srcset="../../../works/no-ads-simplest-metronome/assets/handover-narrow.svg" width="420" height="194">
         <img src="../../../works/no-ads-simplest-metronome/assets/handover.svg" width="720" height="217" loading="lazy" decoding="async" alt="다섯 번의 탭 뒤에 진동을 나타내는 점이 점점 작아지고, 대신 클릭음의 막대가 거의 들리지 않는 높이에서 6초에 걸쳐 커지는 그림.">
       </picture>
-      <figcaption>120&nbsp;BPM으로 다섯 번 두드린 뒤 손을 멈췄을 때. 아래부터 탭, 진동(작을수록 약함), 클릭음(높을수록 큼)이다. 음량을 데시벨 기준으로 고르게 올려 희미한 소리가 갑자기 커지지 않게 했다.</figcaption>
+      <figcaption>120 BPM으로 다섯 번 두드린 뒤 손을 멈췄을 때. 아래부터 탭, 진동(작을수록 약함), 클릭음(높을수록 큼)을 나타낸다. 음량은 데시벨 단위로 균등하게 높이므로 희미한 소리에서 갑자기 커지지 않는다.</figcaption>
     </figure>
   </section>
 
   <section>
     <h2>소리 — 색소폰에 묻히지 않는 높이를 귀로 고르기</h2>
-    <p>클릭음은 음원 파일 없이 사인파로 합성한다. 비교 청취용 페이지를 만들고, 테너 색소폰을 불면서 iPhone 스피커로 세 차례 비교했다. 처음 주파수의 1.25배인 1875&nbsp;Hz와 1250&nbsp;Hz로 정했다. 색소폰이 가장 강하게 울리는 대역보다 높고 귀를 찌르기 쉬운 대역보다 낮다.</p>
+    <p>클릭음은 음원 파일을 쓰지 않고 사인파로 합성한다. 소리 비교 페이지를 만들어 테너 색소폰을 불면서 iPhone 스피커로 세 차례 비교해 듣고, 처음 소리의 주파수를 1.25배로 높인 1875 Hz와 1250 Hz로 정했다. 색소폰 소리가 가장 강한 대역보다 높고 귀를 찌르기 쉬운 대역보다 낮다.</p>
 
     <figure class="diagram">
       <picture>
@@ -247,21 +273,21 @@
       <dt>설정 화면</dt>
       <dd>모든 일을 한 화면에서 마친다.</dd>
       <dt>음색 선택</dt>
-      <dd>강박과 약박 두 소리면 충분하다. 선택지는 망설임을 만든다.</dd>
+      <dd>강박과 약박의 두 소리면 충분하다. 선택지는 망설임을 낳는다.</dd>
       <dt>음량 슬라이더</dt>
       <dd>기기의 음량 버튼이면 충분하다.</dd>
       <dt>라이트 모드</dt>
       <dd>검은 화면 하나만 둔다.</dd>
       <dt>8박 이상</dt>
       <dd>12/8박자는 4박, 9/8박자는 3박으로 센다.</dd>
-      <dt>박자 세분화(8분·셋잇단·16분)</dt>
+      <dt>박자 세분화(8분음표·셋잇단음표·16분음표)</dt>
       <dd>필수는 아니다. 첫 번째 추가 후보로 남겨 둔다.</dd>
       <dt>템포 숫자 입력</dt>
       <dd>−/+와 드래그면 충분하다.</dd>
     </dl>
   </section>
 
-  <p class="colophon">외부 라이브러리 없이 SwiftUI로 구현했으며, iOS&nbsp;17 이상의 iPhone에서 작동한다. 영어 이름은 No Ads Simplest Metronome이다. 전체 사용법과 개인정보 처리방침은 <a class="ext" href="https://simplest-metronome.pages.dev/en/" hreflang="en">지원 페이지(영어)</a>에 실었다.</p>
+  <p class="colophon">외부 라이브러리 없이 SwiftUI로 구현했으며, iOS 17 이상의 iPhone에서 작동한다. App Store의 영어 이름은 Simple Metronome with No Ads이다. 전체 사용법과 개인정보 처리방침은 <a class="ext" href="https://simplest-metronome.pages.dev/ja/">지원 페이지</a>에 실었다.</p>
 
   <nav aria-label="포트폴리오 탐색">
     <ul>

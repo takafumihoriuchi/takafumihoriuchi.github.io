@@ -26,7 +26,8 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../style.css?v=20261209">
+<link rel="stylesheet" href="../style.css?v=20261209-2">
+<link rel="preload" href="../fonts/th-grid.woff2" as="font" type="font/woff2" crossorigin>
 <script src="../works/home-mark.js" defer></script>
 <!-- It measures the open works panel so that it ends on a card edge, and does
      nothing else: no text, no markup, no behaviour the panel does not already
@@ -58,7 +59,8 @@
   "description": "Industrial Design x AI",
   "sameAs": [
     "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-    "https://github.com/takafumihoriuchi"
+    "https://github.com/takafumihoriuchi",
+    "https://note.com/lovely_donkey395"
   ]
 }
 </script>
@@ -81,11 +83,12 @@
 
   <header>
     <div class="identity home-identity" dir="ltr">
-      <h1>Такафуми Хориучи<span class="role-group"><span class="identity-separator">  |  </span><span class="role">Промышленный дизайн × ИИ</span></span></h1>
+      <h1><span class="name">Такафуми Хориучи</span><span class="role-group"><span class="identity-separator">  |  </span><span class="role">Промышленный дизайн × ИИ</span></span></h1>
       <nav aria-label="Профили на других сайтах">
         <ul>
           <li><a class="ext" rel="me" href="https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/">LinkedIn</a></li>
           <li><a class="ext" rel="me" href="https://github.com/takafumihoriuchi">GitHub</a></li>
+          <li><a class="ext" rel="me" href="https://note.com/lovely_donkey395">note</a></li>
         </ul>
       </nav>
     </div>
@@ -105,12 +108,12 @@
 
   <div class="home-intro">
     <p>Изучив компьютерные науки, в 2021 году я окончил программу Design &amp; Engineering в Миланском политехническом университете (Politecnico di Milano). Затем я работал в стратегическом консалтинге: помогал частным компаниям в трансформации бизнеса и запуске новых проектов, организовывал работу комитетов при государственных органах и применял результаты фундаментальных исследований в области нейронаук в бизнесе.</p>
-    <p>В исследованиях и собственных проектах меня интересуют когнитивные процессы человека и физическое взаимодействие, и я занимаюсь проектированием и прототипированием, которые связывают технологии с опытом пользователей. На этом сайте-портфолио представлены этот процесс и его результаты (по состоянию на <span class="no-break">октябрь 2026 года</span>).</p>
+    <p>В исследованиях и личных проектах меня интересуют когнитивные процессы человека и физическое взаимодействие. Я занимаюсь проектированием и прототипированием, связывая технологии с опытом человека. На этом сайте-портфолио представлены процесс работы и его результаты (по состоянию на <span class="no-break">декабрь 2026 года</span>).</p>
   </div>
 
   <section>
     <h2>Недавние личные проекты</h2>
-    <!-- This list takes the same control the section
+    <!-- This list uses the same expandable control as the section
          below it does: the same checkbox, panel and label, and every rule and
          measurement that governs them. Only the id differs — two labels cannot
          point at one checkbox. The note under the next heading is where the
@@ -119,57 +122,30 @@
     <div class="works-panel">
       <ul class="works">
         <li>
-          <a class="work" href="works/arpeggicho/">
-            <picture><source media="(prefers-color-scheme: dark)" srcset="../works/arpeggicho/assets/thumb-dark.webp"><img src="../works/arpeggicho/assets/thumb.webp" width="360" height="239" alt="Два экрана Arpeggicho: слева — C и E; справа — C, E и G с обозначением до-мажорного аккорда."></picture>
-            <span>
-              <span class="work-title">Arpeggicho: превращение арпеджио в аккорды (октябрь 2026)</span>
-              <span class="work-desc">Я разработал систему, которая записывает ноты арпеджио во время моей игры и в реальном времени накладывает их друг на друга, создавая аккорд.</span>
-            </span>
-          </a>
+          <a class="work" href="works/homepod-homepod-mini-autosync/"> <img src="../works/homepod-homepod-mini-autosync/assets/thumb.webp" width="360" height="239" alt=""> <span> <span class="work-title">Приложение для синхронизации HomePod: Pods Synchronizer <span class="no-break">(декабрь 2026)</span></span> <span class="work-desc">Два HomePod разных моделей нельзя объединить в стереопару, но можно синхронизировать их воспроизведение, просто запустив его на одном из них. Приложение для строки меню Mac показывает состояние обеих колонок с помощью значка высотой 16 пунктов.</span> </span> </a>
         </li>
         <li>
           <a class="work" href="works/practice-log-n-share/">
             <picture><source media="(prefers-color-scheme: dark)" srcset="../works/practice-log-n-share/assets/thumb-dark.webp"><img src="../works/practice-log-n-share/assets/thumb.webp" width="360" height="239" alt=""></picture>
-            <span>
-              <span class="work-title">Practice Log n Share (сентябрь 2026)</span>
-              <span class="work-desc">Записывайте занятия одним касанием, а затем показывайте записи преподавателю на уроке. Я задумал, спроектировал и реализовал это приложение для iPhone для собственных занятий на саксофоне.</span>
-            </span>
+            <span> <span class="work-title">Приложение для записи занятий: Practice Log n Share <span class="no-break">(сентябрь 2026)</span></span> <span class="work-desc">Во время занятий я делаю записи одним касанием, а на уроке показываю этот экран преподавателю. Я задумал, спроектировал и реализовал это приложение для iPhone для собственных занятий на саксофоне.</span> </span>
           </a>
         </li>
         <li>
           <a class="work" href="works/no-ads-simplest-metronome/">
             <picture><source media="(prefers-color-scheme: dark)" srcset="../works/no-ads-simplest-metronome/assets/thumb-dark.webp"><img src="../works/no-ads-simplest-metronome/assets/thumb.webp" width="360" height="239" alt=""></picture>
-            <span>
-              <span class="work-title">Метроном с пульсом (сентябрь 2026)</span>
-              <span class="work-desc">Я спроектировал и реализовал метроном для iPhone с одним экраном, без рекламы и экрана настроек. Пульсация круга согласована по времени с каждым щелчком и отражает его интенсивность.</span>
-            </span>
+            <span> <span class="work-title">Приложение-метроном <span class="no-break">(сентябрь 2026)</span></span> <span class="work-desc">Я спроектировал и реализовал метроном для iPhone с одним экраном, без рекламы и экрана настроек. Пульсация круга согласована по времени с каждым щелчком и отражает его интенсивность.</span> </span>
           </a>
         </li>
         <li>
-          <a class="work" href="works/foot-furniture-interaction/">
-            <picture><source media="(prefers-color-scheme: dark)" srcset="../works/foot-furniture-interaction/assets/thumb.svg#dark"><img src="../works/foot-furniture-interaction/assets/thumb.svg#light" width="360" height="239" alt=""></picture>
-            <span>
-              <span class="work-title">Foot-Furniture Interaction (октябрь 2026)</span>
-              <span class="work-desc">Проект на стадии разработки концепции, отправной точкой которого стал удар мизинцем ноги о мебель, даже когда мы знаем, что она там стоит. Я исследую, как когнитивная инженерия может помочь в проектировании и изготовлении мебели.</span>
-            </span>
+          <a class="work" href="works/simple-tuner-with-no-ads/">
+            <picture><source media="(prefers-color-scheme: dark)" srcset="../works/simple-tuner-with-no-ads/assets/thumb-dark.webp"><img src="../works/simple-tuner-with-no-ads/assets/thumb.webp" width="360" height="239" alt=""></picture>
+            <span> <span class="work-title">Приложение-тюнер <span class="no-break">(октябрь 2026)</span></span> <span class="work-desc">Горизонтальные линии с шагом в полутон движутся по экрану, как нотный стан; когда головка ноты попадает на линию соответствующего звука, инструмент настроен. Я спроектировал и реализовал этот тюнер для iPhone без рекламы и экрана настроек.</span> </span>
           </a>
         </li>
         <li>
-          <a class="work" href="works/personal-fit-ui/">
-            <img src="works/personal-fit-ui/assets/thumb-ru.svg" width="360" height="239" alt="">
-            <span>
-              <span class="work-title">Персонализация интерфейсов на основе ограничений (август 2026)</span>
-              <span class="work-desc">Я исследовал генерацию интерфейсов с учётом когнитивных, сенсорных и физических особенностей в рамках научных данных и проектных ограничений. На экспериментальном прототипе автомобильной навигации я генерировал интерфейсы и проверял их соответствие требованиям, изучая возможности и ограничения подхода. Удобство и безопасность с участием пользователей не оценивались.</span>
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="work" href="works/my-own-pokemon-generation/">
-            <img src="../works/my-own-pokemon-generation/assets/thumb.webp" width="360" height="239" alt="">
-            <span>
-              <span class="work-title">Генерация уникального покемона (июль 2026)</span>
-              <span class="work-desc">Исследовательский прототип, который во время игры генерирует новый вид покемона по словам игрока, а затем позволяет встретить и поймать его. Я спроектировал ограничения, которые ИИ должен соблюдать на всех этапах этого процесса.</span>
-            </span>
+          <a class="work" href="works/arpeggicho/">
+            <picture><source media="(prefers-color-scheme: dark)" srcset="../works/arpeggicho/assets/thumb-dark.webp"><img src="../works/arpeggicho/assets/thumb.webp" width="360" height="239" alt="Два экрана Arpeggicho: слева — C и E; справа — C, E и G с обозначением до-мажорного аккорда."></picture>
+            <span> <span class="work-title">Приложение для превращения арпеджио в аккорды: Arpeggicho <span class="no-break">(октябрь 2026)</span></span> <span class="work-desc">Я разработал систему, которая записывает звуки по одному во время игры и накладывает их друг на друга, воспроизводя аккорд в реальном времени.</span> </span>
           </a>
         </li>
       </ul>
@@ -178,7 +154,7 @@
   </section>
 
   <section>
-    <h2>Ранние учебные и исследовательские проекты</h2>
+    <h2>Исследования и проекты в бакалавриате и магистратуре</h2>
     <!-- The list opens with three entries and holds the rest behind the control
          below it. The mechanism is the checkbox and its label: no script decides
          what is shown, so the panel opens with JavaScript switched off, and with
@@ -194,48 +170,21 @@
     <div class="works-panel">
       <ul class="works">
         <li>
-          <a class="work" href="works/masters-thesis-hmi-design/">
-            <img src="../works/masters-thesis-hmi-design/assets/thumb.webp" width="360" height="239" alt="">
-            <span>
-              <span class="work-title">Магистерская диссертация о проектировании взаимодействия человека и робота (июль 2021)</span>
-              <span class="work-desc">Я предложил и реализовал механизм предотвращения столкновений, который учитывает поле зрения оператора, оценённое по ориентации головы, при определении допустимой области движения робота. Предварительная регистрация объектов не требуется. В пяти демонстрационных испытаниях я подтвердил предусмотренное поведение системы.</span>
-            </span>
-          </a>
+          <a class="work" href="works/masters-thesis-hmi-design/"> <img src="../works/masters-thesis-hmi-design/assets/thumb.webp" width="360" height="239" alt=""> <span> <span class="work-title">Магистерская диссертация о проектировании взаимодействия человека и робота <span class="no-break">(июль 2021)</span></span> <span class="work-desc">Механизм оценивает поле зрения оператора по направлению его головы и определяет, когда робот может двигаться. Я предложил и реализовал этот механизм предотвращения столкновений, не требующий предварительной регистрации объектов, и в пяти демонстрационных испытаниях подтвердил, что он работает как задумано.</span> </span> </a>
         </li>
         <li>
-          <a class="work" href="works/masters-project-smart-codesign-vr/">
-            <img src="../works/masters-project-smart-codesign-vr/assets/thumb.webp" width="360" height="239" alt="">
-            <span>
-              <span class="work-title">VR-система для создания детьми прототипов интерактивных объектов (февраль 2021)</span>
-              <span class="work-desc">Среда прототипирования в VR, в которой дети могут собрать и запустить умные объекты, придуманные в настольной игре SNaP. Условия работы и поведение каждого объекта задаются тремя карточками: среда, вход и выход.</span>
-            </span>
-          </a>
+          <a class="work" href="works/masters-project-smart-codesign-vr/"> <img src="../works/masters-project-smart-codesign-vr/assets/thumb.webp" width="360" height="239" alt=""> <span> <span class="work-title">VR-система для создания детьми прототипов интерактивных объектов <span class="no-break">(февраль 2021)</span></span> <span class="work-desc">Дети могут своими руками собрать в VR и проверить в действии умные объекты, придуманные с помощью карточек настольной игры. Мы спроектировали и реализовали эту среду прототипирования в команде из четырёх человек.</span> </span> </a>
         </li>
         <li>
-          <a class="work" href="works/masters-project-piano-action/">
-            <img src="../works/masters-project-piano-action/assets/thumb.webp" width="360" height="239" alt="">
-            <span>
-              <span class="work-title">Анализ движения фортепианной механики (январь 2020)</span>
-              <span class="work-desc">В этом проекте фортепианная механика была воссоздана в 3D по чертежу в разрезе. Теоретические расчёты и анализ в SolidWorks позволили исследовать, как воздействие на клавишу связано со скоростью молоточка и силой реакции струны.</span>
-            </span>
-          </a>
+          <a class="work" href="works/masters-project-piano-action/"> <img src="../works/masters-project-piano-action/assets/thumb.webp" width="360" height="239" alt=""> <span> <span class="work-title">Анализ движения фортепианной механики <span class="no-break">(январь 2020)</span></span> <span class="work-desc">Как нажатие пальца на клавишу преобразуется в скорость молоточка и силу его воздействия на струну? В команде из трёх человек мы создали 3D-модель по чертежу в разрезе и сравнили анализ в SolidWorks с расчётами на основе размеров механики.</span> </span> </a>
         </li>
         <li>
-          <a class="work" href="works/masters-project-design-studio/">
-            <img src="../works/masters-project-design-studio/assets/thumb.webp" width="360" height="239" alt="">
-            <span>
-              <span class="work-title">Три проекта курса Design Studio (2019–2020)</span>
-              <span class="work-desc">Три групповых проекта по промышленному дизайну, выполненных за три семестра в Миланском политехническом университете: кофемашина для общих пространств, респиратор с принудительной подачей очищенного воздуха (PAPR) для сварщиков и устройство для бесконтактного скрининга доноров крови.</span>
-            </span>
-          </a>
+          <a class="work" href="works/masters-project-design-studio/"> <img src="../works/masters-project-design-studio/assets/thumb.webp" width="360" height="239" alt=""> <span> <span class="work-title">Три проекта курса Design Studio <span class="no-break">(2019–2020)</span></span> <span class="work-desc">Кофемашина для общего пользования, средство защиты органов дыхания для сварщиков и терминал для скрининга перед сдачей крови. Эти три продукта мы разработали в командах за три семестра курса Design Studio в Миланском политехническом университете.</span> </span> </a>
         </li>
         <li>
           <a class="work" href="works/bachelors-thesis-constraint-programming/">
-            <img src="../works/bachelors-thesis-constraint-programming/assets/thumb.webp" width="360" height="239" alt="">
-            <span>
-              <span class="work-title">Бакалаврская работа по программированию в ограничениях (июнь 2019)</span>
-              <span class="work-desc">Я разработал метод, который во время моделирования выявляет условия, уже не способные стать истинными, и исключает их из поиска. На модели, использованной для оценки, метод сократил время выполнения примерно вдвое без изменения результата моделирования.</span>
-            </span>
+            <picture><source media="(prefers-color-scheme: dark)" srcset="../works/bachelors-thesis-constraint-programming/assets/thumb-dark.webp"><img src="../works/bachelors-thesis-constraint-programming/assets/thumb.webp" width="360" height="239" alt=""></picture>
+            <span> <span class="work-title">Дипломная работа по программированию в ограничениях <span class="no-break">(июнь 2019)</span></span> <span class="work-desc">В ходе симуляции метод выявляет условия, которые больше никогда не будут выполнены, и исключает их из поиска. Это позволило сократить объём вычислений без изменения результатов и уменьшить время выполнения модели, использованной для оценки, примерно вдвое.</span> </span>
           </a>
         </li>
       </ul>

@@ -52,7 +52,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -66,13 +67,8 @@
       "datePublished": "2021-07-01",
       "inLanguage": "de",
       "author": [
-        {
-          "@id": "https://takafumihoriuchi.github.io/#person"
-        },
-        {
-          "@type": "Person",
-          "name": "Katsuya Kanaoka"
-        }
+        { "@id": "https://takafumihoriuchi.github.io/#person" },
+        { "@type": "Person", "name": "Katsuya Kanaoka" }
       ],
       "publisher": {
         "@type": "Organization",
@@ -83,9 +79,10 @@
 }
 </script>
 <link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/masters-thesis-hmi-design/page.css">
 <script src="../../../works/home-mark.js" defer></script>
-<script defer src="../../../works/figures.js"></script>
+<script src="../../../works/figures.js" defer></script>
 <script type="module" src="/ascii/ascii-hero.js?v=20260930-2"></script>
 </head>
 <body>
@@ -105,6 +102,7 @@
 
   <header>
     <h1>Masterarbeit zur Gestaltung der Mensch-Roboter-Interaktion</h1>
+    <p class="work-subtitle">Ein Kollisionsvermeidungssystem, das anhand des Sichtfelds der bedienenden Person bestimmt, wo der Roboter Kontakt aufnehmen darf</p>
     <p class="dateline">Juli 2021</p>
   </header>
 
@@ -119,9 +117,101 @@
 
   <section>
     <h2>Überblick</h2>
-    <p class="lead">Bei großen, von Menschen gesteuerten Robotern ist es für Umgebungssensoren allein schwierig, die beabsichtigte Annäherung an ein Arbeitsobjekt von der unbeabsichtigten Annäherung an ein übersehenes Hindernis zu unterscheiden. Ich habe ein System zur Kollisionsvermeidung entwickelt, das das geschätzte Sichtfeld der bedienenden Person als Hinweis auf beabsichtigten Kontakt nutzt. Nähert sich der Arm Objekten außerhalb dieses Sichtfelds, wird er verlangsamt oder angehalten.</p>
-    <p>Objekte müssen nicht vorab als „manipulierbar“ oder „geschützt“ eingestuft werden; die Einordnung aktualisiert sich, während sich die bedienende Person umsieht. Im Prototyp verwendete ich die Ausrichtung des Headsets als Näherung für die Blickrichtung. Ich implementierte das System auf einem 1,9 Meter großen humanoiden Schwerlastroboter und bestätigte das vorgesehene Verhalten in fünf Demonstrationsversuchen. Das <a class="ext" href="https://youtu.be/-DvWxzJvK3I">Demovideo</a> zeigt das System im Einsatz.</p>
-    <p>Diese Forschung führte ich während eines Praktikums bei Jinki Ittai Co., Ltd. für meine Masterarbeit im Studiengang Design &amp; Engineering am Politecnico di Milano durch. Ich stellte sie auf der <a class="ext" href="https://ac.rsj-web.org/2021/material/Detailed_RSJ2021_pg_0831.pdf">39. Jahrestagung der Robotics Society of Japan (RSJ2021)</a> vor.</p>
+    <p class="lead">Große Roboter, die von einer Person an Bord gesteuert werden, müssen die Objekte berühren, an denen sie arbeiten, dürfen aber nicht mit anderen Menschen oder Geräten in Kontakt kommen. Ich schlug ein Kollisionsvermeidungssystem vor, das diese Unterscheidung anhand des aktuellen Sichtfelds der bedienenden Person trifft, statt jedes Objekt einzeln zu registrieren. Objekte im Sichtfeld kann der Arm uneingeschränkt berühren. Nähert er sich einem Objekt außerhalb des Sichtfelds, verlangsamt er sich und hält davor an.</p>
+    <p>Ich implementierte den Prototyp auf einem 1,9 m großen und 600 kg schweren humanoiden Schwerlastroboter. In allen fünf Demonstrationsversuchen verhielt sich das System wie vorgesehen.</p>
+
+    <figure class="video-embed">
+      <iframe src="https://www.youtube-nocookie.com/embed/-DvWxzJvK3I" title="Demonstrationsvideo des sichtfeldbasierten Kollisionsvermeidungssystems" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      <figcaption>Das Demonstrationsvideo zeigt am realen Roboter, wie der Arm vor einem Objekt außerhalb des Sichtfelds anhält und die Arbeit fortgesetzt werden kann, sobald die bedienende Person das Objekt ins Sichtfeld nimmt.</figcaption>
+    </figure>
+
+    <dl class="work-facts">
+      <dt>Art des Projekts</dt>
+      <dd>Masterarbeit am Politecnico di Milano, Design &amp; Engineering</dd>
+      <dt>Zeitraum</dt>
+      <dd>2021, während eines Forschungspraktikums bei Jinki Ittai Co., Ltd.</dd>
+      <dt>Meine Aufgaben</dt>
+      <dd>Problemstellung, Gestaltung der Interaktion, Implementierung des Prototyps und Überprüfung durch Demonstrationsversuche. Der Roboter selbst wurde von Jinki Ittai Co., Ltd. entwickelt.</dd>
+      <dt>Komponenten</dt>
+      <dd>Humanoider Schwerlastroboter, Lidar, VR-Headset, Unity</dd>
+      <dt>Präsentation</dt>
+      <dd><a class="ext" href="https://ac.rsj-web.org/2021/material/Detailed_RSJ2021_pg_0831.pdf">39. Jahrestagung der Robotics Society of Japan <span class="no-break">(RSJ2021)</span></a></dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Problem – Die Vorabregistrierung für die Sicherheit schränkt die Flexibilität vor Ort ein</h2>
+    <p>Von Menschen gesteuerte Roboter werden in Umgebungen benötigt, die nicht für einen autonomen Betrieb vorbereitet sind. Auf Baustellen und in Katastrophengebieten verändern sich die Positionen von Menschen und Geräten; auch die Objekte, die der Roboter berühren darf, ändern sich von Aufgabe zu Aufgabe. Die gesamte Umgebung lässt sich nicht durch Zäune abtrennen.</p>
+    <p>Bei herkömmlichen Ansätzen zur Kollisionsvermeidung mussten Objekte vorab als „manipulierbar“ oder „geschützt“ eingestuft werden. Ohne diese Einordnung würde der Roboter jeden Kontakt vermeiden; die Klassifikation aller Objekte erforderte eine standortspezifische Einrichtung und Kalibrierung. Dieser Vorbereitungsaufwand erschwerte den praktischen Einsatz der Roboter an wechselnden Orten.</p>
+  </section>
+
+  <section>
+    <h2>Idee: Mithilfe der Blickrichtung bestimmen, wann Kontakt zulässig ist</h2>
+    <p>Bei einem von Menschen gesteuerten Roboter befindet sich bereits eine Person im Regelkreis, die die Situation beurteilt. Ich ging davon aus, dass die Maschine anhand der Richtung, auf die sich ihre Aufmerksamkeit gerade richtet, während der Arbeit erschließen könnte, ob Kontakt beabsichtigt ist – ohne Objekte vorab registrieren zu müssen.</p>
+    <p>Als Grenze verwendete ich das zentrale Sichtfeld der bedienenden Person. Objekte darin werden unter der Annahme, dass die Person sie wahrnimmt, als „manipulierbar“ eingestuft. Objekte außerhalb gelten als „geschützt“, da sie möglicherweise übersehen wurden.</p>
+    <p>Das System verwendet die Blickrichtung nicht zur direkten Befehlseingabe. Stattdessen übersetzt es den Bereich, in dem die bedienende Person Objekte vermutlich wahrnimmt, in den Bereich, in dem sich der Roboter bewegen darf.</p>
+
+    <figure class="paper-figure line-art figure-1">
+      <a href="../../../works/masters-thesis-hmi-design/assets/figure-1.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-1.webp" width="1136" height="1060" loading="lazy" decoding="async" alt="Draufsicht auf den Roboter und das zentrale Sichtfeld der bedienenden Person. Ziel A im geschätzten Sichtbereich ist ein weißer Kreis. Die Ziele B, C und D außerhalb sind dunkle Quadrate. Eine Person steht innerhalb des Bereichs, eine weitere außerhalb."></a>
+      <figcaption>Ziel A ist manipulierbar, weil es im zentralen Sichtfeld der bedienenden Person liegt. Die Ziele B, C und D liegen außerhalb und sind geschützt. Menschen werden unabhängig davon, ob sie sich innerhalb oder außerhalb des Sichtfelds befinden, stets als geschützt eingestuft.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Gestaltung des Verhaltens – Nicht abrupt anhalten oder anfahren</h2>
+    <p>Ich behandelte die Grenze des Sichtfelds nicht als einfachen Ein-Aus-Schalter. Damit die bedienende Person die nächste Bewegung des Roboters vorhersehen kann, legte ich fünf Regeln für sein Verhalten fest.</p>
+    <ol class="work-list">
+      <li>Objekte im zentralen Sichtfeld der bedienenden Person kann der Arm uneingeschränkt berühren.</li>
+      <li>Nähert sich der Arm einem Objekt außerhalb des Sichtfelds, verlangsamt er sich allmählich und hält vor dem Kontakt an.</li>
+      <li>Richtet die bedienende Person ihren Blick auf den angehaltenen Arm, wird die Einschränkung allmählich aufgehoben.</li>
+      <li>Wendet die bedienende Person den Blick von einem Objekt ab, das der Arm bereits berührt, wird die Arbeit nicht unterbrochen.</li>
+      <li>Der Roboter darf sich Menschen nicht nähern, unabhängig davon, ob die bedienende Person sie sieht oder nicht.</li>
+    </ol>
+    <p>Die vierte Regel legte ich fest, weil eine Unterbrechung während des Greifens allein durch das Abwenden des Blicks den Vorgang instabil machen könnte. Ziel war nicht, aus Sicherheitsgründen jede Handlung zu verlangsamen. Vielmehr sollte die Kraft des Roboters dort uneingeschränkt nutzbar sein, wo die bedienende Person ihre Umgebung wahrnimmt, und nur der Bereich geschützt werden, dem ihre Aufmerksamkeit nicht gilt.</p>
+
+    <figure class="paper-figure line-art figure-2">
+      <a href="../../../works/masters-thesis-hmi-design/assets/figure-2.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-2.webp" width="956" height="1326" loading="lazy" decoding="async" alt="Ablaufdiagramm der Steuerung, beginnend mit uneingeschränkter Bewegung. Entscheidungen prüfen, ob ein Objekt in der Nähe ist, ob es sich um einen Menschen handelt, ob sich der Manipulator auf diesen Menschen zubewegt und ob sich das Objekt im Sichtbereich befindet. Daraus folgen präzise Bewegung, schrittweises Anhalten oder Sperren."></a>
+      <figcaption>Nur an einer Stelle im Entscheidungsablauf wird der Zustand der bedienenden Person berücksichtigt: bei der Frage, ob sich das Ziel im Sichtbereich befindet. Alle anderen Verzweigungen beruhen auf Sensordaten.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Prototyp – Die Bewegung des Roboters zunächst im virtuellen Raum prüfen</h2>
+    <p>Ein Lidar-Sensor am Roboter erfasste die Umgebung als Punktwolke, die ich im virtuellen Raum durch Voxel mit Kollisionserkennung darstellte. In diesem Raum bewegt sich ein mit dem realen Roboter synchronisierter digitaler Zwilling. Nähert sich dessen Arm einem Voxel außerhalb des Sichtfelds, wird eine Warnung an den realen Roboter gesendet. Sein Arm verlangsamt sich und hält an.</p>
+    <p>Das zentrale Sichtfeld der bedienenden Person stellte ich als Sichtvolumen von horizontal 60° und vertikal 55° dar. Im Prototyp näherte ich seine Ausrichtung anhand der Richtung an, in die das VR-Headset der bedienenden Person zeigt.</p>
+
+    <figure class="paper-figure">
+      <a href="../../../works/masters-thesis-hmi-design/assets/figure-5.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-5.webp" width="1400" height="1179" loading="lazy" decoding="async" alt="Virtueller Arbeitsraum aus gelben Voxeln. Ein halbtransparenter roter Bereich markiert das zentrale Sichtfeld der bedienenden Person. Der weiße digitale Zwilling greift nach einem Hindernis außerhalb dieses Bereichs."></a>
+      <figcaption>Virtueller Arbeitsraum: Die gelben Voxel stellen die gescannte Umgebung dar, der rote Bereich das zentrale Sichtfeld der bedienenden Person und der weiße Roboter den digitalen Zwilling. Sein Arm nähert sich einem Hindernis außerhalb des Sichtfelds.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Überprüfung – In allen fünf Versuchen verhielt sich der Roboter wie vorgesehen</h2>
+    <p>Die bedienende Person bewegt den Arm auf eine Stange zu, während sie zur Seite schaut. Sie prüft, ob eine Warnung erscheint und der Arm anhält. Dann wendet sie sich dem angehaltenen Arm zu, um die Einschränkung aufzuheben. Während sie den Ball auf der Stange im Blick behält, greift sie ihn. Diese Abfolge wurde fünfmal erprobt: viermal von einer erfahrenen Person und einmal von einer Person, die den Roboter erst zum zweiten Mal bediente. In allen Versuchen verhielt sich der Roboter wie vorgesehen.</p>
+
+    <div class="figure-pair bleed">
+      <figure>
+        <a href="../../../works/masters-thesis-hmi-design/assets/figure-3.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-3.webp" width="1400" height="955" loading="lazy" decoding="async" alt="Die bedienende Person sitzt im oberen Rahmen des Roboters und schaut zur Seite. Die Roboterhand hat vor einem blau-gelben Ball auf einer gelben Stange angehalten; der verbleibende Abstand ist markiert."></a>
+        <figcaption>Nähert sich der Arm einem Objekt außerhalb des Sichtfelds, hält er vor dem Kontakt an.</figcaption>
+      </figure>
+      <figure>
+        <a href="../../../works/masters-thesis-hmi-design/assets/figure-4.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-4.webp" width="1400" height="875" loading="lazy" decoding="async" alt="Ansicht von unten: Die bedienende Person schaut zum blau-gelben Ball, während die Roboterhand ihn oben auf der gelben Stange greift."></a>
+        <figcaption>Befindet sich das Objekt im Sichtfeld, kann der Arm es mit derselben Bewegung berühren.</figcaption>
+      </figure>
+    </div>
+
+    <p class="work-note">Diese Voruntersuchung prüfte, ob der reale Roboter je nach Ausrichtung des Sichtfelds den Kontakt mit einem Objekt wie vorgesehen zulässt oder verhindert.</p>
+  </section>
+
+  <section>
+    <h2>Erkenntnisse</h2>
+    <p>In dieser Forschung gestaltete ich nicht die einzelnen Bewegungen des Roboters, sondern die Beziehung zwischen der Situationswahrnehmung des Menschen und dem Handlungsspielraum der Maschine. Je nachdem, ob die bedienende Person ein Objekt wahrnimmt, verändert sich, was der Roboter bei diesem Objekt tun darf.</p>
+    <p>Den Zustand des Menschen als Anhaltspunkt für das Verhalten der Technik zu nutzen: Dieser Gedanke wurde zum Ausgangspunkt meiner späteren Arbeiten.</p>
+  </section>
+
+  <section class="work-materials">
+    <h2>Materialien</h2>
 
     <!-- The defence deck, rendered to still images rather than embedded as the
          41 MB PDF it was exported from or as the Keynote HTML export, which
@@ -132,14 +222,12 @@
          Slides carry their text as pixels, which the rest of this site refuses
          to do (OPERATIONS.md §2). The exception holds because the deck is a
          reproduction of an artefact, not the page's own prose: every claim it
-         makes is also written out in the sections below, in HTML a translator
+         makes is also written out in the sections above, in HTML a translator
          and a crawler can both read. Each slide links to its own full-size
          image so its smaller type stays reachable. -->
-    <hr class="section-break">
-
     <figure class="deck-figure bleed">
       <ol class="deck" tabindex="0" role="group" aria-label="Englischsprachige Original-Präsentationsfolien. Horizontal scrollen.">
-        <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-01.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-01.webp" width="1600" height="1200" alt="Titelfolie. Awareness-Based Collision Prevention for Human-Controlled Robotic Manipulation, Masterstudiengang Design &amp; Engineering am Politecnico di Milano, 2020–2021."></a></li>
+        <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-01.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-01.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Titelfolie. Awareness-Based Collision Prevention for Human-Controlled Robotic Manipulation, Masterstudiengang Design &amp; Engineering am Politecnico di Milano, 2020–2021."></a></li>
         <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-02.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-02.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Hintergrund: Das Thema der Arbeit entstand während eines Forschungspraktikums bei Jinki Ittai Co., Ltd., einem Unternehmen, das humanoide Schwerlastroboter mit Master-Slave-Steuerung entwickelt."></a></li>
         <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-03.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-03.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Vergleich zwischen autonomen und von Menschen gesteuerten Robotern: Autonome Roboter arbeiten effizient in eigens eingerichteten, abgesperrten Umgebungen; von Menschen gesteuerte Roboter arbeiten mit Menschen in weniger vorhersehbaren Umgebungen zusammen."></a></li>
         <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-04.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-04.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Statistiken aus Europa, den USA und Japan zeigen, dass der Kontakt mit bewegten Objekten einen erheblichen Anteil der Unfälle auf Baustellen ausmacht."></a></li>
@@ -155,93 +243,12 @@
         <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-14.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-14.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Nächste Schritte: Menschen im Arbeitsraum erkennen, weitere Verfahren zur Blickrichtungsschätzung untersuchen und quantitative Erprobungen im Einsatz durchführen."></a></li>
         <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-15.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-15.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Fazit: Forschungsthema, Beitrag und Neuheit des Verfahrens sowie Erprobung des Prototyps."></a></li>
       </ol>
-      <figcaption>Originalfolien auf Englisch.</figcaption>
-    </figure>
-  </section>
-
-  <hr class="section-break">
-
-  <section>
-    <h2>Problem: Die Vorbereitung von Sicherheitsfunktionen kann den Einsatz vor Ort einschränken</h2>
-    <p>Von Menschen gesteuerte Roboter werden in Umgebungen benötigt, die nicht für einen autonomen Betrieb vorbereitet sind. Auf Baustellen und in Katastrophengebieten verändern sich die Positionen von Menschen und Geräten ebenso wie die Objekte, die der Roboter berühren muss. Um die Kraft einer Maschine nutzen zu können, müssen Bedienende mit diesen Objekten arbeiten und zugleich unbeabsichtigten Kontakt vermeiden können.</p>
-    <p>Bestehende Ansätze zur Kollisionsvermeidung umfassen Näherungssensoren auf der Roboteroberfläche sowie die virtuelle Rekonstruktion der Umgebung mithilfe von Tiefensensoren. Bei den hier untersuchten Ansätzen mussten Objekte vorab als „manipulierbar“ oder „geschützt“ eingestuft werden. Ohne diese Einordnung würde der Roboter jeden Kontakt vermeiden; die Klassifikation aller Objekte erforderte eine standortspezifische Einrichtung und Kalibrierung. Dieser Vorbereitungsaufwand erschwerte den praktischen Einsatz der Roboter an wechselnden Orten.</p>
-  </section>
-
-  <section>
-    <h2>Idee: Mithilfe der Blickrichtung bestimmen, wann Kontakt zulässig ist</h2>
-    <p>Bei einem von Menschen gesteuerten Roboter befindet sich bereits eine Person im Regelkreis, die die Situation beurteilt. Ich fragte mich, ob ein Hinweis auf ihre Aufmerksamkeit der Maschine helfen könnte, beabsichtigten Kontakt während einer Aufgabe zu erschließen, ohne Objekte vorab registrieren zu müssen.</p>
-    <p>Als Grenze verwendete ich das zentrale Sichtfeld der bedienenden Person. Objekte darin werden unter der Annahme, dass die Person sie wahrnimmt, als „manipulierbar“ eingestuft. Objekte außerhalb gelten als „geschützt“, da sie möglicherweise übersehen wurden. Der Entwurf sieht vor, Menschen unabhängig von der Blickrichtung immer zu schützen.</p>
-    <p>Das System verwendet die Blickrichtung nicht zur direkten Befehlseingabe. Stattdessen übersetzt es den Bereich, in dem die bedienende Person Objekte vermutlich wahrnimmt, in Bedingungen für die Bewegung des Roboters.</p>
-
-    <figure class="paper-figure line-art figure-1">
-      <a href="../../../works/masters-thesis-hmi-design/assets/figure-1.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-1.webp" width="1136" height="1060" loading="lazy" decoding="async" alt="Draufsicht auf den Roboter und das zentrale Sichtfeld der bedienenden Person. Ziel A im geschätzten Sichtbereich ist ein weißer Kreis. Die Ziele B, C und D außerhalb sind dunkle Quadrate. Eine Person steht innerhalb des Bereichs, eine weitere außerhalb."></a>
-      <figcaption>Nach den vorgeschlagenen Regeln ist Ziel A manipulierbar, weil es im zentralen Sichtfeld der bedienenden Person liegt. Die Ziele B, C und D liegen außerhalb und sind geschützt. Menschen werden unabhängig von ihrer Position oder der Blickrichtung stets als geschützt eingestuft. Eine Personenerkennung war in diesem Prototyp jedoch nicht implementiert.</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>Interaktionsgestaltung</h2>
-    <p>Das System behandelt die Blickrichtung nicht nur als Ein-Aus-Schalter. Nähert sich der Arm einem Objekt außerhalb des Sichtfelds, wird er abhängig vom Abstand schrittweise langsamer und stoppt vor dem Kontakt. Richtet die Person ihren Blick anschließend auf das Objekt, wird die Einschränkung allmählich aufgehoben. Diese Übergänge habe ich so gestaltet, dass abrupte Stopps und Starts vermieden und Veränderungen leichter vorhersehbar werden sollen.</p>
-    <p>Ein kurzer Blick weg von einem Objekt, das den Roboter bereits berührt, unterbricht die Aufgabe nicht. Einen Greif- oder Manipulationsvorgang allein wegen des Wegschauens anzuhalten, könnte ihn instabiler machen. Annäherungen an Menschen behandelt der Entwurf gesondert: Sie sollen unabhängig von der Blickrichtung eingeschränkt bleiben. Eine Personenerkennung war in diesem Prototyp nicht implementiert.</p>
-    <p>Ziel war, die Fähigkeiten des Roboters dort zu erhalten, wo die bedienende Person ihre Umgebung wahrnimmt, und Bewegungen dort einzuschränken, wohin ihre Aufmerksamkeit möglicherweise nicht reicht. So sollten Sicherheit und leichte Bedienbarkeit in Einklang gebracht werden, ohne jede Handlung zu verlangsamen.</p>
-
-    <figure class="paper-figure line-art figure-2">
-      <a href="../../../works/masters-thesis-hmi-design/assets/figure-2.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-2.webp" width="956" height="1326" loading="lazy" decoding="async" alt="Ablaufdiagramm der Steuerung, beginnend mit uneingeschränkter Bewegung. Entscheidungen prüfen, ob ein Objekt in der Nähe ist, ob es sich um einen Menschen handelt, ob sich der Manipulator auf diesen Menschen zubewegt und ob sich das Objekt im Sichtbereich befindet. Daraus folgen präzise Bewegung, schrittweises Anhalten oder Sperren."></a>
-      <figcaption>Nur eine Entscheidung im Ablaufdiagramm nutzt eine aktive Eingabe der bedienenden Person: ob sich das Ziel im Sichtbereich befindet. Alle anderen Verzweigungen beruhen auf passiven Sensordaten. Das englischsprachige Originaldiagramm beginnt mit freier Bewegung. Ist kein Objekt in der Nähe, bleibt sie frei. Andernfalls wird geprüft, ob das Objekt ein Mensch ist. Nähert sich der Manipulator diesem Menschen, folgt schrittweises Anhalten und Sperren. Bewegt sich der Manipulator nicht auf den Menschen zu, ist unmittelbar präzise Bewegung möglich. Handelt es sich nicht um einen Menschen, wird geprüft, ob das Objekt im Sichtbereich liegt: innerhalb führt zu präziser Bewegung, außerhalb zu schrittweisem Anhalten und Sperren.</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>Vorgesehene Einsatzbereiche</h2>
-    <p>Vorgesehen waren Baustellen und Katastrophengebiete, in denen Maschinen große Kräfte in der Nähe von Menschen ausüben. Solche Umgebungen lassen sich nur schwer vollständig absperren; jedes Objekt vorab zu registrieren ist unpraktisch. Würden die Sicherheitseinstellungen bei jeder Änderung der Anordnung neu konfiguriert, wäre das System weniger anpassungsfähig und in dringenden Situationen langsamer einsetzbar.</p>
-    <p>Die blickbasierte Klassifikation nutzt die momentane Wahrnehmung der bedienenden Person statt einer festen Einordnung der Umgebung. Sie könnte den Vorbereitungsaufwand vor Ort verringern und zugleich die Annäherung an übersehene Objekte einschränken. Diese Studie bestätigte jedoch nur, dass sich das System wie vorgesehen verhielt. Ob der Ansatz Unfälle im realen Einsatz verringert, wurde nicht untersucht.</p>
-  </section>
-
-  <section>
-    <h2>Prototyp und vorläufige Erprobung</h2>
-
-    <h3>Implementierung</h3>
-    <p>Ich implementierte das System auf einem Roboter in Form eines menschlichen Oberkörpers mit einer Höhe von 1,9 Metern, einem Gewicht von 600 kg und 30 Freiheitsgraden. Die bedienende Person trägt ein VR-Headset, das die Ansicht und Kopfausrichtung des Roboters mit ihren eigenen Bewegungen synchronisiert.</p>
-    <p>Ein Lidar-Sensor am Roboter erfasste den Arbeitsraum als Punktwolke, die in der virtuellen Umgebung durch Voxel mit Kollisionserkennung dargestellt wurde. Ein digitaler Zwilling synchronisierte den virtuellen Roboter mit der realen Maschine. Das zentrale Sichtfeld der bedienenden Person stellte ich als Sichtvolumen von 60° × 55° dar; seine Ausrichtung näherte ich durch die Vorwärtsrichtung des Headsets an. Näherte sich der Arm einem Voxel außerhalb dieses Bereichs, sendete das System eine Warnung an den realen Roboter, um seine Bewegung zu verlangsamen oder anzuhalten.</p>
-
-    <figure class="paper-figure">
-      <img src="../../../works/masters-thesis-hmi-design/assets/figure-5.webp" width="1400" height="1179" loading="lazy" decoding="async" alt="Virtueller Arbeitsraum aus gelben Voxeln. Ein halbtransparenter roter Bereich markiert das zentrale Sichtfeld der bedienenden Person. Der weiße digitale Zwilling greift nach einem Hindernis außerhalb dieses Bereichs.">
-      <figcaption>Die virtuelle Umgebung enthält den digitalen Zwilling des Roboters und die gescannte Punktwolke. Die Szene zeigt Hindernisse außerhalb des geschätzten zentralen Sichtfelds der bedienenden Person.</figcaption>
+      <figcaption>Präsentation der Masterarbeit (15 Folien, auf Englisch). Die Folien lassen sich horizontal durchblättern.</figcaption>
     </figure>
 
-    <h3>Vorläufige Erprobung</h3>
-    <p>Jeder Versuch folgte demselben Ablauf: Annäherung an ein Ziel außerhalb des geschätzten Sichtfelds, Drehen des Headsets zum Ziel nach dem Anhalten des Arms, um die Einschränkung aufzuheben, und anschließend Greifen des Balls. Vier der fünf Versuche führte eine erfahrene Bedienperson durch; im verbleibenden Versuch nutzte die Person das Cockpit erst zum zweiten Mal. In jedem Versuch stoppte der Arm, solange sich das Ziel außerhalb des geschätzten Sichtfelds befand, und konnte sich wieder bewegen, sobald es in diesen Bereich gelangte. Die Versuche prüften, ob das vorgesehene Verhalten am realen Roboter funktionierte. Seine Wirksamkeit wurde dabei nicht in einer Nutzerstudie untersucht.</p>
-
-    <figure class="paper-figure">
-      <img src="../../../works/masters-thesis-hmi-design/assets/figure-3.webp" width="1400" height="955" loading="lazy" decoding="async" alt="Die bedienende Person sitzt im oberen Rahmen des Roboters und schaut zur Seite. Die Roboterhand hat vor einem blau-gelben Ball auf einer gelben Stange angehalten; der verbleibende Abstand ist markiert.">
-      <figcaption>Das Ziel befindet sich außerhalb des geschätzten Sichtfelds der bedienenden Person; der Arm hält an, bevor er es erreicht.</figcaption>
-    </figure>
-
-    <figure class="paper-figure">
-      <img src="../../../works/masters-thesis-hmi-design/assets/figure-4.webp" width="1400" height="875" loading="lazy" decoding="async" alt="Ansicht von unten: Die bedienende Person schaut zum blau-gelben Ball, während die Roboterhand ihn oben auf der gelben Stange greift.">
-      <figcaption>Gelangt das Ziel in das geschätzte Sichtfeld der bedienenden Person, kann dieselbe Bewegung ohne Einschränkung fortgesetzt werden.</figcaption>
-    </figure>
+    <p class="citation">Takafumi Horiuchi und Katsuya Kanaoka. „Gaze-based Unintended Contact Prevention for Human-Operated Robots.“ 39. Jahrestagung der Robotics Society of Japan, 2021, 2J2-07. <a class="ext" href="https://ac.rsj-web.org/2021/material/Detailed_RSJ2021_pg_0831.pdf">Tagungsprogramm</a></p>
+    <p class="citation">Diese Forschung führte ich während eines Praktikums bei Jinki Ittai Co., Ltd. im Rahmen des Masterstudiengangs Design &amp; Engineering am Politecnico di Milano durch. Beiden Einrichtungen bin ich zutiefst dankbar, dass sie mir diese Gelegenheit ermöglicht haben.</p>
   </section>
-
-  <section>
-    <h2>Grenzen und nächste Schritte</h2>
-    <p>Der Prototyp enthielt keine Personenerkennung. Obwohl der Entwurf vorsieht, Menschen immer zu schützen, müsste ein System für den realen Einsatz sie zuverlässig erkennen können. Außerdem verwendete der Prototyp die Vorwärtsrichtung des Headsets als Näherung für die Blickrichtung und konnte deshalb Augenbewegungen unabhängig von Kopfbewegungen nicht erkennen.</p>
-    <p>Eine stationäre Kamera oder eine Datenbrille mit Eye-Tracking würde die Anforderungen an die am Körper getragene Ausrüstung und die Genauigkeit der Blickschätzung verändern. Eine Erweiterung auf einen mobilen Roboter würde außerdem eine Punktwolkenverarbeitung erfordern, die Veränderungen der eigenen Roboterposition berücksichtigt.</p>
-    <p>Die Auswertung beschränkte sich auf qualitative Prüfungen in fünf Demonstrationsversuchen. Um Sicherheit, Bearbeitungsgeschwindigkeit und die Belastung der Bedienenden zu beurteilen, wären quantitative Vergleiche mit herkömmlichen Verfahren unter realen Arbeitsbedingungen erforderlich.</p>
-  </section>
-
-  <section>
-    <h2>Erkenntnisse</h2>
-    <p>Diese Forschung nutzte das geschätzte Sichtfeld der bedienenden Person, um zulässige Maschinenhandlungen festzulegen. Das Verhalten des Roboters gegenüber demselben Objekt änderte sich mit der vermuteten Wahrnehmung durch die Person. Mein Fokus lag auf dem Zusammenhang zwischen dieser vermuteten Wahrnehmung und dem Handlungsspielraum der Maschine, weniger auf einzelnen Bewegungen.</p>
-    <p>Diese Perspektive prägt weiterhin die Arbeit in <a href="../../">meinem Portfolio</a>: den Zustand eines Menschen verstehen, ihn in Vorgaben übersetzen, die das System einhalten muss, und Maschinen oder KI innerhalb dieser Grenzen arbeiten lassen. Die Forschung im Rahmen meiner Masterarbeit war der Ausgangspunkt dieses Ansatzes.</p>
-  </section>
-
-  <section>
-    <h2>Danksagung</h2>
-    <p>Diese Forschung führte ich während eines Praktikums bei Jinki Ittai Co., Ltd. im Rahmen des Masterstudiengangs Design &amp; Engineering am Politecnico di Milano durch. Beiden Einrichtungen danke ich dafür, dass sie diese Arbeit ermöglicht haben.</p>
-  </section>
-
-  <p class="citation publication-citation">Takafumi Horiuchi und Katsuya Kanaoka. „Gaze-based Unintended Contact Prevention for Human-Operated Robots.“ 39. Jahrestagung der Robotics Society of Japan, 2021, 2J2-07. <a class="ext" href="https://ac.rsj-web.org/2021/material/Detailed_RSJ2021_pg_0831.pdf">Tagungsprogramm</a></p>
 
   <nav aria-label="Portfolio-Navigation">
     <ul>

@@ -8,9 +8,6 @@
 <title>Ein eigenes Pokémon generieren: Ein Forschungsprototyp im Spiel — Takafumi Horiuchi</title>
 <meta name="description" content="Ein Forschungsprototyp, der während des Spiels aus den Worten der spielenden Person neue Pokémon-Arten generiert und in Begegnung und Fang integriert. Untersucht werden Vorgaben für die Spielbalance und die Bindung an generierte Charaktere.">
 <link rel="canonical" href="https://takafumihoriuchi.github.io/de/works/my-own-pokemon-generation/">
-<!-- Alternates point at the same page in each language, never at that
-     language's home page — a reader deep in a work page who is dropped on a
-     front page has lost their place. See index.html for the x-default note. -->
 <link rel="alternate" hreflang="x-default" href="https://takafumihoriuchi.github.io/works/my-own-pokemon-generation/">
 <link rel="alternate" hreflang="en" href="https://takafumihoriuchi.github.io/works/my-own-pokemon-generation/">
 <link rel="alternate" hreflang="zh-Hans" href="https://takafumihoriuchi.github.io/zh-Hans/works/my-own-pokemon-generation/">
@@ -30,7 +27,6 @@
 <link rel="icon" href="../../../favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="stylesheet" href="../../../style.css">
-<!-- Absolute URLs, as on the index: crawlers do not resolve relative paths. -->
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Takafumi Horiuchi">
 <meta property="og:locale" content="de_DE">
@@ -43,10 +39,6 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Im Blütenburgwald fragt eine alte Frau, was für ein Wesen sich die spielende Person vorstellt.">
 <meta name="twitter:card" content="summary_large_image">
-<!-- The Person node is repeated here rather than only referenced, so this page
-     stands on its own when it is read in isolation — which is the normal case
-     for a work page. The shared @id is what ties the two copies together as
-     one entity; see index.html for why the node is kept this small. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -60,7 +52,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -72,9 +65,7 @@
       "image": "https://takafumihoriuchi.github.io/works/my-own-pokemon-generation/assets/og.jpg",
       "datePublished": "2026-07",
       "inLanguage": "de",
-      "author": {
-        "@id": "https://takafumihoriuchi.github.io/#person"
-      },
+      "author": { "@id": "https://takafumihoriuchi.github.io/#person" },
       "isBasedOn": "https://github.com/pret/pokeemerald"
     }
   ]
@@ -83,7 +74,7 @@
 <link rel="stylesheet" href="../../../works/figures.css">
 <link rel="stylesheet" href="../../../works/my-own-pokemon-generation/page.css">
 <script src="../../../works/home-mark.js" defer></script>
-<script defer src="../../../works/figures.js"></script>
+<script src="../../../works/figures.js" defer></script>
 <script type="module" src="/ascii/ascii-hero.js?v=20260930-2"></script>
 </head>
 <body>
@@ -183,11 +174,11 @@
     <ol>
       <li><strong>Menschen setzen die Grenzen.</strong> Anforderungen an Spielbalance, erkennbare Sprites und zulässige Inhalte werden zu expliziten, überprüfbaren Regeln.</li>
       <li><strong>Die KI entwickelt Vorschläge.</strong> Das Modell schlägt anhand der gewählten Wörter Werte für die erlaubten Felder vor.</li>
-      <li>Das System prüft die Ausgabe anhand der Regeln. Zahlenbereiche, Attackenkombinationen und unzulässige Inhalte werden automatisch kontrolliert.</li>
+      <li><strong>Das System prüft die Ausgabe anhand der Regeln.</strong> Zahlenbereiche, Attackenkombinationen und unzulässige Inhalte werden automatisch kontrolliert.</li>
       <li><strong>Die Rückmeldung bezieht sich nur auf Regelverstöße.</strong> Ein regelwidriger Vorschlag wird mit einer Begründung zurückgegeben und erneut generiert.</li>
     </ol>
-    <p>Constraints zum Erhalt der Spielbarkeit. Die Summe der Basiswerte legte ich auf 280–360 fest, mit Ober- und Untergrenzen für jeden einzelnen Wert. Die Attacken wurden aus dem Quellcode des Spiels entnommen und auf solche begrenzt, die zum Typ der Art passen oder dem Typ Normal angehören. Sofort-K.-o.-Attacken, selbstzerstörerische Attacken, Attacken mit festem Schaden und übermäßig starke Attacken wurden ausgeschlossen. Die Validierung prüfte außerdem die Anzahl offensiver Attacken und ob typgleiche Attacken vorhanden waren. Fangrate, Wachstumsrate und weitere Faktoren wurden festgelegt, um die generierten Unterschiede in einem für Vergleiche geeigneten Bereich zu halten.</p>
-    <p>Constraints für visuelle Erkennbarkeit. Die Körperformen stammen aus einer Auswahl mit Silhouetten, die auch bei kleinen Sprites erkennbar bleiben. Auch der Wortschatz für Farben und Merkmale ist eingeschränkt. Menschenähnliche Merkmale, Blut, Waffen und Text sind ausgeschlossen. Die Bildgenerierungsanweisungen enthalten stets Vorgaben wie „nur ein Wesen“, „den ganzen Körper zeigen“ und „keine zusätzlichen Gliedmaßen“.</p>
+    <p><strong>Constraints zum Erhalt der Spielbarkeit.</strong> Die Summe der Basiswerte legte ich auf 280–360 fest, mit Ober- und Untergrenzen für jeden einzelnen Wert. Die Attacken wurden aus dem Quellcode des Spiels entnommen und auf solche begrenzt, die zum Typ der Art passen oder dem Typ Normal angehören. Sofort-K.-o.-Attacken, selbstzerstörerische Attacken, Attacken mit festem Schaden und übermäßig starke Attacken wurden ausgeschlossen. Die Validierung prüfte außerdem die Anzahl offensiver Attacken und ob typgleiche Attacken vorhanden waren. Fangrate, Wachstumsrate und weitere Faktoren wurden festgelegt, um die generierten Unterschiede in einem für Vergleiche geeigneten Bereich zu halten.</p>
+    <p><strong>Constraints für visuelle Erkennbarkeit.</strong> Die Körperformen stammen aus einer Auswahl mit Silhouetten, die auch bei kleinen Sprites erkennbar bleiben. Auch der Wortschatz für Farben und Merkmale ist eingeschränkt. Menschenähnliche Merkmale, Blut, Waffen und Text sind ausgeschlossen. Die Bildgenerierungsanweisungen enthalten stets Vorgaben wie „nur ein Wesen“, „den ganzen Körper zeigen“ und „keine zusätzlichen Gliedmaßen“.</p>
     <p>In einem dokumentierten Durchlauf schlug das Modell zunächst eine Basiswertsumme von 380 vor. Die Validierung erkannte den Verstoß und verlangte eine erneute Generierung, die schließlich eine Spezifikation mit einer Summe von 320 ergab. Der Beitrag lag in einem Prozess, der Ausgaben außerhalb der definierten Constraints zurückweist, statt auf einen zufällig gelungenen Vorschlag zu vertrauen.</p>
   </section>
 
@@ -195,10 +186,10 @@
     <h2>Das Erlebnis im Spiel halten</h2>
     <p>Die spielende Person nutzt ausschließlich Gespräche im Spiel, Wortauswahl und Begegnungen im Gras; eine separate Generierungsansicht gibt es nicht. Rechenintensive Arbeit läuft in einem Python-Prozess auf dem PC, der über Dateien Daten mit dem Spiel austauscht. Lua-Skripte im mGBA-Emulator verbinden beide Seiten. So bleibt die vertraute Spielbedienung erhalten, während die KI-Verarbeitung außerhalb des Spiels stattfindet.</p>
     <ol>
-      <li>Spezifikation generieren. Ein lokales Sprachmodell übersetzt die sechs Wörter in Artendaten, die vor ihrer Verwendung geprüft werden.</li>
-      <li>Grafiken generieren. Ein Bildmodell erzeugt eine Referenzillustration und anschließend visuell einheitliche Sprites für Vorder- und Rückansicht sowie ein Team-Symbol.</li>
+      <li><strong>Spezifikation generieren.</strong> Ein lokales Sprachmodell übersetzt die sechs Wörter in Artendaten, die vor ihrer Verwendung geprüft werden.</li>
+      <li><strong>Grafiken generieren.</strong> Ein Bildmodell erzeugt eine Referenzillustration und anschließend visuell einheitliche Sprites für Vorder- und Rückansicht sowie ein Team-Symbol.</li>
       <li><strong>In Spieldaten umwandeln.</strong> Die Bilder werden auf 15 Farben reduziert und anschließend in Sprites und Paletten umgewandelt und komprimiert, die mit dem Game Boy Advance (GBA) kompatibel sind.</li>
-      <li>In das laufende Spiel integrieren. Die Daten werden in einen reservierten Bereich geschrieben, sodass die neue Art ohne Neustart ins Spiel gelangt.</li>
+      <li><strong>In das laufende Spiel integrieren.</strong> Die Daten werden in einen reservierten Bereich geschrieben, sodass die neue Art ohne Neustart ins Spiel gelangt.</li>
     </ol>
     <p>Dieselben Daten werden auch auf dem Datenträger gespeichert, damit die generierte Art beim erneuten Laden des Spiels erhalten bleibt. Die Generierung findet nur einmal statt und lässt sich nicht rückgängig machen. Flieht die spielende Person oder verliert sie die Begegnung, bleibt das Pokémon in der Welt. Besiegt sie es, erscheint es nie wieder. Diese Unumkehrbarkeit macht „nur eines in diesem Spieldurchlauf“ zu einem Teil des Erlebnisses.</p>
   </section>
@@ -207,10 +198,10 @@
     <h2>Was der Prototyp bestätigt hat</h2>
     <p>Ich habe diesen Prototyp allein entwickelt, um die technische Machbarkeit zu prüfen. Er ist weder ein fertiges Spiel noch eine Nutzerstudie. Im Folgenden unterscheide ich, was ich überprüft und implementiert habe und was noch ungetestet ist.</p>
     <ul class="plain">
-      <li>Durchgängig überprüft. In mGBA bestätigte ich die vollständige Abfolge vom Gespräch im Spiel und der Eingabe von sechs Wörtern über die Generierung im Hintergrund und die Einbindung ins laufende Spiel bis zur Begegnung, zum Fang und zur Vergabe eines Spitznamens.</li>
+      <li><strong>Durchgängig überprüft.</strong> In mGBA bestätigte ich die vollständige Abfolge vom Gespräch im Spiel und der Eingabe von sechs Wörtern über die Generierung im Hintergrund und die Einbindung ins laufende Spiel bis zur Begegnung, zum Fang und zur Vergabe eines Spitznamens.</li>
       <li><strong>Für künftige Vergleiche implementiert.</strong> Ich ergänzte zwei Einstiege: passive Generierung ohne Eingabe und Generierung mit eigener Wortauswahl. Gespräche, Begegnungen und Fänge können für Vergleiche protokolliert werden.</li>
-      <li>Mit bestehenden Systemen verbunden, aber nicht über längeres Spielen geprüft. Levelaufstieg nach dem Fang, Erlernen von Attacken, Kämpfe, Lagerung in Boxen und weitere Nutzung nach dem Speichern sind in die bestehenden Spielsysteme eingebunden. Ich habe sie nicht in langen Spielsitzungen getestet.</li>
-      <li>Künftige Arbeit. Die Generierung von Entwicklungsformen während des Spiels ist noch nicht implementiert. Vergleichende Studien zur Bindung mit mehreren Teilnehmenden wurden noch nicht durchgeführt.</li>
+      <li><strong>Mit bestehenden Systemen verbunden, aber nicht über längeres Spielen geprüft.</strong> Levelaufstieg nach dem Fang, Erlernen von Attacken, Kämpfe, Lagerung in Boxen und weitere Nutzung nach dem Speichern sind in die bestehenden Spielsysteme eingebunden. Ich habe sie nicht in langen Spielsitzungen getestet.</li>
+      <li><strong>Künftige Arbeit.</strong> Die Generierung von Entwicklungsformen während des Spiels ist noch nicht implementiert. Vergleichende Studien zur Bindung mit mehreren Teilnehmenden wurden noch nicht durchgeführt.</li>
     </ul>
   </section>
 
@@ -219,7 +210,7 @@
     <p>Beim eigenen Spielen des Prototyps entstand bei mir keine starke Bindung an das generierte Pokémon. Das ist mein persönlicher Eindruck als Entwickler und kein Ergebnis, das sich auf andere Spielende verallgemeinern lässt. Er gab jedoch Hinweise darauf, was in einem künftigen Vergleich variiert werden könnte.</p>
     <p>Zwei Faktoren erschienen mir untersuchenswert.</p>
     <ul class="plain">
-      <li>Qualität des Ergebnisses. Wenn Aussehen und Charakterkonzept nicht ansprechend genug sind, reicht es möglicherweise nicht aus, „das einzige in diesem Spieldurchlauf“ zu sein, um eine Bindung aufrechtzuerhalten.</li>
+      <li><strong>Qualität des Ergebnisses.</strong> Wenn Aussehen und Charakterkonzept nicht ansprechend genug sind, reicht es möglicherweise nicht aus, „das einzige in diesem Spieldurchlauf“ zu sein, um eine Bindung aufrechtzuerhalten.</li>
       <li><strong>Tiefe der Beteiligung.</strong> Durch die Auswahl von sechs Wörtern wirkte das Ergebnis auf mich eher wie etwas, das mir geliefert wurde, als wie etwas, das ich selbst geschaffen hatte. Ich vermute, dass Beteiligung von der Qualität des kreativen Prozesses abhängt: Entscheidungen überdenken, Alternativen vergleichen, Details überarbeiten und Verantwortung für das Ergebnis übernehmen, statt lediglich mehr Eingaben zu machen.</li>
     </ul>
     <p>Dagegen empfinde ich eine Bindung an Hanagitsune, einen Charakter, den ich außerhalb der automatisierten Spielpipeline durch wiederholte Gespräche mit mehreren generativen KI-Werkzeugen und manuelle Überarbeitung geschaffen habe. Ich verglich Entwürfe, korrigierte Details und arbeitete weiter, bis ich zufrieden war. Meiner Einschätzung nach trugen sowohl die Qualität des Ergebnisses als auch meine Beteiligung am iterativen Prozess zu dieser Bindung bei.</p>

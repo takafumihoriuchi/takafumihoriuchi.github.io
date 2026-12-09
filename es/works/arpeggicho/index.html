@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="../../../theme.js"></script>
 <script>document.documentElement.classList.add("ascii-load-pending");setTimeout(()=>{if(!document.documentElement.dataset.asciiLoad)document.documentElement.classList.remove("ascii-load-pending")},2500);</script>
-<title>Arpeggicho: convertir arpegios en acordes (octubre de 2026) — Takafumi Horiuchi</title>
+<title>Arpeggicho — Takafumi Horiuchi</title>
 <meta name="description" content="Arpeggicho, actualmente en desarrollo, graba cada nota mientras tocas y superpone las grabaciones para que puedas escuchar un arpegio como un acorde en tiempo real.">
 <link rel="canonical" href="https://takafumihoriuchi.github.io/es/works/arpeggicho/">
 <link rel="alternate" hreflang="x-default" href="https://takafumihoriuchi.github.io/works/arpeggicho/">
@@ -27,8 +27,11 @@
 <link rel="icon" href="../../../favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/arpeggicho/page.css">
 <script src="../../../works/home-mark.js" defer></script>
+<script src="../../../works/figures.js" defer></script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Takafumi Horiuchi">
 <meta property="og:locale" content="es_ES">
@@ -54,7 +57,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -89,62 +93,172 @@
 <main>
   <header>
     <h1>Arpeggicho</h1>
-    <p class="arpeggicho-subtitle">Un sistema que convierte arpegios en acordes en tiempo real</p>
+    <p class="arpeggicho-subtitle work-subtitle">Un sistema que convierte arpegios en acordes en tiempo real</p>
     <p class="dateline">octubre de 2026</p>
   </header>
 
   <section class="arpeggicho-overview" id="overview" aria-labelledby="overview-title">
-    <h2 id="overview-title">1. Visión general</h2>
-    <p>El sistema graba cada nota que tocas y superpone las grabaciones para que puedas escuchar un arpegio como un acorde. Incluso con un instrumento que solo permite tocar una nota a la vez, puedes oír tus propias notas juntas y explorar su armonía en tiempo real.</p>
+    <h2 id="overview-title">Visión general</h2>
+    <p class="lead">Al practicar arpegios en el saxofón, me di cuenta de que, aunque memorizara el orden de los movimientos de los dedos, me resultaba difícil imaginar cómo sonarían las notas juntas como un acorde. El saxofón solo puede emitir una nota a la vez, y cada nota deja de sonar al pasar a la siguiente. Arpeggicho es una aplicación para iPhone que graba cada nota al tocarla y la mantiene sonando junto con la siguiente. Así, incluso con un instrumento que solo emite una nota a la vez, puedes escuchar el acorde que forman tus propias notas mientras tocas.</p>
+    <p>No quería crear un afinador que evaluara la afinación, sino una herramienta que permitiera centrar la atención en la relación entre las notas y su sonoridad, en lugar de en los movimientos de los dedos.</p>
+
     <figure class="video-embed">
       <iframe src="https://www.youtube-nocookie.com/embed/JM0M0jAgjAU" title="Demostración en directo de Arpeggicho" width="560" height="315" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-      <figcaption>Demostración del prototipo en desarrollo</figcaption>
+      <figcaption>Demostración del prototipo en desarrollo.</figcaption>
     </figure>
+
+    <dl class="work-facts">
+      <dt>Tipo de proyecto</dt>
+      <dd>Aplicación para iPhone (iOS 18 o posterior; proyecto individual, en desarrollo)</dd>
+      <dt>Periodo</dt>
+      <dd>septiembre–octubre de 2026</dd>
+      <dt>Mi función</dt>
+      <dd>Definición del problema, diseño de la experiencia y la interfaz, decisiones sobre las especificaciones y qué incluir, y comprobación en un dispositivo físico</dd>
+      <dt>Métodos y herramientas</dt>
+      <dd>SwiftUI, AVAudioEngine, C++17, Codex (implementación)</dd>
+    </dl>
   </section>
 
-  <section class="arpeggicho-chapter" id="background" aria-labelledby="background-title">
-    <h2 id="background-title">2. Contexto y problema</h2>
-    <p>Al practicar arpegios con el saxofón, me di cuenta de que tendía a memorizarlos como secuencias de movimientos de los dedos y patrones de digitación. Me costaba relacionar las notas que tocaba una a una con el sonido del acorde que formarían juntas.</p>
-    <p>Esto me llevó a diseñar una herramienta que superpone las notas que toco para poder escuchar la relación entre arpegios y acordes.</p>
-  </section>
+  <section class="arpeggicho-chapter" id="experience" aria-labelledby="experience-title">
+    <h2 id="experience-title">Experiencia — Cada nota sigue sonando junto con la siguiente</h2>
+    <p>Al tocar C, E y G en ese orden, se escucha lo siguiente.</p>
+    <ol class="work-list">
+      <li>Tocas C. La aplicación todavía no reproduce nada.</li>
+      <li>Pasas a E. La C que acabas de tocar sigue sonando junto con E.</li>
+      <li>Pasas a G. C y E siguen sonando, de modo que se escuchan las tres notas juntas.</li>
+      <li>Dejas de tocar. Se añade G y puedes escuchar una tríada formada únicamente por tus propias notas.</li>
+      <li>Vuelves a tocar E. La E anterior deja de sonar y la que estás tocando se escucha junto con C y G.</li>
+    </ol>
 
-  <section class="arpeggicho-chapter" id="approach" aria-labelledby="approach-title">
-    <h2 id="approach-title">3. Enfoque</h2>
-    <figure class="arpeggicho-pair">
+    <figure class="arpeggicho-pair arpeggicho-pair--phone">
       <div class="arpeggicho-pair__screens">
         <a href="../../../works/arpeggicho/assets/portrait-c-e.webp" aria-label="Ampliar la pantalla con C y E">
-          <img src="../../../works/arpeggicho/assets/portrait-c-e.webp" width="786" height="1704" loading="lazy" alt="Pantalla vertical de Arpeggicho con C y E. Todavía no aparece ningún nombre de acorde.">
+          <img src="../../../works/arpeggicho/assets/portrait-c-e.webp" width="786" height="1704" loading="lazy" decoding="async" alt="Pantalla vertical de Arpeggicho con C y E. Todavía no aparece ningún nombre de acorde.">
         </a>
         <a href="../../../works/arpeggicho/assets/portrait-c-e-g.webp" aria-label="Ampliar la pantalla con C, E y G">
-          <img src="../../../works/arpeggicho/assets/portrait-c-e-g.webp" width="786" height="1704" loading="lazy" alt="Pantalla vertical de Arpeggicho con C, E y G y la etiqueta de acorde C, correspondiente a do mayor.">
+          <img src="../../../works/arpeggicho/assets/portrait-c-e-g.webp" width="786" height="1704" loading="lazy" decoding="async" alt="Pantalla vertical de Arpeggicho con C, E y G y la etiqueta de acorde C, correspondiente a do mayor.">
         </a>
       </div>
       <figcaption>Izquierda: después de tocar C y E. Derecha: al añadir G, se completa la tríada de do mayor.</figcaption>
     </figure>
-    <div class="arpeggicho-experience">
-      <h3>Experiencia 1: formar un acorde mientras tocas</h3>
-      <p>El sistema sigue reproduciendo las notas que ya has tocado. Al tocar la siguiente mientras las escuchas, las notas sostenidas se mezclan con tu sonido en directo y te permiten oír los intervalos y la armonía durante la interpretación.</p>
-    </div>
-    <div class="arpeggicho-experience">
-      <h3>Experiencia 2: volver a escuchar después de tocar</h3>
-      <p>Cuando dejas de tocar, las notas grabadas siguen sonando juntas como un acorde. Puedes volver a escuchar la armonía creada por tu arpegio sin tener que tocar al mismo tiempo.</p>
-    </div>
-    <div class="arpeggicho-experience">
-      <h3>Idea clave: usar tu propio sonido</h3>
-      <p>Lo que se reproduce es tu propia interpretación, grabada en ese momento, en lugar de sonidos de instrumentos predefinidos. Se conservan tu timbre y afinación, de modo que tanto la formación del acorde mientras tocas como la escucha posterior parten de tu propio sonido.</p>
-    </div>
+
+    <p>La aplicación solo reproduce las notas que ya has terminado de tocar. La nota que estás tocando se escucha directamente del instrumento. Puedes superponer hasta seis notas.</p>
+    <p class="work-note">Comprobé en un iPhone que cada nota anterior seguía sonando junto con la siguiente. Las capturas muestran estados creados en el simulador de iOS para comprobar la interfaz. El vídeo del principio muestra la aplicación en funcionamiento.</p>
   </section>
 
-  <section class="arpeggicho-chapter" id="making" aria-labelledby="making-title">
-    <h2 id="making-title">4. Diseño e implementación</h2>
-    <p>Como el sistema trabaja con sonido en un espacio físico, el entorno y las condiciones de entrada y salida de audio forman parte del diseño. Al iniciarse, mide el sonido ambiente durante aproximadamente un segundo y utiliza ese nivel para calibrar el umbral de detección de las notas tocadas.</p>
-    <p>El altavoz reproduce el sonido grabado mientras el micrófono capta nuevas notas en el mismo espacio. Como el micrófono recibe ambos, distinguir el sonido reproducido de las notas recién tocadas también fue un reto de implementación.</p>
-    <p>El sistema descarta los fragmentos con altura o volumen inestables. Selecciona un fragmento estable de entre 150 y 300 milisegundos de cada grabación y lo reproduce en un bucle con uniones suaves. También limita los picos de salida al superponer notas para evitar un volumen excesivo.</p>
+  <section class="arpeggicho-chapter" id="sound" aria-labelledby="sound-title">
+    <h2 id="sound-title">Sonido — Se reproducen las notas que tocas, no sonidos sintetizados</h2>
+    <p>El sonido que se mantiene no es un sonido de instrumento predefinido. La aplicación selecciona entre 150 y 300 milisegundos de la nota que acabas de tocar, en los que la altura y el volumen son estables, y los repite suavizando la transición entre repeticiones.</p>
+
+    <!-- Drawn in HTML, not as an image: the labels are text, so they follow
+         the theme and can be translated with the page. The diagram is
+         announced as one image; its label says what the boxes show. -->
+    <figure class="arpeggicho-loop">
+      <div class="arpeggicho-loop__diagram" role="img" aria-label="Diagrama de una nota tocada dividida en tres partes: el inicio, el tramo estable y el momento justo antes de pasar a la siguiente nota. Solo se extrae una parte del tramo estable y se repite para mantener la nota sonando.">
+        <p class="arpeggicho-loop__label">Nota tocada</p>
+        <div class="arpeggicho-loop__row">
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--skip">Inicio</span> <span class="arpeggicho-loop__stable"> <span class="arpeggicho-loop__cell">Tramo estable</span> <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep">Parte utilizada</span> </span> <span class="arpeggicho-loop__cell arpeggicho-loop__cell--skip">Antes de la siguiente nota</span>
+        </div>
+        <p class="arpeggicho-loop__label">Nota sostenida (repetición de la parte utilizada)</p>
+        <div class="arpeggicho-loop__row arpeggicho-loop__row--loop">
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep"></span>
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep"></span>
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep"></span>
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep"></span>
+        </div>
+      </div>
+      <figcaption>Se utilizan entre 150 y 300 milisegundos del tramo estable. Se descartan aproximadamente los primeros 60 milisegundos de la nota y los 40 milisegundos anteriores al paso a la siguiente nota. Estos son los valores de ajuste iniciales. El ancho de los tramos en el diagrama es esquemático y no representa la proporción de sus duraciones.</figcaption>
+    </figure>
+
+    <p>Como el sonido conserva tu propio timbre y afinación, puedes relacionar el acorde que escuchas con tu interpretación. Por eso la aplicación no corrige la altura: una nota tocada ligeramente alta permanece así. Tampoco sustituye por un sonido sintetizado una nota de la que no se haya podido extraer un tramo estable.</p>
+    <p class="work-note">En pruebas con sonidos sintetizados, la mayor diferencia de altura entre una nota repetida y la original fue de aproximadamente 1,25 cents. Un cent es la centésima parte de un semitono; el objetivo es mantenerse dentro de ±5 cents.</p>
   </section>
 
-  <section class="arpeggicho-chapter" id="next" aria-labelledby="next-title">
-    <h2 id="next-title">5. Próximos pasos</h2>
-    <p>El sistema sigue en desarrollo y aún no se ha publicado. Quiero mejorar el reconocimiento del sonido y facilitar el uso de la interfaz durante la práctica. Sus beneficios para el aprendizaje todavía no se han evaluado. Mediante la práctica real, me propongo investigar si ayuda a los músicos a escuchar la relación entre arpegios y acordes.</p>
+  <section class="arpeggicho-chapter" id="staff" aria-labelledby="staff-title">
+    <h2 id="staff-title">Partitura — Las notas tocadas en secuencia y el acorde que forman, en una sola vista</h2>
+    <p>En un arpegio, las notas suenan una tras otra; en un acorde, suenan a la vez. Para mostrar ambas cosas en una sola vista, añadí al pentagrama franjas que representan el tiempo.</p>
+    <p>Cada nota se coloca en el punto donde empieza a sonar, y una franja azul claro se extiende hacia la derecha mientras siga sonando. La línea roja marca el «ahora»: el número de franjas que llegan a ella indica cuántas notas suenan a la vez.</p>
+
+    <figure class="arpeggicho-shot">
+      <a href="../../../works/arpeggicho/assets/staff.webp"><img src="../../../works/arpeggicho/assets/staff.webp" width="1200" height="720" loading="lazy" decoding="async" alt="Pentagrama de Arpeggicho con una clave de sol y las notas ascendentes C, E y G (do, mi y sol), de izquierda a derecha. Unas franjas azul claro se extienden desde cada nota hasta una línea vertical roja en el borde derecho."></a>
+      <figcaption>Partitura con las tres notas C, E y G sonando a la vez. Las tres franjas llegan hasta la línea roja de la derecha.</figcaption>
+    </figure>
+
+    <ul class="work-list">
+      <li>Usé el color solo donde aporta información. El azul claro indica el tiempo que suena una nota; el rojo señala la línea del «ahora» y el micrófono silenciado. El resto es blanco, negro o gris.</li>
+      <li>El pentagrama no se mueve. Las líneas mantienen su posición y separación aunque cambie el registro; las notas que quedan fuera se indican con flechas y sus nombres en los bordes.</li>
+      <li>Se pueden elegir la tonalidad y la octava de la notación para adaptarlas a un instrumento transpositor. La opción inicial es B♭, para saxofón tenor. Solo cambia la notación; el sonido no se transporta.</li>
+    </ul>
+    <p>Al principio, había superpuesto una franja vertical tenue a la línea que marca el «ahora». Era un adorno que no tenía relación con la entrada de sonido ni con la altura de las notas, así que la eliminé y puse la propia línea en rojo.</p>
+
+    <figure class="arpeggicho-pair">
+      <div class="arpeggicho-pair__screens">
+        <a href="../../../works/arpeggicho/assets/now-line-before.webp" aria-label="Ampliar el pentagrama antes del cambio">
+          <img src="../../../works/arpeggicho/assets/now-line-before.webp" width="786" height="760" loading="lazy" decoding="async" alt="Pentagrama antes del cambio. Una línea vertical fina de color gris aparece cerca del borde derecho, superpuesta a una franja vertical de color gris claro que se extiende a ambos lados. Las franjas azul claro de las notas llegan hasta la línea.">
+        </a>
+        <a href="../../../works/arpeggicho/assets/now-line-after.webp" aria-label="Ampliar el pentagrama después del cambio">
+          <img src="../../../works/arpeggicho/assets/now-line-after.webp" width="786" height="760" loading="lazy" decoding="async" alt="Pentagrama después del cambio. Las notas están dispuestas de la misma manera, pero la línea vertical es roja y la franja tenue ha desaparecido.">
+        </a>
+      </div>
+      <figcaption>Izquierda: antes del cambio. Una franja tenue se superpone a la línea gris. Derecha: después del cambio. Con la misma disposición de notas, solo queda la línea roja. La posición del pentagrama es diferente porque también cambié la disposición de la pantalla por esas fechas.</figcaption>
+    </figure>
+  </section>
+
+  <section class="arpeggicho-chapter" id="display" aria-labelledby="display-title">
+    <h2 id="display-title">Visualización — Mostrar solo las notas que suenan, tal como suenan</h2>
+    <p>La pantalla indica que una nota está sonando solo cuando realmente suena. Distinguí tres estados mediante el relleno de las cabezas de las notas.</p>
+    <ul class="work-list">
+      <li>Negro: la nota que se está tocando</li>
+      <li>Gris: una nota que se ha terminado de tocar y sigue sonando</li>
+      <li>Sin relleno: una nota que no suena (una que no se ha podido superponer o que ha dejado de sonar)</li>
+    </ul>
+
+    <figure class="arpeggicho-shot bleed">
+      <a href="../../../works/arpeggicho/assets/landscape-states.webp"><img src="../../../works/arpeggicho/assets/landscape-states.webp" width="1600" height="739" loading="lazy" decoding="async" alt="Pantalla horizontal de Arpeggicho. En el pentagrama hay siete notas: una con relleno negro, tres con relleno gris y tres sin relleno. Las franjas azul claro de las notas con relleno negro y gris llegan hasta la línea vertical roja de la derecha. Sobre la línea hay un rombo y la indicación «+8¢». A la derecha, el campo «最有力コード» (acorde más probable) está vacío y el campo «他の候補» (otras opciones) muestra Dadd9. Debajo hay dos botones redondos: uno para el micrófono y otro con la etiqueta AC."></a>
+      <figcaption>Suenan cuatro notas: D, F♯ y A en gris, y E en negro. Las notas sin relleno no se cuentan. Como las cuatro no coinciden con un acorde cuya fundamental sea C, la primera nota tocada, el campo de la izquierda queda vacío. En el campo de la derecha aparece una única opción con otra fundamental: Dadd9.</figcaption>
+    </figure>
+
+    <p>El nombre del acorde se muestra siguiendo el mismo criterio. Solo se cuentan las notas que suenan y se muestra un nombre en el campo de la izquierda cuando coinciden exactamente con las notas de un acorde cuya fundamental es la primera nota tocada. Si no coinciden, el campo queda vacío; no se rellena con un acorde aproximado.</p>
+    <p>La desviación de la afinación se indica mediante la posición del rombo sobre la línea roja y el valor en cents (+8¢ en la imagen). La aplicación no usa colores para evaluar la afinación.</p>
+  </section>
+
+  <section class="arpeggicho-chapter" id="controls" aria-labelledby="controls-title">
+    <h2 id="controls-title">Controles — Seguir practicando aunque las dos manos estén ocupadas</h2>
+    <p>El saxofón se sostiene con las dos manos. Por eso limité los controles durante la interpretación a dos botones, el micrófono y AC (borrar todas las notas), y permití elegir cómo detener el acorde.</p>
+    <ul class="work-list">
+      <li>Manual (opción predeterminada): el acorde sigue sonando hasta pulsar AC.</li>
+      <li>Automático: si no llega una nota nueva, el acorde se detiene tras un intervalo igual a la duración media de las notas tocadas en ese arpegio. Así se puede pasar al siguiente sin tocar la pantalla.</li>
+      <li>Voz: al activar esta opción en los ajustes, se puede detener el acorde diciendo «ōru kuria» (オールクリア, «borrar todo»). El reconocimiento de voz se realiza únicamente en el iPhone.</li>
+    </ul>
+    <p>Al principio, el acorde se detenía tras 1,5 segundos de silencio. Así, dejaba de sonar poco después de terminar de tocar. Establecí el modo manual como opción predeterminada para poder escuchar el acorde completo durante la pausa.</p>
+
+    <figure class="arpeggicho-shot bleed">
+      <a href="../../../works/arpeggicho/assets/landscape-muted-dark.webp"><img src="../../../works/arpeggicho/assets/landscape-muted-dark.webp" width="1600" height="739" loading="lazy" decoding="async" alt="Pantalla horizontal de Arpeggicho en modo oscuro. El botón del micrófono muestra un micrófono con una línea roja diagonal sobre fondo blanco, lo que indica que está silenciado. En el pentagrama, las franjas de tres notas llegan hasta la línea vertical roja de la derecha. La nota situada más a la derecha, E, no tiene relleno y su franja se detiene antes de llegar a la línea."></a>
+      <figcaption>Durante la interpretación solo se usan los dos botones de la derecha. La imagen muestra el micrófono silenciado en modo oscuro. No se graban notas nuevas, pero las tres notas superpuestas siguen sonando y sus franjas llegan hasta la línea del «ahora».</figcaption>
+    </figure>
+  </section>
+
+  <section class="arpeggicho-chapter" id="environment" aria-labelledby="environment-title">
+    <h2 id="environment-title">Entorno — Diseñar también para los sonidos del lugar de uso</h2>
+    <p>En un sistema que interactúa con el mundo físico, el lugar de uso y las condiciones de entrada y salida de audio también forman parte del diseño. El altavoz suena en la misma habitación y el micrófono capta ese sonido.</p>
+    <ul class="work-list">
+      <li>Al comenzar, la aplicación mide el sonido ambiente durante aproximadamente 1 segundo. Usa ese volumen como referencia para fijar el umbral de detección de las notas tocadas.</li>
+      <li>La salida de audio se selecciona automáticamente según la conexión. La aplicación admite la duplicación de pantalla en un televisor u otro dispositivo, así como auriculares con cable.</li>
+      <li>La aplicación limita los picos de salida para que el volumen no sea excesivo al superponer notas.</li>
+      <li>Si el nivel de entrada es demasiado alto o cambia la conexión, la aplicación se detiene. Muestra el motivo y los pasos que hay que seguir, y no se reanuda automáticamente.</li>
+      <li>Todo el procesamiento de audio se realiza en el dispositivo. Las grabaciones no se guardan ni se suben automáticamente.</li>
+    </ul>
+
+    <figure class="arpeggicho-shot arpeggicho-shot--narrow">
+      <a href="../../../works/arpeggicho/assets/notice-stopped.webp"><img src="../../../works/arpeggicho/assets/notice-stopped.webp" width="786" height="400" loading="lazy" decoding="async" alt="Parte inferior de la pantalla de Arpeggicho. Tras un símbolo de advertencia aparece el mensaje «音が大きすぎるため停止しました。iPhoneを音源から少し離し、マイクボタンで始め直してください。» (La aplicación se ha detenido porque el sonido es demasiado alto. Aleja un poco el iPhone de la fuente de sonido y vuelve a empezar con el botón del micrófono). Debajo hay dos botones: uno con un micrófono y una línea roja diagonal, y otro con la etiqueta AC."></a>
+      <figcaption>Notificación que aparece cuando la aplicación se detiene porque el nivel de entrada es demasiado alto. Indica el motivo y los pasos que hay que seguir.</figcaption>
+    </figure>
+  </section>
+
+  <section class="arpeggicho-chapter" id="reflection" aria-labelledby="reflection-title">
+    <h2 id="reflection-title">Lo que aprendí con este proyecto</h2>
+    <p>Establecí las prioridades en este orden: evitar que se mantenga una nota incorrecta, conservar el sonido natural de quien toca, permitir la práctica sin usar los controles y cuidar el aspecto visual. De ese orden surgieron las decisiones de no rellenar con sonidos sintetizados, no corregir la afinación y no mostrar el nombre de un acorde que no coincide.</p>
+    <p>Convertir lo aprendido como una secuencia de movimientos de los dedos en un sonido que se puede escuchar. Es un intento de conectar, mediante la tecnología, el movimiento del cuerpo con la imagen mental del sonido.</p>
   </section>
 
   <nav class="back" aria-label="Navegación del portafolio">
@@ -173,5 +287,14 @@
     <p><span dir="ltr">© 2026 Takafumi Horiuchi</span></p>
   </footer>
 </main>
+
+<!-- The enlargement overlay, empty until a figure is clicked. It lives in the
+     document rather than being built by works/figures.js so that the two
+     strings it needs are written in this page's language, like the rest of
+     the page. -->
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada" hidden>
+  <button class="lightbox__close" type="button" aria-label="Cerrar la imagen ampliada"></button>
+  <img class="lightbox__image" alt="">
+</div>
 </body>
 </html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="../../../theme.js"></script>
 <script>document.documentElement.classList.add("ascii-load-pending");setTimeout(()=>{if(!document.documentElement.dataset.asciiLoad)document.documentElement.classList.remove("ascii-load-pending")},2500);</script>
-<title>Arpeggicho: Mengubah arpeggio menjadi akor (Oktober 2026) — Takafumi Horiuchi</title>
+<title>Arpeggicho — Takafumi Horiuchi</title>
 <meta name="description" content="Arpeggicho, yang masih dalam pengembangan, merekam setiap nada saat Anda bermain dan melapiskan rekamannya agar arpeggio dapat didengar sebagai akor secara langsung.">
 <link rel="canonical" href="https://takafumihoriuchi.github.io/id/works/arpeggicho/">
 <link rel="alternate" hreflang="x-default" href="https://takafumihoriuchi.github.io/works/arpeggicho/">
@@ -27,8 +27,11 @@
 <link rel="icon" href="../../../favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/arpeggicho/page.css">
 <script src="../../../works/home-mark.js" defer></script>
+<script src="../../../works/figures.js" defer></script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Takafumi Horiuchi">
 <meta property="og:locale" content="id_ID">
@@ -54,7 +57,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -89,62 +93,172 @@
 <main>
   <header>
     <h1>Arpeggicho</h1>
-    <p class="arpeggicho-subtitle">Sistem yang mengubah arpeggio menjadi akor secara langsung</p>
+    <p class="arpeggicho-subtitle work-subtitle">Sistem yang mengubah arpeggio menjadi akor secara langsung</p>
     <p class="dateline">Oktober 2026</p>
   </header>
 
   <section class="arpeggicho-overview" id="overview" aria-labelledby="overview-title">
-    <h2 id="overview-title">1. Gambaran umum</h2>
-    <p>Sistem ini merekam setiap nada yang kita mainkan dan melapiskan rekamannya agar arpeggio dapat didengar sebagai akor. Bahkan dengan alat musik yang hanya dapat memainkan satu nada pada satu waktu, kita dapat mendengar nada-nada sendiri berbunyi bersama dan mengeksplorasi harmoninya secara langsung.</p>
+    <h2 id="overview-title">Gambaran umum</h2>
+    <p class="lead">Saat berlatih arpeggio pada saksofon, saya merasa sulit membayangkan bunyi akor yang terbentuk, meskipun sudah hafal urutan gerakan jarinya. Saksofon hanya dapat membunyikan satu nada pada satu waktu, dan nada yang ditiup menghilang satu per satu. Arpeggicho adalah aplikasi iPhone yang merekam setiap nada saat ditiup, terus membunyikannya, lalu melapiskannya dengan nada berikutnya. Bahkan dengan instrumen yang hanya dapat membunyikan satu nada pada satu waktu, pemain dapat mendengar akor yang terbentuk dari nadanya sendiri sambil bermain.</p>
+    <p>Saya tidak ingin membuat tuner yang menilai ketepatan nada. Saya ingin membuat alat yang mengalihkan perhatian dari gerakan jari ke hubungan dan paduan bunyi antarnada.</p>
+
     <figure class="video-embed">
       <iframe src="https://www.youtube-nocookie.com/embed/JM0M0jAgjAU" title="Demo langsung Arpeggicho" width="560" height="315" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-      <figcaption>Demonstrasi menggunakan prototipe yang masih dikembangkan</figcaption>
+      <figcaption>Demonstrasi menggunakan prototipe yang masih dikembangkan.</figcaption>
     </figure>
+
+    <dl class="work-facts">
+      <dt>Jenis proyek</dt>
+      <dd>Aplikasi iPhone (iOS 18 atau lebih baru; proyek pribadi, masih dalam pengembangan)</dd>
+      <dt>Waktu</dt>
+      <dd>September–Oktober 2026</dd>
+      <dt>Peran</dt>
+      <dd>Menentukan masalah, merancang pengalaman pengguna dan antarmuka, menentukan spesifikasi dan memutuskan apa yang diterapkan, serta melakukan pengujian pada perangkat fisik</dd>
+      <dt>Metode dan alat</dt>
+      <dd>SwiftUI, AVAudioEngine, C++17, Codex (implementasi)</dd>
+    </dl>
   </section>
 
-  <section class="arpeggicho-chapter" id="background" aria-labelledby="background-title">
-    <h2 id="background-title">2. Latar belakang dan masalah</h2>
-    <p>Saat berlatih arpeggio dengan saksofon, saya menyadari bahwa saya cenderung menghafalnya sebagai urutan gerakan jari atau pola penjarian. Saya sulit menghubungkan nada yang ditiup satu per satu dengan bunyi akor yang akan terbentuk jika nada-nada itu terdengar bersama.</p>
-    <p>Karena itu, saya merancang alat yang melapiskan nada-nada yang saya mainkan agar hubungan antara arpeggio dan akor dapat saya dengar.</p>
-  </section>
+  <section class="arpeggicho-chapter" id="experience" aria-labelledby="experience-title">
+    <h2 id="experience-title">Pengalaman — Nada yang ditiup terus berbunyi dan berpadu dengan nada berikutnya</h2>
+    <p>Ketika meniup nada C, E, dan G secara berurutan, bunyinya terdengar sebagai berikut.</p>
+    <ol class="work-list">
+      <li>Tiup C. Aplikasi belum membunyikan apa pun.</li>
+      <li>Beralih ke E. C yang baru saja ditiup terus berbunyi dan berpadu dengan E.</li>
+      <li>Beralih ke G. C dan E tetap berbunyi, sehingga ketiga nada berpadu.</li>
+      <li>Berhenti meniup. G ikut ditambahkan, dan terdengar triad yang seluruhnya terbentuk dari nada sendiri.</li>
+      <li>Tiup E lagi. E sebelumnya berhenti berbunyi, dan E yang sedang ditiup berpadu dengan C dan G.</li>
+    </ol>
 
-  <section class="arpeggicho-chapter" id="approach" aria-labelledby="approach-title">
-    <h2 id="approach-title">3. Pendekatan</h2>
-    <figure class="arpeggicho-pair">
+    <figure class="arpeggicho-pair arpeggicho-pair--phone">
       <div class="arpeggicho-pair__screens">
         <a href="../../../works/arpeggicho/assets/portrait-c-e.webp" aria-label="Perbesar tampilan C dan E">
-          <img src="../../../works/arpeggicho/assets/portrait-c-e.webp" width="786" height="1704" loading="lazy" alt="Tampilan vertikal Arpeggicho yang menunjukkan C dan E. Nama akor belum ditampilkan.">
+          <img src="../../../works/arpeggicho/assets/portrait-c-e.webp" width="786" height="1704" loading="lazy" decoding="async" alt="Tampilan vertikal Arpeggicho yang menunjukkan C dan E. Nama akor belum ditampilkan.">
         </a>
         <a href="../../../works/arpeggicho/assets/portrait-c-e-g.webp" aria-label="Perbesar tampilan C, E, dan G">
-          <img src="../../../works/arpeggicho/assets/portrait-c-e-g.webp" width="786" height="1704" loading="lazy" alt="Tampilan vertikal Arpeggicho yang menunjukkan C, E, dan G, serta nama akor C untuk C mayor.">
+          <img src="../../../works/arpeggicho/assets/portrait-c-e-g.webp" width="786" height="1704" loading="lazy" decoding="async" alt="Tampilan vertikal Arpeggicho yang menunjukkan C, E, dan G, serta nama akor C untuk C mayor.">
         </a>
       </div>
       <figcaption>Kiri: setelah memainkan C dan E. Kanan: nada G ditambahkan sehingga triad C mayor terbentuk lengkap.</figcaption>
     </figure>
-    <div class="arpeggicho-experience">
-      <h3>Pengalaman 1: Membentuk akor sambil bermain</h3>
-      <p>Sistem terus memutar nada-nada yang sudah dimainkan. Saat kita memainkan nada berikutnya sambil mendengarkan, nada yang dipertahankan bertumpuk dengan bunyi permainan saat itu. Dengan demikian, hubungan interval dan bunyi akor bisa didengar selama bermain.</p>
-    </div>
-    <div class="arpeggicho-experience">
-      <h3>Pengalaman 2: Mendengarkan kembali setelah bermain</h3>
-      <p>Setelah kita berhenti bermain, nada-nada yang direkam terus berbunyi bersama sebagai akor. Kita dapat mendengarkan kembali harmoni yang terbentuk dari arpeggio tersebut tanpa harus bermain pada saat yang sama.</p>
-    </div>
-    <div class="arpeggicho-experience">
-      <h3>Intinya: Menggunakan bunyi permainan sendiri</h3>
-      <p>Pemutaran menggunakan permainan kita sendiri yang direkam saat itu, bukan bunyi instrumen siap pakai. Warna bunyi dan intonasi kita tetap dipertahankan, sehingga baik saat membentuk akor sambil bermain maupun saat mendengarkannya kembali, yang terdengar tetaplah bunyi permainan kita sendiri.</p>
-    </div>
+
+    <p>Aplikasi hanya membunyikan nada yang sudah selesai ditiup. Nada yang sedang ditiup terdengar langsung dari instrumen. Hingga enam nada dapat dilapiskan.</p>
+    <p class="work-note">Saya memastikan pada iPhone bahwa nada sebelumnya terus berbunyi dan berpadu dengan nada berikutnya. Gambar layar dibuat di iOS Simulator untuk memeriksa tampilan pada setiap keadaan. Penggunaan aplikasi dapat dilihat dalam video di awal halaman.</p>
   </section>
 
-  <section class="arpeggicho-chapter" id="making" aria-labelledby="making-title">
-    <h2 id="making-title">4. Desain dan implementasi</h2>
-    <p>Karena sistem ini menangani bunyi di ruang fisik, tempat penggunaan serta kondisi masukan dan keluaran audio juga menjadi bagian dari desain. Saat mulai, sistem mengukur bunyi lingkungan selama sekitar satu detik untuk kalibrasi, lalu menggunakan tingkat volumenya untuk menyesuaikan ambang deteksi nada yang dimainkan.</p>
-    <p>Pengeras suara memutar rekaman sementara mikrofon menangkap nada baru di ruang yang sama. Mikrofon menerima keduanya, sehingga membedakan bunyi pemutaran dari nada yang baru dimainkan juga menjadi tantangan implementasi.</p>
-    <p>Bagian dengan tinggi nada atau volume yang tidak stabil tidak digunakan. Sistem memilih bagian stabil sepanjang 150–300 milidetik dari setiap rekaman dan memutarnya berulang dengan sambungan yang diperhalus. Puncak keluaran saat nada ditumpuk juga dibatasi agar volumenya tidak berlebihan.</p>
+  <section class="arpeggicho-chapter" id="sound" aria-labelledby="sound-title">
+    <h2 id="sound-title">Bunyi — Membunyikan nada yang ditiup sendiri, bukan nada sintetis</h2>
+    <p>Nada yang terus dibunyikan bukanlah suara instrumen yang disiapkan sebelumnya. Aplikasi memilih bagian sepanjang 150–300 milidetik dengan tinggi dan volume nada yang stabil dari nada yang baru saja ditiup, lalu mengulanginya dengan sambungan yang dihaluskan.</p>
+
+    <!-- Drawn in HTML, not as an image: the labels are text, so they follow
+         the theme and can be translated with the page. The diagram is
+         announced as one image; its label says what the boxes show. -->
+    <figure class="arpeggicho-loop">
+      <div class="arpeggicho-loop__diagram" role="img" aria-label="Diagram satu nada yang ditiup, dibagi menjadi tiga bagian: awal tiupan, bagian yang stabil, dan saat tepat sebelum beralih ke nada berikutnya. Hanya sebagian dari bagian yang stabil diambil dan diulang agar nada terus berbunyi.">
+        <p class="arpeggicho-loop__label">Satu nada yang ditiup</p>
+        <div class="arpeggicho-loop__row">
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--skip">Awal tiupan</span> <span class="arpeggicho-loop__stable"> <span class="arpeggicho-loop__cell">Bagian stabil</span> <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep">Bagian yang digunakan</span> </span> <span class="arpeggicho-loop__cell arpeggicho-loop__cell--skip">Tepat sebelum beralih</span>
+        </div>
+        <p class="arpeggicho-loop__label">Nada yang terus berbunyi (pengulangan bagian yang digunakan)</p>
+        <div class="arpeggicho-loop__row arpeggicho-loop__row--loop">
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep"></span>
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep"></span>
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep"></span>
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep"></span>
+        </div>
+      </div>
+      <figcaption>Bagian yang digunakan adalah 150–300 milidetik dari bagian yang stabil. Sekitar 60 milidetik pada awal tiupan dan sekitar 40 milidetik tepat sebelum beralih ke nada berikutnya tidak digunakan. Semuanya merupakan nilai pengaturan awal. Lebar bagian dalam diagram hanya ilustrasi dan tidak menunjukkan perbandingan durasi.</figcaption>
+    </figure>
+
+    <p>Karena bunyinya mempertahankan warna dan tinggi nada pemain, akor yang terdengar dapat dikaitkan dengan permainannya sendiri. Karena itu, tinggi nada tidak dikoreksi. Nada yang ditiup sedikit lebih tinggi tetap terdengar sedikit lebih tinggi, dan nada yang tidak memiliki bagian stabil tidak digantikan dengan nada sintetis.</p>
+    <p class="work-note">Dalam pengujian dengan nada sintetis, perbedaan tinggi nada hasil pengulangan terhadap nada aslinya maksimal sekitar 1,25 sen (1 sen adalah seperseratus semiton; targetnya dalam rentang ±5 sen).</p>
   </section>
 
-  <section class="arpeggicho-chapter" id="next" aria-labelledby="next-title">
-    <h2 id="next-title">5. Langkah berikutnya</h2>
-    <p>Sistem ini masih dikembangkan dan belum dirilis untuk umum. Saya ingin meningkatkan pengenalan bunyi dan membuat antarmuka lebih mudah digunakan saat berlatih. Manfaatnya bagi pembelajaran belum dievaluasi. Melalui latihan nyata, saya berencana meneliti apakah sistem ini membantu pemain mendengar hubungan antara arpeggio dan akor.</p>
+  <section class="arpeggicho-chapter" id="staff" aria-labelledby="staff-title">
+    <h2 id="staff-title">Notasi — Menggambarkan urutan nada yang ditiup dan akor yang terbentuk dalam satu tampilan</h2>
+    <p>Nada dalam arpeggio tersusun menurut waktu, sedangkan nada dalam akor berbunyi bersamaan. Untuk menampilkan keduanya dalam satu tampilan, saya menambahkan pita waktu pada paranada.</p>
+    <p>Not ditempatkan pada titik saat nada mulai ditiup, dan pita biru muda memanjang ke kanan selama nada berbunyi. Garis merah menandai “sekarang”, dan jumlah pita yang mencapai garis itu menunjukkan jumlah nada yang sedang berbunyi bersamaan.</p>
+
+    <figure class="arpeggicho-shot">
+      <a href="../../../works/arpeggicho/assets/staff.webp"><img src="../../../works/arpeggicho/assets/staff.webp" width="1200" height="720" loading="lazy" decoding="async" alt="Paranada Arpeggicho dengan kunci G dan nada C, E, serta G yang semakin tinggi dari kiri ke kanan. Pita biru muda memanjang dari setiap nada hingga garis vertikal merah di tepi kanan."></a>
+      <figcaption>Paranada saat tiga nada C, E, dan G berbunyi. Ketiga pita mencapai garis merah di sebelah kanan.</figcaption>
+    </figure>
+
+    <ul class="work-list">
+      <li>Saya menggunakan warna hanya jika memiliki makna. Biru muda menunjukkan durasi bunyi nada, sedangkan merah menandai garis “sekarang” dan mikrofon yang dibisukan. Selebihnya berwarna putih, hitam, dan abu-abu.</li>
+      <li>Garis paranada tidak bergerak. Posisi dan jaraknya tetap meskipun rentang nada berubah. Nada yang berada di luar tampilan ditunjukkan dengan panah dan nama nada di tepinya.</li>
+      <li>Nada dasar dan oktaf tampilan dapat dipilih sesuai instrumen transposisi. Pengaturan awalnya adalah B♭, sesuai saksofon tenor. Hanya tampilan yang berubah; bunyinya tidak ditransposisi.</li>
+    </ul>
+    <p>Awalnya, saya menumpangkan pita vertikal pucat pada garis “sekarang”. Pita itu hanya hiasan yang tidak berkaitan dengan masukan maupun tinggi nada, jadi saya menghapusnya dan mengubah garisnya menjadi merah.</p>
+
+    <figure class="arpeggicho-pair">
+      <div class="arpeggicho-pair__screens">
+        <a href="../../../works/arpeggicho/assets/now-line-before.webp" aria-label="Perbesar paranada sebelum perubahan">
+          <img src="../../../works/arpeggicho/assets/now-line-before.webp" width="786" height="760" loading="lazy" decoding="async" alt="Paranada sebelum perubahan. Di dekat sisi kanan terdapat garis vertikal tipis berwarna abu-abu yang ditumpangi pita vertikal abu-abu pucat di kedua sisinya. Pita biru muda dari not memanjang hingga garis tersebut.">
+        </a>
+        <a href="../../../works/arpeggicho/assets/now-line-after.webp" aria-label="Perbesar paranada setelah perubahan">
+          <img src="../../../works/arpeggicho/assets/now-line-after.webp" width="786" height="760" loading="lazy" decoding="async" alt="Paranada setelah perubahan. Urutan notnya sama, tetapi garis vertikalnya berwarna merah dan pita pucatnya sudah tidak ada.">
+        </a>
+      </div>
+      <figcaption>Kiri: sebelum perubahan, pita pucat menumpangi garis abu-abu. Kanan: setelah perubahan, dengan urutan not yang sama, hanya garis merah yang tersisa. Posisi paranada berbeda karena saya juga mengubah tata letaknya pada waktu yang sama.</figcaption>
+    </figure>
+  </section>
+
+  <section class="arpeggicho-chapter" id="display" aria-labelledby="display-title">
+    <h2 id="display-title">Tampilan — Menunjukkan nada yang berbunyi sesuai keadaan sebenarnya</h2>
+    <p>Layar hanya menandai nada yang benar-benar berbunyi. Saya membedakan tiga keadaan melalui isian kepala not.</p>
+    <ul class="work-list">
+      <li>Hitam: nada yang sedang dimainkan</li>
+      <li>Abu-abu: nada yang sudah selesai dimainkan, tetapi masih berbunyi</li>
+      <li>Kosong: nada yang tidak berbunyi, baik yang tidak dapat dilapiskan maupun yang sudah berhenti berbunyi</li>
+    </ul>
+
+    <figure class="arpeggicho-shot bleed">
+      <a href="../../../works/arpeggicho/assets/landscape-states.webp"><img src="../../../works/arpeggicho/assets/landscape-states.webp" width="1600" height="739" loading="lazy" decoding="async" alt="Tampilan horizontal Arpeggicho. Pada paranada terdapat tujuh not: satu hitam, tiga abu-abu, dan tiga kosong. Pita biru muda dari not hitam dan abu-abu mencapai garis vertikal merah di kanan. Pada garis itu terdapat bentuk belah ketupat dan angka +8¢. Di sebelah kanan, kolom «最有力コード» (akor paling mungkin) kosong, sedangkan kolom «他の候補» (kandidat lain) menampilkan Dadd9. Di bawahnya terdapat dua tombol bulat, masing-masing untuk mikrofon dan AC."></a>
+      <figcaption>Empat nada yang berbunyi adalah D, F♯, dan A berwarna abu-abu serta E berwarna hitam. Not kosong tidak dihitung. Keempat nada itu tidak cocok dengan akor yang bernada dasar C, nada pertama yang dimainkan, sehingga kolom kiri tetap kosong. Kolom kanan hanya menampilkan Dadd9 sebagai kandidat dengan nada dasar lain.</figcaption>
+    </figure>
+
+    <p>Nama akor juga ditampilkan berdasarkan prinsip yang sama. Aplikasi hanya menghitung nada yang berbunyi dan menampilkan nama di kolom kiri jika nada-nada itu tepat sesuai dengan nada penyusun akor yang bernada dasar sama dengan nada pertama yang dimainkan. Jika tidak cocok, kolom dibiarkan kosong, bukan diisi dengan nama akor yang mendekati.</p>
+    <p>Penyimpangan tinggi nada ditunjukkan oleh posisi belah ketupat pada garis merah dan angka dalam sen (+8¢ pada gambar). Warna tidak digunakan untuk menilai ketepatan nada.</p>
+  </section>
+
+  <section class="arpeggicho-chapter" id="controls" aria-labelledby="controls-title">
+    <h2 id="controls-title">Kontrol — Latihan dapat berlanjut meski kedua tangan terpakai</h2>
+    <p>Saksofon dipegang dengan kedua tangan. Karena itu, saya membatasi kontrol saat bermain menjadi dua tombol, yaitu mikrofon dan AC (hapus semua nada), serta menyediakan pilihan cara menghapus akor.</p>
+    <ul class="work-list">
+      <li>Manual (pengaturan awal): akor terus berbunyi hingga tombol AC ditekan.</li>
+      <li>Otomatis: jika tidak ada nada berikutnya selama jeda yang sama dengan rata-rata durasi nada yang dimainkan dalam arpeggio tersebut, aplikasi menghapus akor. Pemain dapat beralih ke arpeggio berikutnya tanpa menyentuh layar.</li>
+      <li>Suara: jika diaktifkan dalam pengaturan, akor dapat dihapus dengan mengucapkan “ōru kuria” (オールクリア, hapus semua). Pengenalan suara diproses sepenuhnya di dalam iPhone.</li>
+    </ul>
+    <p>Awalnya, aplikasi menghapus akor setelah 1,5 detik hening. Akibatnya, akor berhenti berbunyi tak lama setelah pemain selesai bermain. Saya menjadikan cara manual sebagai pengaturan awal agar akor lengkap dapat didengar selama jeda.</p>
+
+    <figure class="arpeggicho-shot bleed">
+      <a href="../../../works/arpeggicho/assets/landscape-muted-dark.webp"><img src="../../../works/arpeggicho/assets/landscape-muted-dark.webp" width="1600" height="739" loading="lazy" decoding="async" alt="Tampilan horizontal Arpeggicho dalam mode gelap. Tombol mikrofon berlatar putih dengan ikon mikrofon bergaris miring merah, yang menunjukkan bahwa mikrofon dibisukan. Pada paranada, pita dari tiga not mencapai garis vertikal merah di kanan. Not paling kanan, E, kosong dan pitanya berhenti sebelum garis."></a>
+      <figcaption>Hanya dua tombol di sebelah kanan yang perlu disentuh saat bermain. Gambar menunjukkan mikrofon yang dibisukan dalam mode gelap. Aplikasi tidak merekam nada baru, tetapi tiga nada yang telah dilapiskan tetap berbunyi dan pitanya masih mencapai garis “sekarang”.</figcaption>
+    </figure>
+  </section>
+
+  <section class="arpeggicho-chapter" id="environment" aria-labelledby="environment-title">
+    <h2 id="environment-title">Lingkungan — Merancang dengan mempertimbangkan suara di tempat penggunaan</h2>
+    <p>Dalam sistem yang berinteraksi dengan dunia fisik, tempat penggunaan serta kondisi masukan dan keluaran suara juga perlu dipertimbangkan dalam perancangan. Pengeras suara berbunyi di ruangan yang sama dengan mikrofon, sehingga suaranya tertangkap oleh mikrofon.</p>
+    <ul class="work-list">
+      <li>Saat mulai, aplikasi mengukur suara lingkungan selama sekitar 1 detik. Tingkat suara itu menjadi dasar untuk menentukan ambang pendeteksian nada yang dimainkan.</li>
+      <li>Aplikasi memilih keluaran audio secara otomatis sesuai perangkat yang terhubung. Aplikasi mendukung pencerminan layar ke televisi atau layar lain, serta earphone berkabel.</li>
+      <li>Aplikasi membatasi puncak keluaran agar suara tidak terlalu keras saat nada dilapiskan.</li>
+      <li>Jika masukan terlalu keras atau koneksi berubah, aplikasi berhenti secara otomatis. Aplikasi menampilkan alasan berhenti dan langkah berikutnya, dan tidak memulai ulang secara otomatis.</li>
+      <li>Seluruh pemrosesan suara berlangsung di dalam perangkat. Rekaman tidak disimpan atau diunggah secara otomatis.</li>
+    </ul>
+
+    <figure class="arpeggicho-shot arpeggicho-shot--narrow">
+      <a href="../../../works/arpeggicho/assets/notice-stopped.webp"><img src="../../../works/arpeggicho/assets/notice-stopped.webp" width="786" height="400" loading="lazy" decoding="async" alt="Bagian bawah layar Arpeggicho. Setelah simbol peringatan terdapat pemberitahuan «音が大きすぎるため停止しました。iPhoneを音源から少し離し、マイクボタンで始め直してください。» (Aplikasi berhenti karena suara terlalu keras. Jauhkan iPhone sedikit dari sumber suara, lalu tekan tombol mikrofon untuk memulai kembali). Di bawahnya berjajar tombol mikrofon bergaris miring merah dan tombol AC."></a>
+      <figcaption>Pemberitahuan saat aplikasi berhenti karena masukan terlalu keras. Pemberitahuan ini menjelaskan alasan berhenti dan langkah berikutnya.</figcaption>
+    </figure>
+  </section>
+
+  <section class="arpeggicho-chapter" id="reflection" aria-labelledby="reflection-title">
+    <h2 id="reflection-title">Pelajaran dari proyek ini</h2>
+    <p>Saya menetapkan prioritas dengan urutan: tidak mempertahankan nada yang keliru, menjaga kealamian suara pemain, memungkinkan latihan tanpa mengoperasikan aplikasi, lalu merapikan tampilan. Keputusan untuk tidak mengisi kekosongan dengan nada sintetis, tidak mengoreksi tinggi nada, dan tidak menampilkan nama akor yang tidak cocok semuanya ditentukan oleh urutan ini.</p>
+    <p>Mengubah sesuatu yang dipelajari sebagai gerakan jari menjadi paduan nada yang dapat didengar. Ini adalah upaya menggunakan teknologi untuk menjembatani gerakan tubuh dan gambaran dalam pikiran.</p>
   </section>
 
   <nav class="back" aria-label="Navigasi portofolio">
@@ -173,5 +287,14 @@
     <p><span dir="ltr">© 2026 Takafumi Horiuchi</span></p>
   </footer>
 </main>
+
+<!-- The enlargement overlay, empty until a figure is clicked. It lives in the
+     document rather than being built by works/figures.js so that the two
+     strings it needs are written in this page's language, like the rest of
+     the page. -->
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Gambar diperbesar" hidden>
+  <button class="lightbox__close" type="button" aria-label="Tutup tampilan diperbesar"></button>
+  <img class="lightbox__image" alt="">
+</div>
 </body>
 </html>

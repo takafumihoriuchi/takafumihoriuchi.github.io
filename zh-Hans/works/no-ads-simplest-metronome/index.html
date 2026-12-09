@@ -52,7 +52,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -65,14 +66,13 @@
       "image": "https://takafumihoriuchi.github.io/works/no-ads-simplest-metronome/assets/og.jpg",
       "datePublished": "2026-09",
       "inLanguage": "zh-Hans",
-      "author": {
-        "@id": "https://takafumihoriuchi.github.io/#person"
-      }
+      "author": { "@id": "https://takafumihoriuchi.github.io/#person" }
     }
   ]
 }
 </script>
 <link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/no-ads-simplest-metronome/page.css">
 <script src="../../../works/home-mark.js" defer></script>
 <script src="../../../works/figures.js" defer></script>
@@ -96,6 +96,7 @@
 
   <header>
     <h1>会搏动的<wbr>节拍器</h1>
+    <p class="work-subtitle">一款仅有一个画面的 iPhone 节拍器，通过圆的搏动显示节拍</p>
     <p class="dateline">2026年9月</p>
   </header>
 
@@ -131,20 +132,45 @@
       <p class="device__sound" hidden><button class="sound-toggle" type="button"><span class="sound-toggle__box"><span class="sound-toggle__on">开启声音</span><span class="sound-toggle__off">关闭声音</span></span></button></p>
     </figure>
 
-    <p>这是为自己练习次中音萨克斯而做的工具。打开就能开始，即使声音不易听清，也能看见节拍。从策划、设计，到 SwiftUI 实现与点击音合成，都由我独立完成。</p>
+    <p>这是为自己练习次中音萨克斯而做的工具。打开应用就能让节拍器发声，即使声音不易听清，也能看见节拍。</p>
+
+    <dl class="work-facts">
+      <dt>项目类型</dt>
+      <dd>iPhone 应用（个人制作）</dd>
+      <dt>时间</dt>
+      <dd>2026年9月</dd>
+      <dt>负责内容</dt>
+      <dd>策划、设计、实现、点击音合成</dd>
+      <dt>方法与工具</dt>
+      <dd>SwiftUI（不使用外部库）、自制调整面板和试听比较页面</dd>
+      <dt>发布</dt>
+      <dd><a class="ext" href="https://apps.apple.com/jp/app/id6817134229">App Store</a>（自2026年10月16日起）</dd>
+    </dl>
 
     <aside class="mn-download" aria-label="下载应用">
       <p class="mn-download__message">2026年10月16日，我在 App Store 发布了 No Ads Simplest Metronome。欢迎在 iPhone 上体验。</p>
       <div class="mn-download__actions">
-        <!-- Apple-provided English badge, unchanged. -->
+        <!-- Apple-provided Japanese badge, unchanged. -->
         <a class="mn-download__badge" href="https://apps.apple.com/jp/app/id6817134229">
-          <img src="../../../works/practice-log-n-share/assets/app-store-badge-en.svg" width="132" height="44" alt="在 App Store 下载">
+          <img src="../../../works/practice-log-n-share/assets/app-store-badge-en.svg" width="120" height="44" alt="在 App Store 下载">
         </a>
         <a class="mn-download__qr" href="https://apps.apple.com/jp/app/id6817134229">
           <img src="../../../works/no-ads-simplest-metronome/assets/app-store-qr.png" width="123" height="123" alt="链接至 App Store 上 No Ads Simplest Metronome 的二维码">
         </a>
       </div>
     </aside>
+
+    <!-- The product page as captured on the date in the caption (ja-JP, 1280px
+         wide, top 928px). The link goes to the store, not to a larger copy. -->
+    <figure class="store-page">
+      <a href="https://apps.apple.com/jp/app/id6817134229">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../../../works/no-ads-simplest-metronome/assets/app-store-page-ja-dark.webp">
+          <img src="../../../works/no-ads-simplest-metronome/assets/app-store-page-ja.webp" width="1600" height="1160" loading="lazy" decoding="async" alt="App Store 产品页面。页面上有应用图标和名称“広告のないシンプルなメトロノーム”（没有广告的简洁节拍器）、5.0分（4次评分）、开发者名称 Takafumi Horiuchi，以及预览视频和3张截图。">
+        </picture>
+      </a>
+      <figcaption>App Store 产品页面（截至2026年12月8日）。当前名称为“広告のないシンプルなメトロノーム”（没有广告的简洁节拍器）。</figcaption>
+    </figure>
   </section>
 
   <section>
@@ -160,7 +186,7 @@
         </div>
         <div class="touch-map__note touch-map__note--dots">
           <dt>节拍圆点</dt>
-          <dd>轻点增加一拍，每小节可设为 1 至 7 拍；也可以滑动增减拍数。</dd>
+          <dd>轻点增加1拍（每小节1–7拍），也可滑过圆点来增减拍数。</dd>
         </div>
         <div class="touch-map__note touch-map__note--circle">
           <dt>圆</dt>
@@ -177,18 +203,18 @@
 
   <section>
     <h2>搏动：对应每次节拍声的时刻与强弱</h2>
-    <p>应用利用 iOS 报告的音频输出延迟，调整圆形搏动的时机，使其与节拍声对齐。蓝牙耳机可能带来约 0.1–0.3 秒的延迟。圆形的膨胀幅度与节拍声的音量成正比：第一拍的音调更高、声音更响，搏动幅度也明显更大。</p>
+    <p>我根据 iOS 报告的音频输出延迟调整圆的显示，使搏动与听到点击音的时刻一致。使用蓝牙耳机时，可能会有约0.1–0.3秒的延迟。圆膨胀的幅度与点击音的音量成正比；第一拍的音调更高、声音更响，圆也膨胀得格外大。</p>
 
     <figure class="diagram">
       <picture>
         <source media="(max-width: 36rem)" srcset="../../../works/no-ads-simplest-metronome/assets/pulse-narrow.svg" width="420" height="188">
         <img src="../../../works/no-ads-simplest-metronome/assets/pulse.svg" width="720" height="231" loading="lazy" decoding="async" alt="一小节四拍的点击音与圆的大小曲线。每次点击时，大小曲线立即上升；第一拍达到原来的1.25倍，第2–4拍达到1.15倍，随后略微低于1倍，再恢复。">
       </picture>
-      <figcaption>一小节的点击音（填色）与圆的大小（线条）。120&nbsp;BPM，每小节4拍。圆在声音出现后0.02秒达到最大，像果冻一样稍微收缩过头，再静止。</figcaption>
+      <figcaption>一小节的点击音（填色）和圆的大小（线条），120&nbsp;BPM，每小节4拍。圆在声音发出后0.02秒达到最大，像果冻一样收缩得比原状稍小，再静止下来。</figcaption>
     </figure>
 
-    <p>每一拍的时刻由音频线程以采样为单位确定。计算方式不会累积误差，即使连续播放一小时，偏差也保持在0.5个采样以内。</p>
-    <p>上述 0.5 个采样这一数值的适用范围与计算条件仍需确认，不能将其理解为声音到达听者的时刻，或声音与屏幕同步程度的测量结果。</p>
+    <p>每一拍的时刻由音频线程以采样点为单位确定。计算方式不会累积误差：在计算一小时拍点的测试中（44.1&nbsp;kHz、137&nbsp;BPM），每一拍的起始位置与理想时刻的偏差均在0.5个采样点（约0.01毫秒）以内。</p>
+    <p class="work-note">该数值仅反映点击音在音频流中写入位置的计算精度。</p>
   </section>
 
   <section>
@@ -244,21 +270,21 @@
       <dt>设置页面</dt>
       <dd>所有操作在一个屏幕内完成。</dd>
       <dt>音色选择</dt>
-      <dd>强拍、弱拍两种声音就够了。选项会带来犹豫。</dd>
+      <dd>强拍和弱拍各一种声音就够了。选项会让人犹豫。</dd>
       <dt>音量滑块</dt>
       <dd>设备本身的音量键已经足够。</dd>
       <dt>浅色模式</dt>
       <dd>只保留一个黑色画面。</dd>
       <dt>8拍及以上</dt>
       <dd>12/8拍按4拍数，9/8拍按3拍数。</dd>
-      <dt>细分节拍（八分、三连音、十六分）</dt>
+      <dt>节拍细分（八分音符、三连音、十六分音符）</dt>
       <dd>不是应用成立的必要条件，留作优先考虑的新增功能。</dd>
       <dt>输入速度数值</dt>
       <dd>−/＋和拖动已经足够。</dd>
     </dl>
   </section>
 
-  <p class="colophon">应用以 SwiftUI 开发，不使用外部库，可在搭载 iOS&nbsp;17 或更高版本的 iPhone 上运行。英文名称为 No Ads Simplest Metronome。完整使用说明与隐私政策见<a class="ext" href="https://simplest-metronome.pages.dev/en/" hreflang="en">支持页面（英语）</a>。</p>
+  <p class="colophon">应用以 SwiftUI 开发，不使用外部库，可在搭载 iOS 17 或更高版本的 iPhone 上运行。App Store 上的英文名称为 Simple Metronome with No Ads。完整使用说明与隐私政策见<a class="ext" href="https://simplest-metronome.pages.dev/ja/">支持页面</a>。</p>
 
   <nav aria-label="作品集导航">
     <ul>

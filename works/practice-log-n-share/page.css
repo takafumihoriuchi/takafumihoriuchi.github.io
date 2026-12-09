@@ -652,29 +652,29 @@ html[lang] .work-facts { font-size: .875rem; }
    site from the page before it. The Japanese page has since dropped its
    numbered headings and its contents list as well; the rules for them below
    and above serve the other languages, which still carry both. */
-html[lang]:lang(ja) main {
+html[lang]:is(:lang(ja), :lang(zh), :lang(ko)) main {
   --space-para: 1.25rem;
   --pl-feature-gap: 2.5rem;
   --pl-figure-gap: 2.5rem;
   font-size: var(--text);
   line-height: var(--leading);
 }
-html[lang]:lang(ja) main h1 { line-height: 1.3; }
-html[lang]:lang(ja) main .dateline { margin-block: .35rem 0; font-size: inherit; line-height: inherit; }
-html[lang]:lang(ja) main h2 { font-size: 1.5rem; line-height: var(--leading); margin-block: 0 .875rem; }
-html[lang]:lang(ja) main h3 { font-size: .9375rem; font-weight: 600; line-height: 1.4; margin-block: 2.5rem .75rem; }
-html[lang]:lang(ja) main h4 { font-size: .875rem; font-weight: 600; line-height: var(--leading); margin-block: 2.5rem .75rem; }
+html[lang]:is(:lang(ja), :lang(zh), :lang(ko)) main h1 { line-height: 1.3; }
+html[lang]:is(:lang(ja), :lang(zh), :lang(ko)) main .dateline { margin-block: .35rem 0; font-size: inherit; line-height: inherit; }
+html[lang]:is(:lang(ja), :lang(zh), :lang(ko)) main h2 { font-size: 1.5rem; line-height: var(--leading); margin-block: 0 .875rem; }
+html[lang]:is(:lang(ja), :lang(zh), :lang(ko)) main h3 { font-size: .9375rem; font-weight: 600; line-height: 1.4; margin-block: 2.5rem .75rem; }
+html[lang]:is(:lang(ja), :lang(zh), :lang(ko)) main h4 { font-size: .875rem; font-weight: 600; line-height: var(--leading); margin-block: 2.5rem .75rem; }
 /* Outranks the two `auto-phrase` rules above, so the headings turn only at
    the <wbr> written into them (works/work.css has the rest of the rule). */
-html[lang]:lang(ja) main :is(h2, h3, h4) { word-break: keep-all; }
+html[lang]:is(:lang(ja), :lang(ko)) main :is(h2, h3, h4) { word-break: keep-all; }
 /* A sub-heading straight under a chapter heading keeps the 14px the chapter
    heading leaves under itself, whether or not it is wrapped in `.pl-feature`. */
-html[lang]:lang(ja) .pl-feature > h3:first-child,
-html[lang]:lang(ja) .pl-column > :is(h3, h4):first-child,
-html[lang]:lang(ja) main h2 + h3 { margin-block-start: 0; }
+html[lang]:is(:lang(ja), :lang(zh), :lang(ko)) .pl-feature > h3:first-child,
+html[lang]:is(:lang(ja), :lang(zh), :lang(ko)) .pl-column > :is(h3, h4):first-child,
+html[lang]:is(:lang(ja), :lang(zh), :lang(ko)) main h2 + h3 { margin-block-start: 0; }
 
 /* Chapters are parted by the section space, without a rule. */
-html[lang]:lang(ja) main > :is(.pl-chapter, .pl-resources) {
+html[lang]:is(:lang(ja), :lang(zh), :lang(ko)) main > :is(.pl-chapter, .pl-resources) {
   margin-block-start: var(--space-section);
   padding-block-start: 0;
   border-block-start: 0;
@@ -682,17 +682,17 @@ html[lang]:lang(ja) main > :is(.pl-chapter, .pl-resources) {
 
 /* The opening paragraphs sit in a <div>, which `section p` does not reach;
    they are justified like the paragraphs of every chapter after them. */
-html[lang]:lang(ja) .pl-intro { margin-block: 0 var(--space-para); }
-html[lang]:lang(ja) :is(.pl-overview, .pl-resources) p {
+html[lang]:is(:lang(ja), :lang(zh), :lang(ko)) .pl-intro { margin-block: 0 var(--space-para); }
+html[lang]:is(:lang(ja), :lang(zh), :lang(ko)) :is(.pl-overview, .pl-resources) p {
   text-align: justify;
   -webkit-hyphens: auto;
   hyphens: auto;
 }
 
 /* Captions: 12px, 12px under the figure, from the left edge. */
-html[lang]:lang(ja) main figcaption,
-html[lang]:lang(ja) .pl-slides__caption { font-size: .75rem; line-height: var(--leading); }
-html[lang]:lang(ja) main figcaption {
+html[lang]:is(:lang(ja), :lang(zh), :lang(ko)) main figcaption,
+html[lang]:is(:lang(ja), :lang(zh), :lang(ko)) .pl-slides__caption { font-size: .75rem; line-height: var(--leading); }
+html[lang]:is(:lang(ja), :lang(zh), :lang(ko)) main figcaption {
   margin-block-start: .75rem;
   text-align: justify;
   text-wrap: wrap;
@@ -702,28 +702,33 @@ html[lang]:lang(ja) main figcaption {
 /* Words inside a figure — the names under two drawings or two screens, the
    title of the sample bar — are labels, not captions: 13px, centred under the
    thing they name where there is one thing each. */
-html[lang]:lang(ja) main .pl-paper-challenges__labels {
+html[lang]:is(:lang(ja), :lang(zh), :lang(ko)) main .pl-paper-challenges__labels {
   font-size: .8125rem;
   line-height: 1.6;
   text-align: center;
   text-wrap: balance;
   word-break: keep-all;
 }
-html[lang]:lang(ja) .pl-evolution__screens p {
+html[lang]:is(:lang(ja), :lang(zh), :lang(ko)) .pl-evolution__screens p {
   margin-block: .75rem 0;
   font-size: .8125rem;
   line-height: 1.6;
   text-align: center;
 }
-html[lang]:lang(ja) .pl-practice-day__heading { font-size: .8125rem; line-height: 1.6; }
+html[lang]:is(:lang(ja), :lang(zh), :lang(ko)) .pl-practice-day__heading { font-size: .8125rem; line-height: 1.6; }
 
 /* The contents list keeps its form; its type comes onto the scale. */
-html[lang]:lang(ja) .pl-toc__title { font-size: .875rem; line-height: var(--leading); }
-html[lang]:lang(ja) .pl-toc a { font-size: .875rem; line-height: var(--leading); }
+html[lang]:is(:lang(ja), :lang(zh), :lang(ko)) .pl-toc__title { font-size: .875rem; line-height: var(--leading); }
+html[lang]:is(:lang(ja), :lang(zh), :lang(ko)) .pl-toc a { font-size: .875rem; line-height: var(--leading); }
 
 /* The facts list returns to the 13px works/work.css sets it at. */
-html[lang]:lang(ja) .work-facts { font-size: .8125rem; }
+html[lang]:is(:lang(ja), :lang(zh), :lang(ko)) .work-facts { font-size: .8125rem; }
 
 /* The line under the title says what the app does, in the weight of the text,
    as on every other work page. It was the one subtitle set bold. */
-html[lang]:lang(ja) .pl-subtitle { font-weight: 400; }
+html[lang]:is(:lang(ja), :lang(zh), :lang(ko)) .pl-subtitle { font-weight: 400; }
+
+/* Chinese takes the scale above with Japanese and Korean (2026-12-09), but it
+   is written without spaces and without <wbr>: a label must be allowed to
+   break between any two characters. */
+html[lang]:lang(zh) main .pl-paper-challenges__labels { word-break: normal; }

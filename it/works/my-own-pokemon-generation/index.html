@@ -3,14 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="/theme.js"></script>
+<script src="../../../theme.js"></script>
 <script>document.documentElement.classList.add("ascii-load-pending");setTimeout(()=>{if(!document.documentElement.dataset.asciiLoad)document.documentElement.classList.remove("ascii-load-pending")},2500);</script>
 <title>Generare un Pokémon tutto tuo: un prototipo di ricerca integrato nel gioco — Takafumi Horiuchi</title>
 <meta name="description" content="Un prototipo di ricerca che genera nuove specie di Pokémon dalle parole del giocatore durante la partita e le integra negli incontri e nella cattura, esplorando i vincoli di bilanciamento del gioco e l’attaccamento ai personaggi generati.">
 <link rel="canonical" href="https://takafumihoriuchi.github.io/it/works/my-own-pokemon-generation/">
-<!-- Alternates point at the same page in each language, never at that
-     language's home page — a reader deep in a work page who is dropped on a
-     front page has lost their place. See index.html for the x-default note. -->
 <link rel="alternate" hreflang="x-default" href="https://takafumihoriuchi.github.io/works/my-own-pokemon-generation/">
 <link rel="alternate" hreflang="en" href="https://takafumihoriuchi.github.io/works/my-own-pokemon-generation/">
 <link rel="alternate" hreflang="zh-Hans" href="https://takafumihoriuchi.github.io/zh-Hans/works/my-own-pokemon-generation/">
@@ -26,11 +23,10 @@
 <link rel="alternate" hreflang="it" href="https://takafumihoriuchi.github.io/it/works/my-own-pokemon-generation/">
 <link rel="alternate" hreflang="id" href="https://takafumihoriuchi.github.io/id/works/my-own-pokemon-generation/">
 <link rel="alternate" hreflang="eo" href="https://takafumihoriuchi.github.io/eo/works/my-own-pokemon-generation/">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css">
-<!-- Absolute URLs, as on the index: crawlers do not resolve relative paths. -->
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="icon" href="../../../favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../../style.css">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Takafumi Horiuchi">
 <meta property="og:locale" content="it_IT">
@@ -43,10 +39,6 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Nel Bosco Petalo, un’anziana chiede al giocatore che tipo di creatura immagini.">
 <meta name="twitter:card" content="summary_large_image">
-<!-- The Person node is repeated here rather than only referenced, so this page
-     stands on its own when it is read in isolation — which is the normal case
-     for a work page. The shared @id is what ties the two copies together as
-     one entity; see index.html for why the node is kept this small. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -60,7 +52,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -72,18 +65,16 @@
       "image": "https://takafumihoriuchi.github.io/works/my-own-pokemon-generation/assets/og.jpg",
       "datePublished": "2026-07",
       "inLanguage": "it",
-      "author": {
-        "@id": "https://takafumihoriuchi.github.io/#person"
-      },
+      "author": { "@id": "https://takafumihoriuchi.github.io/#person" },
       "isBasedOn": "https://github.com/pret/pokeemerald"
     }
   ]
 }
 </script>
-<link rel="stylesheet" href="/works/figures.css">
-<link rel="stylesheet" href="/works/my-own-pokemon-generation/page.css">
-<script src="/works/home-mark.js" defer></script>
-<script defer src="/works/figures.js"></script>
+<link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/my-own-pokemon-generation/page.css">
+<script src="../../../works/home-mark.js" defer></script>
+<script src="../../../works/figures.js" defer></script>
 <script type="module" src="/ascii/ascii-hero.js?v=20260930-2"></script>
 </head>
 <body>
@@ -109,7 +100,7 @@
   <ascii-hero data-scene="pokemon-generation" dir="ltr" translate="no" aria-hidden="true">
     <pre class="ascii-hero__canvas" aria-hidden="true" translate="no"> [ ] [ ] [ ]      .----------------.
  [ ] [ ] [ ] ---&gt; |  &lt;=  []  =&gt;   |
-                   '----------------'
+                   &#x27;----------------&#x27;
                                           ^^  ^^^  ^^ ^^^  ^^^ ^^^
                                        ^^^^ ^^ ^^^^ ^^ ^^^^ ^^ ^^^
                                     ^^^ ^^ ^^^^ ^^ ^^^^ ^^ ^^^^ ^^^
@@ -136,35 +127,35 @@
 
     <div class="shots">
       <figure>
-        <a href="/works/my-own-pokemon-generation/assets/01-npc-conversation.webp"><img src="/works/my-own-pokemon-generation/assets/01-npc-conversation.webp" width="560" height="373" alt="Una coppia di anziani si trova davanti al giocatore nel Bosco Petalo. Il dialogo chiede che tipo di creatura immagini."></a>
+        <a href="../../../works/my-own-pokemon-generation/assets/01-npc-conversation.webp"><img src="../../../works/my-own-pokemon-generation/assets/01-npc-conversation.webp" width="560" height="373" alt="Una coppia di anziani si trova davanti al giocatore nel Bosco Petalo. Il dialogo chiede che tipo di creatura immagini."></a>
         <figcaption>Il giocatore inizia parlando con l’anziana.</figcaption>
       </figure>
       <figure>
-        <a href="/works/my-own-pokemon-generation/assets/02-easy-chat-input.webp"><img src="/works/my-own-pokemon-generation/assets/02-easy-chat-input.webp" width="560" height="373" alt="Schermata Easy Chat con il titolo «Picture the creature:» (immagina la creatura) e le parole BEAUTIFUL, ATTACK e FIRE inserite."></a>
+        <a href="../../../works/my-own-pokemon-generation/assets/02-easy-chat-input.webp"><img src="../../../works/my-own-pokemon-generation/assets/02-easy-chat-input.webp" width="560" height="373" alt="Schermata Easy Chat con il titolo «Picture the creature:» (immagina la creatura) e le parole BEAUTIFUL, ATTACK e FIRE inserite."></a>
         <figcaption>Il giocatore descrive l’idea scegliendo sei parole dal vocabolario Easy Chat già presente in Pokémon Smeraldo.</figcaption>
       </figure>
       <figure>
-        <a href="/works/my-own-pokemon-generation/assets/03-generation-ready.webp"><img src="/works/my-own-pokemon-generation/assets/03-generation-ready.webp" width="560" height="373" loading="lazy" decoding="async" alt="Il giocatore è accanto all’erba alta nella foresta. Il dialogo dice: «The tall grass is rustling... Something is in there!» (l’erba alta si muove… c’è qualcosa!)."></a>
+        <a href="../../../works/my-own-pokemon-generation/assets/03-generation-ready.webp"><img src="../../../works/my-own-pokemon-generation/assets/03-generation-ready.webp" width="560" height="373" loading="lazy" decoding="async" alt="Il giocatore è accanto all’erba alta nella foresta. Il dialogo dice: «The tall grass is rustling... Something is in there!» (l’erba alta si muove… c’è qualcosa!)."></a>
         <figcaption>La generazione richiede alcuni minuti sul PC. Un verso segnala che la nuova specie è pronta.</figcaption>
       </figure>
       <figure>
-        <a href="/works/my-own-pokemon-generation/assets/04-wild-encounter.webp"><img src="/works/my-own-pokemon-generation/assets/04-wild-encounter.webp" width="560" height="373" loading="lazy" decoding="async" alt="Schermata di battaglia. Una lucertola rossa con fiamme sulla testa si trova di fronte al giocatore. È visualizzato il messaggio: &#x27;È apparso un FLAMEREL selvaggio!&#x27;"></a>
+        <a href="../../../works/my-own-pokemon-generation/assets/04-wild-encounter.webp"><img src="../../../works/my-own-pokemon-generation/assets/04-wild-encounter.webp" width="560" height="373" loading="lazy" decoding="async" alt="Schermata di battaglia. Una lucertola rossa con fiamme sulla testa si trova di fronte al giocatore. È visualizzato il messaggio: &#x27;È apparso un FLAMEREL selvaggio!&#x27;"></a>
         <figcaption>FLAMEREL, una lucertola di tipo Fuoco, compare dall’erba che si muove.</figcaption>
       </figure>
       <figure>
-        <a href="/works/my-own-pokemon-generation/assets/05-capture.webp"><img src="/works/my-own-pokemon-generation/assets/05-capture.webp" width="560" height="373" loading="lazy" decoding="async" alt="Durante la battaglia, una Poké Ball viene lanciata verso FLAMEREL."></a>
+        <a href="../../../works/my-own-pokemon-generation/assets/05-capture.webp"><img src="../../../works/my-own-pokemon-generation/assets/05-capture.webp" width="560" height="373" loading="lazy" decoding="async" alt="Durante la battaglia, una Poké Ball viene lanciata verso FLAMEREL."></a>
         <figcaption>Come le altre specie, può essere catturata con una Poké Ball.</figcaption>
       </figure>
       <figure>
-        <a href="/works/my-own-pokemon-generation/assets/06-nickname.webp"><img src="/works/my-own-pokemon-generation/assets/06-nickname.webp" width="560" height="373" loading="lazy" decoding="async" alt="Schermata di denominazione che chiede il soprannome di FLAMEREL. È inserito GGG."></a>
+        <a href="../../../works/my-own-pokemon-generation/assets/06-nickname.webp"><img src="../../../works/my-own-pokemon-generation/assets/06-nickname.webp" width="560" height="373" loading="lazy" decoding="async" alt="Schermata di denominazione che chiede il soprannome di FLAMEREL. È inserito GGG."></a>
         <figcaption>Come a qualsiasi altro Pokémon, si può assegnare un soprannome alla nuova specie.</figcaption>
       </figure>
       <figure>
-        <a href="/works/my-own-pokemon-generation/assets/07-party.webp"><img src="/works/my-own-pokemon-generation/assets/07-party.webp" width="560" height="373" loading="lazy" decoding="async" alt="Schermata della squadra. La specie generata ha un’icona propria e compare accanto a tre Pokémon esistenti."></a>
+        <a href="../../../works/my-own-pokemon-generation/assets/07-party.webp"><img src="../../../works/my-own-pokemon-generation/assets/07-party.webp" width="560" height="373" loading="lazy" decoding="async" alt="Schermata della squadra. La specie generata ha un’icona propria e compare accanto a tre Pokémon esistenti."></a>
         <figcaption>La nuova specie riceve un’icona dedicata e compare nella squadra del giocatore.</figcaption>
       </figure>
       <figure>
-        <a href="/works/my-own-pokemon-generation/assets/08-status.webp"><img src="/works/my-own-pokemon-generation/assets/08-status.webp" width="560" height="373" loading="lazy" decoding="async" alt="Riepilogo di FLAMEREL: tipo Fuoco, abilità Aiutofuoco (Blaze), natura Birbona (Naughty), incontrato al livello 7 nel Bosco Petalo."></a>
+        <a href="../../../works/my-own-pokemon-generation/assets/08-status.webp"><img src="../../../works/my-own-pokemon-generation/assets/08-status.webp" width="560" height="373" loading="lazy" decoding="async" alt="Riepilogo di FLAMEREL: tipo Fuoco, abilità Aiutofuoco (Blaze), natura Birbona (Naughty), incontrato al livello 7 nel Bosco Petalo."></a>
         <figcaption>I dati generati funzionano con la schermata di riepilogo già presente nel gioco.</figcaption>
       </figure>
     </div>
@@ -183,11 +174,11 @@
     <ol>
       <li><strong>Le persone definiscono i confini.</strong> I requisiti di equilibrio del gioco, leggibilità degli sprite e ammissibilità dei contenuti diventano regole esplicite e verificabili.</li>
       <li><strong>L’IA sviluppa proposte.</strong> Il modello usa le parole del giocatore per proporre valori nei campi consentiti.</li>
-      <li>Il sistema verifica che l’output rispetti le regole. Controlla automaticamente intervalli numerici, combinazioni di mosse e contenuti vietati.</li>
+      <li><strong>Il sistema verifica che l’output rispetti le regole.</strong> Controlla automaticamente intervalli numerici, combinazioni di mosse e contenuti vietati.</li>
       <li><strong>Il feedback riguarda solo le violazioni.</strong> Una proposta che viola una regola viene restituita con la motivazione e rigenerata.</li>
     </ol>
-    <p>Vincoli che proteggono il gioco. Ho fissato il totale delle statistiche di base tra 280 e 360, con limiti superiori e inferiori per ciascuna statistica. Le mosse sono state estratte dal codice sorgente del gioco e limitate a quelle dello stesso tipo della specie o di tipo Normale. Sono state escluse mosse da KO in un colpo, autodistruttive, a danno fisso ed eccessivamente potenti. Il validatore controllava anche il numero di mosse offensive e la presenza di mosse dello stesso tipo della specie. Tasso di cattura, tasso di crescita e altri fattori sono stati mantenuti fissi per contenere le differenze generate entro un intervallo adatto al confronto.</p>
-    <p>Vincoli che preservano la chiarezza visiva. Le forme del corpo sono selezionate tra opzioni con sagome leggibili anche in sprite piccoli. Sono limitati anche i termini utilizzabili per colori e caratteristiche. Sono esclusi tratti umani, sangue, armi e testo. Le istruzioni di generazione delle immagini includono sempre condizioni come «una sola creatura», «mostrare il corpo intero» e «nessun arto aggiuntivo».</p>
+    <p><strong>Vincoli che proteggono il gioco.</strong> Ho fissato il totale delle statistiche di base tra 280 e 360, con limiti superiori e inferiori per ciascuna statistica. Le mosse sono state estratte dal codice sorgente del gioco e limitate a quelle dello stesso tipo della specie o di tipo Normale. Sono state escluse mosse da KO in un colpo, autodistruttive, a danno fisso ed eccessivamente potenti. Il validatore controllava anche il numero di mosse offensive e la presenza di mosse dello stesso tipo della specie. Tasso di cattura, tasso di crescita e altri fattori sono stati mantenuti fissi per contenere le differenze generate entro un intervallo adatto al confronto.</p>
+    <p><strong>Vincoli che preservano la chiarezza visiva.</strong> Le forme del corpo sono selezionate tra opzioni con sagome leggibili anche in sprite piccoli. Sono limitati anche i termini utilizzabili per colori e caratteristiche. Sono esclusi tratti umani, sangue, armi e testo. Le istruzioni di generazione delle immagini includono sempre condizioni come «una sola creatura», «mostrare il corpo intero» e «nessun arto aggiuntivo».</p>
     <p>In un’esecuzione registrata, il modello aveva inizialmente proposto un totale di statistiche di base pari a 380. Il validatore ha rilevato la violazione e chiesto una nuova generazione, arrivando a una specifica con un totale di 320. Il contributo consiste nel processo che rifiuta risultati fuori dai vincoli definiti, senza affidarsi alla casualità di un risultato riuscito.</p>
   </section>
 
@@ -195,10 +186,10 @@
     <h2>Mantenere l’esperienza all’interno del gioco</h2>
     <p>Il giocatore usa soltanto conversazioni, scelta delle parole e incontri nell’erba presenti nel gioco: non c’è una schermata di generazione separata. Le elaborazioni più impegnative vengono eseguite da un processo Python sul PC, che scambia dati con il gioco attraverso file. Script Lua nell’emulatore mGBA collegano i due ambienti, preservando i comandi familiari del gioco e mantenendo esterna l’elaborazione dell’IA.</p>
     <ol>
-      <li>Generare la specifica. Un modello linguistico locale trasforma le sei parole in dati della specie, validati prima dell’uso.</li>
-      <li>Generare le immagini. Un modello di immagini crea un’illustrazione di riferimento, poi sprite frontale e posteriore e un’icona di squadra visivamente coerenti.</li>
+      <li><strong>Generare la specifica.</strong> Un modello linguistico locale trasforma le sei parole in dati della specie, validati prima dell’uso.</li>
+      <li><strong>Generare le immagini.</strong> Un modello di immagini crea un’illustrazione di riferimento, poi sprite frontale e posteriore e un’icona di squadra visivamente coerenti.</li>
       <li><strong>Convertire in dati di gioco.</strong> Le immagini vengono ridotte a 15 colori, poi convertite e compresse in sprite e palette compatibili con Game Boy Advance (GBA).</li>
-      <li>Integrare nel gioco in esecuzione. I dati vengono scritti in un’area riservata, introducendo la nuova specie senza riavviare il gioco.</li>
+      <li><strong>Integrare nel gioco in esecuzione.</strong> I dati vengono scritti in un’area riservata, introducendo la nuova specie senza riavviare il gioco.</li>
     </ol>
     <p>Gli stessi dati vengono salvati anche su disco, così la specie generata permane quando si ricarica il gioco. La generazione avviene una sola volta e non può essere annullata. Se il giocatore fugge o perde l’incontro, il Pokémon rimane nel mondo. Se lo sconfigge, non ricompare più. Questa irreversibilità rende l’essere «l’unico in quella partita» parte dell’esperienza.</p>
   </section>
@@ -207,10 +198,10 @@
     <h2>Che cosa ha confermato il prototipo</h2>
     <p>Ho realizzato da solo questo prototipo per verificarne la fattibilità tecnica. Non è né un gioco finito né uno studio con utenti. Di seguito distinguo ciò che ho verificato, ciò che ho implementato e ciò che resta da provare.</p>
     <ul class="plain">
-      <li>Verificato dall’inizio alla fine. In mGBA ho confermato l’intera sequenza: conversazione e scelta delle sei parole, generazione in background, integrazione nel gioco in esecuzione, incontro selvatico, cattura e inserimento del soprannome.</li>
+      <li><strong>Verificato dall’inizio alla fine.</strong> In mGBA ho confermato l’intera sequenza: conversazione e scelta delle sei parole, generazione in background, integrazione nel gioco in esecuzione, incontro selvatico, cattura e inserimento del soprannome.</li>
       <li><strong>Implementato per confronti futuri.</strong> Ho aggiunto due punti di partenza: generazione passiva senza input e generazione guidata dal giocatore attraverso la scelta delle parole. Conversazioni, incontri e catture possono essere registrati per confrontarli.</li>
-      <li>Collegato ai sistemi esistenti, ma non verificato con sessioni prolungate. Aumento di livello dopo la cattura, apprendimento delle mosse, battaglie, deposito nei box e uso dopo il salvataggio sono integrati con i sistemi di gioco esistenti. Non li ho verificati attraverso lunghe sessioni di gioco.</li>
-      <li>Lavoro futuro. La generazione di forme evolute durante la partita non è stata implementata e non sono stati condotti studi comparativi sull’attaccamento con più partecipanti.</li>
+      <li><strong>Collegato ai sistemi esistenti, ma non verificato con sessioni prolungate.</strong> Aumento di livello dopo la cattura, apprendimento delle mosse, battaglie, deposito nei box e uso dopo il salvataggio sono integrati con i sistemi di gioco esistenti. Non li ho verificati attraverso lunghe sessioni di gioco.</li>
+      <li><strong>Lavoro futuro.</strong> La generazione di forme evolute durante la partita non è stata implementata e non sono stati condotti studi comparativi sull’attaccamento con più partecipanti.</li>
     </ul>
   </section>
 
@@ -219,20 +210,20 @@
     <p>Giocare personalmente con il prototipo non mi ha fatto sviluppare un forte attaccamento al Pokémon generato. È la mia impressione di sviluppatore, non un risultato generalizzabile ad altri giocatori. Mi ha però suggerito che cosa variare in un futuro confronto.</p>
     <p>Due fattori mi sono sembrati degni di approfondimento.</p>
     <ul class="plain">
-      <li>Qualità del risultato. Se l’aspetto e l’idea del personaggio non sono abbastanza attraenti, essere «l’unico in quella partita» potrebbe non bastare a sostenere l’attaccamento.</li>
+      <li><strong>Qualità del risultato.</strong> Se l’aspetto e l’idea del personaggio non sono abbastanza attraenti, essere «l’unico in quella partita» potrebbe non bastare a sostenere l’attaccamento.</li>
       <li><strong>Profondità del coinvolgimento.</strong> Scegliere sei parole mi faceva percepire il risultato più come qualcosa di ricevuto che di creato. Sospetto che il coinvolgimento dipenda dalla qualità del processo creativo: riconsiderare scelte, confrontare alternative, rivedere dettagli e assumersi la responsabilità del risultato, più che fornire semplicemente più input.</li>
     </ul>
     <p>Al contrario, provo attaccamento per Hanagitsune, un personaggio che ho creato al di fuori del processo automatizzato del gioco, attraverso conversazioni ripetute con diversi strumenti di IA generativa e rifiniture manuali. Ho confrontato proposte, corretto dettagli e continuato fino a essere soddisfatto. Penso che abbiano contribuito a questo legame sia la qualità del risultato sia il mio coinvolgimento nel processo iterativo.</p>
 
     <figure class="pair">
-      <img src="/works/my-own-pokemon-generation/assets/hanagitsune-front.webp" width="560" height="560" loading="lazy" decoding="async" alt="Vista frontale di Hanagitsune, una volpe verde chiaro con una coda simile a tralci ricadenti coperti di fiori.">
-      <img src="/works/my-own-pokemon-generation/assets/hanagitsune-back.webp" width="560" height="560" loading="lazy" decoding="async" alt="Vista posteriore di Hanagitsune, che mostra tutta la lunghezza della coda fiorita.">
+      <img src="../../../works/my-own-pokemon-generation/assets/hanagitsune-front.webp" width="560" height="560" loading="lazy" decoding="async" alt="Vista frontale di Hanagitsune, una volpe verde chiaro con una coda simile a tralci ricadenti coperti di fiori.">
+      <img src="../../../works/my-own-pokemon-generation/assets/hanagitsune-back.webp" width="560" height="560" loading="lazy" decoding="async" alt="Vista posteriore di Hanagitsune, che mostra tutta la lunghezza della coda fiorita.">
       <figcaption>Hanagitsune, custode della foresta dalla coda fiorita. Dove corre spuntano erba e fiori, portando nuova vita anche alla terra arida. È considerato un simbolo della continua crescita della foresta.</figcaption>
     </figure>
 
     <figure class="pair">
-      <a href="/works/my-own-pokemon-generation/assets/09-hanagitsune-status.webp"><img src="/works/my-own-pokemon-generation/assets/09-hanagitsune-status.webp" width="560" height="373" loading="lazy" decoding="async" alt="Riepilogo di Hanagi2ne: tipo Erba, abilità Erbaiuto (Overgrow), natura Audace (Brave), incontrato al livello 7 nel Bosco Petalo. Lo sprite è una volpe verde chiaro con una coda fiorita."></a>
-      <a href="/works/my-own-pokemon-generation/assets/10-hanagitsune-battle.webp"><img src="/works/my-own-pokemon-generation/assets/10-hanagitsune-battle.webp" width="560" height="373" loading="lazy" decoding="async" alt="Schermata di battaglia: Hanagi2ne visto da dietro affronta un Poochyena selvatico. Il testo dice «Hanagi2ne used ABSORB!» (Hanagi2ne usa Assorbimento!)."></a>
+      <a href="../../../works/my-own-pokemon-generation/assets/09-hanagitsune-status.webp"><img src="../../../works/my-own-pokemon-generation/assets/09-hanagitsune-status.webp" width="560" height="373" loading="lazy" decoding="async" alt="Riepilogo di Hanagi2ne: tipo Erba, abilità Erbaiuto (Overgrow), natura Audace (Brave), incontrato al livello 7 nel Bosco Petalo. Lo sprite è una volpe verde chiaro con una coda fiorita."></a>
+      <a href="../../../works/my-own-pokemon-generation/assets/10-hanagitsune-battle.webp"><img src="../../../works/my-own-pokemon-generation/assets/10-hanagitsune-battle.webp" width="560" height="373" loading="lazy" decoding="async" alt="Schermata di battaglia: Hanagi2ne visto da dietro affronta un Poochyena selvatico. Il testo dice «Hanagi2ne used ABSORB!» (Hanagi2ne usa Assorbimento!)."></a>
       <figcaption>Hanagitsune, progettato attraverso dialogo ripetuto e rifiniture manuali, è stato implementato come specie nel gioco.</figcaption>
     </figure>
 

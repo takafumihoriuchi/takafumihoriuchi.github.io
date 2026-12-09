@@ -28,8 +28,9 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="stylesheet" href="../../style.css">
 <link rel="stylesheet" href="../figures.css">
+<link rel="stylesheet" href="../work.css">
 <link rel="stylesheet" href="page.css?v=20260904-6">
-<script src="../../works/home-mark.js" defer></script>
+<script src="../home-mark.js" defer></script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Takafumi Horiuchi">
 <meta property="og:locale" content="en_US">
@@ -55,7 +56,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -93,6 +95,7 @@
 
   <header>
     <h1>Motion Analysis of the Piano Action</h1>
+    <p class="work-subtitle">We ran a 3D simulation to see how the motion of a finger pressing a key translates into hammer speed and force on the string.</p>
     <p class="dateline">January 2020</p>
   </header>
 
@@ -114,15 +117,126 @@
 
   <section>
     <h2>Overview</h2>
-    <p class="lead">A grand piano’s action is the system of levers that transfers a keystroke to a hammer, which rises to strike a string and set it vibrating. This project recreated the action as a 3D model in SolidWorks* and used motion analysis to examine how input at the key translates into hammer speed and reaction force at the string.</p>
-    <p>The mechanism was modeled from scratch using reference images, then examined in two analyses: the relationship between the downward speed of the key and the upward speed of the hammer, and the relationship between the force applied to the key and the reaction force at the string. The simulation results were compared with theoretical values calculated from the model’s dimensions and pivot locations to check how it transmitted motion and force.</p>
-    <p class="citation">* SolidWorks is a 3D CAD system with tools for structural analysis of parts and motion analysis of mechanisms.</p>
+    <p class="lead">When a pianist presses a key, the motion travels through a series of levers, sending a hammer up to strike the string. Our team of three used a cross-sectional drawing to build a 3D model of this mechanism, called the piano action, in SolidWorks. We used motion analysis to study how the player’s input translates into hammer speed and force on the string. In the simulation, the hammer moved about 4.17 times as fast as the key. With 15 N applied to the key, the string pushed back with a peak force of 31 N. Both results were close to the values we calculated from the dimensions of the parts.</p>
 
-    <hr class="section-break">
+    <figure class="paper-figure model-figure">
+      <img src="assets/model.webp" width="904" height="600" decoding="async" alt="A 3D model of a piano action rendered with a wood-grain texture. The long key extends toward the front right, with the wippen, jack, hammer, and damper behind it. The entire assembly rests on a frame.">
+      <figcaption>A 3D model of the piano action assembled in SolidWorks. The long part extending toward the front right is the key. Pressing its tip raises the hammer at the back.</figcaption>
+    </figure>
+
+    <dl class="work-facts">
+      <dt>Project type</dt>
+      <dd>Master’s project</dd>
+      <dt>Date</dt>
+      <dd>January 2020</dd>
+      <dt>Team</dt>
+      <dd>Team of three. We built the model, ran the analyses, and prepared the slides together.</dd>
+      <dt>Methods and tools</dt>
+      <dd>Modeling and motion analysis in SolidWorks (3D CAD), with results checked against calculations based on part dimensions</dd>
+      <dt>Deliverables</dt>
+      <dd>3D model, two analyses, and 17 presentation slides in English</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>The question — How does a player’s input change from key to hammer?</h2>
+    <p>All the player sees is the key moving down. To find out what happens behind the key, we looked at two input–output pairs.</p>
+
+    <div class="figure-pair bleed">
+      <figure class="paper-figure">
+        <a href="assets/question-velocity.webp"><img src="assets/question-velocity.webp" width="1414" height="620" loading="lazy" decoding="async" alt="Side view of a piano action. At the far right, a downward arrow labeled v key marks the tip of the key. At the upper left, an upward arrow labeled v hammer marks the hammer head. Both arrows and their labels are red."></a>
+        <figcaption>Analysis 1 — Speed. If the tip of the key moves down at a given speed (<em>v</em><sub>key</sub>), how fast does the hammer rise (<em>v</em><sub>hammer</sub>)?</figcaption>
+      </figure>
+      <figure class="paper-figure">
+        <a href="assets/question-force.webp"><img src="assets/question-force.webp" width="1452" height="678" loading="lazy" decoding="async" alt="Side view with the key pressed down and the hammer in contact with the string above it. A downward arrow labeled F key marks the tip of the key. An upward arrow labeled V string marks the point where the hammer touches the string. Both arrows and their labels are red."></a>
+        <figcaption>Analysis 2 — Force. For a given force on the key (<em>F</em><sub>key</sub>), what force (<em>V</em><sub>string</sub>) does the string exert on the hammer at impact?</figcaption>
+      </figure>
+    </div>
+
+    <p>We compared both results with values calculated by treating the mechanism as a set of simple levers.</p>
+  </section>
+
+  <section>
+    <h2>Model — Tracing a cross-sectional drawing to build a working mechanism</h2>
+    <p>Rather than start with existing CAD files, we modeled the nine moving parts and the frame one by one, using a cross-sectional drawing as a template. To study the motion, we had to define where each part pivoted and where it touched the next part.</p>
+
+    <figure class="paper-figure">
+      <a href="assets/modeling-process.webp"><img src="assets/modeling-process.webp" width="1424" height="932" loading="lazy" decoding="async" alt="SolidWorks screenshot showing the reference cross-sectional drawing of the piano action at the upper left. In the center, a semitransparent copy of the drawing serves as a template, with the 3D parts modeled over its outlines. A list of parts and hinges appears on the left."></a>
+      <figcaption>We used a semitransparent copy of the cross-sectional drawing (upper left) as a template and modeled the parts over it.</figcaption>
+    </figure>
+
+    <p>Putting the parts in place wasn’t enough to make the model move. We used fixed and rotational constraints to define how the parts could move relative to one another. The model started with 54 degrees of freedom. Fixing two parts removed 12, and adding revolute joints to seven parts removed another 35, leaving 7.</p>
+    <p class="formula" role="math" aria-label="54 minus 12 minus 35 equals 7">54 − 12 − 35 = 7</p>
+
+    <figure class="paper-figure">
+      <a href="assets/constraints-overview.webp"><img src="assets/constraints-overview.webp" width="1492" height="808" loading="lazy" decoding="async" alt="A 3D model with parts labeled damper, wire, hammer, repetition lever, jack, wippen, key, capstan, damper lever, and frame. In the upper right, SolidWorks diagnostics show 54 degrees of freedom for 9 moving parts, minus 35 for 7 revolute joints and minus 12 for 2 fixed parts. The estimated and actual degrees of freedom are both 7, with 0 redundant constraints."></a>
+      <figcaption>Part names and SolidWorks’ constraint diagnostics. SolidWorks reported 7 degrees of freedom, matching our hand calculation, and 0 redundant constraints.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Speed — The hammer moves about four times as fast as the key</h2>
+    <p>Just after we applied a downward force of 5 N to the tip of the key, the tip reached 1,027 mm/s and the hammer reached 4,284 mm/s. The hammer moved about 4.17 times as fast as the key.</p>
+
+    <figure class="paper-figure line-art keeps-colour">
+      <a href="assets/velocity-graphs.webp"><img src="assets/velocity-graphs.webp" width="1600" height="884" loading="lazy" decoding="async" alt="Two stacked graphs of speed over time, with the key above and the hammer below. Each has a sharp peak just after the 1.0-second mark, circled in red. The peaks are labeled 1,027 millimeters per second for the key and 4,284 millimeters per second for the hammer."></a>
+      <figcaption>Simulated speeds, from slide 13 of the presentation. The upper graph shows the key; the lower graph shows the hammer.</figcaption>
+    </figure>
+
+    <p>We also calculated the speed ratio from the dimensions of the parts. We treated the action as three rigid bodies: the key, the intermediate mechanism, and the hammer. For each body, we measured two radii in the 3D model: one from the pivot to the point where the body receives motion and one from the pivot to the point where it transmits motion. Multiplying the output-to-input radius ratios for all three stages gives the speed ratio.</p>
+    <p class="formula formula-long formula-wrap" role="math" aria-label="Hammer speed divided by key speed equals the product of 88, 78, and 111 divided by the product of 200, 53, and 16, or about 4.49."><span>v<sub>hammer</sub> / v<sub>key</sub></span> <span>= (88 × 78 × 111) / (200 × 53 × 16)</span> <span>≈ 4.49</span></p>
+
+    <figure class="paper-figure">
+      <a href="assets/analysis-1-comparison.webp"><img src="assets/analysis-1-comparison.webp" width="1500" height="720" loading="lazy" decoding="async" alt="Side view of the 3D model with blue circles showing the rotation of the three rigid bodies. Red dashed lines show the radii from each pivot to its input and output points. The labels give r1 as 200 millimeters, r1 prime as 88 millimeters, r2 as 53 millimeters, r2 prime as 78 millimeters, r3 as 16 millimeters, and r3 prime as 111 millimeters."></a>
+      <figcaption>The six radii used in the calculation. Primed radii are on the output side, and unprimed radii are on the input side.</figcaption>
+    </figure>
+
+    <dl class="piano-stats">
+      <div><dt>Key (simulation)</dt><dd>1,027<small>mm/s</small></dd></div>
+      <div><dt>Hammer (simulation)</dt><dd>4,284<small>mm/s</small></dd></div>
+      <div><dt>Hammer (calculation)</dt><dd>4,614<small>mm/s</small></dd></div>
+    </dl>
+
+    <p>The calculation predicts a hammer speed of 4,614 mm/s, about 4.49 times the key speed. The simulated hammer speed was about 7% lower.</p>
+  </section>
+
+  <section>
+    <h2>Force — A 15 N push on the key produces a peak reaction force of 31 N at the string</h2>
+    <p>In the simulation, we applied a downward force of 15 N to the surface of the key and analyzed the string’s reaction force when the hammer struck it. The force spiked only at impact, reaching 31 N.</p>
+
+    <div class="figure-pair force-pair bleed">
+      <figure class="paper-figure">
+        <a href="assets/analysis-2-lever.webp"><img src="assets/analysis-2-lever.webp" width="1240" height="522" loading="lazy" decoding="async" alt="Side view of the 3D model. A red line along the key is labeled dk = 195 mm, and a red line along the hammer shank is labeled dh = 94 mm. An arrow labeled F key points down at the tip of the key, and an arrow labeled V string points up at the hammer head."></a>
+        <figcaption>The two lever arm lengths used in the calculation: 195 mm on the key side and 94 mm on the hammer side.</figcaption>
+      </figure>
+      <figure class="paper-figure line-art keeps-colour">
+        <a href="assets/reaction-force-graph.webp"><img src="assets/reaction-force-graph.webp" width="712" height="522" loading="lazy" decoding="async" alt="Graph of the string reaction force over time, with a single narrow peak of 31 newtons at 1.07 seconds. The force is nearly zero at all other times."></a>
+        <figcaption>String reaction force from the simulation.</figcaption>
+      </figure>
+    </div>
+
+    <p>Balancing the moments gives a reaction force of 31.1 N. The calculation assumes that the input force times the key-side lever arm equals the reaction force times the hammer-side lever arm.</p>
+    <p class="formula formula-long formula-wrap" role="math" aria-label="The string reaction force equals 15 times 195 divided by 94, which is 31.1 newtons"><span>V<sub>string</sub></span> <span>= (15 × 195) / 94</span> <span>= 31.1 N</span></p>
+
+    <dl class="piano-stats">
+      <div><dt>Key input force</dt><dd>15<small>N</small></dd></div>
+      <div><dt>String reaction force (simulation)</dt><dd>31<small>N</small></dd></div>
+      <div><dt>String reaction force (calculation)</dt><dd>31.1<small>N</small></dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>What I took away from the project</h2>
+    <p>A piano key is a tool that converts the motion of a finger into the faster motion of a hammer. The pivot locations and lever arm lengths determine how that motion changes. Geometry and measurements can explain how a tool responds to the person using it.</p>
+    <p>Rather than rely on intuition alone, I use working models to test how an object responds to a person’s movements. This approach is central to how I connect technology with human experience in my design work.</p>
+  </section>
+
+  <section class="work-materials">
+    <h2>Project materials</h2>
 
     <figure class="deck-figure bleed">
       <ol class="deck" tabindex="0" role="group" aria-label="Motion Analysis of the Piano Action: 17 slides. Scroll horizontally.">
-        <li><a href="assets/slide-01.webp"><img src="assets/slide-01.webp" width="1600" height="1200" alt="Title slide: “Motion Analysis of the Piano Action”."></a></li>
+        <li><a href="assets/slide-01.webp"><img src="assets/slide-01.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Title slide: “Motion Analysis of the Piano Action”."></a></li>
         <li><a href="assets/slide-02.webp"><img src="assets/slide-02.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="A photograph of the inside of a grand piano, introducing the row of action mechanisms behind the keys."></a></li>
         <li><a href="assets/slide-03.webp"><img src="assets/slide-03.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="A 3D model showing how the parts of the action move together when a key is pressed."></a></li>
         <li><a href="assets/slide-04.webp"><img src="assets/slide-04.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="A sectional model of the piano action, showing that pressing a key raises the hammer to strike the string."></a></li>
@@ -140,131 +254,11 @@
         <li><a href="assets/slide-16.webp"><img src="assets/slide-16.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="A comparison between the maximum string reaction force of 31 newtons and the theoretical value of 31.1 newtons from the lever principle."></a></li>
         <li><a href="assets/slide-17.webp"><img src="assets/slide-17.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="A list of references on mechanical models of the piano action."></a></li>
       </ol>
-    </figure>
-  </section>
-
-  <hr class="section-break">
-
-  <section>
-    <h2>Building a piano-action model for analysis</h2>
-    <h3>How a keystroke makes the hammer strike</h3>
-    <p>The piano action converts the downward motion of a key into the upward motion of a hammer. Pressing a key moves the capstan, wippen, jack, and repetition lever together, raising the hammer to strike the string. The player makes a single keystroke, but inside the mechanism, several parts rotate around different pivots and transfer motion through contact.</p>
-    <p>The 3D model includes the key, hammer, jack, wippen, repetition lever, capstan, damper, damper lever, and wire, along with their supporting frame. To model the motion, each part’s pivot and its points of contact with other parts had to be defined.</p>
-
-    <h3>Building the 3D model from a cross-sectional drawing</h3>
-    <p>Each part was modeled from scratch in 3D by tracing its outline over a cross-sectional drawing of the piano action. The parts were then assembled, with fixed connections and rotational joints corresponding to the physical mechanism. Defining these relationships turned the geometry into an analysis model that could move under applied forces.</p>
-
-    <figure class="paper-figure">
-      <a href="assets/modeling-process.webp"><img src="assets/modeling-process.webp" width="1424" height="932" loading="lazy" decoding="async" alt="SolidWorks screenshot showing a semitransparent cross-sectional drawing of a piano action, with the 3D parts modeled over its outlines. The Windows taskbar and component tree appear on the left."></a>
-      <figcaption>A cross-sectional reference drawing was used as a semitransparent underlay for tracing and modeling the parts in SolidWorks.</figcaption>
+      <figcaption>Scroll horizontally to see all 17 presentation slides (in English).</figcaption>
     </figure>
 
-    <figure class="paper-figure model-figure">
-      <a href="assets/solidworks-model.webp"><img src="assets/solidworks-model.webp" width="1452" height="916" loading="lazy" decoding="async" alt="SolidWorks on Windows, with the taskbar and component tree on the left and the piano-action 3D model in the center."></a>
-      <figcaption>The completed 3D model of the piano action in SolidWorks.</figcaption>
-    </figure>
-
-    <h3>Verifying the assembly’s degrees of freedom</h3>
-    <p>The assembly contains nine moving parts, excluding the fixed frame, for a total of 54 unconstrained degrees of freedom. Fixing the capstan and wire to other parts removes 12 degrees of freedom. Rotational joints on the remaining seven parts remove another 35, leaving the CAD assembly with 7 degrees of freedom:</p>
-    <p class="formula" role="math" aria-label="54 minus 12 minus 35 equals 7">54 − 12 − 35 = 7</p>
-    <p>SolidWorks’ constraint diagnostics also reported 7 estimated and 7 actual degrees of freedom, with 0 redundant constraints. This confirmed that the parts and constraints defined for this project had been assembled as intended; it does not establish the degrees of freedom of every physical piano action.</p>
-
-    <figure class="paper-figure">
-      <a href="assets/constraints-overview.webp"><img src="assets/constraints-overview.webp" width="1492" height="808" loading="lazy" decoding="async" alt="The labeled piano-action model and its degrees-of-freedom calculation: 54 minus 12 removed by fixed connections and 35 removed by rotational joints, leaving 7."></a>
-      <figcaption>Part names and assembly constraints. SolidWorks’ diagnostics reported 7 degrees of freedom and 0 redundant constraints.</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>Two analyses of key input</h2>
-    <p>The model was examined in two separate analyses. Analysis 1 compared key speed with hammer speed. Analysis 2 compared the force applied to the key with the reaction force at the string. Separating these input–output relationships made the complex linkage easier to analyze using geometric speed ratios and lever balance.</p>
-    <p>For comparison, the mechanism was simplified into rotating elements and analyzed theoretically. Agreement between the theoretical and simulated values would indicate that the model’s motion was consistent with its specified dimensions and constraints.</p>
-
-    <figure class="paper-figure">
-      <a href="assets/analysis-overview.webp"><img src="assets/analysis-overview.webp" width="1518" height="968" loading="lazy" decoding="async" alt="Two diagrams pairing the key and hammer speeds in analysis 1, and the force applied to the key and the reaction force at the string in analysis 2."></a>
-      <figcaption>The two input–output comparisons: key speed versus hammer speed in analysis 1, and force applied to the key versus reaction force at the string in analysis 2.</figcaption>
-    </figure>
-
-    <h3>Analysis 1: From key speed to hammer speed</h3>
-    <p>For the speed calculation, the action was simplified into three rigid bodies: the key, an intermediate mechanism centered on the wippen, and the hammer. Treating motion as a sequence of contacts from ① to ③ made it possible to analyze the linkage as three stages of rotation.</p>
-
-    <figure class="paper-figure">
-      <a href="assets/analysis-1-components.webp"><img src="assets/analysis-1-components.webp" width="1206" height="532" loading="lazy" decoding="async" alt="The piano action is color-coded as three rigid bodies: ① the key, ② the intermediate mechanism centered on the wippen, and ③ the hammer."></a>
-      <figcaption>The simplified model has three rigid bodies: ① the key, ② the intermediate mechanism, and ③ the hammer.</figcaption>
-    </figure>
-
-    <p>All points on a rigid body share the same angular velocity. If <em>r</em> is the distance from the pivot and <em>v</em> is the linear speed at that point, then <em>v</em> = <em>ωr</em>. Assuming that speed transfers between bodies without loss at each contact point, hammer speed can be calculated by multiplying the output-to-input radius ratios across the three stages, then multiplying that product by key speed.</p>
-    <p class="formula formula-long" role="math" aria-label="Hammer speed equals r one prime times r two prime times r three prime, divided by r one times r two times r three, multiplied by key speed">v<sub>hammer</sub> = (r<sub>1</sub>′ r<sub>2</sub>′ r<sub>3</sub>′ / r<sub>1</sub> r<sub>2</sub> r<sub>3</sub>) v<sub>key</sub></p>
-
-    <figure class="paper-figure">
-      <a href="assets/analysis-1-radii.webp"><img src="assets/analysis-1-radii.webp" width="1300" height="754" loading="lazy" decoding="async" alt="Diagram showing the distances from each of the three pivots to its input and output points, labeled r1, r1 prime, r2, r2 prime, r3, and r3 prime."></a>
-      <figcaption>The distance from each pivot to its input and output points defines the radii. Multiplying the three output-to-input radius ratios gives the overall speed ratio.</figcaption>
-    </figure>
-
-    <h4>Input conditions and results</h4>
-    <p>In SolidWorks Motion Analysis, a downward force of 5 N was applied at the end of the key. The linear speeds of the key end and hammer were recorded. Immediately after the force began, their peak speeds were 1,027 mm/s and 4,284 mm/s, respectively, giving a simulated hammer-to-key speed ratio of about 4.17.</p>
-
-    <figure class="paper-figure">
-      <a href="assets/slide-13.webp"><img src="assets/slide-13.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Key and hammer speed plotted over time, with peaks just after the force is applied at 1,027 and 4,284 millimeters per second, respectively."></a>
-      <figcaption>Key and hammer speeds both peak just after the force is applied. The hammer reaches the higher speed.</figcaption>
-    </figure>
-
-    <table class="results-table">
-      <caption>Peak speeds in analysis 1</caption>
-      <thead>
-        <tr><th scope="col">Quantity and method</th><th scope="col">Speed</th></tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row">Key (simulation)</th><td>1,027 mm/s</td></tr>
-        <tr><th scope="row">Hammer (theory)</th><td>4,614 mm/s</td></tr>
-        <tr><th scope="row">Hammer (simulation)</th><td>4,284 mm/s</td></tr>
-      </tbody>
-    </table>
-
-    <h4>Comparison with theory</h4>
-    <p>The measured radii were <em>r</em><sub>1</sub> = 200 mm, <em>r</em><sub>1</sub>′ = 88 mm, <em>r</em><sub>2</sub> = 53 mm, <em>r</em><sub>2</sub>′ = 78 mm, <em>r</em><sub>3</sub> = 16 mm, and <em>r</em><sub>3</sub>′ = 111 mm. Substituting these values gives an idealized speed ratio of about 4.49. At a key speed of 1,027 mm/s, the predicted hammer speed is 4,614 mm/s.</p>
-
-    <figure class="paper-figure">
-      <a href="assets/analysis-1-comparison.webp"><img src="assets/analysis-1-comparison.webp" width="1500" height="720" loading="lazy" decoding="async" alt="The six radii used to calculate the speed ratio, marked on the SolidWorks 3D model."></a>
-      <figcaption>The six radii measured from the 3D model, used to calculate the theoretical hammer speed of 4,614 mm/s.</figcaption>
-    </figure>
-
-    <p>The simulated hammer speed of 4,284 mm/s was about 7% below the theoretical value, while showing a similar degree of speed amplification. The theoretical calculation uses three idealized rigid bodies, whereas the simulation represents the individual parts. The numerical difference alone does not establish its cause.</p>
-
-    <h3>Analysis 2: From key force to string reaction force</h3>
-    <p>In the second analysis, a downward force of 15 N was applied to the key surface, and the reaction force at the string was recorded at impact. The key input, <em>F</em><sub>key</sub>, began increasing at 1.0 seconds and reached 15 N. The reaction force, <em>V</em><sub>string</sub>, peaked at 31 N when the hammer struck.</p>
-
-    <figure class="paper-figure graph-figure line-art">
-      <a href="assets/force-key-graph-en.svg"><img src="assets/force-key-graph-en.svg" width="1060" height="750" loading="lazy" decoding="async" alt="Illustrative graph of the key input, F key, over time. It begins rising at 1 second, holds at 15 newtons, then returns to zero."></a>
-      <figcaption>The force applied to the key, <em>F</em><sub>key</sub>, begins at 1.0 seconds and reaches 15 N.</figcaption>
-    </figure>
-
-    <figure class="paper-figure graph-figure line-art">
-      <a href="assets/force-string-graph-en.svg"><img src="assets/force-string-graph-en.svg" width="1060" height="750" loading="lazy" decoding="async" alt="Illustrative graph of the string reaction force, V string, over time, with a peak of 31 newtons on impact."></a>
-      <figcaption>The reaction force at the string, <em>V</em><sub>string</sub>, peaks at 31 N on impact.</figcaption>
-    </figure>
-
-    <p>For comparison, a simplified lever-balance calculation was made using the arm lengths on the key and hammer sides.</p>
-    <p class="formula formula-long" role="math" aria-label="The lever-balance comparison value equals 15 times 195 divided by 94, which is 31.1 newtons">V<sub>string</sub> = (15 × 195) / 94 = 31.1 N</p>
-    <p>Using arm lengths of 195 mm on the input side and 94 mm on the string side gives a static lever-balance comparison value of 31.1 N. This is 0.1 N above the simulated peak of 31 N. The conditions under which this static calculation can be applied to the instantaneous reaction-force peak at impact still need confirmation.</p>
-
-    <figure class="paper-figure">
-      <a href="assets/analysis-2-lever.webp"><img src="assets/analysis-2-lever.webp" width="1240" height="522" loading="lazy" decoding="async" alt="Force-balance diagram showing the 195-millimeter arm on the key-input side and the 94-millimeter arm on the string side."></a>
-      <figcaption>A static lever-balance comparison using a key input of 15 N and the arm lengths gives 31.1 N, close to the simulated peak of 31 N.</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>Comparing simulation with theory</h2>
-    <h3>Results of the two comparisons</h3>
-    <p>In analysis 1, the theoretical hammer speed was 4,614 mm/s, compared with 4,284 mm/s in the simulation. In analysis 2, the static lever-balance comparison value was 31.1 N, compared with a simulated peak of 31 N. Both comparisons showed close agreement between the 3D model and the theoretical calculations.</p>
-
-    <h3>Interpreting the differences</h3>
-    <p>The theoretical calculation reduces the action to three rigid bodies and assumes that motion and force transfer through their contact points without loss. The simulation represents the individual components instead. These different representations are important when interpreting the results, but attributing the remaining gap to energy loss or material deformation requires confirmation of the simulation settings.</p>
-
-    <h3>Conclusion</h3>
-    <p>The 3D simulation closely matched the theoretical comparisons for hammer speed and string reaction force. Within these comparisons, the model built from a cross-sectional drawing reproduced the transfer of motion and force expected from the specified geometry and constraints.</p>
-    <p>The project connected several stages of modeling: interpreting a cross-sectional drawing, translating relationships between parts into CAD constraints, and simplifying the assembly into a mechanical model suited to each analysis.</p>
+    <p class="citation">The title slide credits three team members: Horiuchi, Hou, and Sun.</p>
+    <p class="citation">According to the slides, the cross-sectional drawing we traced comes from Arthur A. Reblitz’s Piano Servicing, Tuning, and Rebuilding: For the Professional, the Student, and the Hobbyist (Vestal Press, 1997). Slide 17 lists the other references.</p>
   </section>
 
   <nav aria-label="Portfolio navigation">

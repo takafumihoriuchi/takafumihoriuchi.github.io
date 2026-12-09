@@ -184,9 +184,10 @@ html[lang] main .arpeggicho-loop__label:not(:first-child) { margin-block-start: 
 .arpeggicho-chapter > .arpeggicho-pair:last-child { margin-block-end: 0; }
 
 /* ── Added 2026-12-09: the Japanese edition on the shared scale ─────────────
-   Nothing above this line is changed. Every rule below is scoped to
-   `:lang(ja)` (or to a class only the Japanese page uses), so the other
-   editions keep the rhythm written above.
+   Nothing above this line is changed. The rules below are scoped to the
+   languages set on the Japanese scale (Japanese, Chinese, Korean — style.css
+   gives the three one scale), so the other editions keep the rhythm written
+   above.
 
    The Japanese work pages are set on one scale (DESIGN.md §2): body 14px on a
    1.75 leading, section headings 24px with 14px under them, the date 14px,
@@ -194,35 +195,35 @@ html[lang] main .arpeggicho-loop__label:not(:first-child) { margin-block-start: 
    around a figure, and sections parted by space alone — 96px and no rule.
    This page had followed the practice-log page a step larger (16px on 1.85),
    with centred captions and a hairline between chapters. */
-html[lang]:lang(ja) main {
+html[lang]:is(:lang(ja), :lang(zh), :lang(ko)) main {
   --space-para: 1.25rem;
   font-size: var(--text);
   line-height: var(--leading);
 }
-html[lang]:lang(ja) main h1 { line-height: 1.3; }
-html[lang]:lang(ja) main .dateline { margin-block: .35rem 0; font-size: inherit; line-height: inherit; }
-html[lang]:lang(ja) main h2 { font-size: 1.5rem; line-height: var(--leading); margin-block: 0 .875rem; }
-html[lang]:lang(ja) main h3 { font-size: .9375rem; font-weight: 600; line-height: 1.4; margin-block: 2.5rem .75rem; }
+html[lang]:is(:lang(ja), :lang(zh), :lang(ko)) main h1 { line-height: 1.3; }
+html[lang]:is(:lang(ja), :lang(zh), :lang(ko)) main .dateline { margin-block: .35rem 0; font-size: inherit; line-height: inherit; }
+html[lang]:is(:lang(ja), :lang(zh), :lang(ko)) main h2 { font-size: 1.5rem; line-height: var(--leading); margin-block: 0 .875rem; }
+html[lang]:is(:lang(ja), :lang(zh), :lang(ko)) main h3 { font-size: .9375rem; font-weight: 600; line-height: 1.4; margin-block: 2.5rem .75rem; }
 /* Outranks the `auto-phrase` rule above, so a heading turns only at the <wbr>
    written into it (works/work.css has the rest of the rule). */
-html[lang]:lang(ja) main :is(h2, h3) { word-break: keep-all; }
+html[lang]:is(:lang(ja), :lang(ko)) main :is(h2, h3) { word-break: keep-all; }
 
 /* Chapters are parted by the section space, without a rule. */
-:lang(ja) .arpeggicho-chapter {
+:is(:lang(ja), :lang(zh), :lang(ko)) .arpeggicho-chapter {
   margin-block-start: var(--space-section);
   padding-block-start: 0;
   border-block-start: 0;
 }
 
 /* Figures and the video keep 40px either side. */
-:lang(ja) .video-embed,
-:lang(ja) .arpeggicho-pair,
-:lang(ja) .arpeggicho-shot,
-:lang(ja) .arpeggicho-loop { margin-block: 2.5rem; }
-:lang(ja) .arpeggicho-chapter > :is(.arpeggicho-pair, .arpeggicho-shot, .arpeggicho-loop):last-child { margin-block-end: 0; }
+:is(:lang(ja), :lang(zh), :lang(ko)) .video-embed,
+:is(:lang(ja), :lang(zh), :lang(ko)) .arpeggicho-pair,
+:is(:lang(ja), :lang(zh), :lang(ko)) .arpeggicho-shot,
+:is(:lang(ja), :lang(zh), :lang(ko)) .arpeggicho-loop { margin-block: 2.5rem; }
+:is(:lang(ja), :lang(zh), :lang(ko)) .arpeggicho-chapter > :is(.arpeggicho-pair, .arpeggicho-shot, .arpeggicho-loop):last-child { margin-block-end: 0; }
 
 /* Captions: 12px, 12px under the figure, from the left edge. */
-html[lang]:lang(ja) main figcaption {
+html[lang]:is(:lang(ja), :lang(zh), :lang(ko)) main figcaption {
   margin-block-start: .75rem;
   font-size: .75rem;
   line-height: var(--leading);
@@ -233,9 +234,9 @@ html[lang]:lang(ja) main figcaption {
 /* A widened screen keeps its caption on the text column on a phone too, where
    the figure runs a few pixels past the column (works/work.css, restated
    because the rule above for `.arpeggicho-shot.bleed` outranks it). */
-:lang(ja) .arpeggicho-shot.bleed figcaption { max-width: min(var(--measure), calc(100vw - 3rem)); }
+:root .arpeggicho-shot.bleed figcaption { max-width: min(var(--measure), calc(100vw - 3rem)); }
 
 /* The two whole portrait screens take the display's own corner, as the whole
    screens on the other app pages do. Crops of a screen keep the small radius
-   above. The class is on the Japanese page only. */
+   above. */
 .arpeggicho-pair--phone .arpeggicho-pair__screens img { border-radius: 14.1% / 6.49%; }

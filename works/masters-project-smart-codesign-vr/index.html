@@ -28,8 +28,10 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="stylesheet" href="../../style.css">
 <link rel="stylesheet" href="../figures.css">
+<link rel="stylesheet" href="../work.css">
 <link rel="stylesheet" href="page.css">
-<script src="../../works/home-mark.js" defer></script>
+<script src="../home-mark.js" defer></script>
+<script src="../figures.js" defer></script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Takafumi Horiuchi">
 <meta property="og:locale" content="en_US">
@@ -55,7 +57,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -77,7 +80,6 @@
   ]
 }
 </script>
-<script defer src="../figures.js"></script>
 <script type="module" src="/ascii/ascii-hero.js?v=20260930-2"></script>
 </head>
 <body>
@@ -97,6 +99,7 @@
 
   <header>
     <h1>Developing a VR system for children to prototype interactive objects</h1>
+    <p class="work-subtitle">A VR prototyping environment where children use their own hands to build and test the smart objects they imagined on paper</p>
     <p class="dateline">February 2021</p>
   </header>
 
@@ -112,147 +115,135 @@
 
   <section>
     <h2>Overview</h2>
-    <p class="lead">Smart Codesign VR is a prototype platform for building and testing interactive “smart objects” in virtual reality. Players choose three cards, one each for environment, input and output, then use physical movements to define when an object responds and what it does. They can place the completed virtual object in a park and test its behavior.</p>
-    <p>The project builds on SNaP (The Smart Nature Protagonists), a board game developed by i3Lab at Politecnico di Milano. In SNaP, children combine cards to invent smart objects and describe them in a sentence on paper. This project aimed to turn those descriptions into virtual objects that children could assemble and interact with through their own movements.</p>
-    <p>Our four-person team designed and implemented the system for the final project in Advanced User Interfaces at Politecnico di Milano in the 2020–21 academic year. We designed it for children aged 11–13, with particular attention to children with neurodevelopmental disorders (NDD). Built in Unity and C# for Oculus Quest 2, the prototype supports the complete sequence from card selection to interaction in the virtual park.</p>
+    <p class="lead">In the SNaP board game, children combine cards to imagine “smart objects”: everyday things equipped with sensors and a way to respond to what they sense. But each idea went no further than a sentence on paper. In VR, children can now build the object described in that sentence with their own hands and test how it works.</p>
+    <p>Children grab cards to select them, use hand movements to decide what the object does and when, and take it into a virtual park. Our team of four built a working prototype of this entire sequence for Oculus Quest 2.</p>
 
     <figure class="video-embed">
       <iframe src="https://www.youtube-nocookie.com/embed/iU2oaV-T-zE" title="Smart Codesign VR demo video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-      <figcaption>Demo: selecting cards, defining an input condition and an output behavior, and testing the resulting smart object in the virtual park.</figcaption>
+      <figcaption>Demo: selecting cards, defining an input condition and an output behavior, and moving to the virtual park.</figcaption>
     </figure>
+
+    <dl class="work-facts">
+      <dt>Project type</dt>
+      <dd>Final project for Advanced User Interfaces at Politecnico di Milano (2020–21 academic year)</dd>
+      <dt>Dates</dt>
+      <dd>October 2020–February 2021</dd>
+      <dt>Team</dt>
+      <dd>Designed and implemented by a team of four: Takafumi Horiuchi, Paul Cozma-Ivan, Elmira Katsajeva, and Olivia Ludkiewicz</dd>
+      <dt>Intended users</dt>
+      <dd>Children ages 11–13. We designed the system with children with neurodevelopmental disorders (NDDs) in mind.</dd>
+      <dt>Methods and tools</dt>
+      <dd>Oculus Quest 2, Unity, C#</dd>
+      <dt>Availability</dt>
+      <dd><a class="ext" href="https://github.com/takafumihoriuchi/SmartCodesignVR">Source code (GitHub)</a></dd>
+    </dl>
   </section>
 
-  <hr class="section-break">
-
   <section>
-    <h2>SNaP and the design context</h2>
-    <h3>A game that puts children in the designer’s role</h3>
-    <p>In SNaP, two to four children act as “designers,” while an adult facilitator plays the “mayor.” The mayor introduces a mission, and the children discuss ideas and combine cards to design a smart object that addresses it. The game aims to develop creativity, collaboration and the ability to express ideas. Use by children with neurodevelopmental disorders was also considered, but this project did not evaluate therapeutic or educational effects.</p>
-
-    <h3>Three card types: environment, input and output</h3>
-    <p>SNaP has three kinds of card, each with a different role.</p>
-    <p><strong>Environment cards</strong> represent the object to be made smart: a tree, bench, swing, body of water, stone, streetlamp, bin, bicycle, bridge, stairs or school bag. These are familiar objects and features of parks and streets. The environment card identifies the object that will contain the input and output functions.</p>
-    <p><strong>Input cards</strong> define what the object detects or responds to, such as a button, motion, touch, distance, temperature, humidity, brightness, color, sound, fire, water level or a weather forecast. They represent the smart object’s inputs, analogous to sensors.</p>
-    <p><strong>Output cards</strong> define the object’s response: lighting up, making a sound, vibrating, moving, displaying, recording or sending information. They represent its output functions, analogous to actuators.</p>
-    <p>The environment card gives an input–output pair its context. With motion as the input and sound as the output, a bin could make a sound when someone misses it, while a streetlamp could announce someone approaching. The input and output specify how a device behaves; adding the environment connects that behavior to a situation in everyday life.</p>
+    <h2>Starting point — Ideas went no further than a sentence on paper</h2>
+    <p>SNaP (The Smart Nature Protagonists) is a board game in which two to four children play the “designers” and an adult facilitator plays the “mayor” who gives them a mission. To design a smart object that fulfills the mission, the children combine three types of cards: environment (what to make smart), input (what it senses), and output (what it does).</p>
+    <p>The game ends when the children write down their idea in a single sentence. At Politecnico di Milano, i3Lab was developing a “physical board” that used a tablet and Arduino to give those ideas physical form. This project addressed the same problem in VR, an approach the research team had not yet tried.</p>
 
     <figure class="paper-figure">
       <a href="assets/card-combination.webp"><img src="assets/card-combination.webp" width="1600" height="431" loading="lazy" decoding="async" alt="“Trash can” (environment), “Motion” (input) and “Make sound” (output) cards are joined by ampersands, with an arrow leading to the sentence “Missing the trash bin creates a sound.”"></a>
-      <figcaption>Combining three cards produces a description of one smart object. Border colors identify the card types: green for environment, light blue for input and yellow for output.</figcaption>
+      <figcaption>In SNaP, combining three cards produces a single sentence describing one smart object. Border colors identify the card types: green for environment, light blue for input and yellow for output.</figcaption>
     </figure>
-
-    <figure class="paper-figure">
-      <a href="assets/snap-cards.webp"><img src="assets/snap-cards.webp" width="1600" height="1113" loading="lazy" decoding="async" alt="All 49 SNaP cards: 20 green-bordered environment cards in the top two rows, 21 light-blue input cards in the middle rows and bottom-left area, and 8 yellow output cards in the remaining bottom row."></a>
-      <figcaption>The complete set of 49 SNaP cards: 20 environment, 21 input and 8 output cards. Their possible combinations define the game’s design space.</figcaption>
-    </figure>
-
-    <h3>Turning written ideas into interactive virtual objects</h3>
-    <p>At the time of this project, a SNaP session ended with a written description of the smart object the children had designed. In parallel, i3Lab was developing a “physical board” that combined a tablet with Arduino to turn these descriptions into physical prototypes. Smart Codesign VR explored another approach using virtual reality, a medium the research team had not yet investigated for this purpose.</p>
-    <p>VR offered two opportunities. First, children could prototype through full-body movement: grasping, carrying, shining a light and painting with a brush became ways to set conditions and define behaviors. Second, their ideas could take visible form as virtual objects they could interact with immediately. A written description could become an object with a size and shape in front of them.</p>
-    <h3>Intended users</h3>
-    <p>The intended users were children aged 11–13, with particular attention to children with neurodevelopmental disorders. Designing a smart object requires some logical reasoning, so both SNaP and the VR version were designed for children in this age range.</p>
-    <p>The project aimed to help children express their ideas through hands-on prototyping and interaction. These were design goals, not demonstrated therapeutic or educational outcomes; the prototype was not evaluated with children.</p>
-
-    <h3>Designing a comfortable space</h3>
-    <p>Drawing on the materials consulted for the project, we used four areas to guide the spatial design: sound, light and color, spatial organization, and materials. For sound, we considered noise isolation, adjustable volume, and quiet, consistent audio to accommodate auditory sensitivities. For light and color, we considered a calm, low-saturation background with bright, saturated colors confined to small areas. Clear spatial boundaries, an orderly layout, simple and readable forms, and unobstructed movement were also design considerations. A virtual environment lets designers control these aspects. This project did not evaluate their effects on users’ comfort.</p>
-
-    <h3>Constraints and risks of VR</h3>
-    <p>The project also considered the constraints and risks of VR: hardware cost, motion sickness, head and neck strain from the headset’s weight, accidents when the headset obscures the physical surroundings, eye strain during prolonged use, and concerns about dependency associated with excessive immersion.</p>
-    <p>These considerations informed three design decisions: keep interactions simple while providing enough challenge to support learning; make visuals and audio clear without excessive stimulation; and give the experience a definite endpoint. Once prototyping and testing in the park are complete, the activity ends, rather than encouraging users to remain in VR indefinitely.</p>
   </section>
 
-  <hr class="section-break">
+  <section>
+    <h2>Design approach — Children set the rules instead of viewing a ready-made example</h2>
+    <p>How much should children get to decide in VR? We considered three approaches in turn.</p>
+    <ol class="work-list">
+      <li>View a ready-made example. Selecting cards brings up a prebuilt smart object. Children have no say in how it works.</li>
+      <li>Define one rule. Children pair one condition with one behavior: “When it’s sunny, light up red.”</li>
+      <li>Define multiple rules. The same object can respond differently to each condition: “Light up red when it’s sunny, blue when it rains, and white when it snows.”</li>
+    </ol>
+    <p>At the time of the December 2020 review, we were implementing the first approach. The discussion led us to redesign the interaction so children could define the rules themselves. We chose the third approach because building an object with just one rule could quickly become repetitive.</p>
+
+    <div class="figure-pair bleed">
+      <figure>
+        <a href="assets/statement-weather.webp"><img src="assets/statement-weather.webp" width="1200" height="1199" loading="lazy" decoding="async" alt="On the prototyping screen, a panel on the left gives instructions for the “Weather” input card. Three condition bubbles in the center read “When it is about to be sunny,” “When it is about to rain,” and “When it is about to snow.” Output bubbles are on the right. A tree and paint cans are in the foreground."></a>
+        <figcaption>On the condition side, three bubbles show the possible forecasts: “When it is about to be sunny,” “When it is about to rain,” and “When it is about to snow.”</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/statement-lightup.webp"><img src="assets/statement-lightup.webp" width="1200" height="1202" loading="lazy" decoding="async" alt="Prototyping screen viewed from the right. Numbered input and output bubbles appear on either side of an object painted yellow, with arrows linking the pairs. The + and − buttons are below, and instructions for the output card are on the far right."></a>
+        <figcaption>Matching numbers pair each condition with a behavior. The + button adds a pair, and the − button removes one.</figcaption>
+      </figure>
+    </div>
+  </section>
 
   <section>
-    <h2>The prototype: experience and implementation</h2>
-    <h3>Four stages of the experience</h3>
-    <p>The application has four stages: a standby screen, card selection, prototyping and interaction in the virtual park.</p>
+    <h2>Interaction — Hand movements define conditions and behaviors</h2>
+    <p>Rather than have children click to make selections, we designed for Oculus Quest 2, where movements such as walking, turning around, and grabbing serve directly as input. We assigned each card a hand movement that matched its function.</p>
 
-    <h4>1. Standby screen</h4>
-    <p>The application opens on a title screen and waits for a controller button press before continuing. This deliberate pause gives the player time to put on the headset and get into position before the main experience begins.</p>
+    <div class="figure-trio bleed">
+      <figure>
+        <a href="assets/card-selection.webp"><img src="assets/card-selection.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="VR card selection with three translucent boxes labeled “input,” “environment” and “output” in front of a board of cards. A virtual hand carries a megaphone toward one of the boxes."></a>
+        <figcaption><strong>Grab to select</strong> — Children grab the objects that represent the cards and place them in the environment, input, and output boxes. When all three boxes are full, the next scene begins.</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/prototyping-condition.webp"><img src="assets/prototyping-condition.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="In the prototyping scene, a hand holds a snowman object and points it at the tree in the center. The panel on the left shows the instructions for the “Weather” input card, and the bubble labeled “snow” is highlighted."></a>
+        <figcaption><strong>Aim to set a condition</strong> — When the input is a weather forecast, children grab one of the objects representing the weather (here, a snowman) and aim the beam it emits at the target.</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/prototyping-behavior.webp"><img src="assets/prototyping-behavior.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="A hand paints the leaves of a virtual tree with a brush. The painted area turns bright green."></a>
+        <figcaption><strong>Paint to set the behavior</strong> — For the “Light up” output, children dip a brush into a can of paint and paint the object. The object lights up in the color they used. To remove the color, they dip the brush into the “water” can and paint over it.</figcaption>
+      </figure>
+    </div>
 
-    <h4>2. Card selection: grasp and place</h4>
-    <p>The player selects one environment card, one input card and one output card by grasping each card’s corresponding object and placing it in the matching box. This grasp-and-place interaction makes use of VR’s three-dimensional space. Once all three boxes are filled, an audio prompt guides the player to the prototyping stage. Cards can be selected in any order, but all three are required to continue.</p>
+    <p>The five weather objects represent sun, clouds, rain, lightning, and snow. For the “Make sound” output, children record their own voices by speaking into a virtual microphone.</p>
+  </section>
 
-    <figure class="paper-figure shot-figure">
-      <a href="assets/card-selection.webp"><img src="assets/card-selection.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="VR card selection with three translucent boxes labeled “input,” “environment” and “output” in front of a card board. A virtual hand holds a loudspeaker object."></a>
-      <figcaption>Card selection. The three boxes correspond to environment, input and output. Placing an object in a box confirms the selection; unavailable cards appear faded.</figcaption>
-    </figure>
+  <section>
+    <h2>Testing — Try the object right away and revise it if needed</h2>
+    <p>Children can test their rules without leaving the prototyping scene, then either return to editing or finalize their choices. The menu also lets them return to card selection.</p>
+    <p>Once children finalize their choices, they move to a virtual park. The experience ends when they run their smart object there. We included this stopping point to address concerns about children spending too long in VR.</p>
 
-    <h4>3. Prototyping: defining conditions and behaviors through movement</h4>
-    <p>Prototyping is the core of the system. Players define the trigger condition for the selected input card and the response for the selected output card. Each card has its own interaction, using movements that require six-degree-of-freedom tracking.</p>
-    <p>For example, selecting “weather forecast” displays objects representing sun, clouds, rain, thunder and snow within reach. The player grasps one and points its ray at the target object to set the condition. With “light up” selected as the output, the player picks up a brush, dips it into a paint can and paints the target object to choose its glow color. To erase an applied color, the player dips the brush into the “water” can and brushes over the object again.</p>
-    <p>A key implementation decision was to support multiple input–output pairs for a single object. The original plan allowed only one rule, such as “glow red when sunny.” Supporting multiple pairs allowed the object to respond differently to different conditions: red in sunshine, blue in rain and white in snow. Players can test each pair before confirming it and return to edit it if needed.</p>
+    <div class="figure-trio bleed">
+      <figure>
+        <a href="assets/test-reaction.webp"><img src="assets/test-reaction.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="Prototyping scene. A hand points a cloud object at a tree, and the tree’s leaves glow red. Three pairs of bubbles flank the tree, with inputs on the left and outputs on the right."></a>
+        <figcaption><strong>Test</strong> — Pointing the cloud at the tree makes the tree glow red. Children can try it for themselves to check that the tree responds as they specified.</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/test-finalize.webp"><img src="assets/test-finalize.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="A speech bubble beside a character model asks, “Do you want to keep editing or finalize?” It has two buttons labeled “back to edit” and “finalize.” A ray from the controller points to “finalize.”"></a>
+        <figcaption><strong>Finalize</strong> — Children are asked whether to keep editing or finalize. If the object doesn’t behave as intended, they can go back and make changes.</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/park.webp"><img src="assets/park.webp" width="1200" height="1199" loading="lazy" decoding="async" alt="In the virtual park, steps in the foreground lead to a wooden bridge across the water. Trees and a bench stand on the far bank, with city buildings beyond."></a>
+        <figcaption><strong>Take it to the park</strong> — Once children finalize their object, they move to the virtual park.</figcaption>
+      </figure>
+    </div>
+  </section>
 
-    <figure class="paper-figure shot-figure">
-      <div class="figure-pair">
-        <a href="assets/statement-weather.webp"><img src="assets/statement-weather.webp" width="1200" height="1199" loading="lazy" decoding="async" alt="Prototyping screen with the “Weather” input instructions on the left, three condition bubbles reading “When it is about to be sunny / rain / snow” in the center, and output bubbles on the right. A tree object and paint cans are in the foreground."></a>
-        <a href="assets/statement-lightup.webp"><img src="assets/statement-lightup.webp" width="1200" height="1202" loading="lazy" decoding="async" alt="Prototyping screen viewed from the right. Paired input and output bubbles appear beside a yellow streetlamp object, with instructions for the “Light up” output card on the right."></a>
-      </div>
-      <figcaption>Prototype screenshots from 2021. Numbered speech bubbles pair input conditions with output behaviors. The plus button adds a pair and the minus button removes one. The input panel reads “Maximum number of instances: 5”.</figcaption>
-    </figure>
-
-    <h4>4. The park: testing the object</h4>
-    <p>After confirming the object, the player enters a virtual park, places the object, triggers the defined input condition and observes its response. A celebration marks the object’s successful operation and ends the experience.</p>
-
-    <h4>Overall flow</h4>
-    <p>The UML activity diagrams below summarize the experience. The upper diagram shows the overall flow; the two below detail the “weather forecast” and “light up” interactions. Branches show how players can return to card selection after receiving instructions and return to editing after confirming and testing their object.</p>
+  <section>
+    <h2>Flow — Connecting four scenes into one experience</h2>
+    <p>The experience has four scenes: the standby screen, card selection, prototyping, and the park. The standby screen keeps the main experience from starting before the child has the headset on properly.</p>
+    <p>We implemented each of the four stages as a separate Unity scene. A single static class stores the selected cards and user-defined rules across scene changes. Each of the nine cards has its own interaction class derived from a common base class. Of the 13 classes in total, three are abstract.</p>
 
     <figure class="paper-figure line-art">
       <a href="assets/activity-diagram.webp"><img src="assets/activity-diagram.webp" width="1277" height="775" loading="lazy" decoding="async" alt="UML activity diagrams. The upper “Overall Activity” diagram shows the standby screen, card selection, instructions, condition and behavior definition, confirmation, testing and interaction in the park. The lower-left diagram details the weather-forecast interaction, and the lower-right diagram the light-up interaction."></a>
-      <figcaption>UML activity diagrams of the user flow. The overall sequence and card-specific interactions are shown separately because each card uses a different interaction.</figcaption>
+      <figcaption>UML activity diagrams showing the user’s actions. The top diagram shows the overall sequence, with branches for choosing cards again and going back to edit conditions and behaviors. The lower diagrams show the weather-forecast and light-up interactions in detail.</figcaption>
     </figure>
-
-    <h3>Hardware and tools</h3>
-    <p>The prototype was built for Oculus Quest 2. Its six-degree-of-freedom tracking supports turning, moving and manipulating virtual objects. Because repeated hands-on interaction was central to the experience, the team ruled out phone-based headsets limited to three-degree-of-freedom tracking.</p>
-    <p>The application was developed in Unity and C#. The Oculus Integration package connected it to Quest 2 and provided APIs for VR camera behavior, rendering and controller input.</p>
-
-    <h3>Four scenes and 13 classes</h3>
-    <p>The system uses four Unity scenes, one for each stage of the experience. It contains 13 classes, including three abstract classes.</p>
-    <p><strong>The title scene</strong> contains a single class, <code>TitleSceneCore</code>, which advances to the next scene when the player presses a button.</p>
-    <p><strong>The card-selection scene</strong> uses <code>CardSelectionSceneCore</code> and <code>CardSelectionDetector</code>. CardSelectionSceneCore creates three detector instances, one for each environment, input and output box. Each box draws in a nearby card object and marks its category as selected. Once all three selections are complete, the scene writes them to the static <code>SmartObject</code> class and advances. <code>SmartObject</code> retains this data between scene changes, connecting the four scenes into a continuous experience.</p>
-    <p>In the prototyping scene, <code>PrototypingSceneCore</code> coordinates the workflow. <code>Card</code> behavior is represented by an inheritance hierarchy: <code>Card</code> is the base class, <code>InputCard</code> and <code>OutputCard</code> derive from it, and concrete classes such as <code>Weather</code>, <code>Fire</code>, <code>MakeSound</code> and <code>LightUp</code> implement the individual interactions. Card, InputCard and OutputCard are abstract because only the concrete subclasses perform prototyping operations.</p>
-    <p><code>PrototypingSceneCore</code> maintains one list of input-condition instances and another of output-behavior instances. If the selected cards are “weather forecast” and “light up,” the lists contain <code>Weather</code> and <code>LightUp</code> instances, respectively. One instance of each is created at the start; pressing the add button creates another pair. Each frame, the system evaluates the input conditions and invokes the corresponding output behaviors. When the user confirms the object, <code>isConfirmed</code> is set to true and the assembled behavior data is written to <code>SmartObject</code>’s static properties.</p>
-    <p><strong>The interaction scene</strong> contains a single class, <code>InteractionSceneCore</code>. It handles object placement in the park, testing the defined conditions and responses, and the final celebration.</p>
-
-    <figure class="paper-figure line-art">
-      <a href="assets/class-diagram.webp"><img src="assets/class-diagram.webp" width="1800" height="1219" loading="lazy" decoding="async" alt="UML class diagram with four scene packages: Title Scene, Card Selection Scene, Prototyping Scene and Interaction Scene. Each references the static Smart Object class. Within Prototyping Scene, Input Card and Output Card derive from the abstract Card class; Weather Card, Fire Card, Make Sound Card and Light Up Card are their concrete subclasses."></a>
-      <figcaption>UML class diagram of the system. The four packages correspond to Unity scenes. The static class labeled “<code>Smart Object</code>” at the bottom center retains data between scenes. Attributes and methods are simplified for readability.</figcaption>
-    </figure>
-
-    <p class="source-link">Source code:<br><a class="ext" href="https://github.com/takafumihoriuchi/SmartCodesignVR/tree/develop/Assets/myScripts">github.com/takafumihoriuchi/SmartCodesignVR — Assets/myScripts</a></p>
   </section>
 
   <section>
-    <h2>Results and remaining work</h2>
-    <h3>Nine of 49 cards implemented</h3>
-    <p>The prototype implements nine cards. Its core functionality is working: card selection, definition of conditions and behaviors, management of multiple instances, and transfer of data between scenes. This provides a foundation for adding more cards, although that implementation work remains. Six additional cards were designed but not implemented; the other 34 still require interaction design as well as implementation.</p>
-
-    <table class="results-table">
-      <caption>Prototype implementation status</caption>
-      <thead>
-        <tr><th scope="col">Status</th><th scope="col">Cards</th></tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row">Implemented (9)</th><td>Environment: tree, streetlamp, road sign, bin, bridge<br>Input: fire, weather forecast<br>Output: make sound, light up</td></tr>
-        <tr><th scope="row">Designed only (6)</th><td>Input: button, speed, sound<br>Output: move, vibrate, send</td></tr>
-        <tr><th scope="row">Not started (34)</th><td>15 environment cards, 16 input cards, 3 output cards (display, activate, record)</td></tr>
-      </tbody>
-    </table>
-
-    <h3>User evaluation was not conducted</h3>
-    <p>The prototype was not evaluated with users. Development coincided with remote participation during the COVID-19 pandemic. Neither an in-person workshop with VR headsets nor a remote alternative could be arranged. The project demonstrates that the designed experience can be implemented as a working prototype. Its usability for children and its value in a therapeutic setting remain untested.</p>
-    <p>A future evaluation would ask how intuitive the interface is for prototyping. Possible measures include completion time, how closely the final smart object matches the participant’s initial idea, and the number of unintended button presses. A post-session questionnaire based on the System Usability Scale (SUS) would provide additional quantitative data. A future evaluation would consider recording sessions to observe participants’ movements, with their consent and appropriate procedures. For the 2021 project, the proposed evaluation age was 13, chosen to align SNaP’s intended age range with the Oculus guidance referenced at the time. Any future study would need to reassess eligibility using the applicable guidance and research protocol.</p>
-
-    <h3>Future work</h3>
-    <p>The first priority for further development is refining the UI and UX. Time and experience constraints meant that most effort went into making the card combinations work, leaving the visual, audio and haptic design less developed. The role of text in VR also needs reconsideration: information designed for a flat surface may be better presented through a spatial user interface (SUI). Voice interaction is another direction to investigate for the intended users.</p>
-    <p>The project identified three research directions. The first is a comparison with the physical board being developed at i3Lab. Prior research reported more conversation when participants played the same collaborative game in a virtual environment than in a physical setting, suggesting a useful comparison for these two platforms. The second is simultaneous multi-user participation: in keeping with the name “Codesign,” children could build objects together in VR. The third is a standardized format for describing smart objects, allowing designs to be transferred between platforms.</p>
-
-    <h3>Summary</h3>
-    <p>This project created an environment for prototyping smart objects. It translated the three SNaP card types into building blocks: the object, its trigger conditions and its behaviors. Players connect them through grasping, pointing and painting. The working prototype turns a written idea into an interactive virtual object, with its behavior represented as data that can be passed between scenes.</p>
+    <h2>What I took away from the project</h2>
+    <p>What we built was not a sample smart object but a place where children could build and test their own. We translated abstract rules about when an object should respond and what it should do into hand movements: grabbing, aiming, and painting.</p>
+    <p>Rather than ask children to explain their ideas in words, we gave them a way to work with those ideas using their hands. That interest in how people think and move still shapes how I design interactions with technology.</p>
   </section>
 
-  <p class="citation publication-citation">Takafumi Horiuchi, Paul Cozma-Ivan, Elmira Katsajeva, and Olivia Ludkiewicz, “Design and Implementation of a Smart Object Prototyping Platform in Virtual Reality for Children with NDD,” Advanced User Interfaces (A.Y. 2020–21) Final Exam Project, Politecnico di Milano, February 2021.</p>
+  <section class="work-materials">
+    <h2>Project materials</h2>
+
+    <figure class="paper-figure line-art">
+      <a href="assets/class-diagram.webp"><img src="assets/class-diagram.webp" width="1800" height="1219" loading="lazy" decoding="async" alt="UML class diagram with four scene packages: Title Scene, Card Selection Scene, Prototyping Scene and Interaction Scene. Each references the static Smart Object class. Within Prototyping Scene, Input Card and Output Card derive from the abstract Card class; Weather Card, Fire Card, Make Sound Card and Light Up Card are their concrete subclasses."></a>
+      <figcaption>UML class diagram of the system, from the design and technical documentation (in English). The four boxes correspond to Unity scenes. Only the static class <code>Smart Object</code>, at the bottom center, retains data between scenes.</figcaption>
+    </figure>
+
+    <p class="source-link">Source code: <a class="ext" href="https://github.com/takafumihoriuchi/SmartCodesignVR/tree/develop/Assets/myScripts">github.com/takafumihoriuchi/SmartCodesignVR — Assets/myScripts</a></p>
+    <p class="citation">Takafumi Horiuchi, Paul Cozma-Ivan, Elmira Katsajeva, and Olivia Ludkiewicz, “Design and Implementation of a Smart Object Prototyping Platform in Virtual Reality for Children with NDD,” Advanced User Interfaces (A.Y. 2020–21) Final Exam Project, Politecnico di Milano, February 2021.</p>
+    <p class="citation">The card illustrations are from the SNaP (The Smart Nature Protagonists) board game.</p>
+  </section>
 
   <nav aria-label="Portfolio navigation">
     <ul>

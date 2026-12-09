@@ -677,7 +677,8 @@ html:not([lang="ja"]) .omitted {
 }
 
 /* ── Added 2026-12-09 (design rules, B5) ───────────────────────────────────
-   Nothing above this line is changed; scoped to the Japanese page.
+   Nothing above this line is changed; scoped to the editions on the Japanese
+   scale (Japanese, Chinese, Korean).
 
    Captions on the Japanese work pages start at the left edge, 12px under
    their figure, and a figure keeps 40px either side (DESIGN.md §2.3). The
@@ -685,10 +686,10 @@ html:not([lang="ja"]) .omitted {
    captions sat 16px down, and the screen and the annotated screen kept 56px
    and 48px. The button that turns the sound on is a control, not a caption,
    and stays centred. */
-:lang(ja) .device,
-:lang(ja) .touch-map { margin-block: 2.5rem; }
+:is(:lang(ja), :lang(zh), :lang(ko)) .device,
+:is(:lang(ja), :lang(zh), :lang(ko)) .touch-map { margin-block: 2.5rem; }
 
-:lang(ja) .device figcaption {
+:is(:lang(ja), :lang(zh), :lang(ko)) .device figcaption {
   max-width: none;
   margin: 0.75rem 0 0;
   text-align: justify;
@@ -696,6 +697,6 @@ html:not([lang="ja"]) .omitted {
   text-wrap: wrap;
 }
 
-:lang(ja) .diagram figcaption,
-:lang(ja) .touch-map figcaption,
-:lang(ja) .store-page figcaption { margin-top: 0.75rem; }
+:is(:lang(ja), :lang(zh), :lang(ko)) .diagram figcaption,
+:is(:lang(ja), :lang(zh), :lang(ko)) .touch-map figcaption,
+:is(:lang(ja), :lang(zh), :lang(ko)) .store-page figcaption { margin-top: 0.75rem; }

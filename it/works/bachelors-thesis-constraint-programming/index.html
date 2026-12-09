@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="/theme.js"></script>
+<script src="../../../theme.js"></script>
 <script>document.documentElement.classList.add("ascii-load-pending");setTimeout(()=>{if(!document.documentElement.dataset.asciiLoad)document.documentElement.classList.remove("ascii-load-pending")},2500);</script>
 <title>Tesi di laurea sulla programmazione a vincoli — Takafumi Horiuchi</title>
 <meta name="description" content="Una ricerca sulla programmazione a vincoli che ha eliminato durante la simulazione condizioni dimostrate definitivamente irrilevanti, riducendo di circa la metà il tempo di esecuzione nel modello di valutazione senza modificarne i risultati.">
@@ -23,10 +23,10 @@
 <link rel="alternate" hreflang="it" href="https://takafumihoriuchi.github.io/it/works/bachelors-thesis-constraint-programming/">
 <link rel="alternate" hreflang="id" href="https://takafumihoriuchi.github.io/id/works/bachelors-thesis-constraint-programming/">
 <link rel="alternate" hreflang="eo" href="https://takafumihoriuchi.github.io/eo/works/bachelors-thesis-constraint-programming/">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="icon" href="../../../favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../../style.css">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Takafumi Horiuchi">
 <meta property="og:locale" content="it_IT">
@@ -52,7 +52,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -67,13 +68,8 @@
       "datePublished": "2019-06-01",
       "inLanguage": "it",
       "author": [
-        {
-          "@id": "https://takafumihoriuchi.github.io/#person"
-        },
-        {
-          "@type": "Person",
-          "name": "Kazunori Ueda"
-        }
+        { "@id": "https://takafumihoriuchi.github.io/#person" },
+        { "@type": "Person", "name": "Kazunori Ueda" }
       ],
       "publisher": {
         "@type": "Organization",
@@ -83,10 +79,11 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="/works/figures.css">
-<link rel="stylesheet" href="/works/bachelors-thesis-constraint-programming/page.css">
-<script src="/works/home-mark.js" defer></script>
-<script defer src="/works/figures.js"></script>
+<link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
+<link rel="stylesheet" href="../../../works/bachelors-thesis-constraint-programming/page.css">
+<script src="../../../works/home-mark.js" defer></script>
+<script src="../../../works/figures.js" defer></script>
 <script type="module" src="/ascii/ascii-hero.js?v=20260930-2"></script>
 </head>
 <body>
@@ -106,7 +103,8 @@
 
   <header>
     <h1>Tesi di laurea sulla programmazione a vincoli</h1>
-    <p class="dateline">giugno 2019</p>
+    <p class="work-subtitle">Un metodo per accelerare la simulazione eliminando dalla ricerca le condizioni che non possono più diventare vere</p>
+    <p class="dateline">Giugno 2019</p>
   </header>
 
   <ascii-hero data-scene="constraint-programming" dir="ltr" translate="no" aria-hidden="true">
@@ -122,89 +120,86 @@ o-|\
 
   <section>
     <h2>Panoramica</h2>
-    <p class="lead">Più eventi possibili include una simulazione, più condizioni deve valutare ripetutamente. Ma se il suo avanzamento permette di stabilire che una condizione non potrà più diventare vera, è possibile smettere di verificarla senza alterare i risultati? Ho progettato e implementato un metodo per HydLa, un linguaggio di modellazione dei sistemi ibridi, che usa la direzione di variazione delle variabili per eliminare le condizioni che non richiedono più verifiche.</p>
-    <p>Nel modello di valutazione, il metodo ha ridotto il tempo di esecuzione a circa la metà di quello dell’algoritmo originale, senza modificare i risultati della simulazione. Il miglioramento deriva dall’uso della struttura del problema per ridurre le possibilità da considerare.</p>
-    <p>La prospettiva della programmazione a vincoli sviluppata in questa ricerca è oggi alla base del mio approccio ai progetti del <a href="/it/">mio portfolio</a>: invece di specificare direttamente ogni risultato, definire regole, priorità e confini, per poi ricavare soluzioni che li rispettino.</p>
-  </section>
-
-  <hr class="section-break">
-
-  <section>
-    <h2>Il problema: più possibilità significano tempi di esecuzione più lunghi</h2>
-    <p>HydLa descrive i sistemi ibridi, che combinano variazioni continue ed eventi discreti, attraverso vincoli matematici e logici. Anziché specificare ogni passaggio della procedura, il modello dichiara le condizioni che devono valere e il simulatore trova un comportamento che le soddisfa.</p>
-    <p>Nei modelli con molte regole condizionali, il simulatore verifica ripetutamente un ampio insieme di candidati. Anche le condizioni che non possono più diventare vere rimangono in quell’insieme. Al crescere del modello, queste verifiche inutili aumentano il lavoro computazionale.</p>
-  </section>
-
-  <section>
-    <h2>Il modello: combinare variazioni continue e discrete</h2>
-    <p>Una palla che rimbalza è un esempio chiaro di un sistema ibrido. In aria, posizione e velocità cambiano continuamente, mentre nel momento in cui tocca il pavimento avviene un evento discreto, il rimbalzo. Anche termostati, automobili e robot, pur su scale diverse, possiedono internamente gli stessi due tipi di cambiamento.</p>
-    <p>La valutazione ha usato un modello di una palla che si muove orizzontalmente e rimbalza su una superficie suddivisa in segmenti. A ogni segmento è associata una regola condizionale che fa rimbalzare la palla quando raggiunge quell’area. Aggiungere segmenti permette di rappresentare più oggetti, ma aumenta anche il numero di condizioni che il simulatore deve verificare.</p>
-
-    <figure class="paper-figure line-art figure-1">
-      <a href="/works/bachelors-thesis-constraint-programming/assets/figure-1.webp"><img src="/works/bachelors-thesis-constraint-programming/assets/figure-1.webp" width="950" height="600" alt="Codice sorgente HydLa che definisce una palla in movimento orizzontale, che rimbalza su una superficie divisa in N segmenti adiacenti."></a>
-      <figcaption>Un breve modello HydLa descrive una palla e una superficie suddivisa in N segmenti, ciascuno con un vincolo con guardia.</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>Il collo di bottiglia: più condizioni aumentano il tempo di esecuzione</h2>
-    <p>Una regola che si attiva soltanto quando una condizione è soddisfatta si chiama vincolo con guardia. Nel modello di valutazione, la regola di rimbalzo di un segmento si attiva solo quando la palla raggiunge il suolo e la sua posizione orizzontale ricade in quel segmento.</p>
-    <p>Aumentando il numero di segmenti da 10 a 200, il tempo di esecuzione del simulatore originale cresceva approssimativamente con il quadrato di quel numero. Nei modelli più grandi, il maggior numero di oggetti, zone di contatto ed eventi possibili può amplificare il problema.</p>
-  </section>
-
-  <section>
-    <h2>L’indagine: a che cosa serviva il 96% del tempo di esecuzione?</h2>
-    <p>L’analisi dei tempi del modello con 100 segmenti ha mostrato che <code>FindMinTime</code> assorbiva il 96% del tempo totale. Questa procedura individua il primo evento futuro possibile valutando ripetutamente tutte le condizioni di guardia candidate.</p>
-    <p>È emersa così una possibilità di miglioramento ben circoscritta: ridurre in sicurezza i candidati passati a <code>FindMinTime</code>. L’obiettivo era evitare soltanto le possibilità che non richiedevano più una valutazione, preservando i risultati della simulazione.</p>
-  </section>
-
-  <section>
-    <h2>L’approccio: eliminare le condizioni che non possono più diventare vere</h2>
-    <p>Immagina una palla che rimbalza scendendo una scala. Quando la palla supera un gradino e continua a muoversi in avanti, quel gradino non può più influenzare la palla. Chi guarda il diagramma ignora immediatamente i gradini dietro la palla. L'algoritmo originale continuava invece a esaminarli uno a uno.</p>
+    <p class="lead">Un sistema che combina cambiamenti continui e transizioni discrete, come una palla che cade e rimbalza, è detto sistema ibrido. HydLa è un linguaggio che ne descrive il comportamento attraverso vincoli, cioè condizioni che devono essere soddisfatte, anziché attraverso una sequenza di istruzioni. Nel modello usato per la valutazione, il 96% del tempo di esecuzione era dedicato a cercare quale condizione sarebbe diventata vera per prima, con 100 segmenti.</p>
+    <p>Ho quindi progettato e implementato un metodo che sfrutta il fatto che un valore varia in una sola direzione per eliminare dalla ricerca, durante l’esecuzione, le condizioni che non possono più diventare vere. Nel modello usato per la valutazione, il tempo di esecuzione si è ridotto di circa la metà, senza modificare i risultati.</p>
 
     <figure class="paper-figure line-art keeps-colour">
-      <a href="/works/bachelors-thesis-constraint-programming/assets/figure-2.webp"><img src="/works/bachelors-thesis-constraint-programming/assets/figure-2.webp" width="1070" height="438" loading="lazy" decoding="async" alt="La traiettoria rossa indica la palla che scende saltando i gradini neri della scala. L&#x27;area tratteggiata rappresenta i gradini già superati e ormai irrilevanti."></a>
-      <figcaption>Mentre la palla si muove verso destra, la guardia associata a un gradino tratteggiato ormai alle sue spalle può essere ignorata.</figcaption>
+      <a href="../../../works/bachelors-thesis-constraint-programming/assets/figure-2.webp"><img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-2.webp" width="1070" height="438" loading="lazy" decoding="async" alt="La traiettoria rossa indica la palla che scende saltando i gradini neri della scala. L&#x27;area tratteggiata rappresenta i gradini già superati e ormai irrilevanti."></a>
+      <figcaption>Una palla, in rosso, scende rimbalzando lungo una scala. Finché continua a muoversi verso destra, non è più necessario verificare le condizioni relative ai gradini già superati, indicati dal tratteggio.</figcaption>
     </figure>
 
-    <p>La difficoltà consiste nel dimostrare che una guardia eliminata non servirà più. Rimuoverla solo perché al momento è falsa potrebbe produrre un risultato errato senza segnalarlo, qualora tornasse vera. Il metodo proposto usa quindi la monotonicità: la possibilità di garantire che una variabile continui ad aumentare o a diminuire in un dato intervallo.</p>
+    <dl class="work-facts">
+      <dt>Tipo di progetto</dt>
+      <dd>Tesi di laurea (programmazione a vincoli)</dd>
+      <dt>Oggetto della ricerca</dt>
+      <dd>Il linguaggio di modellazione dei sistemi ibridi HydLa e il suo simulatore</dd>
+      <dt>Ruolo</dt>
+      <dd>Progettazione, implementazione e valutazione del metodo; articolo scritto insieme a Kazunori Ueda.</dd>
+      <dt>Metodo</dt>
+      <dd>Riduzione dinamica dei vincoli con guardia basata sulla monotonicità</dd>
+      <dt>Conferenza</dt>
+      <dd><a class="ext" href="https://doi.org/10.11517/pjsai.JSAI2019.0_1E3OS3b02">33ª conferenza annuale della Japanese Society for Artificial Intelligence (JSAI 2019)</a></dd>
+    </dl>
+  </section>
 
-    <h3>Quando la direzione della variazione rimane invariata</h3>
-    <p>Il primo approccio si applica quando una variabile varia in una sola direzione per tutta la simulazione. Nel modello della superficie segmentata, la posizione orizzontale della palla aumenta sempre. Una volta superato un segmento, la sua guardia non potrà più diventare vera. Tecniche di model checking possono verificare questa proprietà prima della simulazione, consentendo di rimuovere le guardie in sicurezza man mano che diventano irrilevanti durante l’esecuzione.</p>
+  <section>
+    <h2>Il modello — più segmenti, più condizioni da verificare</h2>
+    <p>Per la valutazione ho usato un modello di una palla che si muove orizzontalmente e rimbalza su una superficie suddivisa in <em>N</em> segmenti. A ogni segmento è associata una regola condizionale, detta vincolo con guardia: se la palla tocca il suolo in quell’area, rimbalza.</p>
+    <p>Aumentando il numero di segmenti da 10 a 200, il tempo di esecuzione del simulatore originale cresceva approssimativamente con il quadrato di quel numero.</p>
 
-    <figure class="paper-figure line-art keeps-colour figure-3">
-      <img src="/works/bachelors-thesis-constraint-programming/assets/figure-3.webp" width="1010" height="345" loading="lazy" decoding="async" alt="Una linea rossa sale da α al tempo 0 a β alla fine della simulazione, rappresentando una variabile che aumenta per tutto l’intervallo simulato.">
-      <figcaption>La monotonicità uniforme indica che la direzione della variazione si mantiene per tutto l’intervallo simulato. Nell’asse orizzontale, <em>t</em> è il tempo e <em>MaxT</em> è la fine dell’intervallo simulato; α e β indicano i valori iniziale e finale.</figcaption>
-    </figure>
-
-    <h3>Quando la direzione della variazione si inverte</h3>
-    <p>Molti sistemi non variano indefinitamente in una sola direzione: una variabile può aumentare, invertire la direzione e poi diminuire. La tesi ha quindi proposto un secondo approccio, che ipotizza una direzione di variazione e la controlla mediante asserzioni. Quando la direzione cambia, il processo di riduzione riparte, ripristinando le guardie eliminate nel precedente intervallo monotono. In questo progetto l’approccio è stato progettato, ma non implementato né valutato.</p>
-
-    <figure class="paper-figure line-art keeps-colour figure-5">
-      <img src="/works/bachelors-thesis-constraint-programming/assets/figure-5.webp" width="1010" height="1490" loading="lazy" decoding="async" alt="Cinque diagrammi mostrano un intervallo inizialmente ipotizzato come crescente, il fallimento di un’asserzione, un nuovo intervallo decrescente, un secondo fallimento e l’individuazione successiva degli intervalli monotoni.">
-      <figcaption>Il fallimento delle asserzioni divide il comportamento in intervalli, ciascuno dei quali può essere trattato come monotono. Le croci rosse segnano i fallimenti delle asserzioni; la linea continua mostra il comportamento già simulato e quella tratteggiata il tratto ipotizzato. α₀, α₁, α₂ e β₀, β₁, β₂ delimitano gli intervalli successivi. <em>t</em> indica il tempo e <em>MaxT</em> la fine della simulazione.</figcaption>
+    <figure class="paper-figure line-art figure-1">
+      <a href="../../../works/bachelors-thesis-constraint-programming/assets/figure-1.webp"><img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-1.webp" width="950" height="600" loading="lazy" decoding="async" alt="Codice sorgente HydLa che definisce una palla in movimento orizzontale, che rimbalza su una superficie divisa in N segmenti adiacenti."></a>
+      <figcaption>Il modello HydLa usato per la valutazione. <code>BOUNCE(l,r)</code> definisce la regola per un segmento e <code>BOUNCES</code> la applica a <em>N</em> segmenti.</figcaption>
     </figure>
   </section>
 
   <section>
-    <h2>Il risultato: circa metà del tempo di esecuzione nel modello di valutazione</h2>
-    <p>Ho implementato l’approccio basato sulla monotonicità uniforme e l’ho valutato con il modello della superficie segmentata. Per entrambi gli algoritmi il tempo di esecuzione cresceva con il numero di segmenti, ma il metodo proposto richiedeva sistematicamente meno tempo. Nelle curve adattate ai dati, il coefficiente del termine di grado più alto è sceso da 1,1463 a 0,6083. In questo benchmark, il tempo complessivo di simulazione si è ridotto di circa la metà.</p>
-    <p>Il risultato è specifico di questo benchmark. Il metodo è utile quando il modello contiene molti oggetti con guardia, la direzione della variazione è dimostrabile e alcune guardie diventano definitivamente irrilevanti durante l’esecuzione. Questo non significa che ogni modello HydLa venga eseguito in metà del tempo.</p>
+    <h2>L’indagine — il 96% del tempo di esecuzione era dedicato alla ricerca del prossimo evento</h2>
+    <p>L’analisi dei tempi del modello con 100 segmenti ha mostrato che <code>FindMinTime</code> assorbiva il 96% del tempo di esecuzione. Questa procedura individua il primo evento futuro possibile valutando tutte le condizioni candidate.</p>
+
+    <figure class="paper-figure share-figure">
+      <div class="share" role="img" aria-label="Ripartizione del tempo di esecuzione del modello con 100 segmenti: 96% per FindMinTime, 4% per le altre operazioni.">
+        <div class="share__labels"><span><code>FindMinTime</code> 96%</span><span>Altro 4%</span></div>
+        <div class="share__bar"><span></span><span></span></div>
+      </div>
+      <figcaption>Ripartizione del tempo di esecuzione misurato nel modello con 100 segmenti.</figcaption>
+    </figure>
+
+    <p>Ho così individuato un unico punto su cui intervenire: ridurre il numero di candidati passati a <code>FindMinTime</code>, senza modificare i risultati.</p>
+  </section>
+
+  <section>
+    <h2>Il metodo — una variazione in una sola direzione permette di eliminare condizioni in sicurezza</h2>
+    <p>La difficoltà sta nel garantire che una condizione eliminata non sia necessaria in seguito. Se la si elimina solo perché al momento non è vera, quando torna a esserlo il simulatore può restituire un risultato errato senza segnalarlo.</p>
+    <p>Ho quindi sfruttato la monotonicità. Se si può garantire che un valore continui ad aumentare o a diminuire, le condizioni relative a un intervallo già superato non possono più diventare vere.</p>
+    <p>Nel modello di valutazione, la posizione orizzontale della palla aumenta costantemente. Questa proprietà può essere verificata prima della simulazione con tecniche di model checking, permettendo di eliminare le condizioni in sicurezza durante l’esecuzione.</p>
+
+    <figure class="paper-figure line-art keeps-colour figure-3">
+      <img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-3.webp" width="1010" height="345" loading="lazy" decoding="async" alt="Una linea rossa sale da α al tempo 0 a β alla fine della simulazione, rappresentando una variabile che aumenta per tutto l’intervallo simulato.">
+      <figcaption>La monotonicità indica che la direzione della variazione si mantiene per tutto l’intervallo simulato.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Il risultato — tempo di esecuzione quasi dimezzato nel benchmark</h2>
+    <p>Ho implementato il metodo e l’ho confrontato con l’algoritmo originale su modelli con un numero di segmenti da 10 a 200. Per entrambi gli algoritmi il tempo di esecuzione cresceva con il numero di segmenti, ma il metodo proposto richiedeva sistematicamente meno tempo. Nelle curve adattate ai dati, il coefficiente del termine di grado più alto è sceso da 1,1463 a 0,6083 e il tempo di esecuzione si è ridotto di circa la metà.</p>
 
     <figure class="paper-figure line-art result-figure">
-      <a href="/works/bachelors-thesis-constraint-programming/assets/figure-4.webp"><img src="/works/bachelors-thesis-constraint-programming/assets/figure-4.webp" width="1060" height="750" loading="lazy" decoding="async" alt="Tempo di simulazione in funzione di N, il numero di segmenti della superficie. Da 10 a 200 segmenti, il metodo proposto è sempre più veloce. Per N = 200 impiega circa 250 secondi, contro i circa 470 dell’algoritmo originale."></a>
-      <figcaption>Nei modelli valutati, il metodo proposto (quadrati) impiega circa la metà del tempo dell’algoritmo originale (cerchi). Nel grafico, «original» indica l’algoritmo originale e «proposed» il metodo proposto. L’asse verticale, «Simulation Time (s)», mostra il tempo di simulazione in secondi; <em>N</em>, sull’asse orizzontale, è il numero di segmenti della superficie.</figcaption>
+      <a href="../../../works/bachelors-thesis-constraint-programming/assets/figure-4.webp"><img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-4.webp" width="1060" height="750" loading="lazy" decoding="async" alt="Tempo di simulazione in funzione di N, il numero di segmenti della superficie. Da 10 a 200 segmenti, il metodo proposto è sempre più veloce. Per N = 200 impiega circa 250 secondi, contro i circa 470 dell’algoritmo originale."></a>
+      <figcaption>Numero di segmenti <em>N</em> sull’asse orizzontale e tempo di simulazione in secondi sull’asse verticale. I cerchi rappresentano l’algoritmo originale, i quadrati il metodo proposto.</figcaption>
     </figure>
   </section>
 
   <section>
     <h2>Che cosa ho imparato</h2>
-    <p>Questa ricerca ha usato proprietà note del comportamento di un sistema per ridurre l’insieme di possibilità che il simulatore doveva considerare. Restringere lo spazio di ricerca preservando i risultati è un punto di forza della programmazione a vincoli.</p>
-    <p>L’implementazione e la valutazione riguardavano variabili che continuavano a variare in una sola direzione. La gestione delle inversioni è rimasta allo stadio di progettazione e richiedeva ancora una valutazione. Anche proprietà diverse dalla monotonicità potrebbero aiutare a individuare vincoli inutili.</p>
-    <p>Questa esperienza alimenta il mio attuale interesse per la progettazione delle condizioni e dei confini entro cui l’IA può cercare soluzioni. Quando si lavora con risultati complessi, definire che cosa si possa ignorare in sicurezza conta tanto quanto definire che cosa calcolare.</p>
+    <p>Chi guarda il diagramma della scala ignora subito i gradini dietro la palla. L’algoritmo originale continuava invece a verificarli uno per uno. In questa ricerca ho tradotto quel giudizio, evidente a una persona, in una condizione che la macchina possa usare in sicurezza.</p>
+    <p>Ridurre le ricerche inutili osservando le proprietà del sistema: decidere che cosa non è necessario verificare fa parte della progettazione tanto quanto decidere che cosa calcolare.</p>
   </section>
 
-  <p class="citation publication-citation">Takafumi Horiuchi e Kazunori Ueda. “Dynamic Reduction of Guarded Constraints for the Hybrid Systems Modeling Language HydLa.” Proceedings of the 33rd Annual Conference of the Japanese Society for Artificial Intelligence, 2019. DOI: <a class="ext" href="https://doi.org/10.11517/pjsai.JSAI2019.0_1E3OS3b02">10.11517/pjsai.JSAI2019.0_1E3OS3b02</a></p>
+  <section class="work-materials">
+    <h2>Riferimenti</h2>
+    <p class="citation">Takafumi Horiuchi, Kazunori Ueda, «Dynamic Reduction of Guarded Constraints for the Hybrid Systems Modeling Language HydLa», 33ª conferenza annuale della Japanese Society for Artificial Intelligence, 2019. DOI: <a class="ext" href="https://doi.org/10.11517/pjsai.JSAI2019.0_1E3OS3b02">10.11517/pjsai.JSAI2019.0_1E3OS3b02</a></p>
+  </section>
 
   <nav aria-label="Navigazione del portfolio">
     <ul>

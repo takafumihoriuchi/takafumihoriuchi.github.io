@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="../../theme.js"></script>
 <script>document.documentElement.classList.add("ascii-load-pending");setTimeout(()=>{if(!document.documentElement.dataset.asciiLoad)document.documentElement.classList.remove("ascii-load-pending")},2500);</script>
-<title>Arpeggicho: Turning arpeggios into chords (October 2026) — Takafumi Horiuchi</title>
+<title>Arpeggicho — Takafumi Horiuchi</title>
 <meta name="description" content="Arpeggicho, currently in development, records each note as you play and layers the recordings so you can hear an arpeggio as a chord in real time.">
 <link rel="canonical" href="https://takafumihoriuchi.github.io/works/arpeggicho/">
 <link rel="alternate" hreflang="x-default" href="https://takafumihoriuchi.github.io/works/arpeggicho/">
@@ -27,8 +27,11 @@
 <link rel="icon" href="../../favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="stylesheet" href="../../style.css">
-<link rel="stylesheet" href="../../works/arpeggicho/page.css">
-<script src="../../works/home-mark.js" defer></script>
+<link rel="stylesheet" href="../figures.css">
+<link rel="stylesheet" href="../work.css">
+<link rel="stylesheet" href="page.css">
+<script src="../home-mark.js" defer></script>
+<script src="../figures.js" defer></script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Takafumi Horiuchi">
 <meta property="og:locale" content="en_US">
@@ -54,7 +57,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -89,62 +93,172 @@
 <main>
   <header>
     <h1>Arpeggicho</h1>
-    <p class="arpeggicho-subtitle">A system that turns arpeggios into chords in real time</p>
+    <p class="arpeggicho-subtitle work-subtitle">A system that turns arpeggios into chords in real time</p>
     <p class="dateline">October 2026</p>
   </header>
 
   <section class="arpeggicho-overview" id="overview" aria-labelledby="overview-title">
-    <h2 id="overview-title">1. Overview</h2>
-    <p>The system records each note you play and layers the recordings so you can hear an arpeggio as a chord. Even with an instrument that plays one note at a time, you can hear your own notes together and explore their harmony in real time.</p>
+    <h2 id="overview-title">Overview</h2>
+    <p class="lead">When I practiced arpeggios (broken chords) on the saxophone, I found that even after I’d learned the fingering sequence, it was hard to imagine how the notes would sound together. A saxophone plays only one note at a time, and each note dies away as you move to the next. Arpeggicho is an iPhone app that records each note as you play and keeps it sounding alongside the next one. Even on a single-note instrument, you can hear the chord your own notes form as you play.</p>
+    <p>I didn’t want to build a tuner that grades your intonation. I wanted a tool that shifts your attention from what your fingers are doing to how the notes relate to one another and sound together.</p>
+
     <figure class="video-embed">
       <iframe src="https://www.youtube-nocookie.com/embed/JM0M0jAgjAU" title="Arpeggicho live demo" width="560" height="315" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-      <figcaption>Demo of the prototype under development</figcaption>
+      <figcaption>The current prototype in action.</figcaption>
     </figure>
+
+    <dl class="work-facts">
+      <dt>Project type</dt>
+      <dd>iPhone app (iOS 18 or later; solo project, in development)</dd>
+      <dt>Dates</dt>
+      <dd>September–October 2026</dd>
+      <dt>My role</dt>
+      <dd>I defined the problem, designed the user experience and interface, set the specifications, decided what to include, and tested the app on an iPhone.</dd>
+      <dt>Methods and tools</dt>
+      <dd>SwiftUI, AVAudioEngine, C++17, Codex (implementation)</dd>
+    </dl>
   </section>
 
-  <section class="arpeggicho-chapter" id="background" aria-labelledby="background-title">
-    <h2 id="background-title">2. Background and challenge</h2>
-    <p>While practicing arpeggios on the saxophone, I found myself memorizing them as sequences of finger movements and fingering patterns. I struggled to connect the notes I played one by one with the sound of the chord they would form together.</p>
-    <p>This led me to design a tool that layers the notes I play so I can hear the relationship between arpeggios and chords.</p>
-  </section>
+  <section class="arpeggicho-chapter" id="experience" aria-labelledby="experience-title">
+    <h2 id="experience-title">The experience — Each note keeps sounding as you play the next</h2>
+    <p>Here’s what you hear when you play C, E, and G in sequence.</p>
+    <ol class="work-list">
+      <li>Play C. The app doesn’t play anything back yet.</li>
+      <li>Move to E. The C you just played keeps sounding alongside the E.</li>
+      <li>Move to G. C and E keep sounding, so you hear all three notes together.</li>
+      <li>Stop playing. The app adds G to the playback, and you hear a triad made entirely from your own notes.</li>
+      <li>Play E again. The recorded E drops out, and you hear the E you’re playing now alongside C and G.</li>
+    </ol>
 
-  <section class="arpeggicho-chapter" id="approach" aria-labelledby="approach-title">
-    <h2 id="approach-title">3. Approach</h2>
-    <figure class="arpeggicho-pair">
+    <figure class="arpeggicho-pair arpeggicho-pair--phone">
       <div class="arpeggicho-pair__screens">
-        <a href="../../works/arpeggicho/assets/portrait-c-e.webp" aria-label="Enlarge the screen showing C and E">
-          <img src="../../works/arpeggicho/assets/portrait-c-e.webp" width="786" height="1704" loading="lazy" alt="Arpeggicho in portrait view, showing C and E. No chord name is displayed yet.">
+        <a href="assets/portrait-c-e.webp" aria-label="Enlarge the screen showing C and E">
+          <img src="assets/portrait-c-e.webp" width="786" height="1704" loading="lazy" decoding="async" alt="Arpeggicho in portrait view, showing C and E. No chord name is displayed yet.">
         </a>
-        <a href="../../works/arpeggicho/assets/portrait-c-e-g.webp" aria-label="Enlarge the screen showing C, E, and G">
-          <img src="../../works/arpeggicho/assets/portrait-c-e-g.webp" width="786" height="1704" loading="lazy" alt="Arpeggicho in portrait view, showing C, E and G with the chord label C for C major.">
+        <a href="assets/portrait-c-e-g.webp" aria-label="Enlarge the screen showing C, E, and G">
+          <img src="assets/portrait-c-e-g.webp" width="786" height="1704" loading="lazy" decoding="async" alt="Arpeggicho in portrait view, showing C, E and G with the chord label C for C major.">
         </a>
       </div>
       <figcaption>Left: C and E have been played. Right: adding G completes the C major triad.</figcaption>
     </figure>
-    <div class="arpeggicho-experience">
-      <h3>Experience 1: Build a chord as you play</h3>
-      <p>The system keeps playing the notes you have already played. When you play the next note while listening to them, the held notes blend with your live sound, letting you hear the intervals and the harmony as you perform.</p>
-    </div>
-    <div class="arpeggicho-experience">
-      <h3>Experience 2: Listen back after playing</h3>
-      <p>After you stop playing, your recorded notes continue sounding together as a chord. You can listen back to the harmony your arpeggio created without having to play at the same time.</p>
-    </div>
-    <div class="arpeggicho-experience">
-      <h3>Key idea: Use your own sound</h3>
-      <p>Playback uses your own performance, recorded on the spot, rather than preset instrument sounds. Your tone and intonation are preserved, so both building a chord while playing and listening back afterward remain grounded in your own sound.</p>
-    </div>
+
+    <p>The app plays back only the notes you’ve finished playing. You hear the current note directly from your instrument. You can layer up to six notes.</p>
+    <p class="work-note">I verified on an iPhone that each note kept sounding alongside the next. The screenshots are from the iOS Simulator, where I checked how the interface looked in each state. The video at the top of the page shows the app in use.</p>
   </section>
 
-  <section class="arpeggicho-chapter" id="making" aria-labelledby="making-title">
-    <h2 id="making-title">4. Design and implementation</h2>
-    <p>Because the system works with sound in a physical space, the environment and the conditions for audio input and output are part of the design. At startup, it measures ambient sound for about one second and uses that level to calibrate the threshold for detecting played notes.</p>
-    <p>The speaker plays back recorded sound while the microphone picks up new notes in the same space. Since the microphone receives both, distinguishing playback from newly played notes also became an implementation challenge.</p>
-    <p>The system excludes segments with unstable pitch or volume. It selects a stable segment of 150–300 milliseconds from each recording and plays it as a smoothly joined loop. It also limits output peaks as notes are layered to prevent excessive volume.</p>
+  <section class="arpeggicho-chapter" id="sound" aria-labelledby="sound-title">
+    <h2 id="sound-title">Sound — The app plays back your own notes, not synthesized tones</h2>
+    <p>The app doesn’t use a preset instrument sound to sustain a note. Instead, it selects a 150–300 ms segment with steady pitch and volume from the note you just played. It loops that segment, smoothing the transition between repetitions.</p>
+
+    <!-- Drawn in HTML, not as an image: the labels are text, so they follow
+         the theme and can be translated with the page. The diagram is
+         announced as one image; its label says what the boxes show. -->
+    <figure class="arpeggicho-loop">
+      <div class="arpeggicho-loop__diagram" role="img" aria-label="Diagram of a single note divided into three parts: the onset, the stable section, and the interval just before the player moves to the next note. The app takes just part of the stable section and loops it to sustain the note.">
+        <p class="arpeggicho-loop__label">The note you played</p>
+        <div class="arpeggicho-loop__row">
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--skip">Onset</span> <span class="arpeggicho-loop__stable"><span class="arpeggicho-loop__cell">Stable section</span> <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep">Segment used</span></span> <span class="arpeggicho-loop__cell arpeggicho-loop__cell--skip">Just before the next note</span>
+        </div>
+        <p class="arpeggicho-loop__label">Sustained note (selected segment looped)</p>
+        <div class="arpeggicho-loop__row arpeggicho-loop__row--loop">
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep"></span>
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep"></span>
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep"></span>
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep"></span>
+        </div>
+      </div>
+      <figcaption>The app uses 150–300 milliseconds from the stable section. It skips about 60 milliseconds at the start of the note and about 40 milliseconds just before the next note. These are the initial settings. The segment widths in the diagram do not represent their relative durations.</figcaption>
+    </figure>
+
+    <p>Because the chord preserves your own tone and pitch, you can connect what you hear to what you played. That’s why the app doesn’t correct pitch. A note played slightly sharp stays slightly sharp. If the app can’t find a stable section, it doesn’t fill in the missing note with a synthesized tone.</p>
+    <p class="work-note">In tests with synthesized tones, the largest pitch difference between a looped note and the original was about 1.25 cents. A cent is one hundredth of a semitone; the goal is to stay within 5 cents of the original.</p>
   </section>
 
-  <section class="arpeggicho-chapter" id="next" aria-labelledby="next-title">
-    <h2 id="next-title">5. Next steps</h2>
-    <p>The system is still under development and has not been released publicly. I want to improve sound recognition and make the interface easier to use during practice. Its learning benefits have not yet been evaluated. Through actual practice, I plan to investigate whether it helps players hear the relationship between arpeggios and chords.</p>
+  <section class="arpeggicho-chapter" id="staff" aria-labelledby="staff-title">
+    <h2 id="staff-title">Notation — One view shows the notes in sequence and the chord they form</h2>
+    <p>In an arpeggio, the notes sound one after another. In a chord, they sound at the same time. To show both in one view, I added bands to the staff to represent time.</p>
+    <p>Each notehead marks the moment you started playing the note. A light blue band extends to the right for as long as the note sounds. The red line marks “now.” The number of bands that reach it tells you how many notes are sounding together.</p>
+
+    <figure class="arpeggicho-shot">
+      <a href="assets/staff.webp"><img src="assets/staff.webp" width="1200" height="720" loading="lazy" decoding="async" alt="Arpeggicho’s staff with a treble clef and the notes C, E and G ascending from left to right. Light blue bands extend from each note to a red vertical line at the right edge."></a>
+      <figcaption>The staff shows C, E, and G sounding together. All three bands reach the red line on the right.</figcaption>
+    </figure>
+
+    <ul class="work-list">
+      <li>I used color only where it conveys information. Light blue shows how long a note sounds; red marks the “now” line and the muted microphone. Everything else is white, black, or gray.</li>
+      <li>The staff lines don’t move. Their positions and spacing stay fixed even when the pitch range changes. Arrows and note names at the edges indicate notes outside the visible range.</li>
+      <li>You can choose the display key and octave to match a transposing instrument. The default is B♭ for tenor saxophone. Only the notation changes; the sound is not transposed.</li>
+    </ul>
+    <p>I originally placed a pale vertical band over the “now” line. It was purely decorative and conveyed nothing about the input or the pitch, so I removed it and made the line itself red.</p>
+
+    <figure class="arpeggicho-pair">
+      <div class="arpeggicho-pair__screens">
+        <a href="assets/now-line-before.webp" aria-label="Enlarge the original staff design">
+          <img src="assets/now-line-before.webp" width="786" height="760" loading="lazy" decoding="async" alt="The staff before the change. A pale gray vertical band extends to either side of a thin gray line near the right edge. Light blue bands extend from the notes to the line.">
+        </a>
+        <a href="assets/now-line-after.webp" aria-label="Enlarge the revised staff design">
+          <img src="assets/now-line-after.webp" width="786" height="760" loading="lazy" decoding="async" alt="The staff after the change. The sequence of notes is the same, but the vertical line is now red and the pale band is gone.">
+        </a>
+      </div>
+      <figcaption>Left: before the change, a pale band overlaps the gray line. Right: the same sequence of notes after the change, with just the red line. The staff is in a different position because I also revised the layout at the time.</figcaption>
+    </figure>
+  </section>
+
+  <section class="arpeggicho-chapter" id="display" aria-labelledby="display-title">
+    <h2 id="display-title">Display — Showing exactly which notes are sounding</h2>
+    <p>The display marks a note as sounding only if it’s actually sounding. I used the fill of each notehead to distinguish three states.</p>
+    <ul class="work-list">
+      <li>Black: the note you’re playing</li>
+      <li>Gray: a note you’ve finished playing that is still sounding</li>
+      <li>Open: a note that isn’t sounding (one the app couldn’t layer or one that has stopped sounding)</li>
+    </ul>
+
+    <figure class="arpeggicho-shot bleed">
+      <a href="assets/landscape-states.webp"><img src="assets/landscape-states.webp" width="1600" height="739" loading="lazy" decoding="async" alt="Arpeggicho in landscape view. The staff shows seven noteheads: one black, three gray, and three open. Light blue bands extend from the black and gray notes to the red vertical line on the right. The line is marked with a diamond and a +8¢ reading. On the right, the “Most likely chord” field is blank, and the “Other candidates” field shows Dadd9. Below them are two round buttons, one for the microphone and one labeled AC."></a>
+      <figcaption>Four notes are sounding: D, F♯, and A in gray, and E in black. The open noteheads don’t count. The four notes don’t match a chord rooted on C, the first note played, so the left field stays blank. The right field shows just one candidate with a different root: Dadd9.</figcaption>
+    </figure>
+
+    <p>I used the same principle for chord names. The app counts only the notes that are sounding. It shows a name in the left field only if those notes exactly match a chord rooted on the first note you played. If there’s no match, the field stays blank rather than showing a close match.</p>
+    <p>The position of the diamond on the red line and the reading in cents (+8¢ in the image) show how sharp or flat the note is. The app doesn’t use color to grade intonation.</p>
+  </section>
+
+  <section class="arpeggicho-chapter" id="controls" aria-labelledby="controls-title">
+    <h2 id="controls-title">Controls — You can keep practicing with both hands on the instrument</h2>
+    <p>You hold a saxophone with both hands, so I limited the controls you use while playing to two buttons: the microphone and AC (all clear). You can choose how to clear the chord.</p>
+    <ul class="work-list">
+      <li>Manual (default): the chord keeps sounding until you tap AC.</li>
+      <li>Automatic: if no new note comes in, the app clears the chord after a pause equal to the average duration of the notes you played in that arpeggio. You can move on to the next arpeggio without touching the screen.</li>
+      <li>Voice: enable this option in settings to clear the chord by saying “ōru kuria” (オールクリア, “all clear”). Speech recognition runs entirely on the iPhone.</li>
+    </ul>
+    <p>Originally, the app cleared the chord after 1.5 seconds of silence. That meant the chord stopped sounding shortly after you finished playing. I made manual clearing the default so you can listen to the full chord during a rest.</p>
+
+    <figure class="arpeggicho-shot bleed">
+      <a href="assets/landscape-muted-dark.webp"><img src="assets/landscape-muted-dark.webp" width="1600" height="739" loading="lazy" decoding="async" alt="Arpeggicho in landscape view in dark mode. The microphone button shows a microphone with a red slash on a white background, indicating that it’s muted. On the staff, bands from three notes reach the red vertical line on the right. The rightmost note, E, has an open notehead, and its band stops short of the line."></a>
+      <figcaption>The two buttons on the right are the only controls you touch while playing. The image shows the microphone muted in dark mode. The app isn’t recording new notes, but the three layered notes are still sounding, and their bands still reach the “now” line.</figcaption>
+    </figure>
+  </section>
+
+  <section class="arpeggicho-chapter" id="environment" aria-labelledby="environment-title">
+    <h2 id="environment-title">Environment — Designing for the sound in the room</h2>
+    <p>Designing a system that interacts with the physical world means accounting for where it’s used and how sound gets in and out. The speaker plays in the same room as the microphone, which picks up its sound.</p>
+    <ul class="work-list">
+      <li>At startup, the app measures ambient sound for about 1 second. It uses that level to set the threshold for detecting notes you play.</li>
+      <li>The app automatically selects the audio output based on what’s connected. It supports screen mirroring to a TV or other display, as well as wired earphones.</li>
+      <li>The app limits output peaks so the sound doesn’t get too loud when notes are layered.</li>
+      <li>If the input is too loud or the connection changes, the app stops automatically. It explains why it stopped and what to do next. It doesn’t restart on its own.</li>
+      <li>All audio processing takes place on the device. The app doesn’t automatically save or upload recordings.</li>
+    </ul>
+
+    <figure class="arpeggicho-shot arpeggicho-shot--narrow">
+      <a href="assets/notice-stopped.webp"><img src="assets/notice-stopped.webp" width="786" height="400" loading="lazy" decoding="async" alt="At the bottom of the Arpeggicho screen, a warning symbol precedes a message in Japanese: “Stopped because the sound is too loud. Move your iPhone a little farther from the sound source, then tap the microphone button to start again.” Below the message are two buttons side by side: one showing a microphone with a red slash and one labeled AC."></a>
+      <figcaption>Notification shown when the app stops because the input is too loud. It explains why the app stopped and what to do next.</figcaption>
+    </figure>
+  </section>
+
+  <section class="arpeggicho-chapter" id="reflection" aria-labelledby="reflection-title">
+    <h2 id="reflection-title">What I learned from this project</h2>
+    <p>I set my priorities in this order: avoid sustaining an incorrect note, preserve the player’s natural sound, allow hands-free practice, and refine the visual design. That order guided each decision: don’t fill gaps with synthesized notes, don’t correct pitch, and don’t show a chord name that doesn’t match.</p>
+    <p>The app turns a sequence I learned with my fingers into a chord I can hear. It’s an attempt to use technology to connect a physical action with the sound I’m trying to imagine.</p>
   </section>
 
   <nav class="back" aria-label="Portfolio navigation">
@@ -173,5 +287,14 @@
     <p><span dir="ltr">© 2026 Takafumi Horiuchi</span></p>
   </footer>
 </main>
+
+<!-- The enlargement overlay, empty until a figure is clicked. It lives in the
+     document rather than being built by works/figures.js so that the two
+     strings it needs are written in this page's language, like the rest of
+     the page. -->
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image" hidden>
+  <button class="lightbox__close" type="button" aria-label="Close enlarged image"></button>
+  <img class="lightbox__image" alt="">
+</div>
 </body>
 </html>

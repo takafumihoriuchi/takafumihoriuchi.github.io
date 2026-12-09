@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="/theme.js"></script>
+<script src="../../../theme.js"></script>
 <script>document.documentElement.classList.add("ascii-load-pending");setTimeout(()=>{if(!document.documentElement.dataset.asciiLoad)document.documentElement.classList.remove("ascii-load-pending")},2500);</script>
 <title>Sviluppo di un sistema VR per la prototipazione di oggetti interattivi da parte dei bambini — Takafumi Horiuchi</title>
 <meta name="description" content="Un progetto di gruppo di un corso di laurea magistrale del Politecnico di Milano, realizzato in Unity per Oculus Quest 2. Scegliendo carte ambiente, ingresso e uscita e definendo condizioni e comportamenti attraverso movimenti del corpo, i bambini possono assemblare e far funzionare gli oggetti intelligenti immaginati nel gioco da tavolo SNaP.">
@@ -23,13 +23,15 @@
 <link rel="alternate" hreflang="it" href="https://takafumihoriuchi.github.io/it/works/masters-project-smart-codesign-vr/">
 <link rel="alternate" hreflang="id" href="https://takafumihoriuchi.github.io/id/works/masters-project-smart-codesign-vr/">
 <link rel="alternate" hreflang="eo" href="https://takafumihoriuchi.github.io/eo/works/masters-project-smart-codesign-vr/">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/works/figures.css">
-<link rel="stylesheet" href="/works/masters-project-smart-codesign-vr/page.css">
-<script src="/works/home-mark.js" defer></script>
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="icon" href="../../../favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
+<link rel="stylesheet" href="../../../works/masters-project-smart-codesign-vr/page.css">
+<script src="../../../works/home-mark.js" defer></script>
+<script src="../../../works/figures.js" defer></script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Takafumi Horiuchi">
 <meta property="og:locale" content="it_IT">
@@ -55,7 +57,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -68,27 +71,15 @@
       "datePublished": "2021-02",
       "inLanguage": "it",
       "author": [
-        {
-          "@id": "https://takafumihoriuchi.github.io/#person"
-        },
-        {
-          "@type": "Person",
-          "name": "Paul Cozma-Ivan"
-        },
-        {
-          "@type": "Person",
-          "name": "Elmira Katsajeva"
-        },
-        {
-          "@type": "Person",
-          "name": "Olivia Ludkiewicz"
-        }
+        { "@id": "https://takafumihoriuchi.github.io/#person" },
+        { "@type": "Person", "name": "Paul Cozma-Ivan" },
+        { "@type": "Person", "name": "Elmira Katsajeva" },
+        { "@type": "Person", "name": "Olivia Ludkiewicz" }
       ]
     }
   ]
 }
 </script>
-<script defer src="/works/figures.js"></script>
 <script type="module" src="/ascii/ascii-hero.js?v=20260930-2"></script>
 </head>
 <body>
@@ -108,218 +99,151 @@
 
   <header>
     <h1>Sviluppo di un sistema VR per la prototipazione di oggetti interattivi da parte dei bambini</h1>
+    <p class="work-subtitle">Un ambiente di prototipazione VR in cui i bambini assemblano e provano con le proprie mani gli oggetti intelligenti ideati sulla carta</p>
     <p class="dateline">febbraio 2021</p>
   </header>
 
   <ascii-hero data-scene="smart-codesign-vr" dir="ltr" translate="no" aria-hidden="true">
     <pre class="ascii-hero__canvas" aria-hidden="true" translate="no">    .-------------.        .-------------.        .-------------.
     |    INPUT    |        | ENVIRONMENT |        |   OUTPUT    |
-    '------o------'        '------o------'        '------o------'
+    &#x27;------o------&#x27;        &#x27;------o------&#x27;        &#x27;------o------&#x27;
            |                      |                      |
-           '----------------------+----------------------'
+           &#x27;----------------------+----------------------&#x27;
                                   |
                               ~~ (@) ~~</pre>
   </ascii-hero>
 
   <section>
     <h2>Panoramica</h2>
-    <p class="lead">Smart Codesign VR è una piattaforma prototipale per costruire e provare «oggetti intelligenti» interattivi nella realtà virtuale. Il giocatore sceglie tre carte — una per l’ambiente, una per l’ingresso e una per l’uscita — e usa movimenti del corpo per definire quando l’oggetto debba reagire e che cosa debba fare. Può poi collocare l’oggetto virtuale completato in un parco e verificarne il comportamento.</p>
-    <p>Il progetto parte da SNaP (The Smart Nature Protagonists), un gioco da tavolo sviluppato da i3Lab al Politecnico di Milano. In SNaP i bambini combinano carte per inventare oggetti intelligenti e li descrivono con una frase su carta. Questo progetto mirava a trasformare le descrizioni in oggetti virtuali che i bambini potessero assemblare e con cui potessero interagire attraverso i propri movimenti.</p>
-    <p>Il nostro gruppo di quattro persone ha progettato e implementato il sistema come progetto finale del corso Advanced User Interfaces del Politecnico di Milano, nell’anno accademico 2020–21. Lo abbiamo pensato per bambini dagli 11 ai 13 anni, con particolare attenzione a quelli con disturbi del neurosviluppo (NDD). Realizzato in Unity e C# per Oculus Quest 2, il prototipo supporta l’intero percorso, dalla scelta delle carte all’interazione nel parco virtuale.</p>
+    <p class="lead">Nel gioco da tavolo SNaP, i bambini combinano carte per immaginare «oggetti intelligenti»: oggetti di uso quotidiano dotati di sensori e capaci di reagire. Il risultato, però, era solo una frase scritta su un foglio. Abbiamo realizzato un sistema che permette ai bambini di assemblare con le proprie mani l’oggetto descritto nella frase e provarne il funzionamento in VR.</p>
+    <p>I bambini selezionano le carte afferrandole, decidono con i movimenti delle mani «quando» l’oggetto deve reagire e «che cosa» deve fare, poi lo portano in un parco virtuale. In un gruppo di quattro persone abbiamo realizzato per Oculus Quest 2 un prototipo funzionante che comprende l’intero percorso.</p>
 
     <figure class="video-embed">
       <iframe src="https://www.youtube-nocookie.com/embed/iU2oaV-T-zE" title="Video dimostrativo di Smart Codesign VR" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-      <figcaption>Il video dimostrativo: scegliere le carte, fissare la condizione di ingresso e il comportamento in uscita, e far funzionare l’oggetto intelligente finito nel parco virtuale.</figcaption>
+      <figcaption>Il video dimostrativo: scegliere le carte, fissare la condizione di ingresso e il comportamento in uscita, e passare al parco virtuale.</figcaption>
     </figure>
+
+    <dl class="work-facts">
+      <dt>Tipo</dt>
+      <dd>Progetto finale del corso «Advanced User Interfaces» del Politecnico di Milano, anno accademico 2020–21</dd>
+      <dt>Periodo</dt>
+      <dd>ottobre 2020–febbraio 2021</dd>
+      <dt>Gruppo</dt>
+      <dd>Progettato e realizzato da un gruppo di quattro persone: Takafumi Horiuchi, Paul Cozma-Ivan, Elmira Katsajeva e Olivia Ludkiewicz</dd>
+      <dt>Destinatari</dt>
+      <dd>Bambini tra gli 11 e i 13 anni. Il sistema è stato progettato pensando ai bambini con disturbi del neurosviluppo (NDD).</dd>
+      <dt>Metodi e strumenti</dt>
+      <dd>Oculus Quest 2, Unity, C#</dd>
+      <dt>Pubblicazione</dt>
+      <dd><a class="ext" href="https://github.com/takafumihoriuchi/SmartCodesignVR">Codice sorgente (GitHub)</a></dd>
+    </dl>
   </section>
 
-  <hr class="section-break">
-
   <section>
-    <h2>SNaP e il contesto progettuale</h2>
-    <h3>Un gioco in cui i progettisti sono i bambini</h3>
-    <p>In SNaP da due a quattro bambini assumono il ruolo di «progettisti», mentre un adulto facilitatore interpreta il «sindaco». Il sindaco presenta una missione e i bambini discutono idee e combinano carte per progettare un oggetto intelligente che vi risponda. Il gioco mira a sviluppare creatività, collaborazione e capacità di esprimere le proprie idee. È stato considerato anche l’uso da parte di bambini con disturbi del neurosviluppo, ma questo progetto non ne ha valutato gli effetti terapeutici o educativi.</p>
-
-    <h3>Tre tipi di carte: ambiente, ingresso e uscita</h3>
-    <p>SNaP ha tre tipi di carta, ciascuno con un ruolo diverso.</p>
-    <p><strong>Le carte ambiente</strong> rappresentano l’oggetto da rendere intelligente: albero, panchina, altalena, specchio d’acqua, pietra, lampione, cestino, bicicletta, ponte, scale o zaino. Sono oggetti ed elementi familiari di parchi e strade. La carta ambiente identifica l’oggetto che conterrà le funzioni di ingresso e uscita.</p>
-    <p><strong>Le carte ingresso</strong> definiscono che cosa l’oggetto rileva o a che cosa reagisce: per esempio un pulsante, un movimento, un contatto, una distanza, temperatura, umidità, luminosità, colore, suono, fuoco, livello dell’acqua o previsioni meteo. Rappresentano gli ingressi dell’oggetto intelligente, in modo analogo ai sensori.</p>
-    <p><strong>Le carte uscita</strong> definiscono la risposta dell’oggetto: illuminarsi, emettere un suono, vibrare, muoversi, visualizzare, registrare o inviare informazioni. Rappresentano le funzioni di uscita, in modo analogo agli attuatori.</p>
-    <p>La carta ambiente dà un contesto alla coppia ingresso–uscita. Con il movimento come ingresso e il suono come uscita, un cestino potrebbe emettere un suono quando qualcuno sbaglia il lancio, mentre un lampione potrebbe annunciare l’avvicinarsi di una persona. Ingresso e uscita specificano il comportamento del dispositivo; l’ambiente lo collega a una situazione della vita quotidiana.</p>
+    <h2>Punto di partenza — Le idee si fermavano a una frase sulla carta</h2>
+    <p>SNaP (The Smart Nature Protagonists) è un gioco da tavolo in cui 2–4 bambini diventano «designer» e un adulto, nel ruolo di «sindaco», assegna loro una missione. I bambini combinano tre tipi di carte — ambiente (cosa rendere intelligente), ingresso (cosa rilevare) e uscita (cosa fare) — per ideare un oggetto intelligente che risolva la missione.</p>
+    <p>Il gioco termina quando i bambini mettono per iscritto la loro idea in una frase. Presso i3Lab del Politecnico di Milano era in corso lo sviluppo di una «physical board», che dava forma fisica a queste idee usando un tablet e Arduino. Il nostro progetto ha affrontato lo stesso problema in VR, una soluzione che il gruppo di ricerca non aveva ancora sperimentato.</p>
 
     <figure class="paper-figure">
-      <a href="/works/masters-project-smart-codesign-vr/assets/card-combination.webp"><img src="/works/masters-project-smart-codesign-vr/assets/card-combination.webp" width="1600" height="431" loading="lazy" decoding="async" alt="Le carte «Trash can» (cestino, ambiente), «Motion» (movimento, ingresso) e «Make sound» (emettere un suono, uscita) sono unite dal simbolo «&amp;». Una freccia porta alla frase «Missing the trash bin creates a sound», cioè «Se si manca il cestino, viene emesso un suono»."></a>
-      <figcaption>La combinazione di tre carte diventa la descrizione di un oggetto intelligente. Il colore del bordo indica il tipo: verde per l’ambiente, azzurro per l’ingresso, giallo per l’uscita. L’esempio combina un cestino («Trash can»: per rifiuti o raccolta differenziata), il rilevamento del movimento («Motion»: oggetti o persone nelle vicinanze) e l’emissione di suono («Make sound»: suoni o musica). La frase risultante è: «Se si manca il cestino, viene emesso un suono».</figcaption>
+      <a href="../../../works/masters-project-smart-codesign-vr/assets/card-combination.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/card-combination.webp" width="1600" height="431" loading="lazy" decoding="async" alt="Le carte «Trash can» (cestino, ambiente), «Motion» (movimento, ingresso) e «Make sound» (emettere un suono, uscita) sono unite dal simbolo «&amp;». Una freccia porta alla frase «Missing the trash bin creates a sound», cioè «Se si manca il cestino, viene emesso un suono»."></a>
+      <figcaption>In SNaP, la combinazione di tre carte diventa una frase che descrive un oggetto intelligente. Il colore del bordo indica il tipo: verde per l’ambiente, azzurro per l’ingresso, giallo per l’uscita.</figcaption>
     </figure>
-
-    <figure class="paper-figure">
-      <a href="/works/masters-project-smart-codesign-vr/assets/snap-cards.webp"><img src="/works/masters-project-smart-codesign-vr/assets/snap-cards.webp" width="1600" height="1113" loading="lazy" decoding="async" alt="Una tabella che dispone tutte le 49 carte di SNaP. Le prime due righe sono le 20 carte verdi di ambiente; le due righe centrali e l’estremità sinistra dell’ultima, le 21 carte azzurre di ingresso; il resto dell’ultima riga, le 8 carte gialle di uscita."></a>
-      <figcaption>L’insieme completo delle 49 carte SNaP: 20 di ambiente, 21 di ingresso e 8 di uscita. Le combinazioni possibili definiscono lo spazio progettuale del gioco.</figcaption>
-    </figure>
-    <details class="figure-reading" id="snap-cards-it">
-      <summary>Le 49 carte: nomi e descrizioni in italiano</summary>
-      <p>Le carte sono elencate nello stesso ordine dell’immagine, da sinistra a destra e dall’alto in basso. «Environment» significa ambiente, «Input» ingresso e «Output» uscita.</p>
-      <h4>Ambiente — 20 carte</h4>
-      <ol>
-        <li><strong>Albero</strong> (Tree): un albero o una sua parte.</li><li><strong>Panchina</strong> (Bench): una panchina o un tavolo da picnic.</li><li><strong>Altalena</strong> (Swing): un’altalena o un altro gioco del parco.</li><li><strong>Suolo</strong> (Ground): la superficie del terreno.</li><li><strong>Acqua</strong> (Water): un fiume, un lago o un’altra area d’acqua.</li><li><strong>Pietra</strong> (Stone): una pietra, una roccia o un minerale.</li><li><strong>Fiore</strong> (Flower): un fiore o un’altra pianta.</li><li><strong>Foglia</strong> (Leaf): una foglia su un albero o per terra.</li><li><strong>Casetta per uccelli</strong> (Birdhouse): una casetta o una sua parte.</li><li><strong>Scale</strong> (Stairs): una scala o una rampa.</li>
-        <li><strong>Segnale stradale</strong> (Street sign): un segnale o un pannello.</li><li><strong>Cestino</strong> (Trash can): un contenitore per rifiuti o raccolta differenziata.</li><li><strong>Bicicletta</strong> (Bicycle): una bicicletta o una sua parte.</li><li><strong>Recinzione</strong> (Fence): una recinzione o un’altra struttura che delimita un’area.</li><li><strong>Lampione</strong> (Street light): un lampione, una lampada o un’altra sorgente luminosa.</li><li><strong>Fontanella</strong> (Street faucet): una fontanella o una fontana.</li><li><strong>Ponte</strong> (Bridge): un ponte o una sua parte.</li><li><strong>Percorso</strong> (Path): un sentiero o una strada.</li><li><strong>Canestro</strong> (Basketball hoop): un canestro o un’altra attrezzatura sportiva.</li><li><strong>Zaino scolastico</strong> (Schoolbag): uno zaino o un’altra borsa.</li>
-      </ol>
-      <h4>Ingresso — 21 carte</h4>
-      <ol>
-        <li><strong>Pulsante</strong> (Button): rileva se viene premuto.</li><li><strong>Movimento</strong> (Motion): rileva oggetti o persone in movimento nelle vicinanze.</li><li><strong>Cursore</strong> (Slider): regola il livello di intensità.</li><li><strong>Tocco</strong> (Touch): rileva un tocco o una pressione.</li><li><strong>Battito cardiaco</strong> (Heartbeat): misura le pulsazioni.</li><li><strong>Distanza</strong> (Distance): misura la distanza da un altro oggetto o da una persona.</li><li><strong>Umidità</strong> (Humidity): rileva l’umidità.</li><li><strong>Vento</strong> (Wind): misura la velocità del vento.</li><li><strong>Fuoco</strong> (Fire): rileva la presenza di fuoco.</li><li><strong>Posizione</strong> (Location): determina la posizione.</li>
-        <li><strong>Velocità</strong> (Speed): rileva se il movimento è rapido o lento.</li><li><strong>Luminosità</strong> (Luminosity): rileva l’intensità della luce.</li><li><strong>Rotazione</strong> (Rotation): rileva se l’oggetto ruota.</li><li><strong>Temperatura</strong> (Temperature): misura la temperatura.</li><li><strong>Colore</strong> (Color): rileva e riconosce i colori.</li><li><strong>Orientamento</strong> (Orientation): misura l’orientamento.</li><li><strong>Fotocamera</strong> (Camera): scatta fotografie e registra video.</li><li><strong>Livello dell’acqua</strong> (Water level): misura il livello dell’acqua.</li><li><strong>Inquinamento</strong> (Pollution): rileva la presenza di gas.</li><li><strong>Suono</strong> (Sound): rileva suoni.</li><li><strong>Previsioni meteo</strong> (Weather forecast): acquisisce informazioni sulle previsioni del tempo.</li>
-      </ol>
-      <h4>Uscita — 8 carte</h4>
-      <ol>
-        <li><strong>Muoversi</strong> (Move): fa muovere l’oggetto.</li><li><strong>Vibrare</strong> (Vibrate): fa vibrare l’oggetto.</li><li><strong>Emettere suoni</strong> (Make sound): produce suoni o riproduce musica.</li><li><strong>Illuminarsi</strong> (Light up): accende LED di colori diversi.</li><li><strong>Visualizzare</strong> (Display): mostra testi, immagini e video.</li><li><strong>Attivare</strong> (Activate): attiva o disattiva un altro dispositivo.</li><li><strong>Registrare</strong> (Record): registra dati.</li><li><strong>Inviare</strong> (Send): invia un’email o un SMS.</li>
-      </ol>
-    </details>
-
-
-    <h3>Trasformare le idee scritte in oggetti virtuali interattivi</h3>
-    <p>All’epoca del progetto, una sessione di SNaP terminava con la descrizione scritta dell’oggetto intelligente progettato dai bambini. In parallelo, i3Lab stava sviluppando una «tavola fisica» che combinava un tablet con Arduino per trasformare queste descrizioni in prototipi fisici. Smart Codesign VR esplorava un altro approccio, usando la realtà virtuale, un mezzo che il gruppo di ricerca non aveva ancora studiato per questo scopo.</p>
-    <p>La VR offriva due opportunità. La prima era prototipare attraverso i movimenti di tutto il corpo: afferrare, trasportare, illuminare e dipingere con un pennello diventavano modi per impostare condizioni e definire comportamenti. La seconda era dare alle idee una forma visibile, attraverso oggetti virtuali con cui interagire subito. Una descrizione scritta poteva diventare un oggetto con dimensioni e forma davanti al bambino.</p>
-    <h3>Utenti previsti</h3>
-    <p>Gli utenti previsti erano bambini dagli 11 ai 13 anni, con particolare attenzione ai bambini con disturbi del neurosviluppo. Progettare un oggetto intelligente richiede un certo ragionamento logico: sia SNaP sia la versione VR sono stati quindi pensati per questa fascia d’età.</p>
-    <p>Il progetto mirava ad aiutare i bambini a esprimere le proprie idee attraverso la prototipazione pratica e l’interazione. Erano obiettivi progettuali, non risultati terapeutici o educativi dimostrati: il prototipo non è stato valutato con bambini.</p>
-
-    <h3>Progettare uno spazio confortevole</h3>
-    <p>Sulla base dei materiali consultati per il progetto, abbiamo orientato la progettazione dello spazio attorno a quattro ambiti: suono, luce e colore, organizzazione spaziale e materiali. Per il suono abbiamo considerato isolamento dal rumore, volume regolabile e un audio calmo e uniforme, tenendo conto delle sensibilità uditive. Per luce e colore abbiamo considerato uno sfondo tranquillo e poco saturo, riservando i colori luminosi e saturi a piccole aree. Anche confini spaziali chiari, una disposizione ordinata, forme semplici e leggibili e movimenti senza ostacoli hanno guidato il progetto. Un ambiente virtuale consente di controllare questi aspetti. Il progetto non ne ha valutato gli effetti sul comfort degli utenti.</p>
-
-    <h3>Vincoli e rischi della VR</h3>
-    <p>Il progetto ha considerato anche i vincoli e i rischi della VR: costo dell’hardware, nausea da movimento, affaticamento di testa e collo dovuto al peso del visore, incidenti quando il visore nasconde l’ambiente fisico, affaticamento visivo nell’uso prolungato e preoccupazioni relative alla dipendenza associata a un’immersione eccessiva.</p>
-    <p>Queste considerazioni hanno orientato tre decisioni: mantenere semplici le interazioni, lasciando una difficoltà sufficiente a sostenere l’apprendimento; rendere chiari immagini e suoni senza stimoli eccessivi; dare all’esperienza una conclusione definita. Dopo la prototipazione e la prova nel parco, l’attività termina, senza incoraggiare a rimanere indefinitamente nella VR.</p>
-  </section>
-
-  <hr class="section-break">
-
-  <section>
-    <h2>Il prototipo: esperienza e implementazione</h2>
-    <h3>Le quattro fasi dell’esperienza</h3>
-    <p>L’applicazione comprende quattro fasi: schermata di attesa, scelta delle carte, prototipazione e interazione nel parco virtuale.</p>
-
-    <h4>1. Schermata di attesa</h4>
-    <p>L’applicazione si apre con una schermata del titolo e attende la pressione di un pulsante del controller prima di proseguire. Questa pausa intenzionale lascia al giocatore il tempo di indossare il visore e sistemarsi prima dell’inizio dell’esperienza principale.</p>
-
-    <h4>2. Scelta delle carte: afferrare e collocare</h4>
-    <p>Il giocatore sceglie una carta ambiente, una ingresso e una uscita afferrando l’oggetto corrispondente a ciascuna e collocandolo nella rispettiva scatola. Questa interazione sfrutta lo spazio tridimensionale della VR. Quando tutte e tre le scatole sono piene, un’indicazione audio guida il giocatore alla fase di prototipazione. L’ordine di scelta è libero, ma servono tutte e tre le carte per proseguire.</p>
-
-    <figure class="paper-figure shot-figure">
-      <a href="/works/masters-project-smart-codesign-vr/assets/card-selection.webp"><img src="/works/masters-project-smart-codesign-vr/assets/card-selection.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="Schermata di selezione delle carte in VR. Davanti a un pannello di carte stanno tre scatole traslucide con le scritte input, environment e output, e una mano afferra un oggetto a forma di megafono."></a>
-      <figcaption>La scena di selezione delle carte. Le tre scatole in primo piano corrispondono ad ambiente, ingresso e uscita; infilandovi l’oggetto afferrato la scelta viene confermata. Le carte non utilizzabili in questa fase sono mostrate in trasparenza.</figcaption>
-    </figure>
-
-    <h4>3. Prototipazione: definire condizioni e comportamenti attraverso il movimento</h4>
-    <p>La prototipazione è il nucleo del sistema. I giocatori definiscono la condizione di attivazione della carta ingresso scelta e la risposta della carta uscita. Ogni carta ha la propria interazione, basata su movimenti che richiedono il tracciamento a sei gradi di libertà.</p>
-    <p>Se per esempio si sceglie «previsioni meteo» come ingresso, compaiono a portata di mano oggetti che rappresentano sole, nuvole, pioggia, temporale e neve. Afferrandone uno e puntando sull’oggetto bersaglio il raggio che ne parte, la condizione viene fissata. Se si sceglie «illuminarsi» come uscita, il giocatore afferra un pennello, ne intinge la punta nel barattolo del colore e lo sfrega sull’oggetto per decidere il colore con cui si illuminerà. Per cancellare un colore già dato basta intingere il pennello nel barattolo dell’«acqua» e sfregare di nuovo.</p>
-    <p>Una decisione cruciale nell’implementazione è stata supportare più coppie ingresso–uscita per uno stesso oggetto. Il piano iniziale consentiva una sola regola, per esempio «illuminarsi di rosso quando c’è il sole». Più coppie permettono risposte diverse a condizioni diverse: rosso con il sole, blu con la pioggia, bianco con la neve. I giocatori possono provare ogni coppia prima di confermarla e tornare a modificarla se necessario.</p>
-
-    <figure class="paper-figure shot-figure">
-      <div class="figure-pair">
-        <a href="/works/masters-project-smart-codesign-vr/assets/statement-weather.webp"><img src="/works/masters-project-smart-codesign-vr/assets/statement-weather.webp" width="1200" height="1199" loading="lazy" decoding="async" alt="Schermata di prototipazione: a sinistra le istruzioni per l’ingresso «Weather» (meteo); al centro tre fumetti con le condizioni «Quando sta per esserci il sole / piovere / nevicare»; a destra i fumetti dei comportamenti in uscita. In primo piano compaiono un oggetto a forma di albero e barattoli di colore."></a>
-        <a href="/works/masters-project-smart-codesign-vr/assets/statement-lightup.webp"><img src="/works/masters-project-smart-codesign-vr/assets/statement-lightup.webp" width="1200" height="1202" loading="lazy" decoding="async" alt="La stessa schermata vista da destra. Ai due lati di un lampione dipinto di giallo, i fumetti di ingresso e di uscita si allineano a coppie, e all’estremità destra c’è il pannello di istruzioni della carta di uscita «Light up»."></a>
-      </div>
-      <figcaption>Schermate del prototipo del 2021. I fumetti numerati abbinano condizioni di ingresso e comportamenti in uscita. Il pulsante «+» aggiunge una coppia, il «−» la elimina. Il pannello degli ingressi riporta «Maximum number of instances: 5» (numero massimo di istanze: 5).</figcaption>
-    </figure>
-
-    <h4>4. Il parco: provare l’oggetto</h4>
-    <p>Dopo aver confermato l’oggetto, il giocatore entra in un parco virtuale, lo colloca, attiva la condizione di ingresso definita e ne osserva la risposta. Una celebrazione segnala il corretto funzionamento dell’oggetto e conclude l’esperienza.</p>
-
-    <h4>Il percorso complessivo</h4>
-    <p>I diagrammi di attività UML qui sotto riassumono l’esperienza. Quello superiore mostra il percorso complessivo; i due inferiori descrivono nel dettaglio le interazioni «previsioni meteo» e «illuminarsi». Le diramazioni mostrano come il giocatore possa tornare alla scelta delle carte dopo aver ricevuto le istruzioni e alla modifica dell’oggetto dopo averlo confermato e provato.</p>
-
-    <figure class="paper-figure line-art">
-      <a href="/works/masters-project-smart-codesign-vr/assets/activity-diagram.webp"><img src="/works/masters-project-smart-codesign-vr/assets/activity-diagram.webp" width="1277" height="775" loading="lazy" decoding="async" alt="Diagrammi di attività UML. Quello in alto, «Overall Activity», va dalla schermata di attesa alla scelta di tre carte, alle istruzioni, alla definizione delle condizioni di ingresso e dei comportamenti in uscita, alla conferma, alla verifica del funzionamento e all’uso nel parco. In basso a sinistra è sviluppato l’uso della carta previsioni meteo, in basso a destra quello della carta illuminarsi."></a>
-      <figcaption>Diagrammi di attività UML del percorso dell’utente. La sequenza complessiva e le interazioni specifiche delle carte sono mostrate separatamente, poiché ogni carta prevede un’interazione diversa.</figcaption>
-    </figure>
-    <details class="figure-reading" id="activity-diagram-it">
-      <summary>Diagrammi di attività: tutti i passaggi in italiano</summary>
-      <h4>Percorso generale (Overall Activity)</h4>
-      <ol>
-        <li>Premere un pulsante per uscire dalla schermata di attesa.</li>
-        <li>Selezionare una carta di ingresso, una di ambiente e una di uscita. Le tre scelte possono essere compiute in qualsiasi ordine.</li>
-        <li>Ricevere le istruzioni per la prototipazione; scegliere se cambiare le carte («change card choice») o proseguire («proceed»).</li>
-        <li>Definire la condizione di ingresso (*) e il comportamento in uscita (**).</li>
-        <li>Confermare l’oggetto intelligente e provarne il comportamento.</li>
-        <li>Concludere la prototipazione («finalize») e interagire con l’oggetto nel parco virtuale, oppure tornare alla modifica («re-edit»).</li>
-      </ol>
-      <h4>(*) Condizione di ingresso: carta Previsioni meteo (Weather)</h4>
-      <p>Afferrare uno degli oggetti: sole, nuvola, goccia di pioggia, fulmine o pupazzo di neve. Puntare verso l’oggetto da progettare il raggio corrispondente: soleggiato, nuvoloso, piovoso, con fulmini o nevoso. Proseguire oppure tornare alla modifica.</p>
-      <h4>(**) Comportamento in uscita: carta Illuminarsi (Light Up)</h4>
-      <p>Afferrare il pennello e immergerlo nel secchio di vernice LED rossa, blu, gialla o verde. Passare il pennello sull’oggetto intelligente per applicare il colore. Si può proseguire, aggiungere un colore («add color») tornando ai secchi, oppure togliere il colore («remove color»): immergere il pennello nel secchio dell’acqua e passarlo sull’oggetto per cancellare il colore.</p>
-    </details>
-
-
-    <h3>Hardware e strumenti</h3>
-    <p>Il prototipo è stato realizzato per Oculus Quest 2. Il tracciamento a sei gradi di libertà consente di girarsi, spostarsi e manipolare oggetti virtuali. Poiché l’interazione manuale ripetuta era centrale per l’esperienza, il gruppo ha escluso i visori per smartphone limitati al tracciamento a tre gradi di libertà.</p>
-    <p>L’applicazione è stata sviluppata in Unity e C#. Il pacchetto Oculus Integration la collegava al Quest 2 e forniva le API per la telecamera VR, il rendering e gli input dei controller.</p>
-
-    <h3>Quattro scene e 13 classi</h3>
-    <p>Il sistema usa quattro scene Unity, una per ciascuna fase dell’esperienza. Comprende 13 classi, di cui tre astratte.</p>
-    <p><strong>La scena del titolo</strong> contiene una sola classe, <code>TitleSceneCore</code>, che passa alla scena successiva quando il giocatore preme un pulsante.</p>
-    <p><strong>La scena di scelta delle carte</strong> usa <code>CardSelectionSceneCore</code> e <code>CardSelectionDetector</code>. CardSelectionSceneCore crea tre istanze di rilevamento, una per ciascuna scatola: ambiente, ingresso e uscita. Ogni scatola attira l’oggetto di una carta vicina e segna la relativa categoria come selezionata. Quando tutte e tre le scelte sono complete, la scena le scrive nella classe statica <code>SmartObject</code> e prosegue. <code>SmartObject</code> conserva questi dati tra i cambi di scena, collegando le quattro scene in un’esperienza continua.</p>
-    <p>Nella scena di prototipazione, <code>PrototypingSceneCore</code> coordina il percorso. <code>Card</code> rappresenta il comportamento delle carte attraverso una gerarchia di ereditarietà: <code>Card</code> è la classe di base; <code>InputCard</code> e <code>OutputCard</code> derivano da essa e classi concrete come <code>Weather</code>, <code>Fire</code>, <code>MakeSound</code> e <code>LightUp</code> implementano le singole interazioni. Card, InputCard e OutputCard sono astratte, poiché solo le sottoclassi concrete svolgono le operazioni di prototipazione.</p>
-    <p><code>PrototypingSceneCore</code> mantiene una lista di istanze delle condizioni di ingresso e un’altra di istanze dei comportamenti in uscita. Se le carte scelte sono «previsioni meteo» e «illuminarsi», le liste contengono rispettivamente istanze di <code>Weather</code> e <code>LightUp</code>. All’avvio viene creata un’istanza per ciascun tipo; il pulsante di aggiunta crea un’altra coppia. A ogni fotogramma, il sistema valuta le condizioni di ingresso e richiama i comportamenti in uscita corrispondenti. Quando l’utente conferma l’oggetto, <code>isConfirmed</code> viene impostato a true e i dati del comportamento assemblato vengono scritti nelle proprietà statiche di <code>SmartObject</code>.</p>
-    <p><strong>La scena di interazione</strong> contiene una sola classe, <code>InteractionSceneCore</code>. Gestisce la collocazione dell’oggetto nel parco, la prova delle condizioni e risposte definite e la celebrazione finale.</p>
-
-    <figure class="paper-figure line-art">
-      <a href="/works/masters-project-smart-codesign-vr/assets/class-diagram.webp"><img src="/works/masters-project-smart-codesign-vr/assets/class-diagram.webp" width="1800" height="1219" loading="lazy" decoding="async" alt="Diagramma delle classi UML. Sono disegnati quattro package — Title Scene, Card Selection Scene, Prototyping Scene e Interaction Scene — insieme alla classe statica Smart Object cui tutti fanno riferimento. Dentro Prototyping Scene, la classe astratta Card è ereditata da Input Card e Output Card, e queste a loro volta da Weather Card, Fire Card, Make Sound Card e Light Up Card."></a>
-      <figcaption>Diagramma UML delle classi del sistema. I quattro package corrispondono alle scene Unity. La classe statica indicata come «<code>Smart Object</code>», in basso al centro, conserva i dati tra le scene. Attributi e metodi sono semplificati per facilitarne la lettura.</figcaption>
-    </figure>
-    <details class="figure-reading" id="class-diagram-it">
-      <summary>Diagramma delle classi: legenda in italiano</summary>
-      <p>I nomi delle classi e i tipi di dati sono identificatori tecnici e rimangono nella forma originale. Le sezioni «Title Scene», «Card Selection Scene», «Prototyping Scene» e «Interaction Scene» corrispondono rispettivamente alle scene del titolo, di selezione delle carte, di prototipazione e di interazione. «access» indica l’accesso tra i componenti; «Instance» indica un’istanza. I numeri e gli intervalli presso le relazioni indicano le molteplicità riportate nel diagramma.</p>
-      <dl>
-        <dt><code>Title Scene Core</code></dt><dd>Passa alla scena successiva quando si preme un pulsante.</dd>
-        <dt><code>Card Selection Detector</code></dt><dd>Contiene i riferimenti alla scatola di selezione e all’oggetto che rappresenta la carta. Fornisce un effetto visivo per segnalare la selezione, imposta l’ambiente, l’ingresso o l’uscita scelti e attira l’oggetto vicino verso il centro della scatola. Le tre istanze <code>Environment Card Detector</code>, <code>Input Card Detector</code> e <code>Output Card Detector</code> associano ciascuna la propria scatola all’oggetto corrispondente.</dd>
-        <dt><code>Card Selection Scene Core</code></dt><dd>Contiene l’audio di guida e le tre scatole di selezione: ambiente, ingresso e uscita. Salva le carte scelte e passa alla scena successiva.</dd>
-        <dt><code>Card</code></dt><dd>Contiene l’oggetto dell’ambiente (per esempio cestino, albero o ponte), gli oggetti di supporto delle carte di ingresso e uscita, il nome della carta, l’identificativo dell’istanza (<code>instanceID</code>) e lo stato di selezione (<code>isFocused</code>). Prepara gli oggetti di supporto, gestisce il comportamento durante la prototipazione, crea la casella dell’enunciato e controlla se la condizione di ingresso o il comportamento in uscita sono stati definiti.</dd>
-        <dt><code>Input Card</code></dt><dd>Contiene il numero massimo di istanze, la funzione delegata per valutare l’ingresso, un dizionario di funzioni di valutazione e gli indicatori delle valutazioni positiva e negativa. Aggiorna la valutazione della condizione di ingresso.</dd>
-        <dt><code>Output Card</code></dt><dd>Definisce il comportamento da eseguire quando la condizione di ingresso è vera e quello da eseguire quando è falsa.</dd>
-        <dt><code>Weather Card</code></dt><dd>Contiene le rappresentazioni delle condizioni meteo (sole, pioggia, fulmini ecc.), il raggio luminoso corrispondente, lo stato meteo corrente e precedente e i gestori degli eventi di collisione. Rileva sole, nuvole, pioggia, fulmini e neve e gestisce il contatto del raggio con l’oggetto dell’ambiente.</dd>
-        <dt><code>Fire Card</code></dt><dd>Contiene il marcatore del fuoco, l’immagine dell’identificativo della distanza sul pavimento, la distanza dall’oggetto dell’ambiente e lo stato di presa del marcatore. Rileva distanze molto vicine, vicine e medie e aggiorna la distanza e lo stato di presa del marcatore.</dd>
-        <dt><code>Make Sound Card</code></dt><dd>Contiene il microfono e lo stato di registrazione (<code>isRecording</code>). Avvia e salva la registrazione e gestisce l’animazione del microfono.</dd>
-        <dt><code>Light Up Card</code></dt><dd>Contiene pennello, secchio di vernice, secchio d’acqua e gestori delle collisioni del pennello con la vernice emissiva o l’oggetto dell’ambiente. Gestisce gli eventi di contatto con i secchi e con l’oggetto e applica il colore all’oggetto.</dd>
-        <dt><code>Prototyping Scene Core</code></dt><dd>Contiene gli oggetti dell’ambiente, gli oggetti di supporto di ingresso e uscita, gli elementi dell’interfaccia, le liste di istanze delle condizioni di ingresso e dei comportamenti in uscita e lo stato di conferma (<code>isConfirmed</code>). Inizializza le carte scelte, richiama i comportamenti di prototipazione, aggiorna le istanze, valuta le condizioni e richiama i comportamenti corrispondenti. Crea e rimuove istanze dalle liste, gestisce i pulsanti, conferma l’oggetto e finalizza l’oggetto intelligente.</dd>
-        <dt><code>Smart Object</code></dt><dd>Conserva le carte selezionate in un dizionario e i riferimenti all’oggetto dell’ambiente e agli oggetti di supporto di ingresso e uscita. Valuta le condizioni di ingresso e definisce i comportamenti per condizioni vere e false. È statico, quindi conserva i dati tra le scene.</dd>
-        <dt><code>Interaction Scene Core</code></dt><dd>Posiziona l’oggetto intelligente nella scena di interazione e mostra l’effetto finale di congratulazioni.</dd>
-      </dl>
-    </details>
-
-
-    <p class="source-link">Codice sorgente:<br><a class="ext" href="https://github.com/takafumihoriuchi/SmartCodesignVR/tree/develop/Assets/myScripts">github.com/takafumihoriuchi/SmartCodesignVR — Assets/myScripts</a></p>
   </section>
 
   <section>
-    <h2>Risultati e lavoro restante</h2>
-    <h3>Nove carte implementate su 49</h3>
-    <p>Il prototipo implementa nove carte. Le funzioni fondamentali sono operative: scelta delle carte, definizione di condizioni e comportamenti, gestione di più istanze e trasferimento dei dati tra scene. Questo fornisce una base per aggiungere altre carte, ma il lavoro di implementazione resta da svolgere. Altre sei carte sono state progettate ma non implementate; per le restanti 34 occorrono sia la progettazione delle interazioni sia l’implementazione.</p>
+    <h2>Approccio progettuale — Lasciare che i bambini decidano, invece di mostrare un esempio</h2>
+    <p>Quanto lasciare decidere ai bambini in VR? Abbiamo valutato tre soluzioni in successione.</p>
+    <ol class="work-list">
+      <li>Guardare un esempio già pronto. Selezionando le carte appare un oggetto intelligente già realizzato. I bambini non possono decidere nulla.</li>
+      <li>Definire una sola coppia di condizione e comportamento. I bambini possono definire una regola come «se c’è il sole, si illumina di rosso».</li>
+      <li>Definire più coppie di condizioni e comportamenti. Uno stesso oggetto risponde diversamente a seconda della situazione, per esempio: «si illumina di rosso se c’è il sole, di blu se piove e di bianco se nevica».</li>
+    </ol>
+    <p>Al momento della revisione, nel dicembre 2020, stavamo sviluppando la prima soluzione. In seguito alla discussione abbiamo riprogettato l’interazione per lasciare che fossero i bambini stessi a definire le regole e abbiamo scelto la terza soluzione. Con una sola coppia, l’esperienza di creazione rischiava di diventare monotona.</p>
 
-    <table class="results-table">
-      <caption>Stato di implementazione del prototipo</caption>
-      <thead>
-        <tr><th scope="col">Stato</th><th scope="col">Carte</th></tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row">Implementate (9)</th><td>Ambiente: albero, lampione, segnale stradale, cestino, ponte<br>Ingresso: fuoco, previsioni meteo<br>Uscita: emettere suono, illuminarsi</td></tr>
-        <tr><th scope="row">Solo progettate (6)</th><td>Ingresso: pulsante, velocità, suono<br>Uscita: muoversi, vibrare, inviare</td></tr>
-        <tr><th scope="row">Non avviate (34)</th><td>15 carte ambiente, 16 carte ingresso, 3 carte uscita (visualizzare, attivare, registrare)</td></tr>
-      </tbody>
-    </table>
-
-    <h3>Non è stata svolta una valutazione con utenti</h3>
-    <p>Il prototipo non è stato valutato con utenti. Lo sviluppo ha coinciso con la partecipazione a distanza durante la pandemia di COVID-19. Non è stato possibile organizzare né un laboratorio in presenza con visori VR né un’alternativa a distanza. Il progetto dimostra che l’esperienza progettata può essere realizzata come prototipo funzionante. La sua usabilità per i bambini e il suo valore in un contesto terapeutico restano da verificare.</p>
-    <p>Una futura valutazione esaminerebbe quanto sia intuitiva l’interfaccia per la prototipazione. Tra le possibili misure vi sono il tempo di completamento, la corrispondenza tra l’oggetto finale e l’idea iniziale del partecipante e il numero di pressioni involontarie dei pulsanti. Un questionario finale basato sulla System Usability Scale (SUS) fornirebbe altri dati quantitativi. Si potrebbe considerare la registrazione delle sessioni per osservare i movimenti dei partecipanti, con il loro consenso e procedure adeguate. Per il progetto del 2021 era stata proposta l’età di 13 anni, per conciliare la fascia di età di SNaP con le indicazioni Oculus consultate all’epoca. Qualsiasi studio futuro dovrebbe riesaminare i criteri di ammissione alla luce delle indicazioni applicabili e del protocollo di ricerca.</p>
-
-    <h3>Sviluppi futuri</h3>
-    <p>La prima priorità è rifinire l’interfaccia e l’esperienza d’uso. I limiti di tempo ed esperienza hanno concentrato gli sforzi sul funzionamento delle combinazioni di carte, lasciando meno sviluppati gli aspetti visivi, sonori e tattili. Va ripensato anche il ruolo del testo nella VR: informazioni concepite per una superficie piana potrebbero essere presentate meglio mediante un’interfaccia utente spaziale (SUI). L’interazione vocale è un’altra direzione da esplorare per gli utenti previsti.</p>
-    <p>Il progetto ha individuato tre direzioni di ricerca. La prima è il confronto con la tavola fisica in sviluppo presso i3Lab. Studi precedenti hanno rilevato più conversazione quando i partecipanti svolgevano lo stesso gioco collaborativo in un ambiente virtuale rispetto a uno fisico, suggerendo un confronto utile tra le due piattaforme. La seconda è la partecipazione simultanea di più utenti: in accordo con il nome «Codesign», i bambini potrebbero costruire insieme gli oggetti in VR. La terza è un formato standard per descrivere gli oggetti intelligenti, che consenta di trasferire i progetti tra piattaforme.</p>
-
-    <h3>Sintesi</h3>
-    <p>Il progetto ha creato un ambiente per prototipare oggetti intelligenti. Ha tradotto i tre tipi di carte SNaP in elementi costitutivi: l’oggetto, le condizioni che lo attivano e i suoi comportamenti. I giocatori li collegano afferrando, indicando e dipingendo. Il prototipo funzionante trasforma un’idea scritta in un oggetto virtuale interattivo, il cui comportamento è rappresentato da dati trasferibili tra scene.</p>
+    <div class="figure-pair bleed">
+      <figure>
+        <a href="../../../works/masters-project-smart-codesign-vr/assets/statement-weather.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/statement-weather.webp" width="1200" height="1199" loading="lazy" decoding="async" alt="Schermata di prototipazione: a sinistra le istruzioni per l’ingresso «Weather» (meteo); al centro tre fumetti con le condizioni «Quando sta per esserci il sole / piovere / nevicare»; a destra i fumetti dei comportamenti in uscita. In primo piano compaiono un oggetto a forma di albero e barattoli di colore."></a>
+        <figcaption>Sul lato delle condizioni sono disposti tre fumetti: «quando sta per esserci il sole», «quando sta per piovere» e «quando sta per nevicare».</figcaption>
+      </figure>
+      <figure>
+        <a href="../../../works/masters-project-smart-codesign-vr/assets/statement-lightup.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/statement-lightup.webp" width="1200" height="1202" loading="lazy" decoding="async" alt="La stessa schermata vista da destra. Ai due lati di un oggetto dipinto di giallo, i fumetti numerati di ingresso e di uscita sono collegati da frecce; sotto ci sono i pulsanti + e −, e all’estremità destra il pannello di istruzioni della carta di uscita."></a>
+        <figcaption>Condizioni e comportamenti sono associati tramite un numero. Il pulsante + aggiunge una coppia, il pulsante − ne rimuove una.</figcaption>
+      </figure>
+    </div>
   </section>
 
-  <p class="citation publication-citation">Takafumi Horiuchi, Paul Cozma-Ivan, Elmira Katsajeva e Olivia Ludkiewicz, “Design and Implementation of a Smart Object Prototyping Platform in Virtual Reality for Children with NDD,” Advanced User Interfaces (a.a. 2020–21) Final Exam Project, Politecnico di Milano, febbraio 2021.</p>
+  <section>
+    <h2>Interazione — I movimenti delle mani definiscono condizioni e comportamenti</h2>
+    <p>Non abbiamo previsto selezioni tramite clic. Partendo da Oculus Quest 2, dove movimenti come camminare, voltarsi e afferrare servono direttamente da input, abbiamo assegnato a ogni carta un movimento della mano adatto al suo contenuto.</p>
+
+    <div class="figure-trio bleed">
+      <figure>
+        <a href="../../../works/masters-project-smart-codesign-vr/assets/card-selection.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/card-selection.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="Selezione delle carte in VR. Davanti a un pannello di carte stanno tre scatole traslucide con le scritte input, environment e output, e una mano afferra un oggetto a forma di megafono e lo porta verso una scatola."></a>
+        <figcaption><strong>Afferrare per scegliere</strong> — I bambini afferrano gli oggetti che rappresentano le carte e li inseriscono nelle scatole di ambiente, ingresso e uscita. Quando tutte e tre le scatole sono piene, si passa alla scena successiva.</figcaption>
+      </figure>
+      <figure>
+        <a href="../../../works/masters-project-smart-codesign-vr/assets/prototyping-condition.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/prototyping-condition.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="Scena di prototipazione. Una mano afferra un oggetto a forma di pupazzo di neve e lo punta verso l’albero al centro. Il pannello a sinistra riporta le istruzioni della carta di ingresso «Weather» (meteo) e il fumetto con la scritta «snow» (neve) è evidenziato."></a>
+        <figcaption><strong>Puntare per definire la condizione</strong> — Se l’ingresso è «previsioni meteo», si afferra uno degli oggetti che rappresentano il tempo atmosferico, in questo caso un pupazzo di neve, e si punta il raggio che ne esce verso l’oggetto.</figcaption>
+      </figure>
+      <figure>
+        <a href="../../../works/masters-project-smart-codesign-vr/assets/prototyping-behavior.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/prototyping-behavior.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="Una mano dipinge di verde con un pennello le foglie di un oggetto a forma di albero. La superficie dipinta diventa verde brillante."></a>
+        <figcaption><strong>Dipingere per definire il comportamento</strong> — Se l’uscita è «illuminarsi», si immerge il pennello in un barattolo di colore e si dipinge l’oggetto. Il colore usato sarà quello della luce. Per cancellarlo, si immerge il pennello nel barattolo di «acqua» e si dipinge sulla superficie.</figcaption>
+      </figure>
+    </div>
+
+    <p>Abbiamo previsto cinque oggetti per rappresentare il tempo: sole, nuvole, pioggia, fulmine e neve. Quando l’uscita è «emettere un suono», i bambini registrano la propria voce parlando in un microfono virtuale.</p>
+  </section>
+
+  <section>
+    <h2>Verifica — provare subito ciò che si è definito e tornare a correggerlo se necessario</h2>
+    <p>Ogni coppia definita può essere provata sul posto prima della conferma. Dopo la prova, si può scegliere se tornare alla modifica o confermare. Dal menu si può anche tornare alla selezione delle carte.</p>
+    <p>Dopo la conferma, la scena si sposta in un parco virtuale. L’esperienza termina quando l’oggetto creato viene messo in funzione nel parco. Questo passaggio segna anche un limite, per rispondere alle preoccupazioni legate alla permanenza prolungata in VR.</p>
+
+    <div class="figure-trio bleed">
+      <figure>
+        <a href="../../../works/masters-project-smart-codesign-vr/assets/test-reaction.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/test-reaction.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="Scena di prototipazione. Una mano punta un oggetto a forma di nuvola verso un albero, le cui foglie si illuminano di rosso. Ai lati dell’albero sono disposte tre coppie di fumetti di ingresso e di uscita."></a>
+        <figcaption><strong>Provare</strong> — Puntando l’oggetto a forma di nuvola verso l’albero, questo si illumina di rosso. I bambini possono verificare con le proprie mani che funzioni come stabilito.</figcaption>
+      </figure>
+      <figure>
+        <a href="../../../works/masters-project-smart-codesign-vr/assets/test-finalize.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/test-finalize.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="Accanto al modello di un personaggio, un fumetto chiede «Do you want to keep editing or finalize?» (Vuoi continuare a modificare o confermare?) e presenta due pulsanti: «back to edit» (torna alla modifica) e «finalize» (conferma). Un raggio emesso dal controller punta su «finalize»."></a>
+        <figcaption><strong>Confermare</strong> — Ai bambini viene chiesto se continuare a modificare o confermare. Se qualcosa non va, possono tornare indietro e correggerlo.</figcaption>
+      </figure>
+      <figure>
+        <a href="../../../works/masters-project-smart-codesign-vr/assets/park.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/park.webp" width="1200" height="1199" loading="lazy" decoding="async" alt="Un parco virtuale. Dalla scalinata in primo piano, un ponte di legno attraversa l’acqua. Sulla riva opposta si vedono alberi e una panchina, con edifici cittadini sullo sfondo."></a>
+        <figcaption><strong>Portare nel parco</strong> — Dopo la conferma, ci si sposta nel parco virtuale.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Flusso — quattro scene collegate in un’unica esperienza</h2>
+    <p>L’esperienza si compone di quattro scene: schermata di attesa, selezione delle carte, prototipazione e parco. Abbiamo previsto la schermata di attesa per evitare che l’esperienza inizi prima che il visore sia indossato correttamente.</p>
+    <p>Nell’implementazione, ciascuna delle quattro fasi corrisponde a una scena Unity. Un’unica classe statica conserva le carte selezionate e le definizioni tra una scena e l’altra. Abbiamo implementato le interazioni delle nove carte come classi distinte che ereditano da una classe base comune: 13 classi in tutto, di cui tre astratte.</p>
+
+    <figure class="paper-figure line-art">
+      <a href="../../../works/masters-project-smart-codesign-vr/assets/activity-diagram.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/activity-diagram.webp" width="1277" height="775" loading="lazy" decoding="async" alt="Diagrammi di attività UML. Quello in alto, «Overall Activity», va dalla schermata di attesa alla scelta di tre carte, alle istruzioni, alla definizione delle condizioni di ingresso e dei comportamenti in uscita, alla conferma, alla verifica del funzionamento e all’uso nel parco. In basso a sinistra è sviluppato l’uso della carta previsioni meteo, in basso a destra quello della carta illuminarsi."></a>
+      <figcaption>Diagrammi di attività UML che rappresentano le azioni dell’utente. In alto è mostrato il flusso complessivo, con le diramazioni per selezionare nuovamente le carte e tornare a modificare le definizioni. In basso sono sviluppate le interazioni «previsioni meteo» e «illuminarsi».</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Riflessioni dal progetto</h2>
+    <p>In questo progetto non abbiamo creato un esempio di oggetto intelligente, ma uno spazio in cui i bambini potessero costruirne e verificarne uno da sé. Abbiamo tradotto le regole astratte su «quando» e «che cosa fare» in movimenti delle mani: afferrare, puntare e dipingere.</p>
+    <p>Invece di chiedere ai bambini di spiegare le proprie idee a parole, abbiamo dato a queste idee una forma che potessero manipolare con il corpo. L’interesse per la progettazione del rapporto con la tecnologia a partire dalla cognizione e dai movimenti del corpo continua a guidare anche i miei lavori successivi.</p>
+  </section>
+
+  <section class="work-materials">
+    <h2>Materiali del progetto</h2>
+
+    <figure class="paper-figure line-art">
+      <a href="../../../works/masters-project-smart-codesign-vr/assets/class-diagram.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/class-diagram.webp" width="1800" height="1219" loading="lazy" decoding="async" alt="Diagramma delle classi UML. Sono disegnati quattro package — Title Scene, Card Selection Scene, Prototyping Scene e Interaction Scene — insieme alla classe statica Smart Object cui tutti fanno riferimento. Dentro Prototyping Scene, la classe astratta Card è ereditata da Input Card e Output Card, e queste a loro volta da Weather Card, Fire Card, Make Sound Card e Light Up Card."></a>
+      <figcaption>Diagramma UML delle classi del sistema, tratto dalla documentazione di progetto e tecnica (in inglese). I quattro riquadri corrispondono alle scene Unity. Solo <code>Smart Object</code>, in basso al centro, conserva i dati tra le scene.</figcaption>
+    </figure>
+
+    <p class="source-link">Codice sorgente: <a class="ext" href="https://github.com/takafumihoriuchi/SmartCodesignVR/tree/develop/Assets/myScripts">github.com/takafumihoriuchi/SmartCodesignVR — Assets/myScripts</a></p>
+    <p class="citation">Takafumi Horiuchi, Paul Cozma-Ivan, Elmira Katsajeva e Olivia Ludkiewicz, “Design and Implementation of a Smart Object Prototyping Platform in Virtual Reality for Children with NDD,” Advanced User Interfaces (A.Y. 2020–21) Final Exam Project, Politecnico di Milano, febbraio 2021.</p>
+    <p class="citation">Le illustrazioni delle carte provengono dal gioco da tavolo SNaP (The Smart Nature Protagonists).</p>
+  </section>
 
   <nav aria-label="Navigazione del portfolio">
     <ul>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="../../../theme.js"></script>
 <script>document.documentElement.classList.add("ascii-load-pending");setTimeout(()=>{if(!document.documentElement.dataset.asciiLoad)document.documentElement.classList.remove("ascii-load-pending")},2500);</script>
-<title>Arpeggicho：将琶音转化为和弦（2026年10月） — 堀内贵文</title>
+<title>Arpeggicho — 堀内贵文</title>
 <meta name="description" content="Arpeggicho 目前仍在开发中。它逐个录下演奏的音符，再将录音叠加，让演奏者实时听到琶音合成的和弦。">
 <link rel="canonical" href="https://takafumihoriuchi.github.io/zh-Hans/works/arpeggicho/">
 <link rel="alternate" hreflang="x-default" href="https://takafumihoriuchi.github.io/works/arpeggicho/">
@@ -27,8 +27,11 @@
 <link rel="icon" href="../../../favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/arpeggicho/page.css">
 <script src="../../../works/home-mark.js" defer></script>
+<script src="../../../works/figures.js" defer></script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Takafumi Horiuchi">
 <meta property="og:locale" content="zh_CN">
@@ -54,7 +57,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -89,62 +93,172 @@
 <main>
   <header>
     <h1>Arpeggicho</h1>
-    <p class="arpeggicho-subtitle">将演奏中的琶音（分解和弦）实时叠加为和弦的系统</p>
+    <p class="arpeggicho-subtitle work-subtitle">将演奏中的琶音（分解和弦）实时叠加为和弦的系统</p>
     <p class="dateline">2026年10月</p>
   </header>
 
   <section class="arpeggicho-overview" id="overview" aria-labelledby="overview-title">
-    <h2 id="overview-title">1. 概述</h2>
-    <p>这套系统逐个录下并叠加自己演奏的音，让人能够把琶音（分解和弦）作为和弦来听。即使使用一次只能演奏一个音的乐器，也能实时听到自己的音叠加后的和声效果。</p>
+    <h2 id="overview-title">概述</h2>
+    <p class="lead">练习萨克斯琶音（分解和弦）时，我发现即使记住了手指的动作顺序，也很难想象这些音合起来的和弦听起来是什么样。萨克斯一次只能发出一个音，吹出的音会依次消失。Arpeggicho 是一款 iPhone 应用，它将吹出的音逐个录下并持续播放，与接下来吹出的音叠加。即使用只能演奏单音的乐器，也能边吹边听自己演奏出的和弦。</p>
+    <p>我想做的不是一个给音准打分的调音器，而是一种能让注意力从手指动作转向音与音之间的关系及其共同音响的工具。</p>
+
     <figure class="video-embed">
       <iframe src="https://www.youtube-nocookie.com/embed/JM0M0jAgjAU" title="Arpeggicho现场演示" width="560" height="315" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-      <figcaption>使用开发中的原型进行演示</figcaption>
+      <figcaption>使用开发中的原型进行演示。</figcaption>
     </figure>
+
+    <dl class="work-facts">
+      <dt>类型</dt>
+      <dd>iPhone 应用（iOS 18或更高版本；个人制作，开发中）</dd>
+      <dt>时间</dt>
+      <dd>2026年9月—10月</dd>
+      <dt>负责内容</dt>
+      <dd>问题定义、体验与界面设计、规格制定与取舍判断、真机验证</dd>
+      <dt>方法与工具</dt>
+      <dd>SwiftUI、AVAudioEngine、C++17、Codex（实现）</dd>
+    </dl>
   </section>
 
-  <section class="arpeggicho-chapter" id="background" aria-labelledby="background-title">
-    <h2 id="background-title">2. 背景与问题</h2>
-    <p>练习萨克斯琶音时，我发现自己容易把琶音记成手指移动的顺序或指法形状，却很难在脑中将逐个吹出的音与它们合在一起时的和弦音响联系起来。</p>
-    <p>因此，我构思了一个工具，把实际演奏的音叠加起来播放，帮助自己通过听觉理解琶音与和弦的关系。</p>
-  </section>
+  <section class="arpeggicho-chapter" id="experience" aria-labelledby="experience-title">
+    <h2 id="experience-title">体验——吹出的音持续发声，与下一个音叠加</h2>
+    <p>按C、E、G的顺序吹奏时，听到的声音如下。</p>
+    <ol class="work-list">
+      <li>吹C。此时应用还不播放任何声音。</li>
+      <li>转到E。刚吹过的C持续发声，与E叠加。</li>
+      <li>转到G。C和E持续发声，三个音叠加在一起。</li>
+      <li>停止吹奏。G也加入播放，可以听到完全由自己吹出的音构成的三和弦。</li>
+      <li>重新吹E。之前的E退出播放，现在吹出的E与C、G叠加。</li>
+    </ol>
 
-  <section class="arpeggicho-chapter" id="approach" aria-labelledby="approach-title">
-    <h2 id="approach-title">3. 设计思路</h2>
-    <figure class="arpeggicho-pair">
+    <figure class="arpeggicho-pair arpeggicho-pair--phone">
       <div class="arpeggicho-pair__screens">
         <a href="../../../works/arpeggicho/assets/portrait-c-e.webp" aria-label="放大显示C和E两个音的界面">
-          <img src="../../../works/arpeggicho/assets/portrait-c-e.webp" width="786" height="1704" loading="lazy" alt="Arpeggicho的竖屏界面，显示C和E两个音，尚未显示和弦名称。">
+          <img src="../../../works/arpeggicho/assets/portrait-c-e.webp" width="786" height="1704" loading="lazy" decoding="async" alt="Arpeggicho的竖屏界面，显示C和E两个音，尚未显示和弦名称。">
         </a>
         <a href="../../../works/arpeggicho/assets/portrait-c-e-g.webp" aria-label="放大显示C、E、G三个音的界面">
-          <img src="../../../works/arpeggicho/assets/portrait-c-e-g.webp" width="786" height="1704" loading="lazy" alt="Arpeggicho的竖屏界面，显示C、E、G三个音，以及代表C大三和弦的和弦名称C。">
+          <img src="../../../works/arpeggicho/assets/portrait-c-e-g.webp" width="786" height="1704" loading="lazy" decoding="async" alt="Arpeggicho的竖屏界面，显示C、E、G三个音，以及代表C大三和弦的和弦名称C。">
         </a>
       </div>
-      <figcaption>左：演奏完C和E两个音的阶段。右：加入G后，形成完整的C大三和弦。</figcaption>
+      <figcaption>左：吹出C和E两个音。右：加入G后，形成C大三和弦。</figcaption>
     </figure>
-    <div class="arpeggicho-experience">
-      <h3>体验① 边演奏边形成和弦</h3>
-      <p>系统持续播放此前吹出的音。一边听这些音，一边吹出下一个音，保留的音就会与当前演奏的声音叠加，让人能在演奏过程中听到音程关系与和弦的音响。</p>
-    </div>
-    <div class="arpeggicho-experience">
-      <h3>体验② 演奏后重新聆听</h3>
-      <p>停止演奏后，录下的各个音仍会共同组成和弦，持续响起。这样，无需同时演奏，也能重新聆听自己的琶音所形成的和声。</p>
-    </div>
-    <div class="arpeggicho-experience">
-      <h3>关键：使用自己的演奏声音</h3>
-      <p>播放的不是预先准备好的乐器音色，而是当场录下的演奏声音。保留自己的音色和音准，让边演奏边叠加声音、演奏后重新聆听这两种体验都与自己的演奏建立联系。</p>
-    </div>
+
+    <p>应用只播放已经吹完的音。正在吹奏的音则直接从乐器听到。最多可以叠加六个音。</p>
+    <p class="work-note">我在 iPhone 真机上确认了之前吹出的音会持续发声，与下一个音叠加。界面截图来自 iOS 模拟器，展示了用于检查显示效果的各个状态。实际运行的情况可见开头的视频。</p>
   </section>
 
-  <section class="arpeggicho-chapter" id="making" aria-labelledby="making-title">
-    <h2 id="making-title">4. 设计与实现</h2>
-    <p>作为在现实环境中处理声音的系统，使用场所与声音输入、输出条件也需要纳入设计。启动时，系统先测量约1秒的环境声音，再以其音量为基准，调整检测演奏声音的阈值。</p>
-    <p>此外，扬声器播放录音与麦克风采集新演奏的音会在同一空间内同时发生。麦克风会收录两者，因此，如何区分回放声音与新吹出的音也是制作中的一个难点。</p>
-    <p>系统会排除音高或音量不稳定的片段，从录音中选取稳定的150至300毫秒，并将衔接处处理平滑后循环播放。同时限制多个音叠加时的输出峰值，避免音量过大。</p>
+  <section class="arpeggicho-chapter" id="sound" aria-labelledby="sound-title">
+    <h2 id="sound-title">声音——播放自己吹出的音，而不是合成音</h2>
+    <p>持续播放的不是预先准备好的乐器音色。应用从当场吹出的音中选取一段音高和音量稳定的150—300毫秒片段，平滑处理接缝后循环播放。</p>
+
+    <!-- Drawn in HTML, not as an image: the labels are text, so they follow
+         the theme and can be translated with the page. The diagram is
+         announced as one image; its label says what the boxes show. -->
+    <figure class="arpeggicho-loop">
+      <div class="arpeggicho-loop__diagram" role="img" aria-label="一张图将吹出的一个音分为吹奏开始、稳定区间和转到下一个音之前三个部分。应用只截取稳定区间的一部分，循环播放以持续发声。">
+        <p class="arpeggicho-loop__label">吹出的一个音</p>
+        <div class="arpeggicho-loop__row">
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--skip">吹奏开始</span> <span class="arpeggicho-loop__stable"> <span class="arpeggicho-loop__cell">稳定区间</span> <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep">使用此处</span> </span> <span class="arpeggicho-loop__cell arpeggicho-loop__cell--skip">移至下一个音前</span>
+        </div>
+        <p class="arpeggicho-loop__label">持续播放的音（循环播放选取的部分）</p>
+        <div class="arpeggicho-loop__row arpeggicho-loop__row--loop">
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep"></span>
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep"></span>
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep"></span>
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep"></span>
+        </div>
+      </div>
+      <figcaption>使用稳定区间中的150—300毫秒。不使用吹奏开始时的约60毫秒，以及转到下一个音之前的约40毫秒（均为初始调整值）。图中各部分的宽度仅为示意，不代表时间比例。</figcaption>
+    </figure>
+
+    <p>听到的和弦保留了自己的音色和音高，因此可以将它与自己的演奏联系起来。为此，应用不修正音高：吹得稍高的音仍会稍高；无法截取稳定区间的音，也不会用合成音补上。</p>
+    <p class="work-note">在使用合成音的测试中，循环播放的音与原音的音高偏差最大约为1.25音分（1音分为半音的百分之一；目标是控制在±5音分以内）。</p>
   </section>
 
-  <section class="arpeggicho-chapter" id="next" aria-labelledby="next-title">
-    <h2 id="next-title">5. 后续计划</h2>
-    <p>系统目前仍在开发中，尚未向公众发布。接下来，我希望改善声音识别，并让界面更便于练习时使用。其学习效果尚未经过评估；我计划通过实际练习，考察它能否帮助演奏者听出琶音与和弦之间的关系。</p>
+  <section class="arpeggicho-chapter" id="staff" aria-labelledby="staff-title">
+    <h2 id="staff-title">乐谱——在一张谱面上呈现依次吹出的音与叠加的和弦</h2>
+    <p>琶音按时间顺序排列，和弦则在同一时刻叠加。为了在一张谱面上同时呈现两者，我在五线谱上加入了表示时间的横条。</p>
+    <p>音符放在开始吹奏的位置，发声期间，浅蓝色横条向右延伸。红线表示“现在”，延伸至红线的横条数量，就是当前叠加的音数。</p>
+
+    <figure class="arpeggicho-shot">
+      <a href="../../../works/arpeggicho/assets/staff.webp"><img src="../../../works/arpeggicho/assets/staff.webp" width="1200" height="720" loading="lazy" decoding="async" alt="Arpeggicho的五线谱：高音谱号与从左向右逐渐升高的C、E、G音符。浅蓝色横条从每个音符向右延伸，直至最右侧的红色竖线。"></a>
+      <figcaption>C、E、G三个音正在发声的谱面。三条浅蓝色横条都延伸至右侧的红线。</figcaption>
+    </figure>
+
+    <ul class="work-list">
+      <li>只在有实际含义的地方使用颜色。浅蓝色表示音的发声时间，红色表示“现在”线和静音中的麦克风。其余部分使用白色、黑色和灰色。</li>
+      <li>五线谱不移动。即使音域变化，五线的位置和间距也保持固定；超出范围的音用边缘的箭头和音名表示。</li>
+      <li>可以选择显示的调和八度，以适配移调乐器。默认设置为适合次中音萨克斯的B♭调。改变的只是显示，播放的声音不会移调。</li>
+    </ul>
+    <p>起初，我在“现在”线上叠加了一条浅色竖条。由于它只是装饰，与输入或音高都无关，我将它去掉，并把线本身改为红色。</p>
+
+    <figure class="arpeggicho-pair">
+      <div class="arpeggicho-pair__screens">
+        <a href="../../../works/arpeggicho/assets/now-line-before.webp" aria-label="放大修改前的五线谱">
+          <img src="../../../works/arpeggicho/assets/now-line-before.webp" width="786" height="760" loading="lazy" decoding="async" alt="修改前的五线谱。靠右的位置有一条灰色细竖线，线的两侧覆盖着浅灰色竖条。音符的浅蓝色横条延伸至这条线。">
+        </a>
+        <a href="../../../works/arpeggicho/assets/now-line-after.webp" aria-label="放大修改后的五线谱">
+          <img src="../../../works/arpeggicho/assets/now-line-after.webp" width="786" height="760" loading="lazy" decoding="async" alt="修改后的五线谱。音符排列相同，竖线变成了红色，浅色竖条已被移除。">
+        </a>
+      </div>
+      <figcaption>左：修改前，灰色线上覆盖着浅色竖条。右：修改后，音符排列相同，只留下红色的线。五线谱位置不同是因为我在同一时期也调整了布局。</figcaption>
+    </figure>
+  </section>
+
+  <section class="arpeggicho-chapter" id="display" aria-labelledby="display-title">
+    <h2 id="display-title">显示——只如实呈现正在发声的音</h2>
+    <p>屏幕只将实际发出的音标示为正在发声。我用音符的填充方式区分了三种状态。</p>
+    <ul class="work-list">
+      <li>黑色：正在吹奏的音</li>
+      <li>灰色：吹奏结束后仍在持续发声的音</li>
+      <li>空心：未发声的音（未能叠加的音、已停止发声的音）</li>
+    </ul>
+
+    <figure class="arpeggicho-shot bleed">
+      <a href="../../../works/arpeggicho/assets/landscape-states.webp"><img src="../../../works/arpeggicho/assets/landscape-states.webp" width="1600" height="739" loading="lazy" decoding="async" alt="Arpeggicho的横屏界面。五线谱上排列着七个音符：一个黑色、三个灰色、三个空心。黑色和灰色音符的浅蓝色横条延伸至右侧的红色竖线，线上有一个菱形和“+8¢”的数值。右侧的“最有力コード”（最可能的和弦）栏为空，“他の候補”（其他候选）栏显示Dadd9。下方并排显示麦克风和AC两个圆形按钮。"></a>
+      <figcaption>正在发声的是灰色的D、F♯、A和黑色的E，共四个音。空心音符不计入。这四个音与以最先吹奏的C为根音的和弦不匹配，因此左侧栏保持空白。右侧栏只显示了以其他音为根音的候选和弦Dadd9。</figcaption>
+    </figure>
+
+    <p>和弦名称也遵循同样的原则：只计算正在发声的音，只有这些音与以最先吹奏的音为根音的和弦构成音完全一致时，才在左侧栏显示名称。如果不一致，就保持空白，不用相近的和弦填充。</p>
+    <p>音高偏差通过红线上菱形的位置和音分数值（图中为+8¢）表示，不用颜色评判音准。</p>
+  </section>
+
+  <section class="arpeggicho-chapter" id="controls" aria-labelledby="controls-title">
+    <h2 id="controls-title">操作——双手都占用时也能继续练习</h2>
+    <p>萨克斯需要双手持握。因此，我将演奏时使用的控件限定为麦克风和AC（清除所有音）两个按钮，并让用户选择解除和弦的方式。</p>
+    <ul class="work-list">
+      <li>手动（默认）：和弦持续发声，直到按下AC。</li>
+      <li>自动：如果没有新的音输入，等待时间达到本次吹奏的各音时长的平均值后，和弦自动解除。无需触碰屏幕就能继续下一个琶音。</li>
+      <li>语音：在设置中启用后，可以说“オールクリア”（全部清除）来解除和弦。语音识别完全在iPhone上处理。</li>
+    </ul>
+    <p>最初，静音持续1.5秒后和弦就会解除。这样一来，吹奏结束后不久和弦就消失了。为了能在休止时听完整的和弦，我将手动设为默认方式。</p>
+
+    <figure class="arpeggicho-shot bleed">
+      <a href="../../../works/arpeggicho/assets/landscape-muted-dark.webp"><img src="../../../works/arpeggicho/assets/landscape-muted-dark.webp" width="1600" height="739" loading="lazy" decoding="async" alt="Arpeggicho的横屏界面（深色显示）。麦克风按钮为白底，上面的麦克风图标带有红色斜线，表示处于静音状态。五线谱上，三个音符的横条延伸至右侧的红色竖线。最右侧的E音符为空心，横条在线之前停止。"></a>
+      <figcaption>演奏时只需操作右侧的两个按钮。图中麦克风处于静音状态（深色显示）。此时不录入新的音，但已叠加的三个音继续发声，横条也延伸至“现在”的线。</figcaption>
+    </figure>
+  </section>
+
+  <section class="arpeggicho-chapter" id="environment" aria-labelledby="environment-title">
+    <h2 id="environment-title">环境——将使用场所的声音也纳入设计</h2>
+    <p>设计与物理世界交互的系统时，使用场所和声音输入、输出的条件也需要纳入考虑。因为扬声器和麦克风处在同一房间内，麦克风会拾取扬声器发出的声音。</p>
+    <ul class="work-list">
+      <li>启动时测量约1秒的现场环境音，以其音量为基准确定演奏音的检测阈值。</li>
+      <li>根据实际连接自动选择音频输出。支持向电视等设备进行屏幕镜像，也支持有线耳机。</li>
+      <li>限制输出峰值，防止多个音叠加后音量过大。</li>
+      <li>输入音量过大或连接发生变化时，应用会自动停止，显示停止原因和下一步操作，不会自动恢复运行。</li>
+      <li>声音处理全部在设备上完成，不会自动保存或上传录音。</li>
+    </ul>
+
+    <figure class="arpeggicho-shot arpeggicho-shot--narrow">
+      <a href="../../../works/arpeggicho/assets/notice-stopped.webp"><img src="../../../works/arpeggicho/assets/notice-stopped.webp" width="786" height="400" loading="lazy" decoding="async" alt="Arpeggicho界面下部。警告符号后有一条通知：“音が大きすぎるため停止しました。iPhoneを音源から少し離し、マイクボタンで始め直してください。”（因音量过大已停止。请将iPhone稍微远离音源，然后按麦克风按钮重新开始。）下方并排显示带红色斜线的麦克风按钮和AC按钮。"></a>
+      <figcaption>输入音量过大导致停止时显示的通知，说明停止原因和下一步操作。</figcaption>
+    </figure>
+  </section>
+
+  <section class="arpeggicho-chapter" id="reflection" aria-labelledby="reflection-title">
+    <h2 id="reflection-title">从这次制作中获得的认识</h2>
+    <p>我按以下顺序确定了优先级：不保留错误的音、自然地保留演奏者自己的声音、无需操作即可练习、完善视觉呈现。不用合成音填补、不修正音高、不显示不匹配的和弦名称，这些决定都源于这一顺序。</p>
+    <p>将记在手指动作中的顺序转化为耳朵能听到的和弦。这是一次用技术连接身体动作与脑海中声音想象的尝试。</p>
   </section>
 
   <nav class="back" aria-label="作品集导航">
@@ -173,5 +287,14 @@
     <p><span dir="ltr">© 2026 Takafumi Horiuchi</span></p>
   </footer>
 </main>
+
+<!-- The enlargement overlay, empty until a figure is clicked. It lives in the
+     document rather than being built by works/figures.js so that the two
+     strings it needs are written in this page's language, like the rest of
+     the page. -->
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="图片放大显示" hidden>
+  <button class="lightbox__close" type="button" aria-label="关闭放大显示"></button>
+  <img class="lightbox__image" alt="">
+</div>
 </body>
 </html>

@@ -8,15 +8,6 @@
 <title>Takafumi Horiuchi | Industrial Design x AI</title>
 <meta name="description" content="Portfólio de Takafumi Horiuchi: projetos de iniciativa própria e trabalhos acadêmicos em design de interação, prototipagem e engenharia de design.">
 <link rel="canonical" href="https://takafumihoriuchi.github.io/pt/">
-<!-- Every language version lists every other, itself included. The set has to
-     be identical on all of them: a search engine that finds one link missing
-     discards the whole cluster rather than repairing it. scripts/check-i18n.py
-     verifies this.
-
-     x-default is the version shown when none of the languages match the
-     reader. English holds that slot as the source language, which is a
-     statement about fallback, not about rank — every version is an alternate
-     of every other, none is above the rest. -->
 <link rel="alternate" hreflang="x-default" href="https://takafumihoriuchi.github.io/">
 <link rel="alternate" hreflang="en" href="https://takafumihoriuchi.github.io/">
 <link rel="alternate" hreflang="zh-Hans" href="https://takafumihoriuchi.github.io/zh-Hans/">
@@ -35,17 +26,13 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../style.css?v=20261209">
+<link rel="stylesheet" href="../style.css?v=20261209-2">
+<link rel="preload" href="../fonts/th-grid.woff2" as="font" type="font/woff2" crossorigin>
 <script src="../works/home-mark.js" defer></script>
 <!-- It measures the open works panel so that it ends on a card edge, and does
      nothing else: no text, no markup, no behaviour the panel does not already
      have without it. -->
 <script type="module" src="../works-panel.js?v=20260930-2"></script>
-<!-- Share-card metadata. The URLs here are absolute on purpose: unlike the
-     stylesheet and the internal links above, these are never fetched by the
-     browser rendering this page, only by crawlers that will not resolve a
-     relative path. Declaring the dimensions lets a crawler reserve the large
-     card before the image itself arrives. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Takafumi Horiuchi">
 <meta property="og:locale" content="pt_BR">
@@ -58,18 +45,6 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Takafumi Horiuchi. Industrial Design x AI.">
 <meta name="twitter:card" content="summary_large_image">
-<!-- Machine-readable identity. `sameAs` is the working part: it states that
-     this page, the LinkedIn profile and the GitHub account are one entity, so
-     a search or answering engine resolves them together instead of guessing —
-     and does not confuse them with a different person of the same name.
-
-     Deliberately minimal. Every field here is already visible on the page, and
-     nothing is claimed that the page does not say; structured data asserting
-     more than the page shows is both against the engines' own guidelines and a
-     statement this site has chosen not to make yet.
-
-     The @id is a stable handle other pages point back to. It is a name, not an
-     address — nothing is served at that URL fragment. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -81,7 +56,8 @@
   "description": "Industrial Design x AI",
   "sameAs": [
     "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-    "https://github.com/takafumihoriuchi"
+    "https://github.com/takafumihoriuchi",
+    "https://note.com/lovely_donkey395"
   ]
 }
 </script>
@@ -104,11 +80,12 @@
 
   <header>
     <div class="identity home-identity" dir="ltr">
-      <h1>Takafumi Horiuchi<span class="role-group"><span class="identity-separator">  |  </span><span class="role">Design industrial × IA</span></span></h1>
+      <h1><span class="name">Takafumi Horiuchi</span><span class="role-group"><span class="identity-separator">  |  </span><span class="role">Design industrial × IA</span></span></h1>
       <nav aria-label="Perfis em outros sites">
         <ul>
           <li><a class="ext" rel="me" href="https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/">LinkedIn</a></li>
           <li><a class="ext" rel="me" href="https://github.com/takafumihoriuchi">GitHub</a></li>
+          <li><a class="ext" rel="me" href="https://note.com/lovely_donkey395">note</a></li>
         </ul>
       </nav>
     </div>
@@ -128,15 +105,12 @@
 
   <div class="home-intro">
     <p>Depois de estudar ciência da computação, concluí em 2021 o programa de Design &amp; Engineering no Politecnico di Milano. Em seguida, atuei em consultoria de estratégia empresarial, apoiando a transformação de processos e o lançamento de novos projetos em empresas privadas, coordenando comitês de órgãos governamentais e aplicando pesquisas básicas em neurociência aos negócios.</p>
-    <p>Em minhas pesquisas e projetos independentes, tenho interesse pela cognição humana e pela interação física, e trabalho com design e prototipagem para conectar a tecnologia à experiência das pessoas. Este site de portfólio apresenta esse processo e os trabalhos resultantes (situação em <span class="no-break">outubro de 2026</span>).</p>
+    <p>Em minhas pesquisas e projetos de iniciativa própria, tenho interesse pela cognição humana e pela interação física e trabalho com design e prototipagem para conectar a tecnologia à experiência das pessoas. Este portfólio apresenta meu processo e os trabalhos resultantes até <span class="no-break">dezembro de 2026</span>.</p>
   </div>
 
   <section>
     <h2>Projetos recentes de iniciativa própria</h2>
-    <!-- Keep the date inside every card title in the form “Title (Month Year)”.
-         For work that is not yet complete, the month is when the work began;
-         its status belongs in the description, not in place of the date. -->
-    <!-- This list takes the same control the section
+    <!-- This list uses the same expandable control as the section
          below it does: the same checkbox, panel and label, and every rule and
          measurement that governs them. Only the id differs — two labels cannot
          point at one checkbox. The note under the next heading is where the
@@ -145,57 +119,30 @@
     <div class="works-panel">
       <ul class="works">
         <li>
-          <a class="work" href="works/arpeggicho/">
-            <picture><source media="(prefers-color-scheme: dark)" srcset="../works/arpeggicho/assets/thumb-dark.webp"><img src="../works/arpeggicho/assets/thumb.webp" width="360" height="239" alt="Duas telas do Arpeggicho: C e E à esquerda; C, E e G, identificados como um acorde de dó maior, à direita."></picture>
-            <span>
-              <span class="work-title">Arpeggicho: transformando arpejos em acordes (outubro de 2026)</span>
-              <span class="work-desc">Desenvolvi um sistema que grava as notas de um arpejo enquanto toco e as sobrepõe para formar um acorde em tempo real.</span>
-            </span>
-          </a>
+          <a class="work" href="works/homepod-homepod-mini-autosync/"> <img src="../works/homepod-homepod-mini-autosync/assets/thumb.webp" width="360" height="239" alt=""> <span> <span class="work-title">App de reprodução sincronizada para HomePod: Pods Synchronizer <span class="no-break">(dezembro de 2026)</span></span> <span class="work-desc">Ao iniciar a reprodução em um HomePod, o outro passa a reproduzir o mesmo conteúdo em sincronia, mesmo que sejam modelos diferentes que não podem formar um par estéreo. Um app para a barra de menus do Mac que mostra o estado dos dois aparelhos em um ícone de 16 pontos de altura.</span> </span> </a>
         </li>
         <li>
           <a class="work" href="works/practice-log-n-share/">
             <picture><source media="(prefers-color-scheme: dark)" srcset="../works/practice-log-n-share/assets/thumb-dark.webp"><img src="../works/practice-log-n-share/assets/thumb.webp" width="360" height="239" alt=""></picture>
-            <span>
-              <span class="work-title">Practice Log n Share (setembro de 2026)</span>
-              <span class="work-desc">Registre sua prática com um toque e mostre os registros ao professor durante a aula. Planejei, projetei e implementei este app para iPhone para minha própria prática de saxofone.</span>
-            </span>
+            <span> <span class="work-title">App de registro de prática: Practice Log n Share <span class="no-break">(setembro de 2026)</span></span> <span class="work-desc">Durante a prática, faço registros com um toque e, na aula, mostro a mesma tela ao professor. Planejei, projetei e implementei este app para iPhone para minha própria prática de saxofone.</span> </span>
           </a>
         </li>
         <li>
           <a class="work" href="works/no-ads-simplest-metronome/">
             <picture><source media="(prefers-color-scheme: dark)" srcset="../works/no-ads-simplest-metronome/assets/thumb-dark.webp"><img src="../works/no-ads-simplest-metronome/assets/thumb.webp" width="360" height="239" alt=""></picture>
-            <span>
-              <span class="work-title">Um metrônomo que pulsa (setembro de 2026)</span>
-              <span class="work-desc">Projetei e implementei um metrônomo para iPhone com uma única tela, sem anúncios nem tela de configurações. Um círculo pulsa no ritmo de cada clique e reflete sua intensidade.</span>
-            </span>
+            <span> <span class="work-title">App de metrônomo <span class="no-break">(setembro de 2026)</span></span> <span class="work-desc">Projetei e implementei um metrônomo para iPhone com uma única tela, sem anúncios nem tela de configurações. Um círculo pulsa no ritmo de cada clique e reflete sua intensidade.</span> </span>
           </a>
         </li>
         <li>
-          <a class="work" href="works/foot-furniture-interaction/">
-            <picture><source media="(prefers-color-scheme: dark)" srcset="../works/foot-furniture-interaction/assets/thumb.svg#dark"><img src="../works/foot-furniture-interaction/assets/thumb.svg#light" width="360" height="239" alt=""></picture>
-            <span>
-              <span class="work-title">Foot-Furniture Interaction (outubro de 2026)</span>
-              <span class="work-desc">Um projeto em fase de concepção, inspirado na experiência de bater o dedinho do pé em um móvel mesmo sabendo que ele está ali. Estou explorando como a engenharia cognitiva pode contribuir para o design e a fabricação de móveis.</span>
-            </span>
+          <a class="work" href="works/simple-tuner-with-no-ads/">
+            <picture><source media="(prefers-color-scheme: dark)" srcset="../works/simple-tuner-with-no-ads/assets/thumb-dark.webp"><img src="../works/simple-tuner-with-no-ads/assets/thumb.webp" width="360" height="239" alt=""></picture>
+            <span> <span class="work-title">App de afinador <span class="no-break">(outubro de 2026)</span></span> <span class="work-desc">Linhas horizontais, uma para cada semitom, se deslocam como uma pauta musical. A nota está afinada quando sua cabeça coincide com a linha correspondente. Projetei e implementei este afinador para iPhone, sem anúncios nem tela de configurações.</span> </span>
           </a>
         </li>
         <li>
-          <a class="work" href="works/personal-fit-ui/">
-            <img src="works/personal-fit-ui/assets/thumb-pt.svg" width="360" height="239" alt="">
-            <span>
-              <span class="work-title">Personalização de interfaces por meio do design orientado por restrições (agosto de 2026)</span>
-              <span class="work-desc">Explorei como gerar interfaces adaptadas às características cognitivas, sensoriais e físicas de cada pessoa, respeitando os limites das evidências científicas e as restrições de design. Usei uma prova de conceito de navegação automotiva para gerar interfaces e verificar sua conformidade com os requisitos, investigando o potencial e as limitações da abordagem. A usabilidade e a segurança não foram avaliadas com usuários.</span>
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="work" href="works/my-own-pokemon-generation/">
-            <img src="../works/my-own-pokemon-generation/assets/thumb.webp" width="360" height="239" alt="">
-            <span>
-              <span class="work-title">Gerando um Pokémon único (julho de 2026)</span>
-              <span class="work-desc">Um protótipo de pesquisa que gera uma nova espécie de Pokémon a partir das palavras do jogador durante o jogo e permite que ele a encontre e a capture. Projetei as restrições que a IA deve respeitar ao longo dessa experiência.</span>
-            </span>
+          <a class="work" href="works/arpeggicho/">
+            <picture><source media="(prefers-color-scheme: dark)" srcset="../works/arpeggicho/assets/thumb-dark.webp"><img src="../works/arpeggicho/assets/thumb.webp" width="360" height="239" alt="Duas telas do Arpeggicho: C e E à esquerda; C, E e G, identificados como um acorde de dó maior, à direita."></picture>
+            <span> <span class="work-title">App para transformar arpejos em acordes: Arpeggicho <span class="no-break">(outubro de 2026)</span></span> <span class="work-desc">Desenvolvi um sistema que grava as notas tocadas uma a uma e as sobrepõe, reproduzindo-as como um acorde em tempo real.</span> </span>
           </a>
         </li>
       </ul>
@@ -204,7 +151,7 @@
   </section>
 
   <section>
-    <h2>Trabalhos acadêmicos anteriores</h2>
+    <h2>Pesquisas e projetos de graduação e pós-graduação</h2>
     <!-- The list opens with three entries and holds the rest behind the control
          below it. The mechanism is the checkbox and its label: no script decides
          what is shown, so the panel opens with JavaScript switched off, and with
@@ -220,48 +167,21 @@
     <div class="works-panel">
       <ul class="works">
         <li>
-          <a class="work" href="works/masters-thesis-hmi-design/">
-            <img src="../works/masters-thesis-hmi-design/assets/thumb.webp" width="360" height="239" alt="">
-            <span>
-              <span class="work-title">Dissertação de mestrado sobre design de interação humano–robô (julho de 2021)</span>
-              <span class="work-desc">Propus e implementei um mecanismo de prevenção de colisões que usa o campo de visão do operador, estimado a partir da orientação da cabeça, para ajudar a determinar onde um robô pode se mover, sem exigir o cadastro prévio de objetos. Confirmei o comportamento esperado em cinco testes de demonstração.</span>
-            </span>
-          </a>
+          <a class="work" href="works/masters-thesis-hmi-design/"> <img src="../works/masters-thesis-hmi-design/assets/thumb.webp" width="360" height="239" alt=""> <span> <span class="work-title">Dissertação de mestrado sobre design de interação entre humanos e robôs <span class="no-break">(julho de 2021)</span></span> <span class="work-desc">O campo de visão do operador, estimado pela orientação de sua cabeça, é convertido em condições que determinam quando o robô pode se mover. Propus e implementei um mecanismo de prevenção de colisões que não exige o cadastro prévio de objetos e confirmei seu funcionamento esperado em cinco testes de demonstração.</span> </span> </a>
         </li>
         <li>
-          <a class="work" href="works/masters-project-smart-codesign-vr/">
-            <img src="../works/masters-project-smart-codesign-vr/assets/thumb.webp" width="360" height="239" alt="">
-            <span>
-              <span class="work-title">Um sistema de RV para crianças criarem protótipos de objetos interativos (fevereiro de 2021)</span>
-              <span class="work-desc">Um ambiente de prototipagem em realidade virtual no qual as crianças podem montar e colocar em funcionamento os objetos inteligentes que imaginam no jogo de tabuleiro SNaP. Elas definem as condições e o comportamento de cada objeto usando três cartas: ambiente, entrada e saída.</span>
-            </span>
-          </a>
+          <a class="work" href="works/masters-project-smart-codesign-vr/"> <img src="../works/masters-project-smart-codesign-vr/assets/thumb.webp" width="360" height="239" alt=""> <span> <span class="work-title">Um sistema de RV para crianças criarem protótipos de objetos interativos <span class="no-break">(fevereiro de 2021)</span></span> <span class="work-desc">Um ambiente de prototipagem em realidade virtual no qual as crianças podem montar com as próprias mãos e testar os objetos inteligentes que imaginam com cartas de um jogo de tabuleiro. Nós o projetamos e implementamos em uma equipe de quatro pessoas.</span> </span> </a>
         </li>
         <li>
-          <a class="work" href="works/masters-project-piano-action/">
-            <img src="../works/masters-project-piano-action/assets/thumb.webp" width="360" height="239" alt="">
-            <span>
-              <span class="work-title">Análise do movimento do mecanismo de um piano (janeiro de 2020)</span>
-              <span class="work-desc">Este projeto reconstruiu o mecanismo de um piano em 3D a partir de um desenho em corte e usou cálculos teóricos e análises no SolidWorks para examinar como a ação sobre a tecla se traduz na velocidade do martelo e na força de reação da corda.</span>
-            </span>
-          </a>
+          <a class="work" href="works/masters-project-piano-action/"> <img src="../works/masters-project-piano-action/assets/thumb.webp" width="360" height="239" alt=""> <span> <span class="work-title">Análise do movimento do mecanismo de um piano <span class="no-break">(janeiro de 2020)</span></span> <span class="work-desc">Como a pressão do dedo sobre a tecla se traduz na velocidade do martelo e na força sobre a corda? Em uma equipe de três pessoas, construímos um modelo 3D a partir de um desenho em corte e comparamos as análises no SolidWorks com cálculos baseados nas dimensões do mecanismo.</span> </span> </a>
         </li>
         <li>
-          <a class="work" href="works/masters-project-design-studio/">
-            <img src="../works/masters-project-design-studio/assets/thumb.webp" width="360" height="239" alt="">
-            <span>
-              <span class="work-title">Três projetos de estúdio de design (2019–2020)</span>
-              <span class="work-desc">Três projetos de design de produto realizados em grupo ao longo de três semestres no Politecnico di Milano: uma máquina de café para espaços compartilhados, um respirador purificador de ar motorizado (PAPR) para soldadores e um dispositivo sem contato para a triagem de doadores de sangue.</span>
-            </span>
-          </a>
+          <a class="work" href="works/masters-project-design-studio/"> <img src="../works/masters-project-design-studio/assets/thumb.webp" width="360" height="239" alt=""> <span> <span class="work-title">Três projetos de Design Studio <span class="no-break">(2019–2020)</span></span> <span class="work-desc">Uma máquina de café compartilhada, um respirador para soldadores e um terminal de triagem para doadores de sangue. Três produtos que projetamos em equipe ao longo de três semestres de Design Studio no Politecnico di Milano.</span> </span> </a>
         </li>
         <li>
           <a class="work" href="works/bachelors-thesis-constraint-programming/">
-            <img src="../works/bachelors-thesis-constraint-programming/assets/thumb.webp" width="360" height="239" alt="">
-            <span>
-              <span class="work-title">Trabalho de conclusão de curso sobre programação por restrições (junho de 2019)</span>
-              <span class="work-desc">Desenvolvi um método que identifica condições que já não podem se tornar verdadeiras durante uma simulação e as remove da busca. Ele reduziu o tempo de execução em aproximadamente metade no modelo de avaliação, sem alterar o resultado da simulação.</span>
-            </span>
+            <picture><source media="(prefers-color-scheme: dark)" srcset="../works/bachelors-thesis-constraint-programming/assets/thumb-dark.webp"><img src="../works/bachelors-thesis-constraint-programming/assets/thumb.webp" width="360" height="239" alt=""></picture>
+            <span> <span class="work-title">Trabalho de conclusão de curso sobre programação por restrições <span class="no-break">(junho de 2019)</span></span> <span class="work-desc">Durante uma simulação, meu método identifica condições que nunca mais poderão ser satisfeitas e as exclui da busca. Isso reduziu a quantidade de cálculos sem alterar os resultados e diminuiu o tempo de execução do modelo de avaliação em aproximadamente 50%.</span> </span>
           </a>
         </li>
       </ul>
@@ -284,12 +204,12 @@
 
   <ascii-hero data-scene="footer-rest" data-placement="footer" dir="ltr" translate="no" aria-hidden="true">
     <pre class="ascii-hero__canvas" aria-hidden="true" translate="no">   _.---._                    .---.                                                   _____-
- .'       '.               .-.     .-.                                          o   -'
- '-._____.-'               '-._____.-'      _.---._                          __/|      .'
-                                          .-'     '-.                       /
-                                          '-._____.-'                   -        '
-                                                                      .'              ''
-                                                                     -   '      ..</pre>
+ .&#x27;       &#x27;.               .-.     .-.                                          o   -&#x27;
+ &#x27;-._____.-&#x27;               &#x27;-._____.-&#x27;      _.---._                          __/|      .&#x27;
+                                          .-&#x27;     &#x27;-.                       /
+                                          &#x27;-._____.-&#x27;                   -        &#x27;
+                                                                      .&#x27;              &#x27;&#x27;
+                                                                     -   &#x27;      ..</pre>
   </ascii-hero>
 
   <footer>

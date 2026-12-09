@@ -182,17 +182,28 @@ figcaption {
    dash) put back the ones the author accepts, and `balance` picks the most
    even set of lines from those. `break-word` is the net for a heading written
    without any. The leading is left at the 1.75 the page sets. */
-:lang(ja) main :is(h2, h3, h4) {
+:is(:lang(ja), :lang(ko)) main :is(h2, h3, h4) {
   word-break: keep-all;
   overflow-wrap: break-word;
   text-wrap: balance;
 }
 
+/* Every other language breaks a heading where its own words end. The lines
+   are still evened out: a statement that runs to two lines should not leave
+   one word on the second. Korean is written with spaces and takes the
+   `keep-all` above; Chinese has no <wbr> in it and must not. */
+main :is(h2, h3, h4) { text-wrap: balance; }
+
 /* The title, on a phone. At 32px a Japanese title holds ten characters to a
    line of a 390px screen, which is less than the phrases the <wbr> in it mark
    off; a step down and the line turns where the markup says it may. Reaches
    32px again at 640px, the width of the text column. */
-:lang(ja) h1 { font-size: clamp(1.75rem, 5vw, 2rem); }
+:is(:lang(ja), :lang(zh), :lang(ko)) h1 { font-size: clamp(1.75rem, 5vw, 2rem); }
+
+/* A drawing's coordinates do not turn with the text. On a right-to-left page
+   `text-anchor` would be read from the other side, and every label would
+   leave the point it names. The words in a label still read right to left. */
+:lang(ar) main svg { direction: ltr; }
 
 /* A list straight under a heading sits as close to it as a paragraph does. */
 h2 + .work-list { margin-top: 0; }
@@ -213,9 +224,11 @@ main .bleed figcaption {
 /* The way back to the index: the same drawn box as the index's "more" control,
    so the same size and weight (style.css gives the Japanese scale to that one
    only). The label turns at the <wbr> written into it, never inside a word. */
-:lang(ja) .home-button__box {
+:is(:lang(ja), :lang(zh), :lang(ko)) .home-button__box {
   font-size: 0.875rem;
   font-weight: 400;
+}
+:is(:lang(ja), :lang(ko)) .home-button__box {
   word-break: keep-all;
   overflow-wrap: break-word;
   text-wrap: balance;

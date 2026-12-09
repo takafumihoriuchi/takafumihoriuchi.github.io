@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="../../theme.js"></script>
 <script>document.documentElement.classList.add("ascii-load-pending");setTimeout(()=>{if(!document.documentElement.dataset.asciiLoad)document.documentElement.classList.remove("ascii-load-pending")},2500);</script>
-<title>Master&#x27;s Thesis on Human–Robot Interaction Design — Takafumi Horiuchi</title>
+<title>Master’s Thesis on Human–Robot Interaction Design — Takafumi Horiuchi</title>
 <meta name="description" content="Master’s research on a robot collision-prevention prototype that estimates the operator’s field of view from head orientation to help prevent unintended contact without prior object classification. Its intended behavior was checked in five demonstration trials.">
 <link rel="canonical" href="https://takafumihoriuchi.github.io/works/masters-thesis-hmi-design/">
 <link rel="alternate" hreflang="x-default" href="https://takafumihoriuchi.github.io/works/masters-thesis-hmi-design/">
@@ -52,7 +52,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -66,13 +67,8 @@
       "datePublished": "2021-07-01",
       "inLanguage": "en",
       "author": [
-        {
-          "@id": "https://takafumihoriuchi.github.io/#person"
-        },
-        {
-          "@type": "Person",
-          "name": "Katsuya Kanaoka"
-        }
+        { "@id": "https://takafumihoriuchi.github.io/#person" },
+        { "@type": "Person", "name": "Katsuya Kanaoka" }
       ],
       "publisher": {
         "@type": "Organization",
@@ -83,9 +79,10 @@
 }
 </script>
 <link rel="stylesheet" href="../figures.css">
+<link rel="stylesheet" href="../work.css">
 <link rel="stylesheet" href="page.css">
-<script src="../../works/home-mark.js" defer></script>
-<script defer src="../figures.js"></script>
+<script src="../home-mark.js" defer></script>
+<script src="../figures.js" defer></script>
 <script type="module" src="/ascii/ascii-hero.js?v=20260930-2"></script>
 </head>
 <body>
@@ -104,7 +101,8 @@
 <main>
 
   <header>
-    <h1>Master&#x27;s Thesis on Human–Robot Interaction Design</h1>
+    <h1>Master’s Thesis on Human–Robot Interaction Design</h1>
+    <p class="work-subtitle">A collision-avoidance system that uses the operator’s field of view to define where the robot may make contact</p>
     <p class="dateline">July 2021</p>
   </header>
 
@@ -119,9 +117,101 @@
 
   <section>
     <h2>Overview</h2>
-    <p class="lead">For large human-operated robots, environmental sensors alone can struggle to distinguish an intentional approach to a work target from an unintended approach to an overlooked obstacle. I designed a collision-prevention system that uses the operator’s estimated field of view as a cue to intended contact, slowing or stopping the arm as it approaches objects outside that field.</p>
-    <p>Objects do not need to be classified in advance as “operable” or “protected”; the classification updates as the operator looks around. In the prototype, I used headset orientation as a proxy for gaze. I implemented the system on a 1.9-meter-tall humanoid heavy-duty robot and confirmed the intended behavior in five demonstration trials. The <a class="ext" href="https://youtu.be/-DvWxzJvK3I">demo video</a> shows the system in action.</p>
-    <p>I carried out this research during an internship at Jinki Ittai Co., Ltd. for my master’s thesis in Design &amp; Engineering at Politecnico di Milano. I presented it at the <a class="ext" href="https://ac.rsj-web.org/2021/material/Detailed_RSJ2021_pg_0831.pdf">39th Annual Conference of the Robotics Society of Japan (RSJ2021)</a>.</p>
+    <p class="lead">Large robots with onboard operators need to touch the objects they work on without touching people or equipment around them. I proposed a collision-avoidance system that makes this distinction based on the operator’s current field of view rather than requiring each object to be registered in advance. The arm can touch an object the operator is looking at without restriction. When it approaches an object the operator is not looking at, it slows down and stops short of contact.</p>
+    <p>I implemented the prototype on a humanoid heavy-duty robot that stands 1.9 m tall and weighs 600 kg. I confirmed that it behaved as designed in all five demonstration trials.</p>
+
+    <figure class="video-embed">
+      <iframe src="https://www.youtube-nocookie.com/embed/-DvWxzJvK3I" title="Video: How the robot uses the operator’s field of view to avoid collisions" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      <figcaption>Demonstration on the physical robot. The arm stops short of an object outside the operator’s field of view. Once the operator brings the object into view, the task can continue.</figcaption>
+    </figure>
+
+    <dl class="work-facts">
+      <dt>Project type</dt>
+      <dd>Master’s thesis in Design &amp; Engineering at Politecnico di Milano</dd>
+      <dt>Date</dt>
+      <dd>2021, during my research internship at Jinki Ittai Co., Ltd.</dd>
+      <dt>My role</dt>
+      <dd>I defined the problem, designed the interaction, implemented the prototype, and tested it in demonstration trials. Jinki Ittai Co., Ltd. developed the robot itself.</dd>
+      <dt>System components</dt>
+      <dd>Humanoid heavy-duty robot, lidar, VR headset, and Unity</dd>
+      <dt>Presentation</dt>
+      <dd><a class="ext" href="https://ac.rsj-web.org/2021/material/Detailed_RSJ2021_pg_0831.pdf">The 39th Annual Conference of the Robotics Society of Japan <span class="no-break">(RSJ2021)</span></a></dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Problem — Registering objects in advance for safety limits flexibility on the job site</h2>
+    <p>Human-operated robots are needed in places that aren’t set up for autonomous operation. At construction and disaster sites, people and equipment move, and what the robot is allowed to touch changes from task to task. Not everything in the work area can be fenced off.</p>
+    <p>Conventional collision-avoidance systems required objects in the workspace to be classified in advance as either “operable” or “protected.” Without that classification, the robot would avoid all contact; classifying every object required site-specific setup and calibration. This preparation made the robots less practical to use across different locations.</p>
+  </section>
+
+  <section>
+    <h2>Idea: Use gaze to define when contact is allowed</h2>
+    <p>The operator is already part of the robot’s control loop, assessing the situation as they work. I thought that if the robot could tell where the operator’s attention was focused, it could infer whether they intended to make contact. There would be no need to register objects in advance.</p>
+    <p>I used the operator’s central field of view as the boundary. Objects inside it are classified as “operable,” on the assumption that the operator is aware of them. Objects outside it are classified as “protected,” because they may have been overlooked.</p>
+    <p>The operator doesn’t use gaze to command the robot. Instead, the system estimates which part of the workspace the operator is aware of and uses that boundary to define where the robot may move.</p>
+
+    <figure class="paper-figure line-art figure-1">
+      <a href="assets/figure-1.webp"><img src="assets/figure-1.webp" width="1136" height="1060" loading="lazy" decoding="async" alt="Top-down diagram of the robot and the operator’s central field of view. Target A, inside the estimated viewing area, is a white circle. Targets B, C, and D, outside it, are dark squares. One person stands inside the area and another outside it."></a>
+      <figcaption>Under the proposed rules, target A is operable because it lies within the operator’s central field of view. Targets B, C, and D lie outside it and are protected. People are always classified as protected, whether they are inside or outside the operator’s field of view.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Behavior design — No abrupt stops or starts</h2>
+    <p>I didn’t treat the boundary of the operator’s field of view as a simple on/off switch. I defined five rules so the operator could anticipate the robot’s next move.</p>
+    <ol class="work-list">
+      <li>The arm can touch objects within the operator’s central field of view without restriction.</li>
+      <li>When the arm approaches an object outside the field of view, it gradually slows down and stops before making contact.</li>
+      <li>When the operator looks toward the stopped arm, the restriction is lifted gradually.</li>
+      <li>If the operator looks away from an object the arm is already touching, the task continues.</li>
+      <li>The robot may not approach a person, whether or not the operator is looking at them.</li>
+    </ol>
+    <p>I included the fourth rule because stopping the arm mid-grasp when the operator looks away could make the operation less stable. The goal was not to slow every action for the sake of safety. It was to let the operator use the robot’s full strength in the part of the workspace they were monitoring and restrict movement only outside that area.</p>
+
+    <figure class="paper-figure line-art figure-2">
+      <a href="assets/figure-2.webp"><img src="assets/figure-2.webp" width="956" height="1326" loading="lazy" decoding="async" alt="Control flowchart beginning with unrestricted movement. Decisions check whether an object is nearby, whether it is a person, whether the manipulator is moving toward the person, and whether the object is within the viewing area. These lead to precision movement, gradual stopping, or locking."></a>
+      <figcaption>Only one decision in the flowchart depends on where the operator is looking: whether the target is within the viewing area. All other branches rely on sensor data.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Prototype — Checking the robot’s motion in a virtual workspace first</h2>
+    <p>I used a lidar sensor on the robot to capture its surroundings as a point cloud, which I represented in the virtual environment as voxels with collision detection. A digital twin moved through that space in sync with the physical robot. When the digital twin’s arm approached a voxel outside the operator’s field of view, the system sent a warning to the physical robot, and its arm slowed to a stop.</p>
+    <p>I represented the operator’s central field of view as a viewing volume spanning 60° horizontally and 55° vertically. In this prototype, I approximated its orientation using the direction the operator’s VR headset was facing.</p>
+
+    <figure class="paper-figure">
+      <a href="assets/figure-5.webp"><img src="assets/figure-5.webp" width="1400" height="1179" loading="lazy" decoding="async" alt="Virtual workspace reconstructed with yellow voxels. A translucent red region marks the operator’s central field of view, and the white digital twin reaches toward an obstacle outside that region."></a>
+      <figcaption>Virtual workspace. The yellow voxels represent the scanned surroundings, the red region marks the operator’s central field of view, and the white robot is the digital twin. Its arm is approaching an obstacle outside the field of view.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Evaluation — The robot followed the rules in all five trials</h2>
+    <p>The operator moved the arm toward a pole while looking to the side. After confirming that a warning had appeared and the arm had stopped, the operator turned to face the arm to lift the restriction, then grasped the ball on top of the pole while keeping it in view. An experienced operator performed the sequence in four trials. In the other trial, the operator was using the robot for only the second time. The robot followed the rules in all five trials.</p>
+
+    <div class="figure-pair bleed">
+      <figure>
+        <a href="assets/figure-3.webp"><img src="assets/figure-3.webp" width="1400" height="955" loading="lazy" decoding="async" alt="The operator sits in the robot’s upper frame and looks to the side. The robot’s hand has stopped short of a blue-and-yellow ball on a yellow pole; the remaining distance is marked."></a>
+        <figcaption>When the arm approaches an object the operator isn’t looking at, it stops short of contact.</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/figure-4.webp"><img src="assets/figure-4.webp" width="1400" height="875" loading="lazy" decoding="async" alt="Low-angle view of the operator looking toward the blue-and-yellow ball while the robot’s hand grasps it on top of the yellow pole."></a>
+        <figcaption>With the object in view, the operator can use the same motion to make contact.</figcaption>
+      </figure>
+    </div>
+
+    <p class="work-note">This preliminary evaluation checked whether the physical robot allowed or prevented contact as designed, depending on the orientation of the operator’s field of view.</p>
+  </section>
+
+  <section>
+    <h2>What I learned</h2>
+    <p>Rather than designing individual robot movements, I defined how the operator’s situational awareness would determine what the robot was allowed to do. The same object could be “operable” or “protected” depending on whether the operator was aware of it.</p>
+    <p>A person’s state can guide how technology behaves. That idea became the starting point for my later work.</p>
+  </section>
+
+  <section class="work-materials">
+    <h2>Resources</h2>
 
     <!-- The defence deck, rendered to still images rather than embedded as the
          41 MB PDF it was exported from or as the Keynote HTML export, which
@@ -132,14 +222,12 @@
          Slides carry their text as pixels, which the rest of this site refuses
          to do (OPERATIONS.md §2). The exception holds because the deck is a
          reproduction of an artefact, not the page's own prose: every claim it
-         makes is also written out in the sections below, in HTML a translator
+         makes is also written out in the sections above, in HTML a translator
          and a crawler can both read. Each slide links to its own full-size
          image so its smaller type stays reachable. -->
-    <hr class="section-break">
-
     <figure class="deck-figure bleed">
       <ol class="deck" tabindex="0" role="group" aria-label="Presentation slides. Scroll horizontally.">
-        <li><a href="assets/slide-01.webp"><img src="assets/slide-01.webp" width="1600" height="1200" alt="Title slide. Awareness-Based Collision Prevention for Human-Controlled Robotic Manipulation, Politecnico di Milano Design &amp; Engineering Master's Program, 2020–2021."></a></li>
+        <li><a href="assets/slide-01.webp"><img src="assets/slide-01.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Title slide. Awareness-Based Collision Prevention for Human-Controlled Robotic Manipulation, Politecnico di Milano Design &amp; Engineering Master's Program, 2020–2021."></a></li>
         <li><a href="assets/slide-02.webp"><img src="assets/slide-02.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Background: The thesis topic emerged during a research internship at Jinki Ittai Co., Ltd., which develops humanoid heavy-duty robots operated through a master–slave control system."></a></li>
         <li><a href="assets/slide-03.webp"><img src="assets/slide-03.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Comparison of autonomous and human-operated robots: autonomous robots work efficiently in purpose-built, fenced environments; human-operated robots work alongside people in less predictable environments."></a></li>
         <li><a href="assets/slide-04.webp"><img src="assets/slide-04.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Statistics from Europe, the United States, and Japan indicate that contact with moving objects accounts for a significant proportion of construction site accidents."></a></li>
@@ -155,92 +243,12 @@
         <li><a href="assets/slide-14.webp"><img src="assets/slide-14.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Next steps: Detect people in the workspace, investigate other ways to estimate gaze direction, and conduct quantitative field evaluations."></a></li>
         <li><a href="assets/slide-15.webp"><img src="assets/slide-15.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Conclusion: The research topic, the method’s contribution and novelty, and the prototype evaluation."></a></li>
       </ol>
-    </figure>
-  </section>
-
-  <hr class="section-break">
-
-  <section>
-    <h2>Problem: Safety setup can limit fieldwork</h2>
-    <p>Human-operated robots are needed in environments that have not been prepared for autonomous operation. On construction sites and in disaster areas, the positions of people and equipment change, as do the objects the robot needs to touch. To make use of a machine’s strength, operators must be able to work with those objects while avoiding unintended contact.</p>
-    <p>Existing collision-avoidance approaches include covering the robot with proximity sensors and reconstructing its surroundings in a virtual space using depth sensors. In the approaches examined here, objects had to be classified in advance as either “operable” or “protected.” Without that classification, the robot would avoid all contact; classifying every object required site-specific setup and calibration. This preparation made the robots less practical to use across different locations.</p>
-  </section>
-
-  <section>
-    <h2>Idea: Use gaze to define when contact is allowed</h2>
-    <p>A human-operated robot already has someone assessing the situation within its control loop. I wondered whether giving the machine a cue to that person’s attention could help it infer intended contact during a task, without requiring objects to be registered in advance.</p>
-    <p>I used the operator’s central field of view as the boundary. Objects inside it are classified as “operable,” on the assumption that the operator is aware of them. Objects outside it are classified as “protected,” because they may have been overlooked. The design specifies that people must always be protected, regardless of gaze direction.</p>
-    <p>The system does not use gaze to issue commands directly. Instead, it translates the area in which the operator is assumed to be aware of objects into conditions on the robot’s movement.</p>
-
-    <figure class="paper-figure line-art figure-1">
-      <a href="assets/figure-1.webp"><img src="assets/figure-1.webp" width="1136" height="1060" loading="lazy" decoding="async" alt="Top-down diagram of the robot and the operator’s central field of view. Target A, inside the estimated viewing area, is a white circle. Targets B, C, and D, outside it, are dark squares. One person stands inside the area and another outside it."></a>
-      <figcaption>Under the proposed rules, target A is operable because it lies within the operator’s central field of view. Targets B, C, and D lie outside it and are protected. People are always classified as protected, regardless of their position or the operator’s gaze. However, human detection was not implemented in this prototype.</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>Interaction design</h2>
-    <p>The system treats gaze as more than an on/off switch. As the arm approaches an object outside the operator’s field of view, it slows gradually with distance and stops before contact. Looking toward the object then gradually releases the restriction. I designed these transitions to avoid abrupt stops and starts and make changes easier to anticipate.</p>
-    <p>Briefly looking away from an object already in contact with the robot does not interrupt the task. Stopping a grasp or manipulation solely because the operator looks away could make the operation less stable. The design treats approaches to people separately: these should remain restricted regardless of the operator’s gaze. Human detection was not implemented in this prototype.</p>
-    <p>The goal was to preserve the robot’s capabilities where the operator was aware of the surroundings and restrict movement where their attention might not reach. This was intended to balance safety and ease of operation without slowing every action.</p>
-
-    <figure class="paper-figure line-art figure-2">
-      <a href="assets/figure-2.webp"><img src="assets/figure-2.webp" width="956" height="1326" loading="lazy" decoding="async" alt="Control flowchart beginning with unrestricted movement. Decisions check whether an object is nearby, whether it is a person, whether the manipulator is moving toward the person, and whether the object is within the viewing area. These lead to precision movement, gradual stopping, or locking."></a>
-      <figcaption>Only one decision in the flowchart uses an active input from the operator: whether the target is within the viewing area. All other branches rely on passive sensor data.</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>Intended applications</h2>
-    <p>The intended settings were construction sites and disaster areas, where machines exert large forces close to people. These environments are difficult to fence off completely, and registering every object in advance is impractical. Reconfiguring safety settings after every change in layout would make the system less adaptable and slower to deploy in urgent situations.</p>
-    <p>Gaze-based classification uses the operator’s moment-to-moment awareness rather than a fixed classification of the environment. It could reduce site preparation while restricting approaches to overlooked objects. This study, however, confirmed only that the system behaved as specified; it did not evaluate whether the approach reduced accidents in real-world use.</p>
-  </section>
-
-  <section>
-    <h2>Prototype and preliminary evaluation</h2>
-
-    <h3>Implementation</h3>
-    <p>I implemented the system on a robot shaped like a human upper body, standing 1.9 meters tall, weighing 600 kg, and having 30 degrees of freedom. The operator wears a VR headset that synchronizes the robot’s view and head orientation with their own movements.</p>
-    <p>A lidar sensor on the robot captured the workspace as a point cloud, which was represented in the virtual environment as voxels with collision detection. A digital twin synchronized the virtual robot with the physical machine. I represented the operator’s central field of view as a 60° × 55° viewing volume, using the forward direction of the headset to approximate its orientation. When the arm approached a voxel outside this area, the system sent a warning to the physical robot to slow or stop its movement.</p>
-
-    <figure class="paper-figure">
-      <img src="assets/figure-5.webp" width="1400" height="1179" loading="lazy" decoding="async" alt="Virtual workspace reconstructed with yellow voxels. A translucent red region marks the operator’s central field of view, and the white digital twin reaches toward an obstacle outside that region.">
-      <figcaption>The virtual environment contains the robot’s digital twin and the scanned point cloud. The scene shows obstacles outside the operator’s estimated central field of view.</figcaption>
+      <figcaption>Master’s thesis presentation (15 slides, in English). Scroll horizontally to view the slides.</figcaption>
     </figure>
 
-    <h3>Preliminary evaluation</h3>
-    <p>Each trial followed the same sequence: approach a target outside the operator’s estimated field of view, turn the headset toward it after the arm stops to release the restriction, and then grasp the ball. An experienced operator performed four of the five trials; the remaining trial was performed by an operator using the cockpit for only the second time. In every trial, the arm stopped while the target was outside the estimated field of view and could resume when it entered that area. These trials checked whether the intended behavior worked on the physical robot. They did not evaluate its effectiveness in a user study.</p>
-
-    <figure class="paper-figure">
-      <img src="assets/figure-3.webp" width="1400" height="955" loading="lazy" decoding="async" alt="The operator sits in the robot’s upper frame and looks to the side. The robot’s hand has stopped short of a blue-and-yellow ball on a yellow pole; the remaining distance is marked.">
-      <figcaption>The target is outside the operator’s estimated field of view, and the arm stops before reaching it.</figcaption>
-    </figure>
-
-    <figure class="paper-figure">
-      <img src="assets/figure-4.webp" width="1400" height="875" loading="lazy" decoding="async" alt="Low-angle view of the operator looking toward the blue-and-yellow ball while the robot’s hand grasps it on top of the yellow pole.">
-      <figcaption>When the target enters the operator’s estimated field of view, the same movement can continue without restriction.</figcaption>
-    </figure>
+    <p class="citation">Takafumi Horiuchi and Katsuya Kanaoka. “Gaze-based Unintended Contact Prevention for Human-Operated Robots.” The 39th Annual Conference of the Robotics Society of Japan, 2021, 2J2-07. <a class="ext" href="https://ac.rsj-web.org/2021/material/Detailed_RSJ2021_pg_0831.pdf">Conference program</a></p>
+    <p class="citation">During my internship at Jinki Ittai Co., Ltd., I conducted this research as part of my master’s program in Design &amp; Engineering at Politecnico di Milano. I’m deeply grateful to both organizations for the opportunity.</p>
   </section>
-
-  <section>
-    <h2>Limitations and next steps</h2>
-    <p>The prototype did not include human detection. Although the design specifies that people must always be protected, a real-world system would need a reliable way to identify them. The prototype also used the headset’s forward direction as a proxy for gaze, so it could not detect eye movements independent of head movements.</p>
-    <p>A stationary camera or eye-tracking smart glasses would change the wearable requirements and gaze-estimation accuracy. Extending the system to a mobile robot would also require point-cloud processing that accounts for changes in the robot’s own position.</p>
-    <p>The evaluation was limited to qualitative checks in five demonstration trials. Assessing safety, task speed, and operator workload would require quantitative comparisons with conventional methods under real working conditions.</p>
-  </section>
-
-  <section>
-    <h2>What I learned</h2>
-    <p>This research used the operator’s estimated field of view to define which machine actions to permit. The robot’s behavior toward the same object changed with the operator’s apparent awareness of it. My focus was the relationship between the operator’s apparent awareness and the scope of the machine’s actions, rather than individual movements.</p>
-    <p>This perspective still shapes the work in <a href="../../">my portfolio</a>: understand a person’s state, translate it into constraints the system must respect, and let machines or AI work within those boundaries. My master’s research was the starting point for this approach.</p>
-  </section>
-
-  <section>
-    <h2>Acknowledgments</h2>
-    <p>I conducted this research during an internship at Jinki Ittai Co., Ltd. as part of the master’s program in Design &amp; Engineering at Politecnico di Milano. I am grateful to both organizations for making it possible.</p>
-  </section>
-
-  <p class="citation publication-citation">Takafumi Horiuchi and Katsuya Kanaoka. “Gaze-based Unintended Contact Prevention for Human-Operated Robots.” The 39th Annual Conference of the Robotics Society of Japan, 2021, 2J2-07. <a class="ext" href="https://ac.rsj-web.org/2021/material/Detailed_RSJ2021_pg_0831.pdf">Conference program</a></p>
 
   <nav aria-label="Portfolio navigation">
     <ul>

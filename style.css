@@ -298,9 +298,9 @@ ascii-hero[data-scene="philosophy"] + section { margin-top: 5.5rem; }
    them.
    Rewriting the introduction means rebuilding the font — fonts/source/.
 
-   Japanese only for now: the other languages still carry the earlier index,
-   and take this together with the rest of that page. They never ask for the
-   font: nothing outside :lang(ja) names it. */
+   Only the Japanese edition asks for the font: nothing outside :lang(ja)
+   names it. The other editions are set as the same caption in other faces —
+   see the rules after the Japanese ones. */
 @font-face {
   font-family: "TH Grid";
   src: url("fonts/th-grid.woff2") format("woff2");
@@ -372,6 +372,63 @@ ascii-hero[data-scene="philosophy"] + section { margin-top: 5.5rem; }
 
 @media (max-width: 32rem) {
   .home-intro:lang(ja) { --intro-em: 0.8125rem; }
+}
+
+/* The same caption in the other editions (2026-12-09): the drawing's colour,
+   a small size, a row of text and a row of air, lines left ragged.
+
+   Chinese and Korean are written on full cells like Japanese, so they take
+   the Japanese rules whole — the size that puts a whole number of cells across
+   the column included — in the system face: TH Grid is cut from the Japanese
+   paragraph and holds neither script.
+
+   A language written in Latin or Cyrillic letters has no full cell to sit on.
+   It is set in the drawing's own monospace face instead, which puts it on a
+   grid of the drawing's kind; its cell is wider than the drawing's, because a
+   size that matched it (about 9px) is below what can be read. The size is the
+   one the work descriptions use. Arabic has no monospace form worth the name
+   and keeps the system face. */
+.home-intro:is(:lang(zh), :lang(ko)) {
+  --intro-em: calc(var(--measure) / 52);
+  container-type: inline-size;
+  font-size: var(--intro-em);
+  line-height: 2;
+  letter-spacing: 0;
+  font-kerning: none;
+  font-feature-settings: "palt" 0, "kern" 0;
+  font-variant-ligatures: none;
+  text-autospace: no-autospace;
+  text-spacing-trim: space-all;
+  color: var(--accent);
+}
+
+.home-intro:is(:lang(zh), :lang(ko)) p {
+  font-size: calc((100cqi - 0.5px) / round(tan(atan2(100cqi, var(--intro-em)))));
+  text-align: start;
+  text-wrap: wrap;
+}
+
+.home-intro:not(:lang(ja), :lang(zh), :lang(ko)) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+               "Liberation Mono", "Courier New", monospace;
+  font-size: 0.8125rem;
+  line-height: 2;
+  letter-spacing: 0;
+  font-variant-ligatures: none;
+  color: var(--accent);
+}
+
+.home-intro:lang(ar) { font-family: var(--font); }
+
+.home-intro:not(:lang(ja), :lang(zh), :lang(ko)) p {
+  text-align: start;
+  text-wrap: wrap;
+  -webkit-hyphens: manual;
+  hyphens: manual;
+}
+
+@media (max-width: 32rem) {
+  .home-intro:is(:lang(zh), :lang(ko)) { --intro-em: 0.8125rem; }
 }
 
 /* The closing thought is the one section on the index that is read rather than

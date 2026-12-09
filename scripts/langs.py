@@ -46,6 +46,8 @@ PAGES = [
     "works/no-ads-simplest-metronome/",
     "works/foot-furniture-interaction/",
     "works/arpeggicho/",
+    "works/homepod-homepod-mini-autosync/",
+    "works/simple-tuner-with-no-ads/",
 ]
 
 # Occupies the site root and the x-default slot. That is a statement about
@@ -55,10 +57,11 @@ DEFAULT_LANG = "en"
 
 # Pages intentionally published in a subset of languages. Keep these out of
 # PAGES until translated; they do not inherit the full site's ASCII scaffolds.
-PARTIAL_PAGES = {
-    "works/homepod-homepod-mini-autosync/": ("ja",),
-    "works/simple-tuner-with-no-ads/": ("ja",),
-}
+#
+# Empty since 2026-12-09: Pods Synchronizer and the tuner app were Japanese-only
+# until the other 13 languages were brought in step, and are in PAGES now. A
+# page that starts in one language goes here as `"works/x/": ("ja",),`.
+PARTIAL_PAGES = {}
 
 
 def page_languages(page, langs=None):
@@ -98,14 +101,15 @@ def rel_path(from_dir: str, from_page: str, to_dir: str) -> str:
 PROFILES = [
     ("LinkedIn", "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/"),
     ("GitHub",   "https://github.com/takafumihoriuchi"),
+    ("note",     "https://note.com/lovely_donkey395"),
 ]
 
-# Profiles that only some languages carry, listed after the shared ones. note is
-# on the Japanese site only for now (2026-12-09). To show it in every language,
-# move its row up into PROFILES, drop it here, and run wire-person.py.
-PROFILES_BY_LANG = {
-    "ja": [("note", "https://note.com/lovely_donkey395")],
-}
+# Profiles that only some languages carry, listed after the shared ones, as
+# `"ja": [("label", "https://…")]`. Empty since 2026-12-09: note began on the
+# Japanese site alone and joined the shared list when the other 13 languages
+# were brought in step with it. To take a profile back to some languages only,
+# move its row down here and run wire-person.py.
+PROFILES_BY_LANG = {}
 
 
 def profiles(code: str) -> list:

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="../../../theme.js"></script>
 <script>document.documentElement.classList.add("ascii-load-pending");setTimeout(()=>{if(!document.documentElement.dataset.asciiLoad)document.documentElement.classList.remove("ascii-load-pending")},2500);</script>
-<title>Arpeggicho: تحويل الأربيج إلى تآلفات (أكتوبر 2026) — تاكافومي هوريوتشي</title>
+<title>Arpeggicho — Takafumi Horiuchi</title>
 <meta name="description" content="يسجّل Arpeggicho، وهو نظام قيد التطوير، كل نغمة أثناء عزفها ويراكب التسجيلات لتسمع الأربيج كتآلف في الوقت الفعلي.">
 <link rel="canonical" href="https://takafumihoriuchi.github.io/ar/works/arpeggicho/">
 <link rel="alternate" hreflang="x-default" href="https://takafumihoriuchi.github.io/works/arpeggicho/">
@@ -27,8 +27,11 @@
 <link rel="icon" href="../../../favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/arpeggicho/page.css">
 <script src="../../../works/home-mark.js" defer></script>
+<script src="../../../works/figures.js" defer></script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Takafumi Horiuchi">
 <meta property="og:locale" content="ar_AR">
@@ -57,7 +60,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -91,63 +95,173 @@
 </div>
 <main>
   <header>
-    <h1 dir="ltr">Arpeggicho</h1>
-    <p class="arpeggicho-subtitle">نظام يحوّل نغمات الأربيج المعزوفة إلى تآلفات مسموعة في الوقت الفعلي</p>
-    <p class="dateline">أكتوبر <bdi dir="ltr">2026</bdi></p>
+    <h1>Arpeggicho</h1>
+    <p class="arpeggicho-subtitle work-subtitle">نظام يحوّل نغمات الأربيج المعزوفة إلى تآلفات مسموعة في الوقت الفعلي</p>
+    <p class="dateline">أكتوبر 2026</p>
   </header>
 
   <section class="arpeggicho-overview" id="overview" aria-labelledby="overview-title">
-    <h2 id="overview-title"><bdi dir="ltr">1</bdi>. نظرة عامة</h2>
-    <p>يسجّل النظام النغمات التي تعزفها واحدة تلو الأخرى ويجمعها لتسمع الأربيج، أي نغمات التآلف المعزوفة بالتتابع، كتآلف تُسمع نغماته معًا. حتى مع آلة لا تعزف إلا نغمة واحدة في كل مرة، يمكنك سماع نغماتك مجتمعة والتعرّف إلى تناغمها في الوقت الفعلي.</p>
+    <h2 id="overview-title">نظرة عامة</h2>
+    <p class="lead">أثناء تمرّني على الأربيج على الساكسفون، وجدت أنه حتى بعد حفظ ترتيب حركة الأصابع، يصعب عليّ تصوّر كيف ستبدو النغمات كتآلف. فالساكسفون لا يصدر إلا نغمة واحدة في كل مرة، وتتلاشى النغمات تباعًا. Arpeggicho تطبيق لـ iPhone يسجّل كل نغمة أعزفها في حينها ويواصل تشغيلها مع النغمة التالية. وهكذا يمكن للعازف، حتى على آلة لا تصدر إلا نغمة واحدة في كل مرة، أن يستمع أثناء العزف إلى التآلف الذي تكوّنه نغماته.</p>
+    <p>لم أرد صنع موالف يقيّم دقة النغمات، بل أداة تنقل الانتباه من حركة الأصابع إلى العلاقة بين النغمات وصوتها معًا.</p>
+
     <figure class="video-embed">
       <iframe src="https://www.youtube-nocookie.com/embed/JM0M0jAgjAU" title="عرض حيّ لنظام Arpeggicho" width="560" height="315" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-      <figcaption>عرض باستخدام النموذج الأولي قيد التطوير</figcaption>
+      <figcaption>عرض باستخدام النموذج الأولي قيد التطوير.</figcaption>
     </figure>
+
+    <dl class="work-facts">
+      <dt>نوع المشروع</dt>
+      <dd>تطبيق لـ iPhone ‏(iOS 18 أو أحدث؛ مشروع فردي قيد التطوير)</dd>
+      <dt>الفترة</dt>
+      <dd>سبتمبر–أكتوبر 2026</dd>
+      <dt>دوري</dt>
+      <dd>تحديد المشكلة، وتصميم التجربة والواجهة، وتحديد المواصفات، وتقرير ما يُعتمد وما يُستبعد، والتحقق من التطبيق على جهاز فعلي.</dd>
+      <dt>الأساليب والأدوات</dt>
+      <dd>SwiftUI، وAVAudioEngine، وC++17، وCodex للتنفيذ</dd>
+    </dl>
   </section>
 
-  <section class="arpeggicho-chapter" id="background" aria-labelledby="background-title">
-    <h2 id="background-title"><bdi dir="ltr">2</bdi>. الخلفية والمشكلة</h2>
-    <p>أثناء التدريب على الأربيج بالساكسفون، لاحظت أنني أميل إلى حفظه كتسلسل لحركات الأصابع أو أنماط لوضعها. وكان من الصعب أن أربط ذهنيًا بين النغمات التي أعزفها واحدة تلو الأخرى وصوت التآلف الذي ستشكّله إذا سُمعت معًا.</p>
-    <p>قادني ذلك إلى تصميم أداة تراكب النغمات التي أعزفها، لأسمع العلاقة بين الأربيج والتآلفات.</p>
-  </section>
+  <section class="arpeggicho-chapter" id="experience" aria-labelledby="experience-title">
+    <h2 id="experience-title">التجربة — تبقى النغمة المعزوفة وتتراكب مع التالية</h2>
+    <p>عند عزف C وE وG بهذا الترتيب، يكون ما نسمعه كالتالي:</p>
+    <ol class="work-list">
+      <li>أعزف C. لا يشغّل التطبيق أي صوت بعد.</li>
+      <li>أنتقل إلى E. تستمر C التي عزفتها للتو وتتراكب مع E.</li>
+      <li>أنتقل إلى G. تستمر C وE، فتتراكب النغمات الثلاث.</li>
+      <li>أتوقف عن العزف. تُضاف G أيضًا، فأسمع تآلفًا ثلاثيًا مؤلفًا بالكامل من نغماتي.</li>
+      <li>أعزف E مجددًا. تتوقف E السابقة، وتتراكب E التي أعزفها الآن مع C وG.</li>
+    </ol>
 
-  <section class="arpeggicho-chapter" id="approach" aria-labelledby="approach-title">
-    <h2 id="approach-title"><bdi dir="ltr">3</bdi>. الفكرة</h2>
-    <figure class="arpeggicho-pair">
-      <div class="arpeggicho-pair__screens" dir="ltr">
+    <figure class="arpeggicho-pair arpeggicho-pair--phone">
+      <div class="arpeggicho-pair__screens">
         <a href="../../../works/arpeggicho/assets/portrait-c-e.webp" aria-label="تكبير الشاشة التي تعرض C وE">
-          <img src="../../../works/arpeggicho/assets/portrait-c-e.webp" width="786" height="1704" loading="lazy" alt="شاشة عمودية من Arpeggicho تعرض النغمتين C وE. لم يظهر اسم التآلف بعد.">
+          <img src="../../../works/arpeggicho/assets/portrait-c-e.webp" width="786" height="1704" loading="lazy" decoding="async" alt="شاشة عمودية من Arpeggicho تعرض النغمتين C وE. لم يظهر اسم التآلف بعد.">
         </a>
         <a href="../../../works/arpeggicho/assets/portrait-c-e-g.webp" aria-label="تكبير الشاشة التي تعرض C وE وG">
-          <img src="../../../works/arpeggicho/assets/portrait-c-e-g.webp" width="786" height="1704" loading="lazy" alt="شاشة عمودية من Arpeggicho تعرض C وE وG واسم التآلف C، الذي يشير إلى تآلف دو الكبير.">
+          <img src="../../../works/arpeggicho/assets/portrait-c-e-g.webp" width="786" height="1704" loading="lazy" decoding="async" alt="شاشة عمودية من Arpeggicho تعرض C وE وG واسم التآلف C، الذي يشير إلى تآلف دو الكبير.">
         </a>
       </div>
-      <figcaption>على اليسار: بعد عزف <bdi dir="ltr">C</bdi> و<bdi dir="ltr">E</bdi>. على اليمين: أُضيفت <bdi dir="ltr">G</bdi> فاكتمل التآلف الثلاثي لدو الكبير.</figcaption>
+      <figcaption>على اليسار: بعد عزف C وE. على اليمين: أُضيفت G فاكتمل التآلف الثلاثي لدو الكبير.</figcaption>
     </figure>
-    <div class="arpeggicho-experience">
-      <h3>التجربة الأولى: تكوين تآلف أثناء العزف</h3>
-      <p>يواصل النظام تشغيل النغمات التي عزفتها سابقًا. عندما تعزف النغمة التالية وأنت تستمع إليها، تتراكب النغمات المستمرة مع صوت عزفك الحالي، فتسمع المسافات الموسيقية بين النغمات وتناغمها أثناء العزف.</p>
-    </div>
-    <div class="arpeggicho-experience">
-      <h3>التجربة الثانية: الاستماع مجددًا بعد العزف</h3>
-      <p>بعد أن تتوقف عن العزف، تواصل نغماتك المسجّلة الرنين معًا كتآلف. ويمكنك الاستماع مجددًا إلى التناغم الذي صنعه الأربيج الذي عزفته، من دون أن تضطر إلى العزف والاستماع في الوقت نفسه.</p>
-    </div>
-    <div class="arpeggicho-experience">
-      <h3>الفكرة الأساسية: استخدام صوت عزفك أنت</h3>
-      <p>لا يشغّل النظام أصوات آلات جاهزة، بل عزفك الذي سُجّل في اللحظة نفسها. وبالاحتفاظ بطابع صوتك وضبط النغمات كما عزفتها، تصبح تجربتا جمع النغمات أثناء العزف والاستماع إليها بعده مرتبطتين بأدائك أنت.</p>
-    </div>
+
+    <p>لا يشغّل التطبيق إلا النغمات التي انتهى العازف من عزفها، أما النغمة التي يعزفها الآن فيسمعها مباشرة من الآلة. ويمكن مراكبة ما يصل إلى 6 نغمات.</p>
+    <p class="work-note">تحققت على جهاز iPhone فعلي من أن النغمة السابقة تبقى مسموعة وتتراكب مع التالية. أما صور الشاشة فأُنشئت في محاكي iOS لإظهار الحالات التي أردت التحقق من عرضها. ويظهر التطبيق أثناء تشغيله في الفيديو في بداية الصفحة.</p>
   </section>
 
-  <section class="arpeggicho-chapter" id="making" aria-labelledby="making-title">
-    <h2 id="making-title"><bdi dir="ltr">4</bdi>. اعتبارات التصميم والتنفيذ</h2>
-    <p>لأن النظام يتعامل مع الصوت في مكان فعلي، فإن بيئة الاستخدام وظروف إدخال الصوت وإخراجه جزء من التصميم أيضًا. عند البدء، يقيس النظام الصوت المحيط لمدة ثانية تقريبًا لإجراء المعايرة، ثم يستخدم مستوى هذا الصوت لضبط عتبة اكتشاف النغمات المعزوفة.</p>
-    <p>كذلك يشغّل مكبّر الصوت التسجيل بينما يلتقط الميكروفون نغمات جديدة في المكان نفسه. وبما أن الميكروفون يستقبل الصوتين، أصبح التمييز بين صوت التشغيل والنغمات المعزوفة حديثًا تحديًا آخر في التنفيذ.</p>
-    <p>تُستبعد المقاطع التي لا تستقر فيها طبقة الصوت أو شدته. ويختار النظام من كل تسجيل مقطعًا مستقرًا مدته من <bdi dir="ltr">150</bdi> إلى <bdi dir="ltr">300</bdi> ملّي ثانية، ويعيد تشغيله في حلقة مع تنعيم نقاط الوصل. كما يحدّ من قمم الإشارة عند جمع النغمات حتى لا يصبح الصوت مرتفعًا أكثر من اللازم.</p>
+  <section class="arpeggicho-chapter" id="sound" aria-labelledby="sound-title">
+    <h2 id="sound-title">الصوت — تشغيل النغمات التي أعزفها بدلًا من الأصوات المصنّعة</h2>
+    <p>الصوت الذي يستمر تشغيله ليس صوت آلة مُعدًّا مسبقًا. يختار التطبيق من النغمة المعزوفة في حينها مقطعًا مدته 150–300 مللي ثانية تستقر فيه طبقة الصوت وشدته، ويكرره مع تنعيم الوصلات بين مرات التكرار.</p>
+
+    <!-- Drawn in HTML, not as an image: the labels are text, so they follow
+         the theme and can be translated with the page. The diagram is
+         announced as one image; its label says what the boxes show. -->
+    <figure class="arpeggicho-loop">
+      <div class="arpeggicho-loop__diagram" role="img" aria-label="رسم يقسّم نغمة معزوفة إلى ثلاثة أجزاء: بداية العزف، والمقطع المستقر، واللحظات التي تسبق الانتقال إلى النغمة التالية. يُقتطع جزء من المقطع المستقر وحده ويُكرّر لإبقاء النغمة مسموعة.">
+        <p class="arpeggicho-loop__label">النغمة المعزوفة</p>
+        <div class="arpeggicho-loop__row">
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--skip">بداية العزف</span> <span class="arpeggicho-loop__stable"> <span class="arpeggicho-loop__cell">المقطع المستقر</span> <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep">الجزء المستخدم</span> </span> <span class="arpeggicho-loop__cell arpeggicho-loop__cell--skip">قبل الانتقال مباشرة</span>
+        </div>
+        <p class="arpeggicho-loop__label">النغمة المستمرة (تكرار الجزء المستخدم)</p>
+        <div class="arpeggicho-loop__row arpeggicho-loop__row--loop">
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep"></span>
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep"></span>
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep"></span>
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep"></span>
+        </div>
+      </div>
+      <figcaption>يُستخدم مقطع مدته 150–300 مللي ثانية من الجزء المستقر. ولا تُستخدم نحو 60 مللي ثانية من بداية العزف، ولا نحو 40 مللي ثانية قبل الانتقال إلى النغمة التالية مباشرة؛ وهذه كلها قيم ضبط أولية. عرض الأجزاء في الرسم توضيحي ولا يمثّل نسب مددها الزمنية.</figcaption>
+    </figure>
+
+    <p>لأن الصوت يحتفظ بطابع صوت العازف وطبقة نغماته كما هي، يمكنه ربط التآلف المسموع بعزفه. ولهذا لا يصحّح التطبيق ارتفاع النغمة: فإذا عُزفت أعلى قليلًا، بقيت كذلك. ولا يستعيض بصوت مصنّع عن نغمة لم يتمكن من اقتطاع مقطع مستقر منها.</p>
+    <p class="work-note">في اختبارات باستخدام أصوات مصنّعة، بلغ أقصى انحراف في ارتفاع النغمة المكررة عن النغمة الأصلية نحو 1.25 سنت (السنت جزء من مئة من نصف درجة موسيقية، والهدف هو البقاء ضمن ±5 سنتات).</p>
   </section>
 
-  <section class="arpeggicho-chapter" id="next" aria-labelledby="next-title">
-    <h2 id="next-title"><bdi dir="ltr">5</bdi>. الخطوات القادمة</h2>
-    <p>لا يزال النظام قيد التطوير ولم يُطرح للجمهور بعد. أود تحسين جودة التعرّف على الصوت وجعل الواجهة وتجربة الاستخدام أكثر سهولة أثناء التدريب. ولم تُقيّم فائدته التعليمية بعد أيضًا؛ لذا أريد أن أختبر من خلال التدريب الفعلي ما إذا كان يساعد على إدراك العلاقة بين الأربيج والتآلفات بالسمع.</p>
+  <section class="arpeggicho-chapter" id="staff" aria-labelledby="staff-title">
+    <h2 id="staff-title">التدوين الموسيقي — النغمات المعزوفة بالتتابع والتآلف الناتج في عرض واحد</h2>
+    <p>تتعاقب نغمات الأربيج في الزمن، بينما تتراكب نغمات التآلف في الوقت نفسه. ولإظهار الأمرين في عرض واحد، أضفت إلى المدرّج الموسيقي أشرطة تمثّل الزمن.</p>
+    <p>توضع النغمة عند موضع بدء عزفها، ويمتد منها شريط أزرق فاتح إلى اليمين ما دامت مسموعة. يشير الخط الأحمر إلى اللحظة الحالية، وعدد الأشرطة التي تصل إليه هو عدد النغمات المتراكبة في تلك اللحظة.</p>
+
+    <figure class="arpeggicho-shot">
+      <a href="../../../works/arpeggicho/assets/staff.webp"><img src="../../../works/arpeggicho/assets/staff.webp" width="1200" height="720" loading="lazy" decoding="async" alt="المدرّج الموسيقي في Arpeggicho، مع مفتاح صول ونغمات C وE وG الصاعدة من اليسار إلى اليمين. تمتد أشرطة زرقاء فاتحة من كل نغمة حتى خط عمودي أحمر عند الحافة اليمنى."></a>
+      <figcaption>المدرّج الموسيقي أثناء تشغيل النغمات الثلاث C وE وG. تصل الأشرطة الثلاثة إلى الخط الأحمر على اليمين.</figcaption>
+    </figure>
+
+    <ul class="work-list">
+      <li>استخدمت اللون حيث يحمل معنى فقط: الأزرق الفاتح لمدة سماع النغمة، والأحمر لخط اللحظة الحالية والميكروفون المكتوم. أما الباقي فجعلته أبيض أو أسود أو رماديًا.</li>
+      <li>لا تتحرك خطوط المدرّج؛ فمواضعها والمسافات بينها ثابتة حتى عند تغيّر المدى الصوتي. وتُبيّن النغمات التي تقع خارجه بأسهم وأسماء نغمات عند الأطراف.</li>
+      <li>يمكن اختيار سلم العرض والأوكتاف بما يناسب الآلات الناقلة. الإعداد الافتراضي هو B♭ لساكسفون التينور. يتغيّر العرض فقط، ولا يُنقل ارتفاع الصوت المسموع.</li>
+    </ul>
+    <p>وضعت في البداية شريطًا عموديًا فاتحًا فوق خط «الآن». كان مجرد زخرفة لا علاقة لها بالإدخال أو بطبقة الصوت، فأزلته وجعلت الخط نفسه أحمر.</p>
+
+    <figure class="arpeggicho-pair">
+      <div class="arpeggicho-pair__screens">
+        <a href="../../../works/arpeggicho/assets/now-line-before.webp" aria-label="تكبير المدرّج الموسيقي قبل التغيير">
+          <img src="../../../works/arpeggicho/assets/now-line-before.webp" width="786" height="760" loading="lazy" decoding="async" alt="المدرّج الموسيقي قبل التغيير. بالقرب من اليمين خط عمودي رمادي رفيع يتداخل معه شريط عمودي رمادي فاتح يمتد على جانبيه. تمتد أشرطة النغمات الزرقاء الفاتحة حتى الخط.">
+        </a>
+        <a href="../../../works/arpeggicho/assets/now-line-after.webp" aria-label="تكبير المدرّج الموسيقي بعد التغيير">
+          <img src="../../../works/arpeggicho/assets/now-line-after.webp" width="786" height="760" loading="lazy" decoding="async" alt="المدرّج الموسيقي بعد التغيير. ترتيب النغمات نفسه، لكن الخط العمودي أصبح أحمر واختفى الشريط الفاتح.">
+        </a>
+      </div>
+      <figcaption>على اليسار: قبل التغيير، يتداخل شريط فاتح مع الخط الرمادي. على اليمين: بعد التغيير، مع ترتيب النغمات نفسه وبقاء الخط الأحمر وحده. يختلف موضع المدرّج لأنني غيّرت ترتيب العناصر في الوقت نفسه.</figcaption>
+    </figure>
+  </section>
+
+  <section class="arpeggicho-chapter" id="display" aria-labelledby="display-title">
+    <h2 id="display-title">العرض — إظهار النغمات المسموعة وحدها كما تُسمع</h2>
+    <p>لا تشير الشاشة إلى أن النغمة مسموعة إلا إذا كانت كذلك بالفعل. ميّزت بين ثلاث حالات بطريقة ملء رأس النغمة.</p>
+    <ul class="work-list">
+      <li>الأسود: النغمة التي تُعزف الآن</li>
+      <li>الرمادي: نغمة انتهى عزفها وما زالت مسموعة</li>
+      <li>الأبيض المفرّغ: نغمة غير مسموعة، إما تعذّرت مراكبتها أو انتهى صوتها</li>
+    </ul>
+
+    <figure class="arpeggicho-shot bleed">
+      <a href="../../../works/arpeggicho/assets/landscape-states.webp"><img src="../../../works/arpeggicho/assets/landscape-states.webp" width="1600" height="739" loading="lazy" decoding="async" alt="شاشة أفقية من Arpeggicho. تظهر على المدرّج الموسيقي سبع نغمات: واحدة سوداء، وثلاث رمادية، وثلاث مفرّغة. تمتد الأشرطة الزرقاء الفاتحة للنغمات السوداء والرمادية حتى الخط العمودي الأحمر على اليمين، وعلى الخط شكل مُعيَّن وقراءة «+8¢». على اليمين، خانة «最有力コード» (التآلف الأرجح) فارغة، وتظهر Dadd9 في خانة «他の候補» (مرشحات أخرى). أسفلهما زران دائريان للميكروفون وAC."></a>
+      <figcaption>النغمات المسموعة أربع: D وF♯ وA بالرمادي، وE بالأسود. لا تُحسب النغمات المفرّغة. ولا تطابق النغمات الأربع تآلفًا جذره C، وهي أول نغمة عُزفت، لذا تبقى الخانة اليسرى فارغة. وفي الخانة اليمنى يظهر مرشح واحد بجذر مختلف، هو Dadd9.</figcaption>
+    </figure>
+
+    <p>تُعرض أسماء التآلفات وفق المبدأ نفسه. لا يحسب التطبيق إلا النغمات المسموعة، ولا يعرض اسمًا في الخانة اليسرى إلا إذا طابقت تلك النغمات تمامًا نغمات تآلف جذره أول نغمة عُزفت. وإذا لم تتطابق، تبقى الخانة فارغة بدلًا من عرض تآلف قريب.</p>
+    <p>يُبيَّن انحراف طبقة الصوت بموضع الشكل المعيّن على الخط الأحمر وبالقراءة بالسنت، وهي +8¢ في الشكل. لا يستخدم التطبيق الألوان لتقييم دقة طبقة الصوت.</p>
+  </section>
+
+  <section class="arpeggicho-chapter" id="controls" aria-labelledby="controls-title">
+    <h2 id="controls-title">التحكم — مواصلة التدريب حتى عندما تكون اليدان مشغولتين</h2>
+    <p>يُمسك الساكسفون بكلتا اليدين، لذا اقتصرت أدوات التحكم أثناء العزف على زرين: الميكروفون وAC، لمسح جميع النغمات. وأتحت اختيار طريقة إزالة التآلف.</p>
+    <ul class="work-list">
+      <li>يدويًا، وهو الإعداد الافتراضي: يستمر صوت التآلف حتى الضغط على AC.</li>
+      <li>تلقائيًا: إذا لم ترد نغمة جديدة، يزيل التطبيق التآلف بعد مرور مدة تساوي متوسط مدد النغمات التي عُزفت في تلك المرة. يمكن بذلك الانتقال إلى الأربيج التالي دون لمس الشاشة.</li>
+      <li>بالصوت: عند تفعيل الخيار في الإعدادات، يمكن إزالة التآلف بقول «オールクリア» (أورو كوريا، أي مسح الكل). تُعالج عملية التعرّف على الصوت بالكامل داخل iPhone.</li>
+    </ul>
+    <p>في البداية، كان التطبيق يزيل التآلف بعد 1.5 ثانية من الصمت، فينقطع صوته بعد وقت قصير من انتهاء العزف. جعلت الإزالة اليدوية هي الإعداد الافتراضي لإتاحة الاستماع إلى التآلف المكتمل أثناء الاستراحة.</p>
+
+    <figure class="arpeggicho-shot bleed">
+      <a href="../../../works/arpeggicho/assets/landscape-muted-dark.webp"><img src="../../../works/arpeggicho/assets/landscape-muted-dark.webp" width="1600" height="739" loading="lazy" decoding="async" alt="شاشة أفقية من Arpeggicho بالوضع الداكن. يعرض زر الميكروفون ميكروفونًا بخط أحمر مائل على خلفية بيضاء، للدلالة على كتمه. على المدرّج الموسيقي، تصل أشرطة ثلاث نغمات إلى الخط العمودي الأحمر على اليمين. أما النغمة E، وهي أقصى اليمين، فرأسها مفرّغ ويتوقف شريطها قبل الخط."></a>
+      <figcaption>الزران على اليمين هما الوحيدان اللذان يُستخدمان أثناء العزف. يُظهر الشكل الميكروفون مكتومًا في الوضع الداكن. لا تُسجَّل نغمات جديدة، لكن النغمات الثلاث المتراكبة تبقى مسموعة، وتمتد أشرطتها حتى خط «الآن».</figcaption>
+    </figure>
+  </section>
+
+  <section class="arpeggicho-chapter" id="environment" aria-labelledby="environment-title">
+    <h2 id="environment-title">البيئة — مراعاة أصوات مكان الاستخدام في التصميم</h2>
+    <p>عند تصميم نظام يتعامل مع العالم المادي، يجب مراعاة مكان استخدامه وظروف إدخال الصوت وإخراجه. فمكبّر الصوت يعمل في الغرفة نفسها التي يوجد فيها الميكروفون، ويلتقط الميكروفون صوته.</p>
+    <ul class="work-list">
+      <li>عند البدء، يقيس التطبيق الصوت المحيط لنحو 1 ثانية، ويستخدم مستواه لتحديد عتبة اكتشاف النغمات المعزوفة.</li>
+      <li>يختار التطبيق مخرج الصوت تلقائيًا بحسب الأجهزة المتصلة. ويدعم عكس الشاشة على تلفاز أو غيره، كما يدعم سماعات الأذن السلكية.</li>
+      <li>يحدّ التطبيق من ذروة الإخراج حتى لا يرتفع الصوت أكثر من اللازم عند مراكبة النغمات.</li>
+      <li>يتوقف التطبيق تلقائيًا إذا كان صوت الإدخال مرتفعًا جدًا أو تغيّر الاتصال. ويعرض سبب التوقف والخطوة التالية، ولا يستأنف العمل تلقائيًا.</li>
+      <li>تتم معالجة الصوت بالكامل على الجهاز. ولا يحفظ التطبيق التسجيلات أو يرفعها تلقائيًا.</li>
+    </ul>
+
+    <figure class="arpeggicho-shot arpeggicho-shot--narrow">
+      <a href="../../../works/arpeggicho/assets/notice-stopped.webp"><img src="../../../works/arpeggicho/assets/notice-stopped.webp" width="786" height="400" loading="lazy" decoding="async" alt="الجزء السفلي من شاشة Arpeggicho. يلي رمز التحذير إشعار يقول: «音が大きすぎるため停止しました。iPhoneを音源から少し離し、マイクボタンで始め直してください。」 (توقف التطبيق لأن الصوت مرتفع جدًا. أبعد iPhone قليلًا عن مصدر الصوت، ثم اضغط على زر الميكروفون للبدء مجددًا). أسفل الإشعار زران متجاوران: زر ميكروفون بخط أحمر مائل، وزر AC."></a>
+      <figcaption>الإشعار الذي يظهر عند توقف التطبيق بسبب ارتفاع صوت الإدخال. يوضح سبب التوقف والخطوة التالية.</figcaption>
+    </figure>
+  </section>
+
+  <section class="arpeggicho-chapter" id="reflection" aria-labelledby="reflection-title">
+    <h2 id="reflection-title">ما تعلّمته من هذا المشروع</h2>
+    <p>حددت الأولويات بهذا الترتيب: عدم إبقاء نغمة خاطئة، والحفاظ على طبيعة صوت العازف، وإتاحة التدريب دون استخدام أدوات التحكم، ثم تحسين المظهر. ومن هذا الترتيب جاءت قراراتي: عدم التعويض بأصوات مصنّعة، وعدم تصحيح طبقة الصوت، وعدم عرض اسم تآلف لا يطابق النغمات.</p>
+    <p>يحوّل التطبيق ما تعلّمته كحركات للأصابع إلى صوت يمكن سماعه. وهو محاولة لربط الحركة الجسدية بالصورة الذهنية باستخدام التقنية.</p>
   </section>
 
   <nav class="back" aria-label="التنقّل في ملف الأعمال">
@@ -176,5 +290,14 @@
     <p><span dir="ltr">© 2026 Takafumi Horiuchi</span></p>
   </footer>
 </main>
+
+<!-- The enlargement overlay, empty until a figure is clicked. It lives in the
+     document rather than being built by works/figures.js so that the two
+     strings it needs are written in this page's language, like the rest of
+     the page. -->
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="عرض مكبَّر للشكل" hidden>
+  <button class="lightbox__close" type="button" aria-label="إغلاق العرض المكبَّر"></button>
+  <img class="lightbox__image" alt="">
+</div>
 </body>
 </html>

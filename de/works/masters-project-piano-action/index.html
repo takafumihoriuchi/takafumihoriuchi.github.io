@@ -28,6 +28,7 @@
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="stylesheet" href="../../../style.css">
 <link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/masters-project-piano-action/page.css?v=20260904-6">
 <script src="../../../works/home-mark.js" defer></script>
 <meta property="og:type" content="article">
@@ -55,7 +56,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -68,9 +70,7 @@
       "image": "https://takafumihoriuchi.github.io/works/masters-project-piano-action/assets/og.jpg",
       "datePublished": "2020-01",
       "inLanguage": "de",
-      "author": {
-        "@id": "https://takafumihoriuchi.github.io/#person"
-      }
+      "author": { "@id": "https://takafumihoriuchi.github.io/#person" }
     }
   ]
 }
@@ -95,6 +95,7 @@
 
   <header>
     <h1>Bewegungsanalyse einer Klaviermechanik</h1>
+    <p class="work-subtitle">Wir untersuchten mithilfe einer 3D-Simulation, wie die Bewegung eines Fingers auf der Taste in Hammergeschwindigkeit und Kraft auf die Saite umgesetzt wird.</p>
     <p class="dateline">Januar 2020</p>
   </header>
 
@@ -116,15 +117,126 @@
 
   <section>
     <h2>Überblick</h2>
-    <p class="lead">Die Mechanik eines Flügels ist ein Hebelsystem, das einen Tastenanschlag auf einen Hammer überträgt. Dieser bewegt sich nach oben, schlägt eine Saite an und versetzt sie in Schwingung. In diesem Projekt wurde die Mechanik als 3D-Modell in SolidWorks* nachgebildet. Mithilfe einer Bewegungsanalyse wurde untersucht, wie die Betätigung der Taste in Hammergeschwindigkeit und Reaktionskraft an der Saite umgesetzt wird.</p>
-    <p>Die Mechanik wurde anhand von Referenzbildern von Grund auf modelliert und anschließend in zwei Analysen untersucht: zum Verhältnis zwischen der Abwärtsgeschwindigkeit der Taste und der Aufwärtsgeschwindigkeit des Hammers sowie zum Verhältnis zwischen der auf die Taste ausgeübten Kraft und der Reaktionskraft an der Saite. Die Simulationsergebnisse wurden mit theoretischen Werten verglichen, die aus den Abmessungen und Drehpunkten des Modells berechnet wurden, um die Übertragung von Bewegung und Kraft zu prüfen.</p>
-    <p class="citation">* SolidWorks ist ein 3D-CAD-System mit Werkzeugen für die Strukturanalyse von Bauteilen und die Bewegungsanalyse von Mechanismen.</p>
+    <p class="lead">Beim Drücken einer Klaviertaste wird die Bewegung über mehrere Hebel weitergegeben: Der Hammer schnellt nach oben und schlägt die Saite an. In einem Team aus drei Personen bauten wir diese Klaviermechanik anhand einer Schnittzeichnung als 3D-Modell in SolidWorks nach. Mit einer Bewegungsanalyse untersuchten wir, wie die Betätigung durch den Finger in Hammergeschwindigkeit und Kraft auf die Saite umgesetzt wird. In der Analyse bewegte sich der Hammer etwa 4,17-mal so schnell wie die Taste. Bei einer Tastenkraft von 15&nbsp;N betrug die maximale Reaktionskraft an der Saite 31&nbsp;N. Beide Ergebnisse lagen nahe an den Werten, die wir aus den Bauteilmaßen berechnet hatten.</p>
 
-    <hr class="section-break">
+    <figure class="paper-figure model-figure">
+      <img src="../../../works/masters-project-piano-action/assets/model.webp" width="904" height="600" decoding="async" alt="3D-Modell einer Klaviermechanik mit Holzmaserung. Die lange Taste ragt nach rechts vorn; dahinter sind Wippe, Stoßzunge, Hammer und Dämpfer angeordnet. Die gesamte Baugruppe ruht auf einem Rahmen.">
+      <figcaption>Das in SolidWorks aufgebaute 3D-Modell der Klaviermechanik. Das lange, nach rechts vorn ragende Bauteil ist die Taste. Drückt man auf ihr vorderes Ende, hebt sich der Hammer dahinter.</figcaption>
+    </figure>
+
+    <dl class="work-facts">
+      <dt>Art</dt>
+      <dd>Masterprojekt</dd>
+      <dt>Zeitraum</dt>
+      <dd>Januar 2020</dd>
+      <dt>Team</dt>
+      <dd>Team aus drei Personen. Wir erstellten das Modell, führten die Analysen durch und erarbeiteten die Präsentationsfolien gemeinsam.</dd>
+      <dt>Methoden und Werkzeuge</dt>
+      <dd>Modellierung und Bewegungsanalyse in SolidWorks (3D-CAD), Abgleich mit Berechnungen anhand der Bauteilmaße</dd>
+      <dt>Ergebnisse</dt>
+      <dd>3D-Modell, zwei Analysen und 17 Präsentationsfolien auf Englisch</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Fragestellung – Was wird aus der Betätigung durch den Finger am Hammer?</h2>
+    <p>Für die spielende Person ist nur sichtbar, wie sich die Taste senkt. Die Vorgänge dahinter untersuchten wir anhand von zwei Paaren aus Eingangs- und Ausgangsgrößen.</p>
+
+    <div class="figure-pair bleed">
+      <figure class="paper-figure">
+        <a href="../../../works/masters-project-piano-action/assets/question-velocity.webp"><img src="../../../works/masters-project-piano-action/assets/question-velocity.webp" width="1414" height="620" loading="lazy" decoding="async" alt="Seitenansicht einer Klaviermechanik. Am vorderen Ende der Taste ganz rechts sind ein nach unten gerichteter Pfeil und die Beschriftung v key angebracht, am Hammerkopf links oben ein nach oben gerichteter Pfeil und die Beschriftung v hammer. Pfeile und Beschriftungen sind rot."></a>
+        <figcaption>Analyse 1 – Geschwindigkeit. Wie schnell steigt der Hammer (<em>v</em><sub>hammer</sub>), wenn sich das vordere Ende der Taste mit einer bestimmten Geschwindigkeit (<em>v</em><sub>key</sub>) senkt?</figcaption>
+      </figure>
+      <figure class="paper-figure">
+        <a href="../../../works/masters-project-piano-action/assets/question-force.webp"><img src="../../../works/masters-project-piano-action/assets/question-force.webp" width="1452" height="678" loading="lazy" decoding="async" alt="Seitenansicht der Mechanik mit gedrückter Taste und Hammer an der darüberliegenden Saite. Am vorderen Ende der Taste sind ein nach unten gerichteter Pfeil und die Beschriftung F key angebracht, am Berührungspunkt von Hammer und Saite ein nach oben gerichteter Pfeil und die Beschriftung V string. Pfeile und Beschriftungen sind rot."></a>
+        <figcaption>Analyse 2 – Kraft. Mit welcher Kraft (<em>V</em><sub>string</sub>) drückt die angeschlagene Saite den Hammer zurück, wenn die Taste mit einer bestimmten Kraft (<em>F</em><sub>key</sub>) gedrückt wird?</figcaption>
+      </figure>
+    </div>
+
+    <p>Beide Ergebnisse verglichen wir mit Werten, die wir anhand eines vereinfachten Hebelmodells der Mechanik berechnet hatten.</p>
+  </section>
+
+  <section>
+    <h2>Modell – Die Schnittzeichnung nachzeichnen und eine bewegliche Mechanik aufbauen</h2>
+    <p>Statt vorhandene CAD-Daten zu verwenden, erstellten wir die neun beweglichen Bauteile und den Rahmen einzeln anhand einer Schnittzeichnung. Um die Bewegung untersuchen zu können, mussten wir selbst festlegen, um welchen Drehpunkt sich jedes Bauteil dreht und wo es das nächste berührt.</p>
+
+    <figure class="paper-figure">
+      <a href="../../../works/masters-project-piano-action/assets/modeling-process.webp"><img src="../../../works/masters-project-piano-action/assets/modeling-process.webp" width="1424" height="932" loading="lazy" decoding="async" alt="SolidWorks-Bildschirmansicht. Links oben ist die als Referenz verwendete Schnittzeichnung der Klaviermechanik zu sehen. In der Mitte dient dieselbe Zeichnung als halbtransparente Vorlage, über deren Umrissen die 3D-Bauteile modelliert werden. Links steht eine Liste der Bauteile und Gelenke."></a>
+      <figcaption>Die Schnittzeichnung (links oben) dient als halbtransparente Vorlage, auf der die Bauteile erstellt werden.</figcaption>
+    </figure>
+
+    <p>Die Anordnung der Bauteile allein macht das Modell noch nicht beweglich. Wir legten ihre Beziehungen zueinander durch feste und rotatorische Bindungen fest. Von den 54 Freiheitsgraden entfallen 12 durch das Fixieren von zwei Bauteilen und 35 durch Drehgelenke an sieben Bauteilen. Es bleiben 7.</p>
+    <p class="formula" role="math" aria-label="54 minus 12 minus 35 ergibt 7">54 − 12 − 35 = 7</p>
+
+    <figure class="paper-figure">
+      <a href="../../../works/masters-project-piano-action/assets/constraints-overview.webp"><img src="../../../works/masters-project-piano-action/assets/constraints-overview.webp" width="1492" height="808" loading="lazy" decoding="async" alt="3D-Modell mit den Bauteilnamen damper, wire, hammer, repetition lever, jack, wippen, key, capstan, damper lever und frame. Rechts oben zeigt die SolidWorks-Diagnose 54 Freiheitsgrade für 9 bewegliche Bauteile, minus 35 für 7 Drehgelenke und minus 12 für 2 fixierte Bauteile. Sowohl die geschätzte als auch die tatsächliche Zahl der Freiheitsgrade beträgt 7; es gibt 0 redundante Bindungen."></a>
+      <figcaption>Bauteilnamen und Diagnose der Bindungen durch SolidWorks. Die 7 Freiheitsgrade stimmen mit der Handrechnung überein; die Zahl der redundanten Bindungen beträgt 0.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Geschwindigkeit – Der Hammer bewegt sich etwa viermal so schnell wie die Taste</h2>
+    <p>Kurz nachdem wir am vorderen Ende der Taste eine nach unten gerichtete Kraft von 5&nbsp;N angelegt hatten, erreichte die Taste dort 1.027&nbsp;mm/s und der Hammer 4.284&nbsp;mm/s. Der Hammer bewegte sich damit etwa 4,17-mal so schnell wie die Taste.</p>
+
+    <figure class="paper-figure line-art keeps-colour">
+      <a href="../../../works/masters-project-piano-action/assets/velocity-graphs.webp"><img src="../../../works/masters-project-piano-action/assets/velocity-graphs.webp" width="1600" height="884" loading="lazy" decoding="async" alt="Zwei übereinander angeordnete Diagramme der Geschwindigkeit über der Zeit: oben für die Taste, unten für den Hammer. Beide zeigen kurz nach 1,0 Sekunden einen scharfen, rot eingekreisten Spitzenwert. Er ist für die Taste mit 1.027 Millimetern pro Sekunde und für den Hammer mit 4.284 Millimetern pro Sekunde angegeben."></a>
+      <figcaption>Die in der Analyse ermittelten Geschwindigkeiten (aus Präsentationsfolie 13). Oben die Taste, unten der Hammer.</figcaption>
+    </figure>
+
+    <p>Dieses Verhältnis berechneten wir auch anhand der Bauteilmaße. Dazu ersetzten wir die Mechanik durch drei starre Körper: die Taste, die Zwischenmechanik und den Hammer. Im 3D-Modell maßen wir jeweils die Abstände vom Drehpunkt zu den Stellen, an denen die Bewegung aufgenommen und weitergegeben wird. Das Produkt der drei Verhältnisse „Ausgangsradius ÷ Eingangsradius“ ergibt das Geschwindigkeitsverhältnis.</p>
+    <p class="formula formula-long formula-wrap" role="math" aria-label="Die Hammergeschwindigkeit geteilt durch die Tastengeschwindigkeit ergibt das Produkt aus 88, 78 und 111 geteilt durch das Produkt aus 200, 53 und 16, also etwa 4,49."><span>v<sub>hammer</sub> / v<sub>key</sub></span> <span>= (88 × 78 × 111) / (200 × 53 × 16)</span> <span>≈ 4.49</span></p>
+
+    <figure class="paper-figure">
+      <a href="../../../works/masters-project-piano-action/assets/analysis-1-comparison.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-1-comparison.webp" width="1500" height="720" loading="lazy" decoding="async" alt="Seitenansicht des 3D-Modells mit blauen Kreisen, die die Drehung der drei starren Körper darstellen. Rote gestrichelte Linien zeigen die Radien vom jeweiligen Drehpunkt zu den einzelnen Punkten: r1 beträgt 200 Millimeter, r1 Strich 88 Millimeter, r2 53 Millimeter, r2 Strich 78 Millimeter, r3 16 Millimeter und r3 Strich 111 Millimeter."></a>
+      <figcaption>Die sechs für die Berechnung verwendeten Radien. Die Radien mit Strich liegen auf der Ausgangsseite, die ohne Strich auf der Eingangsseite.</figcaption>
+    </figure>
+
+    <dl class="piano-stats">
+      <div><dt>Taste (Analyse)</dt><dd>1,027<small>mm/s</small></dd></div>
+      <div><dt>Hammer (Analyse)</dt><dd>4,284<small>mm/s</small></dd></div>
+      <div><dt>Hammer (Berechnung)</dt><dd>4,614<small>mm/s</small></dd></div>
+    </dl>
+
+    <p>Laut Berechnung bewegt sich der Hammer mit 4.614&nbsp;mm/s etwa 4,49-mal so schnell wie die Taste. Der Analysewert lag etwa 7&nbsp;% darunter.</p>
+  </section>
+
+  <section>
+    <h2>Kraft — Bei 15 N Tastenkraft drückt die Saite mit maximal 31 N zurück</h2>
+    <p>Wir übten eine nach unten gerichtete Kraft von 15 N auf die Tastenoberfläche aus und analysierten die Reaktionskraft der Saite beim Anschlag durch den Hammer. Die Reaktionskraft stieg nur im Moment des Anschlags steil an und erreichte maximal 31 N.</p>
+
+    <div class="figure-pair force-pair bleed">
+      <figure class="paper-figure">
+        <a href="../../../works/masters-project-piano-action/assets/analysis-2-lever.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-2-lever.webp" width="1240" height="522" loading="lazy" decoding="async" alt="Seitenansicht des 3D-Modells. Eine rote Linie entlang der Taste ist mit dk = 195 mm beschriftet, eine rote Linie entlang des Hammerstiels mit dh = 94 mm. An der Tastenspitze zeigt ein Pfeil mit der Beschriftung F key nach unten, am Hammerkopf ein Pfeil mit der Beschriftung V string nach oben."></a>
+        <figcaption>Die beiden für die Berechnung verwendeten Hebelarmlängen: 195 mm auf der Tastenseite und 94 mm auf der Hammerseite.</figcaption>
+      </figure>
+      <figure class="paper-figure line-art keeps-colour">
+        <a href="../../../works/masters-project-piano-action/assets/reaction-force-graph.webp"><img src="../../../works/masters-project-piano-action/assets/reaction-force-graph.webp" width="712" height="522" loading="lazy" decoding="async" alt="Diagramm der Reaktionskraft an der Saite über der Zeit. Bei 1,07 Sekunden erreicht ein einzelner schmaler Spitzenwert 31 Newton; zu allen anderen Zeiten liegt die Kraft nahezu bei 0."></a>
+        <figcaption>Die in der Analyse ermittelte Reaktionskraft an der Saite.</figcaption>
+      </figure>
+    </div>
+
+    <p>Nach dem Hebelgesetz ergibt sich eine Reaktionskraft von 31,1 N. Dabei wurde angenommen, dass das Produkt aus der Hebelarmlänge auf der Tastenseite und der Eingangskraft dem Produkt aus der Hebelarmlänge auf der Hammerseite und der Reaktionskraft entspricht.</p>
+    <p class="formula formula-long formula-wrap" role="math" aria-label="Die Reaktionskraft an der Saite ist gleich 15 mal 195 geteilt durch 94, also 31,1 Newton"><span>V<sub>string</sub></span> <span>= (15 × 195) / 94</span> <span>= 31.1 N</span></p>
+
+    <dl class="piano-stats">
+      <div><dt>Tastenkraft</dt><dd>15<small>N</small></dd></div>
+      <div><dt>Reaktionskraft an der Saite (Analyse)</dt><dd>31<small>N</small></dd></div>
+      <div><dt>Reaktionskraft an der Saite (Berechnung)</dt><dd>31.1<small>N</small></dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Was ich aus dem Projekt mitgenommen habe</h2>
+    <p>Eine Klaviertaste ist ein Werkzeug, das die Bewegung des Fingers in eine schnelle Bewegung des Hammers umwandelt. Wie diese Umwandlung geschieht, bestimmen die Lage der Drehpunkte und die Länge der Hebelarme. Wie ein Werkzeug auf die Bedienung durch einen Menschen reagiert, lässt sich anhand seiner Form und seiner Maße erklären.</p>
+    <p>Ich überprüfe mit beweglichen Modellen, wie ein Gegenstand auf Bewegungen des Menschen reagiert, statt mich allein auf mein Gefühl zu verlassen. Diese Vorgehensweise ist eine Grundlage meiner Gestaltung, die Technik und menschliches Erleben verbindet.</p>
+  </section>
+
+  <section class="work-materials">
+    <h2>Materialien</h2>
 
     <figure class="deck-figure bleed">
       <ol class="deck" tabindex="0" role="group" aria-label="Bewegungsanalyse einer Klaviermechanik: 17 englischsprachige Originalfolien. Horizontal scrollen.">
-        <li><a href="../../../works/masters-project-piano-action/assets/slide-01.webp"><img src="../../../works/masters-project-piano-action/assets/slide-01.webp" width="1600" height="1200" alt="Titelfolie: „Motion Analysis of the Piano Action“."></a></li>
+        <li><a href="../../../works/masters-project-piano-action/assets/slide-01.webp"><img src="../../../works/masters-project-piano-action/assets/slide-01.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Titelfolie: „Motion Analysis of the Piano Action“."></a></li>
         <li><a href="../../../works/masters-project-piano-action/assets/slide-02.webp"><img src="../../../works/masters-project-piano-action/assets/slide-02.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Foto des Inneren eines Flügels mit der Reihe der Mechaniken hinter den Tasten."></a></li>
         <li><a href="../../../works/masters-project-piano-action/assets/slide-03.webp"><img src="../../../works/masters-project-piano-action/assets/slide-03.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Ein 3D-Modell zeigt, wie sich die Bauteile der Mechanik beim Drücken einer Taste gemeinsam bewegen."></a></li>
         <li><a href="../../../works/masters-project-piano-action/assets/slide-04.webp"><img src="../../../works/masters-project-piano-action/assets/slide-04.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Schnittmodell der Klaviermechanik: Beim Drücken einer Taste hebt sich der Hammer und schlägt die Saite an."></a></li>
@@ -142,132 +254,11 @@
         <li><a href="../../../works/masters-project-piano-action/assets/slide-16.webp"><img src="../../../works/masters-project-piano-action/assets/slide-16.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Vergleich zwischen der maximalen Reaktionskraft an der Saite von 31 Newton und dem theoretischen Wert von 31,1 Newton nach dem Hebelgesetz."></a></li>
         <li><a href="../../../works/masters-project-piano-action/assets/slide-17.webp"><img src="../../../works/masters-project-piano-action/assets/slide-17.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Literaturverzeichnis zu mechanischen Modellen der Klaviermechanik."></a></li>
       </ol>
-      <figcaption>Originalfolien auf Englisch.</figcaption>
-    </figure>
-  </section>
-
-  <hr class="section-break">
-
-  <section>
-    <h2>Ein Modell der Klaviermechanik für die Analyse aufbauen</h2>
-    <h3>Wie ein Tastenanschlag den Hammer bewegt</h3>
-    <p>Die Klaviermechanik wandelt die Abwärtsbewegung einer Taste in die Aufwärtsbewegung eines Hammers um. Beim Drücken der Taste bewegen sich Pilote, Hebeglied, Stoßzunge und Repetierschenkel gemeinsam und heben den Hammer, bis er die Saite anschlägt. Die spielende Person führt nur einen Tastenanschlag aus; im Inneren drehen sich jedoch mehrere Bauteile um unterschiedliche Drehpunkte und übertragen die Bewegung durch Kontakt.</p>
-    <p>Das 3D-Modell umfasst Taste, Hammer, Stoßzunge, Hebeglied, Repetierschenkel, Pilote, Dämpfer, Dämpferhebel und Draht sowie den tragenden Rahmen. Um die Bewegung zu modellieren, mussten für jedes Bauteil der Drehpunkt und die Kontaktstellen zu anderen Bauteilen festgelegt werden.</p>
-
-    <h3>Das 3D-Modell aus einer Schnittzeichnung erstellen</h3>
-    <p>Jedes Bauteil wurde von Grund auf in 3D modelliert, indem sein Umriss anhand einer Schnittzeichnung der Klaviermechanik nachgezeichnet wurde. Anschließend wurden die Teile mit festen Verbindungen und Drehgelenken entsprechend der realen Mechanik zusammengesetzt. Durch die Definition dieser Beziehungen entstand aus der Geometrie ein Analysemodell, das sich unter einwirkenden Kräften bewegen konnte.</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/modeling-process.webp"><img src="../../../works/masters-project-piano-action/assets/modeling-process.webp" width="1424" height="932" loading="lazy" decoding="async" alt="SolidWorks-Bildschirmansicht mit einer halbtransparenten Schnittzeichnung der Klaviermechanik, über deren Umrissen die 3D-Bauteile modelliert wurden. Links sind die Windows-Taskleiste und der Komponentenbaum zu sehen."></a>
-      <figcaption>Eine Schnittzeichnung diente als halbtransparente Vorlage zum Nachzeichnen und Modellieren der Bauteile in SolidWorks.</figcaption>
+      <figcaption>Präsentationsfolien (alle 17 Folien, auf Englisch). Horizontal scrollbar.</figcaption>
     </figure>
 
-    <figure class="paper-figure model-figure">
-      <a href="../../../works/masters-project-piano-action/assets/solidworks-model.webp"><img src="../../../works/masters-project-piano-action/assets/solidworks-model.webp" width="1452" height="916" loading="lazy" decoding="async" alt="SolidWorks unter Windows mit Taskleiste und Komponentenbaum links sowie dem 3D-Modell der Klaviermechanik in der Mitte."></a>
-      <figcaption>Das fertiggestellte 3D-Modell der Klaviermechanik in SolidWorks.</figcaption>
-    </figure>
-
-    <h3>Die Freiheitsgrade der Baugruppe überprüfen</h3>
-    <p>Ohne den festen Rahmen enthält die Baugruppe neun bewegliche Bauteile mit insgesamt 54 ungebundenen Freiheitsgraden. Das Fixieren von Pilote und Draht an anderen Bauteilen entfernt 12 Freiheitsgrade. Drehgelenke an den übrigen sieben Bauteilen entfernen weitere 35. Damit verbleiben der CAD-Baugruppe 7 Freiheitsgrade:</p>
-    <p class="formula" role="math" aria-label="54 minus 12 minus 35 ergibt 7">54 − 12 − 35 = 7</p>
-    <p>Auch die Bindungsdiagnose von SolidWorks meldete 7 geschätzte und 7 tatsächliche Freiheitsgrade sowie 0 redundante Bindungen. Damit war bestätigt, dass die für dieses Projekt definierten Bauteile und Bindungen wie vorgesehen zusammengesetzt waren. Die Zahl der Freiheitsgrade jeder realen Klaviermechanik ist damit nicht bestimmt.</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/constraints-overview.webp"><img src="../../../works/masters-project-piano-action/assets/constraints-overview.webp" width="1492" height="808" loading="lazy" decoding="async" alt="Beschriftetes Modell der Klaviermechanik mit Berechnung der Freiheitsgrade: Von 54 entfallen 12 durch feste Verbindungen und 35 durch Drehgelenke; 7 bleiben übrig."></a>
-      <figcaption>Bauteilnamen und Bindungen der Baugruppe. Die Diagnose von SolidWorks meldete 7 Freiheitsgrade und 0 redundante Bindungen.</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>Zwei Analysen der Tastenbetätigung</h2>
-    <p>Das Modell wurde in zwei getrennten Analysen untersucht. Analyse 1 verglich die Tastengeschwindigkeit mit der Hammergeschwindigkeit. Analyse 2 verglich die auf die Taste ausgeübte Kraft mit der Reaktionskraft an der Saite. Durch die Trennung dieser Eingangs- und Ausgangsgrößen ließ sich das komplexe Gestänge mithilfe geometrischer Geschwindigkeitsverhältnisse und des Hebelgesetzes leichter analysieren.</p>
-    <p>Zum Vergleich wurde die Mechanik auf rotierende Elemente vereinfacht und theoretisch untersucht. Eine Übereinstimmung von Theorie und Simulation würde darauf hinweisen, dass die Bewegung des Modells mit seinen festgelegten Abmessungen und Bindungen vereinbar ist.</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/analysis-overview.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-overview.webp" width="1518" height="968" loading="lazy" decoding="async" alt="Zwei Diagramme stellen Tasten- und Hammergeschwindigkeit in Analyse 1 sowie die auf die Taste ausgeübte Kraft und die Reaktionskraft an der Saite in Analyse 2 gegenüber."></a>
-      <figcaption>Die beiden Vergleiche von Eingangs- und Ausgangsgrößen: Tasten- und Hammergeschwindigkeit in Analyse 1 sowie Kraft auf die Taste und Reaktionskraft an der Saite in Analyse 2.</figcaption>
-    </figure>
-
-    <h3>Analyse 1: Von der Tasten- zur Hammergeschwindigkeit</h3>
-    <p>Für die Geschwindigkeitsberechnung wurde die Mechanik auf drei starre Körper vereinfacht: die Taste, einen Zwischenmechanismus um das Hebeglied und den Hammer. Indem die Bewegung als Folge von Kontakten von ① bis ③ betrachtet wurde, ließ sich das Gestänge als drei aufeinanderfolgende Drehstufen analysieren.</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/analysis-1-components.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-1-components.webp" width="1206" height="532" loading="lazy" decoding="async" alt="Die Klaviermechanik ist farblich in drei starre Körper unterteilt: ① die Taste, ② der Zwischenmechanismus um das Hebeglied und ③ der Hammer."></a>
-      <figcaption>Das vereinfachte Modell besteht aus drei starren Körpern: ① der Taste, ② dem Zwischenmechanismus und ③ dem Hammer.</figcaption>
-    </figure>
-
-    <p>Alle Punkte eines starren Körpers haben dieselbe Winkelgeschwindigkeit. Bezeichnet <em>r</em> den Abstand vom Drehpunkt und <em>v</em> die lineare Geschwindigkeit an diesem Punkt, gilt <em>v</em> = <em>ωr</em>. Unter der Annahme, dass die Geschwindigkeit an jeder Kontaktstelle verlustfrei zwischen den Körpern übertragen wird, lässt sich die Hammergeschwindigkeit berechnen: Die Verhältnisse von Ausgangs- zu Eingangsradius der drei Stufen werden miteinander und anschließend mit der Tastengeschwindigkeit multipliziert.</p>
-    <p class="formula formula-long" role="math" aria-label="Die Hammergeschwindigkeit ist gleich r eins Strich mal r zwei Strich mal r drei Strich, geteilt durch r eins mal r zwei mal r drei, multipliziert mit der Tastengeschwindigkeit">v<sub>hammer</sub> = (r<sub>1</sub>′ r<sub>2</sub>′ r<sub>3</sub>′ / r<sub>1</sub> r<sub>2</sub> r<sub>3</sub>) v<sub>key</sub></p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/analysis-1-radii.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-1-radii.webp" width="1300" height="754" loading="lazy" decoding="async" alt="Diagramm der Abstände von jedem der drei Drehpunkte zu seinen Eingangs- und Ausgangspunkten, bezeichnet mit r1, r1 Strich, r2, r2 Strich, r3 und r3 Strich."></a>
-      <figcaption>Die Abstände vom jeweiligen Drehpunkt zu den Eingangs- und Ausgangspunkten definieren die Radien. Das Produkt der drei Verhältnisse von Ausgangs- zu Eingangsradius ergibt das gesamte Geschwindigkeitsverhältnis.</figcaption>
-    </figure>
-
-    <h4>Eingangsbedingungen und Ergebnisse</h4>
-    <p>In SolidWorks Motion Analysis wurde am Ende der Taste eine nach unten gerichtete Kraft von 5 N angesetzt. Aufgezeichnet wurden die linearen Geschwindigkeiten von Tastenende und Hammer. Unmittelbar nach Einsetzen der Kraft erreichten sie Höchstwerte von 1.027 mm/s beziehungsweise 4.284 mm/s. Daraus ergibt sich in der Simulation ein Verhältnis von Hammer- zu Tastengeschwindigkeit von etwa 4,17.</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/slide-13.webp"><img src="../../../works/masters-project-piano-action/assets/slide-13.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Tasten- und Hammergeschwindigkeit über der Zeit, mit Spitzenwerten kurz nach Einsetzen der Kraft von 1.027 beziehungsweise 4.284 Millimetern pro Sekunde."></a>
-      <figcaption>Tasten- und Hammergeschwindigkeit erreichen ihre Höchstwerte kurz nach Einsetzen der Kraft. Der Hammer erreicht die höhere Geschwindigkeit.</figcaption>
-    </figure>
-
-    <table class="results-table">
-      <caption>Höchstgeschwindigkeiten in Analyse 1</caption>
-      <thead>
-        <tr><th scope="col">Größe und Methode</th><th scope="col">Geschwindigkeit</th></tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row">Taste (Simulation)</th><td>1.027 mm/s</td></tr>
-        <tr><th scope="row">Hammer (Theorie)</th><td>4.614 mm/s</td></tr>
-        <tr><th scope="row">Hammer (Simulation)</th><td>4.284 mm/s</td></tr>
-      </tbody>
-    </table>
-
-    <h4>Vergleich mit der Theorie</h4>
-    <p>Die gemessenen Radien betrugen <em>r</em><sub>1</sub> = 200 mm, <em>r</em><sub>1</sub>′ = 88 mm, <em>r</em><sub>2</sub> = 53 mm, <em>r</em><sub>2</sub>′ = 78 mm, <em>r</em><sub>3</sub> = 16 mm und <em>r</em><sub>3</sub>′ = 111 mm. Eingesetzt ergeben diese Werte ein idealisiertes Geschwindigkeitsverhältnis von etwa 4,49. Bei einer Tastengeschwindigkeit von 1.027 mm/s beträgt die berechnete Hammergeschwindigkeit 4.614 mm/s.</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/analysis-1-comparison.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-1-comparison.webp" width="1500" height="720" loading="lazy" decoding="async" alt="Die sechs für die Berechnung des Geschwindigkeitsverhältnisses verwendeten Radien, am 3D-Modell in SolidWorks markiert."></a>
-      <figcaption>Die sechs am 3D-Modell gemessenen Radien, aus denen die theoretische Hammergeschwindigkeit von 4.614 mm/s berechnet wurde.</figcaption>
-    </figure>
-
-    <p>Die simulierte Hammergeschwindigkeit von 4.284 mm/s lag etwa 7 % unter dem theoretischen Wert und zeigte dabei eine ähnliche Geschwindigkeitsverstärkung. Die theoretische Berechnung verwendet drei idealisierte starre Körper, während die Simulation die einzelnen Bauteile abbildet. Aus der numerischen Abweichung allein lässt sich ihre Ursache nicht ableiten.</p>
-
-    <h3>Analyse 2: Von der Tastenkraft zur Reaktionskraft an der Saite</h3>
-    <p>In der zweiten Analyse wurde auf die Tastenoberfläche eine nach unten gerichtete Kraft von 15 N aufgebracht und die Reaktionskraft an der Saite beim Aufprall aufgezeichnet. Die Tastenkraft <em>F</em><sub>key</sub> begann bei 1,0 Sekunden anzusteigen und erreichte 15 N. Die Reaktionskraft <em>V</em><sub>string</sub> erreichte beim Auftreffen des Hammers einen Spitzenwert von 31 N.</p>
-
-    <figure class="paper-figure graph-figure line-art">
-      <a href="assets/force-key-graph-de.svg"><img src="assets/force-key-graph-de.svg" width="1060" height="750" loading="lazy" decoding="async" alt="Schematisches Diagramm der Tastenkraft F key über der Zeit. Sie beginnt bei 1 Sekunde anzusteigen, bleibt bei 15 Newton und kehrt anschließend auf null zurück."></a>
-      <figcaption>Die auf die Taste ausgeübte Kraft <em>F</em><sub>key</sub> setzt bei 1,0 Sekunden ein und erreicht 15 N.</figcaption>
-    </figure>
-
-    <figure class="paper-figure graph-figure line-art">
-      <a href="assets/force-string-graph-de.svg"><img src="assets/force-string-graph-de.svg" width="1060" height="750" loading="lazy" decoding="async" alt="Schematisches Diagramm der Reaktionskraft V string an der Saite über der Zeit, mit einem Spitzenwert von 31 Newton beim Aufprall."></a>
-      <figcaption>Die Reaktionskraft an der Saite <em>V</em><sub>string</sub> erreicht beim Aufprall einen Spitzenwert von 31 N.</figcaption>
-    </figure>
-
-    <p>Zum Vergleich wurde mit den Hebelarmen auf Tasten- und Hammerseite eine vereinfachte Berechnung nach dem Hebelgesetz durchgeführt.</p>
-    <p class="formula formula-long" role="math" aria-label="Der Vergleichswert nach dem Hebelgesetz ist gleich 15 mal 195 geteilt durch 94, also 31,1 Newton">V<sub>string</sub> = (15 × 195) / 94 = 31.1 N</p>
-    <p>Mit Hebelarmen von 195 mm auf der Eingangsseite und 94 mm auf der Saitenseite ergibt die statische Vergleichsrechnung nach dem Hebelgesetz 31,1 N. Das sind 0,1 N mehr als der simulierte Spitzenwert von 31 N. Unter welchen Bedingungen diese statische Rechnung auf die kurzzeitige Kraftspitze beim Aufprall übertragbar ist, muss noch bestätigt werden.</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/analysis-2-lever.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-2-lever.webp" width="1240" height="522" loading="lazy" decoding="async" alt="Kräftegleichgewichtsdiagramm mit dem 195 Millimeter langen Hebelarm auf der Tastenseite und dem 94 Millimeter langen Hebelarm auf der Saitenseite."></a>
-      <figcaption>Eine statische Vergleichsrechnung nach dem Hebelgesetz ergibt bei einer Tastenkraft von 15 N und den angegebenen Hebelarmen 31,1 N, nahe dem simulierten Spitzenwert von 31 N.</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>Simulation und Theorie vergleichen</h2>
-    <h3>Ergebnisse der beiden Vergleiche</h3>
-    <p>In Analyse 1 betrug die theoretische Hammergeschwindigkeit 4.614 mm/s, gegenüber 4.284 mm/s in der Simulation. In Analyse 2 lag der statische Vergleichswert nach dem Hebelgesetz bei 31,1 N, gegenüber einem simulierten Spitzenwert von 31 N. Beide Vergleiche zeigten eine gute Übereinstimmung zwischen dem 3D-Modell und den theoretischen Berechnungen.</p>
-
-    <h3>Die Unterschiede einordnen</h3>
-    <p>Die theoretische Berechnung reduziert die Mechanik auf drei starre Körper und nimmt an, dass Bewegung und Kraft an deren Kontaktstellen verlustfrei übertragen werden. Die Simulation bildet dagegen die einzelnen Bauteile ab. Diese unterschiedlichen Darstellungen sind für die Interpretation der Ergebnisse wichtig. Um die verbleibende Abweichung auf Energieverlust oder Materialverformung zurückzuführen, müssten jedoch die Simulationseinstellungen überprüft werden.</p>
-
-    <h3>Fazit</h3>
-    <p>Die 3D-Simulation stimmte bei Hammergeschwindigkeit und Reaktionskraft an der Saite weitgehend mit den theoretischen Vergleichswerten überein. Im Rahmen dieser Vergleiche bildete das aus einer Schnittzeichnung erstellte Modell die Übertragung von Bewegung und Kraft so ab, wie es aus der vorgegebenen Geometrie und den Bindungen zu erwarten war.</p>
-    <p>Das Projekt verband mehrere Modellierungsschritte: eine Schnittzeichnung interpretieren, Beziehungen zwischen Bauteilen in CAD-Bindungen übersetzen und die Baugruppe zu einem mechanischen Modell vereinfachen, das zur jeweiligen Analyse passt.</p>
+    <p class="citation">Das Projekt entstand zu dritt: Horiuchi, Hou und Sun, wie auf der Titelfolie angegeben.</p>
+    <p class="citation">Die als Vorlage verwendete Schnittzeichnung stammt laut den Folien aus Arthur A. Reblitz, „Piano Servicing, Tuning, and Rebuilding: For the Professional, the Student, and the Hobbyist“, Vestal Press, 1997. Die weiteren Quellen sind auf Folie 17 aufgeführt.</p>
   </section>
 
   <nav aria-label="Portfolio-Navigation">

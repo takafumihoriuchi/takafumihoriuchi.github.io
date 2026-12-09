@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="../../../theme.js"></script>
 <script>document.documentElement.classList.add("ascii-load-pending");setTimeout(()=>{if(!document.documentElement.dataset.asciiLoad)document.documentElement.classList.remove("ascii-load-pending")},2500);</script>
-<title>Arpeggicho: 아르페지오를 화음으로 바꾸는 시스템 (2026년 10월) — 호리우치 다카후미</title>
+<title>Arpeggicho — 호리우치 다카후미</title>
 <meta name="description" content="현재 개발 중인 Arpeggicho는 연주한 음을 하나씩 녹음하고 겹쳐서 아르페지오를 실시간으로 화음처럼 들려주는 시스템이다.">
 <link rel="canonical" href="https://takafumihoriuchi.github.io/ko/works/arpeggicho/">
 <link rel="alternate" hreflang="x-default" href="https://takafumihoriuchi.github.io/works/arpeggicho/">
@@ -27,8 +27,11 @@
 <link rel="icon" href="../../../favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/arpeggicho/page.css">
 <script src="../../../works/home-mark.js" defer></script>
+<script src="../../../works/figures.js" defer></script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Takafumi Horiuchi">
 <meta property="og:locale" content="ko_KR">
@@ -57,7 +60,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -91,63 +95,173 @@
 </div>
 <main>
   <header>
-    <h1 style="word-break: keep-all;">Arpeggicho</h1>
-    <p class="arpeggicho-subtitle">연주한 아르페지오(분산화음)를 실시간으로 화음처럼 들려주는 시스템</p>
+    <h1>Arpeggicho</h1>
+    <p class="arpeggicho-subtitle work-subtitle">연주한 아르페지오(분산화음)를 실시간으로 화음처럼 들려주는 시스템</p>
     <p class="dateline">2026년 10월</p>
   </header>
 
   <section class="arpeggicho-overview" id="overview" aria-labelledby="overview-title">
-    <h2 id="overview-title">1. 개요</h2>
-    <p>직접 연주한 음을 하나씩 녹음하고 겹쳐서 아르페지오(분산화음)를 화음으로 들어보는 시스템이다. 한 번에 한 음만 연주할 수 있는 악기로도 자신의 음이 함께 울릴 때 어떤 화음이 되는지 실시간으로 확인할 수 있다.</p>
+    <h2 id="overview-title">개요</h2>
+    <p class="lead">색소폰으로 아르페지오(분산화음)를 연습하면서 손가락을 움직이는 순서를 외워도 그것이 어떤 화음으로 들릴지는 떠올리기 어렵다고 느꼈다. 색소폰은 한 번에 한 음만 낼 수 있고, 불었던 음은 차례로 사라진다. Arpeggicho는 불었던 음을 하나씩 그 자리에서 녹음해 계속 재생하고, 다음에 부는 음과 겹쳐주는 iPhone 앱이다. 단음을 내는 악기에서도 연주하면서 자신의 음이 만드는 화음을 귀로 확인할 수 있다.</p>
+    <p>내가 만들고 싶었던 것은 음정을 채점하는 튜너가 아니다. 손가락의 움직임에서 음 사이의 관계와 울림으로 주의를 옮기기 위한 도구다.</p>
+
     <figure class="video-embed">
       <iframe src="https://www.youtube-nocookie.com/embed/JM0M0jAgjAU" title="Arpeggicho 라이브 데모" width="560" height="315" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-      <figcaption>개발 중인 프로토타입을 사용한 시연</figcaption>
+      <figcaption>개발 중인 프로토타입을 사용한 시연.</figcaption>
     </figure>
+
+    <dl class="work-facts">
+      <dt>유형</dt>
+      <dd>iPhone 앱(iOS 18 이상, 개인 제작, 개발 중)</dd>
+      <dt>시기</dt>
+      <dd>2026년 9월–10월</dd>
+      <dt>담당</dt>
+      <dd>문제 설정, 경험과 화면 설계, 사양 및 채택 여부 결정, 실기기에서 확인</dd>
+      <dt>방법·도구</dt>
+      <dd>SwiftUI, AVAudioEngine, C++17, Codex(구현)</dd>
+    </dl>
   </section>
 
-  <section class="arpeggicho-chapter" id="background" aria-labelledby="background-title">
-    <h2 id="background-title">2. 배경과 문제</h2>
-    <p>색소폰으로 아르페지오를 연습하면서 손가락을 움직이는 순서나 운지 모양으로만 외우게 되는 경우가 있었다. 하나씩 부는 음이 함께 울리면 어떤 화음이 되는지 머릿속에서 연결하기가 어렵다고 느꼈다.</p>
-    <p>그래서 실제로 연주한 음을 겹쳐 들어보면서 아르페지오와 화음의 관계를 귀로 이해할 수 있는 도구를 구상했다.</p>
-  </section>
+  <section class="arpeggicho-chapter" id="experience" aria-labelledby="experience-title">
+    <h2 id="experience-title">경험 — 불었던 음이 남아 다음 음과 겹친다</h2>
+    <p>C, E, G 순서로 불면 다음과 같이 들린다.</p>
+    <ol class="work-list">
+      <li>C를 분다. 앱은 아직 아무 소리도 내지 않는다.</li>
+      <li>E로 넘어간다. 바로 전에 불었던 C가 계속 울리며 E와 겹친다.</li>
+      <li>G로 넘어간다. C와 E가 남아 세 음이 겹친다.</li>
+      <li>연주를 멈춘다. G도 더해져 자신의 음으로만 이루어진 3화음을 들을 수 있다.</li>
+      <li>E를 다시 분다. 이전의 E는 빠지고 C와 G에 지금 불고 있는 E가 겹친다.</li>
+    </ol>
 
-  <section class="arpeggicho-chapter" id="approach" aria-labelledby="approach-title">
-    <h2 id="approach-title">3. 접근 방식</h2>
-    <figure class="arpeggicho-pair">
+    <figure class="arpeggicho-pair arpeggicho-pair--phone">
       <div class="arpeggicho-pair__screens">
         <a href="../../../works/arpeggicho/assets/portrait-c-e.webp" aria-label="C와 E 두 음이 표시된 화면 확대">
-          <img src="../../../works/arpeggicho/assets/portrait-c-e.webp" width="786" height="1704" loading="lazy" alt="C와 E 두 음이 표시된 Arpeggicho의 세로 화면. 코드명은 아직 표시되지 않는다.">
+          <img src="../../../works/arpeggicho/assets/portrait-c-e.webp" width="786" height="1704" loading="lazy" decoding="async" alt="C와 E 두 음이 표시된 Arpeggicho의 세로 화면. 코드명은 아직 표시되지 않는다.">
         </a>
         <a href="../../../works/arpeggicho/assets/portrait-c-e-g.webp" aria-label="C, E, G 세 음이 표시된 화면 확대">
-          <img src="../../../works/arpeggicho/assets/portrait-c-e-g.webp" width="786" height="1704" loading="lazy" alt="C, E, G 세 음과 C장3화음을 나타내는 코드명 C가 표시된 Arpeggicho의 세로 화면.">
+          <img src="../../../works/arpeggicho/assets/portrait-c-e-g.webp" width="786" height="1704" loading="lazy" decoding="async" alt="C, E, G 세 음과 C장3화음을 나타내는 코드명 C가 표시된 Arpeggicho의 세로 화면.">
         </a>
       </div>
       <figcaption>왼쪽: C와 E 두 음을 연주한 단계. 오른쪽: G가 더해져 C장3화음이 완성된 단계.</figcaption>
     </figure>
-    <div class="arpeggicho-experience">
-      <h3>체험 1: 연주하면서 화음 만들기</h3>
-      <p>시스템은 앞서 연주한 음을 계속 재생한다. 그 소리를 들으면서 다음 음을 연주하면 유지된 음과 현재 연주하는 음이 겹쳐져, 연주 중에 음정 관계와 화음의 울림을 확인할 수 있다.</p>
-    </div>
-    <div class="arpeggicho-experience">
-      <h3>체험 2: 연주를 마친 뒤 다시 듣기</h3>
-      <p>연주를 마친 뒤에도 녹음된 음들이 화음으로 계속 울린다. 직접 연주하지 않고도 자신의 아르페지오가 만든 화음을 다시 들어볼 수 있다.</p>
-    </div>
-    <div class="arpeggicho-experience">
-      <h3>핵심: 자신의 연주 소리 사용하기</h3>
-      <p>미리 준비된 악기 소리가 아니라 그 자리에서 녹음한 자신의 연주 소리를 재생한다. 자신의 음색과 음정이 담긴 소리를 사용해, 연주 중에 음을 겹치는 체험과 연주 후 다시 듣는 체험을 모두 자신의 연주와 연결한다.</p>
-    </div>
+
+    <p>앱이 재생하는 것은 연주를 마친 음뿐이다. 지금 불고 있는 음은 악기에서 직접 듣는다. 최대 6음까지 겹칠 수 있다.</p>
+    <p class="work-note">앞서 낸 음이 남아 다음 음과 겹쳐 들리는 것을 iPhone 실기기에서 확인했다. 화면 이미지는 표시 상태를 확인하기 위해 iOS 시뮬레이터에서 만든 것이다. 실제 동작 모습은 맨 앞의 영상에서 볼 수 있다.</p>
   </section>
 
-  <section class="arpeggicho-chapter" id="making" aria-labelledby="making-title">
-    <h2 id="making-title">4. 설계와 구현</h2>
-    <p>실제 공간에서 소리를 다루는 시스템인 만큼 사용 장소와 오디오 입출력 조건도 설계 대상이다. 시작할 때 약 1초 동안 주변 소리를 측정하는 보정을 수행하고, 그 음량을 기준으로 연주 소리를 감지하는 임계값을 조정한다.</p>
-    <p>또한 같은 공간에서 스피커의 재생과 새로운 연주 소리의 수음이 동시에 이루어진다. 마이크에는 두 소리가 모두 들어오므로, 재생된 소리와 새로 연주한 음을 어떻게 구별할지도 제작 과정의 과제였다.</p>
-    <p>음정이나 음량이 불안정한 구간은 제외하고, 녹음에서 안정적인 150~300밀리초 구간을 골라 연결부가 매끄러운 루프로 재생한다. 음을 겹칠 때의 출력 피크도 억제해 음량이 지나치게 커지지 않도록 했다.</p>
+  <section class="arpeggicho-chapter" id="sound" aria-labelledby="sound-title">
+    <h2 id="sound-title">소리 — 합성음이 아닌, 직접 불었던 음을 재생한다</h2>
+    <p>계속 재생하는 것은 미리 준비한 악기 소리가 아니다. 그 자리에서 불었던 음 중 음정과 음량이 안정된 150–300밀리초를 골라 이음새를 부드럽게 처리해 반복한다.</p>
+
+    <!-- Drawn in HTML, not as an image: the labels are text, so they follow
+         the theme and can be translated with the page. The diagram is
+         announced as one image; its label says what the boxes show. -->
+    <figure class="arpeggicho-loop">
+      <div class="arpeggicho-loop__diagram" role="img" aria-label="불었던 한 음을 불기 시작한 부분, 안정된 구간, 다음 음으로 넘어가기 직전의 세 부분으로 나눈 그림. 안정된 구간의 일부만 추출해 반복함으로써 계속 울리는 음을 만든다.">
+        <p class="arpeggicho-loop__label">불었던 한 음</p>
+        <div class="arpeggicho-loop__row">
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--skip">불기 시작</span> <span class="arpeggicho-loop__stable"><span class="arpeggicho-loop__cell">안정된 구간</span> <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep">이 부분 사용</span></span> <span class="arpeggicho-loop__cell arpeggicho-loop__cell--skip">넘어가기 직전</span>
+        </div>
+        <p class="arpeggicho-loop__label">계속 울리는 음(사용할 부분의 반복)</p>
+        <div class="arpeggicho-loop__row arpeggicho-loop__row--loop">
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep"></span>
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep"></span>
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep"></span>
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep"></span>
+        </div>
+      </div>
+      <figcaption>안정된 구간 중 150–300밀리초를 사용한다. 불기 시작할 때의 약 60밀리초와 다음 음으로 넘어가기 직전의 약 40밀리초는 사용하지 않는다(모두 초기 설정값). 그림의 너비는 개략적인 것으로, 시간의 비율을 나타내지 않는다.</figcaption>
+    </figure>
+
+    <p>자신의 음색과 음정이 그대로 담긴 울림이므로 들리는 화음을 자신의 연주와 연결할 수 있다. 그래서 음높이는 보정하지 않는다. 조금 높게 분 음은 조금 높은 채로 남고, 안정된 구간을 얻지 못한 음을 합성음으로 채우지도 않는다.</p>
+    <p class="work-note">합성음을 사용한 시험에서 반복 재생한 음의 높이는 원래 음과 최대 약 1.25센트 차이가 났다(1센트는 반음의 100분의 1이며, 목표는 ±5센트 이내).</p>
   </section>
 
-  <section class="arpeggicho-chapter" id="next" aria-labelledby="next-title">
-    <h2 id="next-title">5. 향후 과제</h2>
-    <p>현재 개발 중인 시스템으로, 아직 일반에 공개하지 않았다. 소리 인식 품질을 높이고 연습 중에 사용하기 편한 UI/UX로 개선하고자 한다. 학습 효과도 아직 검증하지 않았으므로, 실제 연습을 통해 아르페지오와 화음의 관계를 귀로 이해하는 데 도움이 되는지 확인하고자 한다.</p>
+  <section class="arpeggicho-chapter" id="staff" aria-labelledby="staff-title">
+    <h2 id="staff-title">악보 — 순서대로 분 음과 겹쳐진 화음을 한 화면에 그린다</h2>
+    <p>아르페지오는 시간순으로 나열되고, 화음은 같은 시각에 겹친다. 이 둘을 한 화면에 보여주기 위해 오선보에 시간을 나타내는 띠를 더했다.</p>
+    <p>음표는 불기 시작한 위치에 놓고, 음이 울리는 동안 하늘색 띠를 오른쪽으로 늘인다. 빨간 선은 ‘지금’을 나타내며, 선에 닿은 띠의 수가 지금 겹쳐 울리는 음의 수다.</p>
+
+    <figure class="arpeggicho-shot">
+      <a href="../../../works/arpeggicho/assets/staff.webp"><img src="../../../works/arpeggicho/assets/staff.webp" width="1200" height="720" loading="lazy" decoding="async" alt="Arpeggicho의 오선보. 높은음자리표와 왼쪽에서 오른쪽으로 높아지는 C, E, G 음표가 보인다. 각 음표에서 하늘색 띠가 오른쪽으로 뻗어 오른쪽 끝의 빨간 세로선까지 이어진다."></a>
+      <figcaption>C, E, G 세 음이 울리고 있는 악보. 세 띠가 오른쪽의 빨간 선까지 닿아 있다.</figcaption>
+    </figure>
+
+    <ul class="work-list">
+      <li>색은 의미가 있는 곳에만 사용한다. 하늘색은 음이 울리는 시간, 빨간색은 ‘지금’을 나타내는 선과 음소거된 마이크에 쓴다. 나머지는 흰색, 검은색, 회색으로 했다.</li>
+      <li>오선은 움직이지 않는다. 음역이 바뀌어도 위치와 간격을 고정하고, 범위를 벗어난 음은 가장자리의 화살표와 음 이름으로 표시한다.</li>
+      <li>이조 악기에 맞춰 표시할 조와 옥타브를 선택할 수 있다. 초기 설정은 테너 색소폰에 맞춘 B♭이다. 표시만 바뀌며 재생되는 음은 이조하지 않는다.</li>
+    </ul>
+    <p>처음에는 ‘지금’을 나타내는 선에 옅은 세로 띠를 겹쳐 놓았다. 입력이나 음정과 관계없는 장식이었기에 띠를 없애고 선 자체를 빨간색으로 바꿨다.</p>
+
+    <figure class="arpeggicho-pair">
+      <div class="arpeggicho-pair__screens">
+        <a href="../../../works/arpeggicho/assets/now-line-before.webp" aria-label="변경 전 오선보 확대">
+          <img src="../../../works/arpeggicho/assets/now-line-before.webp" width="786" height="760" loading="lazy" decoding="async" alt="변경 전 오선보. 오른쪽에 가까운 곳에 가느다란 회색 세로선이 있고, 그 양쪽으로 옅은 회색 세로 띠가 겹쳐 있다. 음표의 하늘색 띠는 그 선까지 이어진다.">
+        </a>
+        <a href="../../../works/arpeggicho/assets/now-line-after.webp" aria-label="변경 후 오선보 확대">
+          <img src="../../../works/arpeggicho/assets/now-line-after.webp" width="786" height="760" loading="lazy" decoding="async" alt="변경 후 오선보. 같은 음이 배열되어 있으며, 세로선은 빨간색으로 바뀌고 옅은 띠는 사라졌다.">
+        </a>
+      </div>
+      <figcaption>왼쪽: 변경 전. 회색 선에 옅은 띠가 겹쳐 있다. 오른쪽: 변경 후. 같은 음의 배열에서 빨간 선만 남아 있다. 오선의 위치가 다른 것은 같은 시기에 배치도 바꾸었기 때문이다.</figcaption>
+    </figure>
+  </section>
+
+  <section class="arpeggicho-chapter" id="display" aria-labelledby="display-title">
+    <h2 id="display-title">표시 — 울리는 음만 그대로 보여준다</h2>
+    <p>화면에서 울리고 있다고 표시하는 것은 실제로 울리는 음뿐이다. 음표를 채우는 방식으로 세 가지 상태를 구분했다.</p>
+    <ul class="work-list">
+      <li>검은색: 지금 연주하는 음</li>
+      <li>회색: 연주를 마친 뒤 계속 울리는 음</li>
+      <li>속이 빈 음표: 울리지 않는 음(겹치지 못한 음, 울림이 끝난 음)</li>
+    </ul>
+
+    <figure class="arpeggicho-shot bleed">
+      <a href="../../../works/arpeggicho/assets/landscape-states.webp"><img src="../../../works/arpeggicho/assets/landscape-states.webp" width="1600" height="739" loading="lazy" decoding="async" alt="Arpeggicho의 가로 화면. 오선보에 일곱 개의 음표가 배열되어 있으며 검은색 음표 하나, 회색 음표 세 개, 속이 빈 음표 세 개가 있다. 검은색과 회색 음표의 하늘색 띠는 오른쪽의 빨간 세로선까지 닿아 있고, 선 위에는 마름모와 ‘+8¢’가 표시되어 있다. 오른쪽의 ‘最有力コード’(가장 유력한 코드) 칸은 비어 있고, ‘他の候補’(다른 후보) 칸에는 Dadd9가 표시되어 있다. 그 아래에는 마이크와 AC 원형 버튼이 나란히 있다."></a>
+      <figcaption>울리고 있는 것은 회색 D, F♯, A와 검은색 E의 네 음이다. 속이 빈 음표는 세지 않는다. 처음 연주한 C를 근음으로 하는 코드와 일치하지 않으므로 왼쪽 칸은 비어 있다. 오른쪽 칸에는 다른 근음의 후보인 Dadd9만 표시된다.</figcaption>
+    </figure>
+
+    <p>코드명도 같은 원칙으로 표시한다. 울리는 음만 세고, 처음 연주한 음을 근음으로 하는 코드의 구성음과 정확히 일치할 때만 왼쪽 칸에 표시한다. 일치하지 않으면 빈칸으로 두고 비슷한 코드로 채우지 않는다.</p>
+    <p>음정의 차이는 빨간 선 위의 마름모 위치와 센트 수치(그림에서는 +8¢)로 표시한다. 음정이 맞는지를 색으로 평가하지 않는다.</p>
+  </section>
+
+  <section class="arpeggicho-chapter" id="controls" aria-labelledby="controls-title">
+    <h2 id="controls-title">조작 — 두 손이 바빠도 연습을 계속할 수 있다</h2>
+    <p>색소폰은 두 손으로 잡고 연주한다. 그래서 연주 중 조작을 마이크와 AC(모든 음 지우기) 두 버튼으로 제한하고, 화음을 해제하는 방법을 선택할 수 있게 했다.</p>
+    <ul class="work-list">
+      <li>수동(초기 설정): AC를 누를 때까지 화음이 계속 울린다.</li>
+      <li>자동: 다음 음이 들어오지 않은 채 그때 연주한 음의 평균 길이만큼 시간이 지나면 화음을 해제한다. 화면을 건드리지 않고 다음 아르페지오로 넘어갈 수 있다.</li>
+      <li>음성: 설정에서 활성화하면 ‘オールクリア’(올 클리어)라고 말해 해제할 수 있다. 음성 인식은 iPhone 안에서만 처리한다.</li>
+    </ul>
+    <p>처음에는 무음이 1.5초 이어지면 화음을 해제했다. 이렇게 하면 연주를 마치고 얼마 지나지 않아 화음이 사라진다. 완성된 화음을 쉬는 동안 들을 수 있도록 수동을 초기 설정으로 정했다.</p>
+
+    <figure class="arpeggicho-shot bleed">
+      <a href="../../../works/arpeggicho/assets/landscape-muted-dark.webp"><img src="../../../works/arpeggicho/assets/landscape-muted-dark.webp" width="1600" height="739" loading="lazy" decoding="async" alt="Arpeggicho의 가로 화면(다크 모드). 마이크 버튼은 흰 바탕에 빨간 사선이 그어진 마이크로 표시되어 음소거 상태임을 나타낸다. 오선보에서는 세 음표의 띠가 오른쪽의 빨간 세로선까지 닿아 있다. 가장 오른쪽 E 음표는 속이 비어 있고, 띠는 선에 닿기 전에 멈춰 있다."></a>
+      <figcaption>연주 중에 조작하는 것은 오른쪽의 두 버튼뿐이다. 그림은 마이크를 음소거한 상태다(다크 모드). 새로운 음은 녹음하지 않지만, 겹쳐진 세 음은 계속 울리고 띠도 ‘지금’을 나타내는 선까지 이어진다.</figcaption>
+    </figure>
+  </section>
+
+  <section class="arpeggicho-chapter" id="environment" aria-labelledby="environment-title">
+    <h2 id="environment-title">환경 — 사용하는 장소의 소리도 설계 대상으로 삼는다</h2>
+    <p>물리 세계를 다루는 시스템에서는 사용하는 장소와 소리의 입출력 조건도 설계 대상이 된다. 같은 방에서 스피커가 소리를 내고 마이크가 그 소리를 받아들이기 때문이다.</p>
+    <ul class="work-list">
+      <li>시작할 때 약 1초 동안 그 장소의 환경음을 측정한다. 그 음량을 기준으로 연주음을 감지하는 임계값을 정한다.</li>
+      <li>실제 연결 상태에 맞춰 오디오 출력을 자동으로 선택한다. TV 등으로 화면을 미러링하거나 유선 이어폰을 사용하는 환경에 대응한다.</li>
+      <li>음을 겹쳐도 음량이 지나치게 커지지 않도록 출력의 피크를 제한한다.</li>
+      <li>입력 음량이 너무 크거나 연결이 바뀌면 자동으로 멈춘다. 멈춘 이유와 다음 조작을 표시하며 자동으로 다시 시작하지 않는다.</li>
+      <li>소리 처리는 기기 안에서 완결된다. 녹음은 자동으로 저장하거나 업로드하지 않는다.</li>
+    </ul>
+
+    <figure class="arpeggicho-shot arpeggicho-shot--narrow">
+      <a href="../../../works/arpeggicho/assets/notice-stopped.webp"><img src="../../../works/arpeggicho/assets/notice-stopped.webp" width="786" height="400" loading="lazy" decoding="async" alt="Arpeggicho 화면 하단. 경고 기호에 이어 ‘音が大きすぎるため停止しました。iPhoneを音源から少し離し、マイクボタンで始め直してください。’(소리가 너무 커서 정지했습니다. iPhone을 음원에서 조금 멀리 옮긴 뒤 마이크 버튼으로 다시 시작해 주세요.)라는 알림이 있다. 그 아래에는 빨간 사선이 그어진 마이크 버튼과 AC 버튼이 나란히 있다."></a>
+      <figcaption>입력 음량이 너무 커서 정지했을 때의 알림. 멈춘 이유와 다음 조작을 알려준다.</figcaption>
+    </figure>
+  </section>
+
+  <section class="arpeggicho-chapter" id="reflection" aria-labelledby="reflection-title">
+    <h2 id="reflection-title">이 작업을 통해 얻은 관점</h2>
+    <p>우선순위를 잘못된 음을 남기지 않는 것, 자신의 소리를 자연스럽게 유지하는 것, 조작 없이 연습할 수 있는 것, 화면을 보기 좋게 다듬는 것 순으로 정했다. 합성음으로 채우지 않고, 음정을 보정하지 않고, 일치하지 않는 코드명을 표시하지 않는 판단은 모두 이 순서에 따라 내렸다.</p>
+    <p>손가락의 움직임으로 익힌 것을 귀로 들을 수 있는 소리로 바꾼다. 신체의 동작과 머릿속 이미지 사이를 기술로 잇는 시도다.</p>
   </section>
 
   <nav class="back" aria-label="포트폴리오 탐색">
@@ -176,5 +290,14 @@
     <p><span dir="ltr">© 2026 Takafumi Horiuchi</span></p>
   </footer>
 </main>
+
+<!-- The enlargement overlay, empty until a figure is clicked. It lives in the
+     document rather than being built by works/figures.js so that the two
+     strings it needs are written in this page's language, like the rest of
+     the page. -->
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="그림 확대 보기" hidden>
+  <button class="lightbox__close" type="button" aria-label="확대 보기 닫기"></button>
+  <img class="lightbox__image" alt="">
+</div>
 </body>
 </html>

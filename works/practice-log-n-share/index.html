@@ -27,11 +27,12 @@
 <link rel="icon" href="../../favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="stylesheet" href="../../style.css">
-<link rel="stylesheet" href="../../works/figures.css">
-<link rel="stylesheet" href="../../works/practice-log-n-share/page.css">
-<script src="../../works/figures.js" defer></script>
-<script src="../../works/practice-log-n-share/dayscale.js" defer></script>
-<script src="../../works/home-mark.js" defer></script>
+<link rel="stylesheet" href="../figures.css">
+<link rel="stylesheet" href="../work.css">
+<link rel="stylesheet" href="page.css">
+<script src="../figures.js" defer></script>
+<script src="dayscale.js" defer></script>
+<script src="../home-mark.js" defer></script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Takafumi Horiuchi">
 <meta property="og:locale" content="en_US">
@@ -57,7 +58,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -69,9 +71,7 @@
       "datePublished": "2026-09-29",
       "image": "https://takafumihoriuchi.github.io/works/practice-log-n-share/assets/og.jpg",
       "inLanguage": "en",
-      "author": {
-        "@id": "https://takafumihoriuchi.github.io/#person"
-      }
+      "author": { "@id": "https://takafumihoriuchi.github.io/#person" }
     }
   ]
 }
@@ -99,43 +99,54 @@
 </header>
 <figure class="pl-pair" data-hero="illustration">
       <div class="pl-pair__screens">
-        <picture class="pl-phone"><source media="(prefers-color-scheme: dark)" srcset="../../works/practice-log-n-share/assets/log-dark-576.webp 576w, ../../works/practice-log-n-share/assets/log-dark-864.webp 864w" sizes="(max-width: 36rem) 44vw, 18rem"><img src="../../works/practice-log-n-share/assets/log-light-864.webp" srcset="../../works/practice-log-n-share/assets/log-light-576.webp 576w, ../../works/practice-log-n-share/assets/log-light-864.webp 864w" sizes="(max-width: 36rem) 44vw, 18rem" width="864" height="1877" alt="Log screen. A practice-history grid sits above a bar showing today’s total of 54 minutes and the category cards. The timer for “Piece practice” has passed 27 minutes, and its card is highlighted with a brighter color and a white outline." fetchpriority="high"></picture>
-        <picture class="pl-phone"><source media="(prefers-color-scheme: dark)" srcset="../../works/practice-log-n-share/assets/share-dark-576.webp 576w, ../../works/practice-log-n-share/assets/share-dark-864.webp 864w" sizes="(max-width: 36rem) 44vw, 18rem"><img src="../../works/practice-log-n-share/assets/share-light-864.webp" srcset="../../works/practice-log-n-share/assets/share-light-576.webp 576w, ../../works/practice-log-n-share/assets/share-light-864.webp 864w" sizes="(max-width: 36rem) 44vw, 18rem" width="864" height="1877" alt="Share screen. A summary from the September 17 lesson through September 24 shows 4 hours and 38 minutes of practice, bars for each category, and a daily table with all categories visible without horizontal scrolling." fetchpriority="high"></picture>
+        <picture class="pl-phone"><source media="(prefers-color-scheme: dark)" srcset="assets/log-dark-576.webp 576w, assets/log-dark-864.webp 864w" sizes="(max-width: 36rem) 44vw, 18rem"><img src="assets/log-light-864.webp" srcset="assets/log-light-576.webp 576w, assets/log-light-864.webp 864w" sizes="(max-width: 36rem) 44vw, 18rem" width="864" height="1877" alt="Log screen. A practice-history grid sits above a bar showing today’s total of 54 minutes and the category cards. The timer for “Piece practice” has passed 27 minutes, and its card is highlighted with a brighter color and a white outline." fetchpriority="high"></picture>
+        <picture class="pl-phone"><source media="(prefers-color-scheme: dark)" srcset="assets/share-dark-576.webp 576w, assets/share-dark-864.webp 864w" sizes="(max-width: 36rem) 44vw, 18rem"><img src="assets/share-light-864.webp" srcset="assets/share-light-576.webp 576w, assets/share-light-864.webp 864w" sizes="(max-width: 36rem) 44vw, 18rem" width="864" height="1877" alt="Share screen. A summary from the September 17 lesson through September 24 shows 4 hours and 38 minutes of practice, bars for each category, and a daily table with all categories visible without horizontal scrolling." fetchpriority="high"></picture>
       </div>
       <figcaption>The app has two screens. <a class="ext" href="https://practice-log-n-share-demo-2026.tkfmh.chatgpt.site/">Try them in the web demo</a>.</figcaption>
     </figure>
-<nav class="pl-toc" aria-label="Contents">
-  <p class="pl-toc__title">Contents</p>
-  <ol>
-    <li><a href="#overview">Overview</a></li>
-    <li><a href="#background">Background and challenges</a></li>
-    <li><a href="#design-goals">Design principles</a></li>
-    <li><a href="#features">Features and design</a></li>
-    <li><a href="#process">Development process</a></li>
-    <li><a href="#reflection">Experience and next steps</a></li>
-    <li><a href="#slides">Project slides (Japanese)</a></li>
-  </ol>
-</nav>
 <div class="pl-overview" id="overview" role="region" aria-labelledby="overview-title">
-<h2 id="overview-title">1. Overview</h2>
+<h2 id="overview-title">Overview</h2>
 <p class="pl-intro">An <span class="pl-term">iPhone app</span> for logging practice time with one tap while holding an instrument, then showing the record to a teacher during a lesson. The Log and Share screens connect everyday practice with conversations in lessons.</p>
-<p>I defined the problem, designed the UX and UI, refined the interactions on an iPhone, implemented the app, and prepared the project materials. I collaborated with AI on implementation and made the final decisions about the screens and interactions myself.</p>
+<p>I collaborated with AI on implementation and made the final decisions about the screens and interactions myself.</p>
 <p>I used the app in my own practice and lessons. My teacher said it was easy to see what I had practiced and asked for more detailed records (paraphrased).</p>
+<dl class="work-facts">
+  <dt>Project type</dt>
+  <dd>iPhone app (solo project)</dd>
+  <dt>Date</dt>
+  <dd>September 2026</dd>
+  <dt>My role</dt>
+  <dd>I defined the problem, designed the UX and UI, refined the interactions on an iPhone, implemented the app, and prepared the project materials.</dd>
+  <dt>Methods and tools</dt>
+  <!-- &#8288; is a word joiner: it keeps each tool on a line with its bracket. -->
+  <dd>ChatGPT (research and concept development), Codex (implementation), Claude Code (review)</dd>
+  <dt>Availability</dt>
+  <dd><a class="ext" href="https://apps.apple.com/app/practice-log-n-share/id6815093160">App Store</a>, <a class="ext" href="https://practice-log-n-share-demo-2026.tkfmh.chatgpt.site/">web demo</a></dd>
+</dl>
 <aside class="pl-download" aria-label="Download the app">
   <p class="pl-download__message">Practice Log n Share is now available on the App Store. Try it on your iPhone.</p>
   <div class="pl-download__actions">
-    <!-- Apple-provided English badge, unchanged. -->
+    <!-- Apple-provided Japanese badge, unchanged: https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/ja-jp?size=250x83 -->
     <a class="pl-download__badge" href="https://apps.apple.com/app/practice-log-n-share/id6815093160">
-      <img src="../../works/practice-log-n-share/assets/app-store-badge-en.svg" width="132" height="44" alt="Download on the App Store">
+      <img src="assets/app-store-badge-en.svg" width="120" height="44" alt="Download on the App Store">
     </a>
     <a class="pl-download__qr" href="https://apps.apple.com/app/practice-log-n-share/id6815093160">
-      <img src="../../works/practice-log-n-share/assets/app-store-qr.png" width="123" height="123" alt="QR code linking to Practice Log n Share on the App Store">
+      <img src="assets/app-store-qr.png" width="123" height="123" alt="QR code linking to Practice Log n Share on the App Store">
     </a>
   </div>
 </aside>
+<!-- The product page as captured on the date in the caption (ja-JP, 1280px wide, top 928px). The link goes to the store, not to a larger copy. -->
+<figure class="store-page">
+  <a href="https://apps.apple.com/app/practice-log-n-share/id6815093160">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/app-store-page-ja-dark.webp">
+      <img src="assets/app-store-page-ja.webp" width="1600" height="1160" loading="lazy" decoding="async" alt="The App Store product page for “練習記録 ログ＆シェア” shows the app icon and a score of 5.0 based on one rating. It lists Takafumi Horiuchi as the developer and shows a preview video and three screenshots.">
+    </picture>
+  </a>
+  <figcaption>App Store product page as of December 8, 2026.<br>The app is listed as “練習記録 ログ＆シェア” on the App Store in Japan.</figcaption>
+</figure>
 </div>
 
-<section class="pl-chapter" id="background"><h2>2. Background and challenges</h2>
+<section class="pl-chapter" id="background"><h2>Background and challenges</h2>
 <p>I play tenor saxophone as a hobby and take lessons every other week. When my teacher asked how practice was going, I had no concrete way to show what I had practiced or for how long.</p>
 <p>With the saxophone hanging from a neck strap, writing on paper during practice is awkward. As the pages of a practice journal pile up, the records become scattered.</p>
 <!-- Original Keynote pixels are retained; SVG masks crop the two panels and make the paper transparent. -->
@@ -149,7 +160,7 @@
             <feComponentTransfer><feFuncA type="linear" slope="1.25" intercept="-.05"/></feComponentTransfer>
           </filter>
           <mask id="pl-writing-ink" x="0" y="0" width="2172" height="724" maskUnits="userSpaceOnUse" style="mask-type: alpha">
-            <image href="../../works/practice-log-n-share/assets/paper-challenges-original.png" width="2172" height="724" filter="url(#pl-writing-alpha)"/>
+            <image href="assets/paper-challenges-original.png" width="2172" height="724" filter="url(#pl-writing-alpha)"/>
           </mask>
         </defs>
         <rect x="0" y="0" width="2172" height="724" fill="currentColor" mask="url(#pl-writing-ink)"/>
@@ -162,7 +173,7 @@
             <feComponentTransfer><feFuncA type="linear" slope="1.25" intercept="-.05"/></feComponentTransfer>
           </filter>
           <mask id="pl-scattered-ink" x="0" y="0" width="2172" height="724" maskUnits="userSpaceOnUse" style="mask-type: alpha">
-            <image href="../../works/practice-log-n-share/assets/paper-challenges-original.png" width="2172" height="724" filter="url(#pl-scattered-alpha)"/>
+            <image href="assets/paper-challenges-original.png" width="2172" height="724" filter="url(#pl-scattered-alpha)"/>
           </mask>
         </defs>
         <rect x="0" y="0" width="2172" height="724" fill="currentColor" mask="url(#pl-scattered-ink)"/>
@@ -173,7 +184,7 @@
 <p>The time-tracking apps I tried could start timing with one tap. The challenge was turning those records into something my teacher could understand at a glance.</p>
 </section>
 
-<section class="pl-chapter" id="design-goals"><h2>3. Design principles</h2>
+<section class="pl-chapter" id="design-goals"><h2>Design principles</h2>
 <p>I wanted logging during practice and sharing at a lesson to be one continuous process. Two requirements guided the screen layouts and interactions.</p>
 <h3>Keep logging simple during practice</h3>
 <p>Log practice time with one tap on a category while holding the instrument.</p>
@@ -181,22 +192,22 @@
 <p>Automatically organize the records so I can show what I practiced and for how long, without editing them first.</p>
 </section>
 
-<section class="pl-chapter" id="features"><h2>4. Features and design</h2>
+<section class="pl-chapter" id="features"><h2>Features and design</h2>
 <div class="pl-feature" id="recording"><h3>Combine controls and practice time in one card</h3>
 <p>Tap a category card to start timing, another card to switch categories, or the same card again to stop. Each card prominently displays today’s practice time for that category and becomes brighter with a white outline only while its timer is running. The controls and recording status are in the same place.</p>
-<figure class="pl-decision"><picture class="pl-phone"><source media="(prefers-color-scheme: dark)" srcset="../../works/practice-log-n-share/assets/log-dark-576.webp 576w, ../../works/practice-log-n-share/assets/log-dark-864.webp 864w" sizes="(max-width: 36rem) 68vw, 17rem"><img src="../../works/practice-log-n-share/assets/log-light-864.webp" srcset="../../works/practice-log-n-share/assets/log-light-576.webp 576w, ../../works/practice-log-n-share/assets/log-light-864.webp 864w" sizes="(max-width: 36rem) 68vw, 17rem" width="864" height="1877" alt="Log screen. A practice-history grid sits above a bar showing today’s total of 54 minutes and the category cards. The timer for “Piece practice” has passed 27 minutes, and its card is highlighted with a brighter color and a white outline." loading="lazy" decoding="async"></picture><figcaption>“Piece practice” is being timed.<br>The category, today’s practice time, and timer status are visible on the same card.</figcaption></figure>
+<figure class="pl-decision"><picture class="pl-phone"><source media="(prefers-color-scheme: dark)" srcset="assets/log-dark-576.webp 576w, assets/log-dark-864.webp 864w" sizes="(max-width: 36rem) 68vw, 17rem"><img src="assets/log-light-864.webp" srcset="assets/log-light-576.webp 576w, assets/log-light-864.webp 864w" sizes="(max-width: 36rem) 68vw, 17rem" width="864" height="1877" alt="Log screen. A practice-history grid sits above a bar showing today’s total of 54 minutes and the category cards. The timer for “Piece practice” has passed 27 minutes, and its card is highlighted with a brighter color and a white outline." loading="lazy" decoding="async"></picture><figcaption>“Piece practice” is being timed.<br>The category, today’s practice time, and timer status are visible on the same card.</figcaption></figure>
 </div>
 <div class="pl-feature" id="sharing"><h3>See the practice breakdown without scrolling sideways</h3>
 <p>The app automatically summarizes practice since the previous lesson, so there is no need to edit the records before sharing them. In the daily table, I prioritized showing every category at once, even at the cost of smaller text. This lets me show the screen to my teacher and discuss how I divide my practice time.</p>
-<figure class="pl-decision"><a class="pl-enlarge" href="../../works/practice-log-n-share/assets/share-light-1320.webp" data-dark-href="../../works/practice-log-n-share/assets/share-dark-1320.webp"><picture class="pl-phone"><source media="(prefers-color-scheme: dark)" srcset="../../works/practice-log-n-share/assets/share-dark-576.webp 576w, ../../works/practice-log-n-share/assets/share-dark-864.webp 864w" sizes="(max-width: 36rem) 68vw, 17rem"><img src="../../works/practice-log-n-share/assets/share-light-864.webp" srcset="../../works/practice-log-n-share/assets/share-light-576.webp 576w, ../../works/practice-log-n-share/assets/share-light-864.webp 864w" sizes="(max-width: 36rem) 68vw, 17rem" width="864" height="1877" alt="Share screen. A summary from the September 17 lesson through September 24 shows 4 hours and 38 minutes of practice, bars for each category, and a daily table with all categories visible without horizontal scrolling." loading="lazy" decoding="async"></picture></a><figcaption>The period, total practice time, category breakdown, and daily details on one screen.<br></figcaption></figure>
+<figure class="pl-decision"><a class="pl-enlarge" href="assets/share-light-1320.webp" data-dark-href="assets/share-dark-1320.webp"><picture class="pl-phone"><source media="(prefers-color-scheme: dark)" srcset="assets/share-dark-576.webp 576w, assets/share-dark-864.webp 864w" sizes="(max-width: 36rem) 68vw, 17rem"><img src="assets/share-light-864.webp" srcset="assets/share-light-576.webp 576w, assets/share-light-864.webp 864w" sizes="(max-width: 36rem) 68vw, 17rem" width="864" height="1877" alt="Share screen. A summary from the September 17 lesson through September 24 shows 4 hours and 38 minutes of practice, bars for each category, and a daily table with all categories visible without horizontal scrolling." loading="lazy" decoding="async"></picture></a><figcaption>The period, total practice time, category breakdown, and daily details on one screen.<br></figcaption></figure>
 </div>
 <div class="pl-feature" id="motivation"><h3>Make accumulated practice a reason to keep going</h3>
 <p>I made it possible to see both today’s progress and the practice built up over months and years. I also hope that showing my teacher the effort I have put in will help motivate me to keep practicing.</p>
-<h4>Daily view: fill the bar, using one hour as a guide</h4>
-<p>The bar for today’s practice initially runs from zero to one hour. It stacks the time spent in each category in a different color. I hoped that filling the bar would give me a reason to keep practicing.</p>
+<h4>Daily view — aim to fill the bar with an hour of practice</h4>
+<p>The bar for today’s practice initially shows up to one hour. I used stacked, color-coded segments to show the time spent in each category. I hoped that having a bar to fill would encourage me to practice.</p>
 <figure class="pl-practice-example" id="pl-daily-example">
   <div class="pl-practice-day" role="img" aria-label="Fictional example showing 40 minutes of practice today. A bar from 0 to 60 minutes contains color-coded category segments of 15, 10, 5, and 10 minutes, with 20 minutes left empty.">
-    <div class="pl-practice-day__heading" aria-hidden="true"><span>Today&#x27;s practice</span></div>
+    <div class="pl-practice-day__heading" aria-hidden="true"><span>Today’s practice</span></div>
     <div class="pl-practice-day__bar" aria-hidden="true">
       <span style="--minutes:15; --category:#3caae0"></span><span style="--minutes:10; --category:#46b686"></span><span style="--minutes:5; --category:#bd9a32"></span><span style="--minutes:10; --category:#e17c81"></span>
     </div>
@@ -205,7 +216,7 @@
   <figcaption>An example showing 40 minutes of practice. Colors represent practice categories. The records are fictional.</figcaption>
 </figure>
 <h4>Long-term view: green cells show daily progress</h4>
-<p>Each cell represents one day, with shades of green indicating how long I practiced. The grid makes it easy to see practice building up over months and years. I wanted the growing record to encourage me to keep practicing.</p>
+<p>I used one cell per day, with shades of green to show how long I practiced. The grid lets me see months or years of practice at a glance. I hoped that seeing the entries add up day by day would encourage me to keep practicing.</p>
 <figure class="pl-practice-example" id="pl-calendar-example">
   <div class="pl-practice-calendar" role="img" aria-label="Fictional practice records covering 12 weeks from June to August 2026. Each column is a week and each cell a day. Shades of green indicate practice time. Red outlines mark a weekly milestone. The example is as of August 18: the rightmost column has records through Tuesday, with Wednesday onwards still unrecorded.">
     <div class="pl-practice-calendar__months" aria-hidden="true"><span>June</span><span>July</span><span>August</span></div>
@@ -304,31 +315,30 @@
     </div>
     <div class="pl-practice-calendar__footer" aria-hidden="true"><span>2026</span><div class="pl-practice-calendar__legend"><span>0 min</span><i data-level="0"></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i><span>90 min+</span></div></div>
   </div>
-  <figcaption>Each cell represents one day; red outlines mark milestones. The rightmost column is partially filled, with later days not yet recorded. Fictional example.</figcaption>
+  <figcaption>Each cell represents one day, and red outlines mark milestones. The rightmost column shows a week in progress. The cells below the latest entry have no records yet. The example is fictional.</figcaption>
 </figure>
 </div>
 </section>
 
-<section class="pl-chapter" id="process"><h2>5. Development process</h2>
+<section class="pl-chapter" id="process"><h2>Development process</h2>
 <div class="pl-feature" id="research"><h3>Define the roles of logging and sharing through research</h3>
 <p>I used ChatGPT to research existing apps and clarify the problem and approach. In the research I did at the time, I found time-tracking apps but no sharing feature suited to communicating with my teacher. I developed the concept through that conversation, wrote a specification, and gave it to Codex to implement the first version.</p>
 </div>
 <div class="pl-feature" id="evolution"><h3>Refine the first version to keep the controls in view</h3>
 <p>I tried the AI-generated first version myself and requested changes to the UI and UX. I brought the timing information and stop control, previously displayed separately, into the category cards and made today’s practice time more prominent. I also explored layouts that kept the entire control panel visible on the screen.</p>
-<figure class="pl-evolution pl-evolution--comparison"><div class="pl-evolution__screens"><div><a href="../../works/practice-log-n-share/assets/initial-log.webp"><img src="../../works/practice-log-n-share/assets/initial-log.webp" width="393" height="852" loading="lazy" decoding="async" alt="Initial version on September 9. Six small category cards and today&#x27;s total of 40 minutes occupy separate areas of the Log screen."></a><p>Initial version</p></div><div><a href="../../works/practice-log-n-share/assets/log-40min.webp"><img src="../../works/practice-log-n-share/assets/log-40min.webp" width="393" height="852" loading="lazy" decoding="async" alt="Revised version on September 21. Each large card shows a category and today’s practice time. The active score-reading timer shows 10 minutes and is highlighted."></a><p>Revised version</p></div></div><figcaption>Both versions show the same fictional data: six categories and 40 minutes of practice today.<br>The revised version brings the timing information and stop control into the category cards.</figcaption></figure>
+<figure class="pl-evolution pl-evolution--comparison"><div class="pl-evolution__screens"><div><a href="assets/initial-log.webp"><img src="assets/initial-log.webp" width="393" height="852" loading="lazy" decoding="async" alt="Initial version on September 9. Six small category cards and today&#x27;s total of 40 minutes occupy separate areas of the Log screen."></a><p>Initial version</p></div><div><a href="assets/log-40min.webp"><img src="assets/log-40min.webp" width="393" height="852" loading="lazy" decoding="async" alt="Revised version on September 21. Each large card shows a category and today’s practice time. The active score-reading timer shows 10 minutes and is highlighted."></a><p>Revised version</p></div></div><figcaption>Both versions show the same fictional data: six categories and 40 minutes of practice today.<br>In the revised version, I moved the timing information and stop control from a separate area onto the category cards.</figcaption></figure>
 <p>I used a black background for a screen that stays open during practice, with category colors intended to give it a cheerful feel.</p>
 </div>
 <div class="pl-feature" id="touch"><h3>Compare the feel of scrolling before choosing an approach</h3>
 <p>Words and images alone were not enough to achieve the feeling I wanted: smooth movement that settles firmly into place. I built a tuning tool with AI so I could test different scrolling methods and parameter values myself. On an iPhone, I compared where scrolling came to rest, looking for a position that kept the entire control panel visible. I chose the browser’s native scroll snapping and used it in the app.</p>
-<figure class="pl-tuner"><a href="../../works/practice-log-n-share/assets/scroll-tuner.webp"><img src="../../works/practice-log-n-share/assets/scroll-tuner.webp" width="1005" height="602" loading="lazy" decoding="async" alt="Scroll-tuning tool. Controls for five snapping methods and their parameters sit beside a phone preview used to test the scrolling behavior."></a><figcaption>I changed the scrolling methods and parameters to compare how they came to rest on an iPhone.</figcaption></figure>
+<figure class="pl-tuner"><a href="assets/scroll-tuner.webp"><img src="assets/scroll-tuner.webp" width="1005" height="602" loading="lazy" decoding="async" alt="Scroll-tuning tool. Controls for five snapping methods and their parameters sit beside a phone preview used to test the scrolling behavior."></a><figcaption>I changed the scrolling methods and parameters to compare how they came to rest on an iPhone.</figcaption></figure>
 </div>
 <div class="pl-feature" id="review"><h3>Use independent reviews and decide what to adopt</h3>
-<p>I repeated a review cycle using two independent AI sessions. I checked the issues and improvements suggested by Claude Code, then had Codex verify them and apply the necessary fixes. Some suggestions moved away from the UI and UX I wanted, so I decided what to adopt based on the app’s purpose and how it felt to use.</p>
-<p>I repeated this process about 15 times. When the AI reviews no longer identified major defects, I took that as one reason to conclude this round of improvements.</p>
+<p>I used two independent AI sessions for each round of review. I checked the issues Claude Code flagged and the improvements it suggested, then had Codex verify the findings and make any necessary fixes. Suggestions didn’t always fit the UI or UX I had in mind, so I decided what to adopt based on the app’s purpose and how it felt to use.<br>* I repeated this process about 15 times. When the AI reviews stopped flagging major issues, I took that as one sign that it was time to pause revisions.</p>
 </div>
 </section>
 
-<section class="pl-chapter" id="reflection"><h2>6. Experience and next steps</h2>
+<section class="pl-chapter" id="reflection"><h2>Results and next steps</h2>
 <h3>Opening the app became part of starting practice</h3>
 <p>I installed the app on my iPhone and used it in my daily practice to check how easy it was to log time with one tap while holding the instrument. Opening it at the start of practice became a positive habit. Reviewing the order of activities and how I divided my time, while keeping the next lesson date in mind, helps me plan my practice.</p>
 <h3>My teacher asked for more detailed records</h3>
@@ -337,19 +347,19 @@
 <p>I am considering subcategories such as “Pentatonic scales” under “Scales,” while exploring how to keep logging simple. For the Share screen, I am also considering a hierarchy of categories and subcategories in place of the daily table.</p>
 </section>
 
-<aside class="pl-resources" id="slides" aria-labelledby="resources-title"><h2 id="resources-title">7. Project slides (Japanese)</h2>
+<aside class="pl-resources" id="slides" aria-labelledby="resources-title"><h2 id="resources-title">Project slides (for reference)</h2>
 <figure class="pl-slides bleed">
       <ol class="pl-slides__strip" tabindex="0" aria-label="Project slides in Japanese">
-        <li><a href="../../works/practice-log-n-share/assets/slides/slide-01.webp"><img src="../../works/practice-log-n-share/assets/slides/slide-01.webp" width="2000" height="1500" loading="lazy" decoding="async" alt="Slide 1. Cover: Developing an app to log practice and share it with a music teacher. Takafumi Horiuchi."></a></li>
-        <li><a href="../../works/practice-log-n-share/assets/slides/slide-02.webp"><img src="../../works/practice-log-n-share/assets/slides/slide-02.webp" width="2000" height="1500" loading="lazy" decoding="async" alt="Slide 2. Overview: Log records practice; Share shows it to the teacher. My role, project timeline, and tools."></a></li>
-        <li><a href="../../works/practice-log-n-share/assets/slides/slide-03.webp"><img src="../../works/practice-log-n-share/assets/slides/slide-03.webp" width="2000" height="1500" loading="lazy" decoding="async" alt="Slide 3. Background: Communicating my saxophone practice clearly to my teacher. Problems with a paper journal and existing apps."></a></li>
-        <li><a href="../../works/practice-log-n-share/assets/slides/slide-04.webp"><img src="../../works/practice-log-n-share/assets/slides/slide-04.webp" width="2000" height="1500" loading="lazy" decoding="async" alt="Slide 4. Approach: One-tap logging and visual summaries that are clear at a glance. Showing accumulated practice over a day and over months and years."></a></li>
-        <li><a href="../../works/practice-log-n-share/assets/slides/slide-05.webp"><img src="../../works/practice-log-n-share/assets/slides/slide-05.webp" width="2000" height="1500" loading="lazy" decoding="async" alt="Slide 5. Four uses of AI: research, initial implementation, a tool for tuning interactions, and implementation improvements."></a></li>
-        <li><a href="../../works/practice-log-n-share/assets/slides/slide-06.webp"><img src="../../works/practice-log-n-share/assets/slides/slide-06.webp" width="2000" height="1500" loading="lazy" decoding="async" alt="Slide 6. Collaborating with AI: researching existing apps and refining the concept through dialogue."></a></li>
-        <li><a href="../../works/practice-log-n-share/assets/slides/slide-07.webp"><img src="../../works/practice-log-n-share/assets/slides/slide-07.webp" width="2000" height="1500" loading="lazy" decoding="async" alt="Slide 7. Initial implementation: comparing AI-generated V0 with V1, revised through repeated feedback on layout and color."></a></li>
-        <li><a href="../../works/practice-log-n-share/assets/slides/slide-08.webp"><img src="../../works/practice-log-n-share/assets/slides/slide-08.webp" width="2000" height="1500" loading="lazy" decoding="async" alt="Slide 8. Tuning interactions: Building a tool with AI to compare scrolling speed and stopping behavior myself."></a></li>
-        <li><a href="../../works/practice-log-n-share/assets/slides/slide-09.webp"><img src="../../works/practice-log-n-share/assets/slides/slide-09.webp" width="2000" height="1500" loading="lazy" decoding="async" alt="Slide 9. Implementation improvements: Repeated reviews by Claude Code and checks and fixes by Codex, with me deciding what to adopt."></a></li>
-        <li><a href="../../works/practice-log-n-share/assets/slides/slide-10.webp"><img src="../../works/practice-log-n-share/assets/slides/slide-10.webp" width="2000" height="1500" loading="lazy" decoding="async" alt="Slide 10. Results and next steps: use in my own practice, feedback from my teacher, and consideration of subcategories for more detailed records."></a></li>
+        <li><a href="assets/slides/slide-01.webp"><img src="assets/slides/slide-01.webp" width="2000" height="1500" loading="lazy" decoding="async" alt="Slide 1. Cover: Developing an app to log practice and share it with a music teacher. Takafumi Horiuchi."></a></li>
+        <li><a href="assets/slides/slide-02.webp"><img src="assets/slides/slide-02.webp" width="2000" height="1500" loading="lazy" decoding="async" alt="Slide 2. Overview: Log records practice; Share shows it to the teacher. My role, project timeline, and tools."></a></li>
+        <li><a href="assets/slides/slide-03.webp"><img src="assets/slides/slide-03.webp" width="2000" height="1500" loading="lazy" decoding="async" alt="Slide 3. Background: Communicating my saxophone practice clearly to my teacher. Problems with a paper journal and existing apps."></a></li>
+        <li><a href="assets/slides/slide-04.webp"><img src="assets/slides/slide-04.webp" width="2000" height="1500" loading="lazy" decoding="async" alt="Slide 4. Approach: One-tap logging and visual summaries that are clear at a glance. Showing accumulated practice over a day and over months and years."></a></li>
+        <li><a href="assets/slides/slide-05.webp"><img src="assets/slides/slide-05.webp" width="2000" height="1500" loading="lazy" decoding="async" alt="Slide 5. Four uses of AI: research, initial implementation, a tool for tuning interactions, and implementation improvements."></a></li>
+        <li><a href="assets/slides/slide-06.webp"><img src="assets/slides/slide-06.webp" width="2000" height="1500" loading="lazy" decoding="async" alt="Slide 6. Collaborating with AI: researching existing apps and refining the concept through dialogue."></a></li>
+        <li><a href="assets/slides/slide-07.webp"><img src="assets/slides/slide-07.webp" width="2000" height="1500" loading="lazy" decoding="async" alt="Slide 7. Initial implementation: comparing AI-generated V0 with V1, revised through repeated feedback on layout and color."></a></li>
+        <li><a href="assets/slides/slide-08.webp"><img src="assets/slides/slide-08.webp" width="2000" height="1500" loading="lazy" decoding="async" alt="Slide 8. Tuning interactions: Building a tool with AI to compare scrolling speed and stopping behavior myself."></a></li>
+        <li><a href="assets/slides/slide-09.webp"><img src="assets/slides/slide-09.webp" width="2000" height="1500" loading="lazy" decoding="async" alt="Slide 9. Implementation improvements: Repeated reviews by Claude Code and checks and fixes by Codex, with me deciding what to adopt."></a></li>
+        <li><a href="assets/slides/slide-10.webp"><img src="assets/slides/slide-10.webp" width="2000" height="1500" loading="lazy" decoding="async" alt="Slide 10. Results and next steps: use in my own practice, feedback from my teacher, and consideration of subcategories for more detailed records."></a></li>
       </ol>
     </figure>
 </aside>

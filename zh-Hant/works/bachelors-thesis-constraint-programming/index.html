@@ -52,7 +52,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -67,13 +68,8 @@
       "datePublished": "2019-06-01",
       "inLanguage": "zh-Hant",
       "author": [
-        {
-          "@id": "https://takafumihoriuchi.github.io/#person"
-        },
-        {
-          "@type": "Person",
-          "name": "Kazunori Ueda"
-        }
+        { "@id": "https://takafumihoriuchi.github.io/#person" },
+        { "@type": "Person", "name": "Kazunori Ueda" }
       ],
       "publisher": {
         "@type": "Organization",
@@ -84,9 +80,10 @@
 }
 </script>
 <link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/bachelors-thesis-constraint-programming/page.css">
 <script src="../../../works/home-mark.js" defer></script>
-<script defer src="../../../works/figures.js"></script>
+<script src="../../../works/figures.js" defer></script>
 <script type="module" src="/ascii/ascii-hero.js?v=20260930-2"></script>
 </head>
 <body>
@@ -106,6 +103,7 @@
 
   <header>
     <h1>約束程式設計學士論文</h1>
+    <p class="work-subtitle">從搜尋中移除不可能再次成立的條件，以加快模擬速度的方法</p>
     <p class="dateline">2019年6月</p>
   </header>
 
@@ -122,89 +120,86 @@ o-|\
 
   <section>
     <h2>概要</h2>
-    <p class="lead">模擬中可能發生的事件越多，就越需要反覆檢查大量條件。但如果隨著模擬進行，能確定某個條件不可能再次成立，是否就能安全地略過它？我為混合系統建模語言 HydLa 設計並實作了一種方法，利用變數的變化方向，移除不再需要檢查的條件。</p>
-    <p>在評估模型中，這個方法使執行時間縮短至原始演算法的約一半，且不改變模擬結果。效能改善來自運用問題本身的結構，減少需要考慮的可能性。</p>
-    <p>透過這項研究建立的約束程式設計觀點，至今仍是我處理<a href="../../">作品集</a>中各項專案的基礎：不逐一指定結果，而是定義規則、優先順序與界限，再推導出符合條件的解。</p>
-  </section>
-
-  <hr class="section-break">
-
-  <section>
-    <h2>問題：可能性越多，執行時間越長</h2>
-    <p>HydLa 以數學與邏輯約束描述混合系統，也就是結合連續變化與離散事件的系統。模型不必逐步指定執行程序，而是宣告必須成立的條件，再由模擬器找出符合條件的行為。</p>
-    <p>當模型包含許多條件式規則時，模擬器會反覆檢查大量候選條件。即使某些條件已不可能再次成立，仍會留在候選集合中。模型越大，這些不必要的檢查就帶來越多計算負擔。</p>
-  </section>
-
-  <section>
-    <h2>模型：結合連續與離散變化</h2>
-    <p>彈跳的球是混合系統的一個簡單例子。球在空中時，位置與速度持續變化；碰到地面則觸發離散的反彈事件。恆溫器、汽車與機器人，也在不同尺度上結合了這兩種變化。</p>
-    <p>評估使用的模型，是一顆水平移動的球，在分成多個區段的表面上彈跳。每個區段都有一項條件式規則，讓球到達該範圍時反彈。增加區段數量可讓模型表達更多物件，同時也增加模擬器必須檢查的條件。</p>
-
-    <figure class="paper-figure line-art figure-1">
-      <a href="../../../works/bachelors-thesis-constraint-programming/assets/figure-1.webp"><img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-1.webp" width="950" height="600" alt="HydLa 原始碼，定義一顆水平移動的球，在由 N 個相鄰區段構成的表面上反彈。"></a>
-      <figcaption>簡短的 HydLa 模型描述一顆球，以及由 N 個區段組成的表面；每個區段各有一項帶有守衛條件的約束。</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>瓶頸：條件越多，執行時間越長</h2>
-    <p>只有在特定條件成立時才啟用的規則，稱為「帶有守衛條件的約束」（guarded constraint）。在評估模型中，只有當球到達地面，且水平位置落在某個區段內，該區段的反彈規則才會啟用。</p>
-    <p>區段數量從 10 增加到 200 時，原始模擬器的執行時間大致隨區段數量的平方成長。較大的模型包含更多物件、接觸區域與可能發生的事件，可能使這個問題更加嚴重。</p>
-  </section>
-
-  <section>
-    <h2>調查：96% 的執行時間花在哪裡？</h2>
-    <p>對 100 個區段的模型進行效能分析後發現，<code>FindMinTime</code> 占了總執行時間的 96%。這個程序反覆評估所有候選守衛條件，找出下一個最早可能發生的事件。</p>
-    <p>這項結果指出了明確的改善方向：安全地減少傳給 <code>FindMinTime</code> 的候選條件。目標是在維持模擬結果不變的前提下，只略過已不需要評估的可能性。</p>
-  </section>
-
-  <section>
-    <h2>方法：移除不可能再次成立的條件</h2>
-    <p>想像一顆球沿階梯向下彈跳。一旦越過某一階並繼續向前，那一階就不會再影響球。看圖的人會立刻忽略球後方的階梯，原始演算法卻仍逐一檢查。</p>
+    <p class="lead">像彈跳的球一樣，結合連續變化（下落）與離散切換（反彈）的系統，稱為混合系統。HydLa 是一種以約束（應當成立的條件）而非步驟來描述這類系統行為的語言。在評估使用的模型中，96% 的執行時間用於搜尋「下一個成立的條件」（區段數為 100 時）。</p>
+    <p>因此，我利用數值只朝單一方向變化的特性，設計並實作了一種方法，在執行時從搜尋中移除不可能再次成立的條件。在評估使用的模型中，執行時間約減半，結果則保持不變。</p>
 
     <figure class="paper-figure line-art keeps-colour">
       <a href="../../../works/bachelors-thesis-constraint-programming/assets/figure-2.webp"><img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-2.webp" width="1070" height="438" loading="lazy" decoding="async" alt="紅色軌跡表示球沿黑色階梯向下彈跳。斜線標示的階梯已被越過，不會再影響球。"></a>
-      <figcaption>隨著球向右移動，便能略過後方陰影階梯所對應的守衛條件。</figcaption>
+      <figcaption>沿階梯向下彈跳的球（紅色）。只要球持續向右移動，就不必再檢查已越過階梯的條件（階梯以斜線標示）。</figcaption>
     </figure>
 
-    <p>困難之處是證明被移除的守衛條件之後不會再用到。若只因為條件目前不成立就移除它，一旦日後再次成立，模擬就可能在沒有警告的情況下產生錯誤結果。因此，提出的方法利用單調性，也就是判斷變數在某段時間內是否能保證持續增加或持續減少。</p>
+    <dl class="work-facts">
+      <dt>類型</dt>
+      <dd>學士論文（約束程式設計）</dd>
+      <dt>研究對象</dt>
+      <dd>混合系統建模語言 HydLa 及其模擬器</dd>
+      <dt>負責項目</dt>
+      <dd>方法的設計、實作與評估（論文與 Kazunori Ueda 合著）</dd>
+      <dt>方法</dt>
+      <dd>基於單調性動態削減守衛約束</dd>
+      <dt>發表</dt>
+      <dd><a class="ext" href="https://doi.org/10.11517/pjsai.JSAI2019.0_1E3OS3b02">2019 年度日本人工智慧學會全國大會（第 33 屆，JSAI 2019）</a></dd>
+    </dl>
+  </section>
 
-    <h3>變化方向保持不變時</h3>
-    <p>第一種方法適用於變數在整個模擬期間都朝同一方向變化的情況。在表面分段模型中，球的水平位置始終增加。一旦越過某個區段，該區段的守衛條件就不可能再次成立。模型檢查技術可以在模擬前驗證這項性質，因此執行時能安全地移除已不再相關的守衛條件。</p>
+  <section>
+    <h2>研究模型——區段越多，需要檢查的條件也越多</h2>
+    <p>評估使用的模型是一顆水平移動的球，在分成 <em>N</em> 個區段的表面上彈跳。每個區段都有一項條件式規則（守衛約束）：球在該範圍內落到地面時會反彈。</p>
+    <p>區段數量從 10 增加到 200 時，原始模擬器的執行時間大致隨區段數量的平方成長。</p>
 
-    <figure class="paper-figure line-art keeps-colour figure-3">
-      <img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-3.webp" width="1010" height="345" loading="lazy" decoding="async" alt="紅線從時間 0 的 α 上升至模擬結束時的 β，代表在整個模擬區間內持續增加的變數。">
-      <figcaption>一致單調性表示變化方向在整個模擬區間內保持不變。</figcaption>
-    </figure>
-
-    <h3>變化方向反轉時</h3>
-    <p>許多系統不會永遠朝單一方向變化：變數可能先增加，再反轉方向而減少。因此，論文提出第二種方法：先假設變化方向，再以斷言監測這個假設。方向改變時，重新啟動約束縮減程序，並恢復上一個單調區間中移除的守衛條件。這個方法在本專案中僅完成設計，尚未實作或評估。</p>
-
-    <figure class="paper-figure line-art keeps-colour figure-5">
-      <img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-5.webp" width="1010" height="1490" loading="lazy" decoding="async" alt="五張圖依序呈現最初假設的遞增區間、斷言失敗、新的遞減區間、第二次斷言失敗，以及逐步辨識單調區間的過程。">
-      <figcaption>斷言失敗將變數的行為分成數個區間，每個區間都可視為單調。</figcaption>
+    <figure class="paper-figure line-art figure-1">
+      <a href="../../../works/bachelors-thesis-constraint-programming/assets/figure-1.webp"><img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-1.webp" width="950" height="600" loading="lazy" decoding="async" alt="HydLa 原始碼，定義一顆水平移動的球，在由 N 個相鄰區段構成的表面上反彈。"></a>
+      <figcaption>評估使用的 HydLa 模型。<code>BOUNCE(l,r)</code> 定義一個區段的規則，<code>BOUNCES</code> 則將該規則套用到 <em>N</em> 個相鄰區段。</figcaption>
     </figure>
   </section>
 
   <section>
-    <h2>結果：評估模型的執行時間約減半</h2>
-    <p>我實作了一致單調性的方法，並以表面分段模型評估。兩種演算法的執行時間都隨區段數量增加，但所提方法始終較快。擬合曲線的最高次項係數由 1.1463 降至 0.6083；在這項基準測試中，整體模擬時間約減半。</p>
-    <p>這項結果僅適用於本次基準測試。當模型包含大量帶有守衛條件的物件、能證明變化方向，而且執行過程中有守衛條件永久不再相關時，這個方法才有用。這不代表所有 HydLa 模型都能以兩倍速度執行。</p>
+    <h2>調查——96% 的執行時間用於尋找下一個事件</h2>
+    <p>對 100 個區段的模型進行效能分析後發現，<code>FindMinTime</code> 占了總執行時間的 96%。這個程序評估所有候選條件，找出下一個發生的事件。</p>
+
+    <figure class="paper-figure share-figure">
+      <div class="share" role="img" aria-label="100 個區段的模型的執行時間分布：FindMinTime 占 96%，其他處理占 4%。">
+        <div class="share__labels"><span><code>FindMinTime</code> 96%</span><span>其他 4%</span></div>
+        <div class="share__bar"><span></span><span></span></div>
+      </div>
+      <figcaption>100 個區段的模型的執行時間分布。</figcaption>
+    </figure>
+
+    <p>這讓我將改善範圍限縮到一處：在不改變結果的前提下，減少傳給 <code>FindMinTime</code> 的候選條件。</p>
+  </section>
+
+  <section>
+    <h2>方法——利用數值的單向變化安全移除條件</h2>
+    <p>困難之處在於保證移除的條件日後不再需要。如果僅因條件目前不成立就將其移除，當條件再次成立時，模擬器便會在沒有提示的情況下回傳錯誤結果。</p>
+    <p>因此，我利用了單調性。如果能保證某個數值持續增加（或持續減少），已越過範圍的條件就不可能再次成立。</p>
+    <p>在評估模型中，球的水平位置持續增加。這項性質可在模擬前透過模型檢查技術確認，因此能在執行時安全地移除條件。</p>
+
+    <figure class="paper-figure line-art keeps-colour figure-3">
+      <img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-3.webp" width="1010" height="345" loading="lazy" decoding="async" alt="紅線從時間 0 的 α 上升至模擬結束時的 β，代表在整個模擬區間內持續增加的變數。">
+      <figcaption>單調性表示數值的變化方向在整個模擬區間內保持不變。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>結果——基準測試的執行時間約減半</h2>
+    <p>我實作了這項方法，並在 10 到 200 個區段的模型上與原始演算法比較。兩種方法的執行時間都隨區段數量增加，但所提方法始終較快。擬合曲線的最高次項係數由 1.1463 降至 0.6083，執行時間約減半。</p>
 
     <figure class="paper-figure line-art result-figure">
       <a href="../../../works/bachelors-thesis-constraint-programming/assets/figure-4.webp"><img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-4.webp" width="1060" height="750" loading="lazy" decoding="async" alt="模擬時間與表面區段數量 N 的關係圖。N 從 10 到 200 時，所提方法始終較快。N = 200 時，所提方法約需 250 秒，原始演算法則約需 470 秒。"></a>
-      <figcaption>在評估模型中，所提方法（方形）的執行時間約為原始演算法（圓形）的一半。</figcaption>
+      <figcaption>區段數量 <em>N</em>（橫軸）與模擬時間（縱軸，單位為秒）。圓形代表原始演算法，方形代表所提方法。</figcaption>
     </figure>
   </section>
 
   <section>
     <h2>研究心得</h2>
-    <p>這項研究運用系統行為的已知性質，縮小模擬器需要考慮的可能性集合。在維持結果不變的前提下縮小搜尋空間，是約束程式設計的優勢。</p>
-    <p>本次實作與評估涵蓋變數持續朝單一方向變化的情況。處理方向反轉的方法仍停留在設計階段，尚待評估。除了單調性，其他性質也可能有助於辨識不必要的約束。</p>
-    <p>這段經驗影響了我目前的設計方向：定義 AI 可以搜尋解答的條件與界限。面對複雜結果時，界定哪些因素可以安全地略過，與決定要計算什麼同樣重要。</p>
+    <p>看階梯圖的人會立即忽略球後方的階梯，原始演算法卻持續檢查每一階。我在這項研究中，將人一眼就能做出的判斷，改寫成機器可以安全使用的條件。</p>
+    <p>觀察對象的性質，減少不必要的搜尋。決定哪些事物不必檢查，與決定要計算什麼一樣，都是設計的一環。</p>
   </section>
 
-  <p class="citation publication-citation">Takafumi Horiuchi, Kazunori Ueda, “Dynamic Reduction of Guarded Constraints for the Hybrid Systems Modeling Language HydLa,” 2019 Annual Conference of the Japanese Society for Artificial Intelligence (33rd), 2019. DOI: <a class="ext" href="https://doi.org/10.11517/pjsai.JSAI2019.0_1E3OS3b02">10.11517/pjsai.JSAI2019.0_1E3OS3b02</a></p>
+  <section class="work-materials">
+    <h2>參考資料</h2>
+    <p class="citation">Takafumi Horiuchi, Kazunori Ueda, “Dynamic Reduction of Guarded Constraints for the Hybrid Systems Modeling Language HydLa,” 2019 Annual Conference of the Japanese Society for Artificial Intelligence (33rd), 2019. DOI: <a class="ext" href="https://doi.org/10.11517/pjsai.JSAI2019.0_1E3OS3b02">10.11517/pjsai.JSAI2019.0_1E3OS3b02</a></p>
+  </section>
 
   <nav aria-label="作品集導覽">
     <ul>

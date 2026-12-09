@@ -52,7 +52,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -67,13 +68,8 @@
       "datePublished": "2019-06-01",
       "inLanguage": "de",
       "author": [
-        {
-          "@id": "https://takafumihoriuchi.github.io/#person"
-        },
-        {
-          "@type": "Person",
-          "name": "Kazunori Ueda"
-        }
+        { "@id": "https://takafumihoriuchi.github.io/#person" },
+        { "@type": "Person", "name": "Kazunori Ueda" }
       ],
       "publisher": {
         "@type": "Organization",
@@ -84,9 +80,10 @@
 }
 </script>
 <link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/bachelors-thesis-constraint-programming/page.css">
 <script src="../../../works/home-mark.js" defer></script>
-<script defer src="../../../works/figures.js"></script>
+<script src="../../../works/figures.js" defer></script>
 <script type="module" src="/ascii/ascii-hero.js?v=20260930-2"></script>
 </head>
 <body>
@@ -106,6 +103,7 @@
 
   <header>
     <h1>Bachelorarbeit zur Constraint-Programmierung</h1>
+    <p class="work-subtitle">Ein Verfahren, das die Simulation beschleunigt, indem es Bedingungen aus der Suche entfernt, die nicht erneut erfüllt werden können</p>
     <p class="dateline">Juni 2019</p>
   </header>
 
@@ -122,89 +120,86 @@ o-|\
 
   <section>
     <h2>Überblick</h2>
-    <p class="lead">Je mehr mögliche Ereignisse eine Simulation umfasst, desto mehr Bedingungen muss sie wiederholt auswerten. Doch wenn ihr Verlauf erkennen lässt, dass eine Bedingung nie wieder erfüllt werden kann, lässt sie sich dann gefahrlos überspringen? Für HydLa, eine Modellierungssprache für hybride Systeme, habe ich ein Verfahren entworfen und implementiert, das anhand der Änderungsrichtung von Variablen Bedingungen entfernt, die nicht mehr geprüft werden müssen.</p>
-    <p>Im untersuchten Modell verkürzte das Verfahren die Laufzeit auf ungefähr die Hälfte der Laufzeit des ursprünglichen Algorithmus, ohne die Simulationsergebnisse zu verändern. Diese Verbesserung entstand dadurch, dass die Struktur des Problems genutzt wurde, um die Zahl der zu berücksichtigenden Möglichkeiten zu verringern.</p>
-    <p>Die Perspektive der Constraint-Programmierung, die ich in dieser Forschung entwickelt habe, prägt heute meinen Ansatz für die Projekte in <a href="../../">meinem Portfolio</a>: Statt jedes Ergebnis direkt vorzugeben, werden Regeln, Prioritäten und Grenzen definiert und daraus Lösungen abgeleitet, die diese erfüllen.</p>
-  </section>
-
-  <hr class="section-break">
-
-  <section>
-    <h2>Problem: Mehr Möglichkeiten bedeuten längere Laufzeiten</h2>
-    <p>HydLa beschreibt hybride Systeme, die kontinuierliche Veränderungen und diskrete Ereignisse verbinden, durch mathematische und logische Constraints. Anstatt jeden Verfahrensschritt vorzugeben, legt das Modell die Bedingungen fest, die gelten müssen. Der Simulator ermittelt ein Verhalten, das sie erfüllt.</p>
-    <p>Bei Modellen mit vielen bedingten Regeln prüft der Simulator wiederholt eine große Menge möglicher Kandidaten. Darin verbleiben auch Bedingungen, die nicht mehr erfüllt werden können. Mit wachsendem Modell verursachen diese unnötigen Prüfungen zusätzlichen Rechenaufwand.</p>
-  </section>
-
-  <section>
-    <h2>Modell: Kontinuierliche und diskrete Veränderungen verbinden</h2>
-    <p>Ein springender Ball ist ein einfaches Beispiel für ein hybrides System. In der Luft verändern sich Position und Geschwindigkeit kontinuierlich; der Kontakt mit dem Boden löst ein diskretes Aufprallereignis aus. Auch Thermostate, Autos und Roboter verbinden diese beiden Arten von Veränderung, jeweils in anderen Größenordnungen.</p>
-    <p>Für die Auswertung wurde ein Modell verwendet, in dem sich ein Ball horizontal bewegt und über eine in Segmente unterteilte Fläche springt. Jedes Segment besitzt eine bedingte Regel, die den Ball abprallen lässt, sobald er diesen Bereich erreicht. Zusätzliche Segmente ermöglichen die Darstellung weiterer Objekte, erhöhen aber auch die Zahl der vom Simulator zu prüfenden Bedingungen.</p>
-
-    <figure class="paper-figure line-art figure-1">
-      <a href="../../../works/bachelors-thesis-constraint-programming/assets/figure-1.webp"><img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-1.webp" width="950" height="600" alt="HydLa-Quellcode für einen Ball, der sich horizontal bewegt und auf einer in N benachbarte Segmente unterteilten Fläche springt."></a>
-      <figcaption>Ein kurzes HydLa-Modell beschreibt einen Ball und eine in N Segmente unterteilte Fläche. Jedem Segment ist ein Guarded Constraint zugeordnet.</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>Engpass: Mehr Bedingungen verlängern die Laufzeit</h2>
-    <p>Eine Regel, die erst bei erfüllter Bedingung aktiv wird, heißt Guarded Constraint. Im untersuchten Modell wird die Abprallregel eines Segments nur dann aktiv, wenn der Ball den Boden erreicht und seine horizontale Position innerhalb dieses Segments liegt.</p>
-    <p>Als die Zahl der Segmente von 10 auf 200 stieg, wuchs die Laufzeit des ursprünglichen Simulators ungefähr quadratisch mit dieser Zahl. Größere Modelle können dieses Problem verstärken, weil sie mehr Objekte, Kontaktbereiche und mögliche Ereignisse enthalten.</p>
-  </section>
-
-  <section>
-    <h2>Untersuchung: Wohin gingen 96 % der Laufzeit?</h2>
-    <p>Eine Laufzeitanalyse des Modells mit 100 Segmenten zeigte, dass <code>FindMinTime</code> 96 % der gesamten Laufzeit beanspruchte. Diese Routine bestimmt das frühestmögliche nächste Ereignis, indem sie wiederholt alle infrage kommenden Guard-Bedingungen auswertet.</p>
-    <p>Daraus ergab sich ein gezielter Ansatz zur Verbesserung: die an <code>FindMinTime</code> übergebene Kandidatenmenge sicher verkleinern. Es sollten nur Möglichkeiten übersprungen werden, die nicht mehr geprüft werden mussten; die Simulationsergebnisse sollten erhalten bleiben.</p>
-  </section>
-
-  <section>
-    <h2>Ansatz: Bedingungen entfernen, die nicht erneut erfüllt werden können</h2>
-    <p>Man stelle sich einen Ball vor, der eine Treppe hinunterspringt. Sobald er eine Stufe passiert hat und sich weiter vorwärtsbewegt, kann diese Stufe ihn nicht mehr beeinflussen. Wer die Abbildung betrachtet, lässt die Stufen hinter dem Ball sofort außer Acht; der ursprüngliche Algorithmus prüfte weiterhin jede einzelne.</p>
+    <p class="lead">Ein System wie ein springender Ball, in dem kontinuierliche Veränderungen (Fallen) und diskrete Übergänge (Abprallen) zusammenkommen, wird als hybrides System bezeichnet. HydLa ist eine Sprache, die dieses Verhalten nicht als Abfolge von Schritten, sondern als Constraints (Bedingungen, die erfüllt sein müssen) beschreibt. Im untersuchten Modell mit 100 Segmenten wurden 96 % der Laufzeit für die Suche nach der Bedingung verwendet, die als Nächstes erfüllt wird.</p>
+    <p>Ich habe daher ein Verfahren entwickelt und implementiert, das anhand von Werten, die sich nur in eine Richtung verändern, Bedingungen erkennt, die nicht erneut erfüllt werden können, und sie während der Ausführung aus der Suche entfernt. Im untersuchten Modell halbierte sich dadurch die Laufzeit ungefähr, ohne dass sich die Ergebnisse änderten.</p>
 
     <figure class="paper-figure line-art keeps-colour">
       <a href="../../../works/bachelors-thesis-constraint-programming/assets/figure-2.webp"><img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-2.webp" width="1070" height="438" loading="lazy" decoding="async" alt="Eine rote Bahn zeigt einen Ball, der schwarze Treppenstufen hinunterspringt. Die schraffierten Stufen hat er bereits passiert; sie können ihn nicht mehr beeinflussen."></a>
-      <figcaption>Während sich der Ball nach rechts bewegt, kann die Guard-Bedingung einer schraffierten Stufe hinter ihm übersprungen werden.</figcaption>
+      <figcaption>Ein Ball springt eine Treppe hinunter (rot). Solange er sich weiter nach rechts bewegt, müssen die Bedingungen für die bereits passierten Stufen (schraffiert) nicht mehr geprüft werden.</figcaption>
     </figure>
 
-    <p>Die Schwierigkeit liegt im Nachweis, dass ein entfernter Guard später nicht wieder gebraucht wird. Ihn allein deshalb zu entfernen, weil er gerade nicht erfüllt ist, könnte unbemerkt zu einem falschen Ergebnis führen, falls er später wieder erfüllt wird. Das vorgeschlagene Verfahren nutzt deshalb Monotonie: Lässt sich garantieren, dass eine Variable über ein bestimmtes Intervall hinweg weiter zunimmt oder abnimmt?</p>
+    <dl class="work-facts">
+      <dt>Art</dt>
+      <dd>Bachelorarbeit (Constraint-Programmierung)</dd>
+      <dt>Untersuchungsgegenstand</dt>
+      <dd>Die Modellierungssprache HydLa für hybride Systeme und ihr Simulator</dd>
+      <dt>Meine Aufgaben</dt>
+      <dd>Entwurf, Implementierung und Evaluation des Verfahrens (Publikation gemeinsam mit Kazunori Ueda verfasst)</dd>
+      <dt>Methode</dt>
+      <dd>Dynamische Reduktion von Guarded Constraints auf Grundlage der Monotonie</dd>
+      <dt>Konferenz</dt>
+      <dd><a class="ext" href="https://doi.org/10.11517/pjsai.JSAI2019.0_1E3OS3b02">33rd Annual Conference of the Japanese Society for Artificial Intelligence (JSAI 2019)</a></dd>
+    </dl>
+  </section>
 
-    <h3>Wenn die Änderungsrichtung gleich bleibt</h3>
-    <p>Der erste Ansatz gilt für Variablen, die sich während der gesamten Simulation nur in eine Richtung ändern. Im Modell mit der segmentierten Fläche nimmt die horizontale Position des Balls stets zu. Hat er ein Segment passiert, kann dessen Guard nie wieder erfüllt werden. Mit Model-Checking-Verfahren lässt sich diese Eigenschaft vor der Simulation nachweisen. Dadurch können Guards während der Ausführung sicher entfernt werden, sobald sie irrelevant werden.</p>
+  <section>
+    <h2>Modell – Mit jedem Segment kommen weitere Bedingungen hinzu</h2>
+    <p>Für die Auswertung verwendete ich ein Modell, in dem sich ein Ball horizontal bewegt und auf einer in <em>N</em> Segmente unterteilten Fläche abprallt. Jedes Segment besitzt eine bedingte Regel (Guarded Constraint): Wenn der Ball in diesem Bereich auf dem Boden aufkommt, prallt er ab.</p>
+    <p>Als die Zahl der Segmente von 10 auf 200 stieg, wuchs die Laufzeit des ursprünglichen Simulators ungefähr quadratisch mit dieser Zahl.</p>
 
-    <figure class="paper-figure line-art keeps-colour figure-3">
-      <img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-3.webp" width="1010" height="345" loading="lazy" decoding="async" alt="Eine rote Linie steigt von α zum Zeitpunkt 0 bis β am Ende der Simulation. Sie stellt eine Variable dar, die über das gesamte simulierte Intervall zunimmt.">
-      <figcaption>Durchgängige Monotonie bedeutet, dass die Änderungsrichtung über das gesamte simulierte Intervall erhalten bleibt.</figcaption>
-    </figure>
-
-    <h3>Wenn sich die Änderungsrichtung umkehrt</h3>
-    <p>Viele Systeme ändern sich nicht unbegrenzt in dieselbe Richtung: Eine Variable kann zunächst zunehmen, ihre Richtung umkehren und anschließend abnehmen. Deshalb wurde in der Arbeit ein zweiter Ansatz vorgeschlagen. Er nimmt eine Änderungsrichtung an und überwacht diese Annahme mit Assertions. Bei einem Richtungswechsel beginnt die Reduktion erneut; dabei werden die im vorherigen monotonen Intervall entfernten Guards wiederhergestellt. Dieser Ansatz wurde im Projekt entworfen, aber weder implementiert noch evaluiert.</p>
-
-    <figure class="paper-figure line-art keeps-colour figure-5">
-      <img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-5.webp" width="1010" height="1490" loading="lazy" decoding="async" alt="Fünf Diagramme zeigen ein zunächst angenommenes steigendes Intervall, eine verletzte Assertion, ein neues fallendes Intervall, eine weitere Verletzung und die schrittweise Bestimmung monotoner Intervalle.">
-      <figcaption>Verletzte Assertions unterteilen den Verlauf in Intervalle, die jeweils als monoton behandelt werden können.</figcaption>
+    <figure class="paper-figure line-art figure-1">
+      <a href="../../../works/bachelors-thesis-constraint-programming/assets/figure-1.webp"><img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-1.webp" width="950" height="600" loading="lazy" decoding="async" alt="HydLa-Quellcode für einen Ball, der sich horizontal bewegt und auf einer in N benachbarte Segmente unterteilten Fläche springt."></a>
+      <figcaption>Das für die Auswertung verwendete HydLa-Modell. <code>BOUNCE(l,r)</code> definiert die Regel für ein Segment, <code>BOUNCES</code> reiht <em>N</em> solcher Regeln aneinander.</figcaption>
     </figure>
   </section>
 
   <section>
-    <h2>Ergebnis: Ungefähr halbierte Laufzeit im untersuchten Modell</h2>
-    <p>Ich habe den Ansatz für durchgängige Monotonie implementiert und am Modell mit der segmentierten Fläche evaluiert. Bei beiden Algorithmen nahm die Laufzeit mit der Zahl der Segmente zu, doch das vorgeschlagene Verfahren war durchgehend schneller. In den angepassten Kurven sank der Koeffizient der höchsten Potenz von 1.1463 auf 0.6083. Insgesamt wurde die Simulationszeit in diesem Benchmark ungefähr halbiert.</p>
-    <p>Dieses Ergebnis gilt für den untersuchten Benchmark. Das Verfahren ist dann nützlich, wenn ein Modell viele Objekte mit Guards enthält, die Änderungsrichtung nachgewiesen werden kann und Guards während der Ausführung dauerhaft irrelevant werden. Daraus folgt nicht, dass jedes HydLa-Modell doppelt so schnell ausgeführt wird.</p>
+    <h2>Untersuchung – 96 % der Laufzeit entfielen auf die Suche nach dem nächsten Ereignis</h2>
+    <p>Eine Laufzeitanalyse des Modells mit 100 Segmenten zeigte, dass <code>FindMinTime</code> 96 % der gesamten Laufzeit beanspruchte. Diese Routine bestimmt das als Nächstes eintretende Ereignis, indem sie alle infrage kommenden Bedingungen auswertet.</p>
+
+    <figure class="paper-figure share-figure">
+      <div class="share" role="img" aria-label="Aufteilung der Laufzeit im Modell mit 100 Segmenten: FindMinTime 96 %, übrige Verarbeitung 4 %.">
+        <div class="share__labels"><span><code>FindMinTime</code> 96 %</span><span>Sonstiges 4 %</span></div>
+        <div class="share__bar"><span></span><span></span></div>
+      </div>
+      <figcaption>Gemessene Aufteilung der Laufzeit im Modell mit 100 Segmenten.</figcaption>
+    </figure>
+
+    <p>Damit ließ sich die Verbesserung auf eine Stelle eingrenzen: Die Zahl der an <code>FindMinTime</code> übergebenen Kandidaten musste reduziert werden, ohne das Ergebnis zu verändern.</p>
+  </section>
+
+  <section>
+    <h2>Methode – Monotone Werte erlauben es, Bedingungen sicher zu entfernen</h2>
+    <p>Die Schwierigkeit besteht darin, sicherzustellen, dass eine entfernte Bedingung später nicht mehr benötigt wird. Wird sie allein deshalb entfernt, weil sie gerade nicht erfüllt ist, kann der Simulator unbemerkt ein falsches Ergebnis liefern, wenn sie erneut erfüllt wird.</p>
+    <p>Dafür nutzte ich die Monotonie. Lässt sich garantieren, dass ein Wert dauerhaft steigt oder dauerhaft fällt, können Bedingungen für bereits durchlaufene Wertebereiche nicht erneut erfüllt werden.</p>
+    <p>Im untersuchten Modell nimmt die horizontale Position des Balls ständig zu. Diese Eigenschaft lässt sich vor der Simulation mit Verfahren der Modellprüfung nachweisen, sodass die Bedingungen während der Ausführung sicher entfernt werden können.</p>
+
+    <figure class="paper-figure line-art keeps-colour figure-3">
+      <img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-3.webp" width="1010" height="345" loading="lazy" decoding="async" alt="Eine rote Linie steigt von α zum Zeitpunkt 0 bis β am Ende der Simulation. Sie stellt eine Variable dar, die über das gesamte simulierte Intervall zunimmt.">
+      <figcaption>Monotonie bedeutet, dass die Änderungsrichtung eines Werts über das gesamte simulierte Intervall erhalten bleibt.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Ergebnis – Die Laufzeit im Benchmark etwa halbiert</h2>
+    <p>Ich habe das Verfahren implementiert und an Modellen mit 10 bis 200 Segmenten mit dem ursprünglichen Algorithmus verglichen. Bei beiden nahm die Laufzeit mit der Zahl der Segmente zu, doch das vorgeschlagene Verfahren war durchgehend schneller. In den angepassten Kurven sank der Koeffizient der höchsten Potenz von 1,1463 auf 0,6083. Die Laufzeit wurde ungefähr halbiert.</p>
 
     <figure class="paper-figure line-art result-figure">
       <a href="../../../works/bachelors-thesis-constraint-programming/assets/figure-4.webp"><img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-4.webp" width="1060" height="750" loading="lazy" decoding="async" alt="Simulationszeit in Abhängigkeit von N, der Zahl der Flächensegmente. Bei 10 bis 200 Segmenten ist das vorgeschlagene Verfahren durchgehend schneller. Für N = 200 benötigt es etwa 250 Sekunden, gegenüber etwa 470 Sekunden beim ursprünglichen Algorithmus."></a>
-      <figcaption>In den untersuchten Modellen benötigt das vorgeschlagene Verfahren (Quadrate) ungefähr halb so viel Zeit wie der ursprüngliche Algorithmus (Kreise).</figcaption>
+      <figcaption>Anzahl der Segmente <em>N</em> (horizontale Achse) und Simulationszeit in Sekunden (vertikale Achse). Kreise stehen für den ursprünglichen Algorithmus, Quadrate für das vorgeschlagene Verfahren.</figcaption>
     </figure>
   </section>
 
   <section>
     <h2>Erkenntnisse</h2>
-    <p>Diese Forschung nutzte bekannte Eigenschaften des Systemverhaltens, um die Menge der vom Simulator zu berücksichtigenden Möglichkeiten zu verkleinern. Den Suchraum einzugrenzen und dabei die Ergebnisse zu erhalten, ist eine Stärke der Constraint-Programmierung.</p>
-    <p>Implementierung und Auswertung beschränkten sich auf Variablen, die sich fortlaufend in eine Richtung änderten. Die Behandlung von Richtungswechseln blieb im Entwurfsstadium und musste noch evaluiert werden. Auch andere Eigenschaften als Monotonie könnten helfen, unnötige Constraints zu erkennen.</p>
-    <p>Diese Erfahrung prägt mein heutiges Interesse daran, die Bedingungen und Grenzen zu gestalten, innerhalb derer KI nach Lösungen suchen kann. Bei komplexen Ergebnissen ist es ebenso wichtig festzulegen, was sicher außer Acht gelassen werden darf, wie zu bestimmen, was berechnet werden soll.</p>
+    <p>Wer die Treppenzeichnung betrachtet, lässt die Stufen hinter dem Ball sofort außer Acht. Der ursprüngliche Algorithmus prüfte jede einzelne davon weiter. In dieser Arbeit habe ich diese intuitive Entscheidung als Bedingung formuliert, die eine Maschine sicher anwenden kann.</p>
+    <p>Unnötige Suche lässt sich reduzieren, indem man die Eigenschaften des untersuchten Systems betrachtet. Zu entscheiden, was nicht geprüft werden muss, ist ebenso Teil der Gestaltung wie die Entscheidung, was berechnet werden soll.</p>
   </section>
 
-  <p class="citation publication-citation">Takafumi Horiuchi und Kazunori Ueda. „Dynamic Reduction of Guarded Constraints for the Hybrid Systems Modeling Language HydLa.“ Tagungsband der 33. Jahrestagung der Japanese Society for Artificial Intelligence, 2019. DOI: <a class="ext" href="https://doi.org/10.11517/pjsai.JSAI2019.0_1E3OS3b02">10.11517/pjsai.JSAI2019.0_1E3OS3b02</a></p>
+  <section class="work-materials">
+    <h2>Quelle</h2>
+    <p class="citation">Takafumi Horiuchi, Kazunori Ueda: „Dynamic Reduction of Guarded Constraints for the Hybrid Systems Modeling Language HydLa“. 33rd Annual Conference of the Japanese Society for Artificial Intelligence, 2019. DOI: <a class="ext" href="https://doi.org/10.11517/pjsai.JSAI2019.0_1E3OS3b02">10.11517/pjsai.JSAI2019.0_1E3OS3b02</a></p>
+  </section>
 
   <nav aria-label="Portfolio-Navigation">
     <ul>

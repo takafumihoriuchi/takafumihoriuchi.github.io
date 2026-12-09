@@ -52,7 +52,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -66,13 +67,8 @@
       "datePublished": "2021-07-01",
       "inLanguage": "id",
       "author": [
-        {
-          "@id": "https://takafumihoriuchi.github.io/#person"
-        },
-        {
-          "@type": "Person",
-          "name": "Katsuya Kanaoka"
-        }
+        { "@id": "https://takafumihoriuchi.github.io/#person" },
+        { "@type": "Person", "name": "Katsuya Kanaoka" }
       ],
       "publisher": {
         "@type": "Organization",
@@ -83,9 +79,10 @@
 }
 </script>
 <link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/masters-thesis-hmi-design/page.css">
 <script src="../../../works/home-mark.js" defer></script>
-<script defer src="../../../works/figures.js"></script>
+<script src="../../../works/figures.js" defer></script>
 <script type="module" src="/ascii/ascii-hero.js?v=20260930-2"></script>
 </head>
 <body>
@@ -105,6 +102,7 @@
 
   <header>
     <h1>Tesis magister tentang desain interaksi manusia–robot</h1>
+    <p class="work-subtitle">Sistem penghindaran tabrakan yang menggunakan bidang pandang operator untuk menentukan area tempat robot boleh menyentuh objek</p>
     <p class="dateline">Juli 2021</p>
   </header>
 
@@ -119,9 +117,101 @@
 
   <section>
     <h2>Gambaran umum</h2>
-    <p class="lead">Pada robot besar yang dioperasikan manusia, sensor lingkungan saja dapat kesulitan membedakan gerakan yang sengaja mendekati objek kerja dari gerakan yang tidak sengaja mendekati hambatan yang luput dari perhatian. Saya merancang sistem pencegahan tabrakan yang menggunakan perkiraan bidang pandang operator sebagai petunjuk niat untuk melakukan kontak, lalu memperlambat atau menghentikan lengan saat mendekati objek di luar bidang tersebut.</p>
-    <p>Objek tidak perlu diklasifikasikan terlebih dahulu sebagai “dapat dioperasikan” atau “dilindungi”; klasifikasinya diperbarui saat operator melihat sekeliling. Dalam prototipe ini, saya menggunakan orientasi headset sebagai perkiraan arah pandangan. Saya mengimplementasikan sistem pada robot humanoid untuk pekerjaan berat setinggi 1,9 meter dan mengonfirmasi perilaku yang diharapkan dalam lima uji demonstrasi. Video demonstrasi memperlihatkan sistem saat bekerja.</p>
-    <p>Saya melakukan penelitian ini selama magang di Jinki Ittai Co., Ltd. untuk tesis magister Design &amp; Engineering di Politecnico di Milano. Penelitian ini saya presentasikan pada Konferensi Tahunan ke-39 Robotics Society of Japan (RSJ2021).</p>
+    <p class="lead">Robot besar yang dikendalikan operator dari dalam perlu menyentuh objek yang dikerjakan, tetapi tidak boleh menyentuh orang atau peralatan di sekitarnya. Saya mengusulkan sistem penghindaran tabrakan yang menentukan perbedaan itu berdasarkan bidang pandang operator saat itu, bukan dengan mendaftarkan setiap objek terlebih dahulu. Lengan robot dapat menyentuh objek yang dilihat operator tanpa pembatasan. Saat mendekati objek yang tidak dilihat operator, lengan akan melambat dan berhenti sebelum menyentuhnya.</p>
+    <p>Saya memasang prototipe sistem pada robot humanoid untuk pekerjaan berat dengan tinggi 1,9 m dan berat 600 kg. Dalam lima uji demonstrasi, saya memastikan bahwa sistem berperilaku sesuai rancangan pada setiap uji.</p>
+
+    <figure class="video-embed">
+      <iframe src="https://www.youtube-nocookie.com/embed/-DvWxzJvK3I" title="Video demonstrasi sistem penghindaran tabrakan berbasis bidang pandang" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      <figcaption>Video demonstrasi pada robot fisik. Lengan berhenti sebelum menyentuh objek di luar bidang pandang operator, lalu operasi dapat dilanjutkan ketika operator melihat objek tersebut.</figcaption>
+    </figure>
+
+    <dl class="work-facts">
+      <dt>Jenis proyek</dt>
+      <dd>Tesis magister (Design &amp; Engineering, Politecnico di Milano)</dd>
+      <dt>Waktu</dt>
+      <dd>2021, selama magang penelitian saya di Jinki Ittai Co., Ltd.</dd>
+      <dt>Peran saya</dt>
+      <dd>Penetapan masalah, desain interaksi, implementasi prototipe, dan pengujian melalui demonstrasi. Robotnya dikembangkan oleh Jinki Ittai Co., Ltd.</dd>
+      <dt>Komponen sistem</dt>
+      <dd>Robot humanoid untuk pekerjaan berat, lidar, headset VR, Unity</dd>
+      <dt>Presentasi</dt>
+      <dd><a class="ext" href="https://ac.rsj-web.org/2021/material/Detailed_RSJ2021_pg_0831.pdf">The 39th Annual Conference of the Robotics Society of Japan <span class="no-break">(RSJ2021)</span></a></dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Masalah — Pendaftaran objek terlebih dahulu demi keselamatan membatasi pekerjaan lapangan</h2>
+    <p>Robot yang dioperasikan manusia dibutuhkan di lingkungan yang belum disiapkan untuk operasi otonom. Di lokasi konstruksi dan daerah bencana, posisi orang dan peralatan berubah, begitu pula objek yang boleh disentuh untuk setiap pekerjaan. Tidak semua yang ada di sekitar robot dapat dipisahkan dengan pagar.</p>
+    <p>Pendekatan penghindaran tabrakan konvensional mengharuskan objek di sekitar robot diklasifikasikan terlebih dahulu sebagai “dapat dioperasikan” atau “dilindungi”. Tanpa klasifikasi tersebut, robot akan menghindari semua kontak; mengklasifikasikan setiap objek memerlukan penyiapan dan kalibrasi khusus untuk tiap lokasi. Persiapan ini mengurangi kepraktisan penggunaan robot di berbagai lokasi.</p>
+  </section>
+
+  <section>
+    <h2>Gagasan: Menggunakan pandangan untuk menentukan kapan kontak diizinkan</h2>
+    <p>Dalam loop kontrol robot yang dikendalikan manusia, sudah ada orang yang menilai situasinya. Saya berpikir bahwa jika arah perhatian orang tersebut dapat disampaikan kepada mesin, niat untuk melakukan kontak dapat diperkirakan selama pekerjaan berlangsung tanpa perlu mendaftarkan objek sebelumnya.</p>
+    <p>Saya menggunakan bidang pandang pusat operator sebagai batas. Objek di dalamnya diklasifikasikan sebagai “dapat dioperasikan”, dengan asumsi bahwa operator menyadari keberadaannya. Objek di luarnya diklasifikasikan sebagai “dilindungi” karena mungkin luput dari perhatian.</p>
+    <p>Sistem tidak menggunakan pandangan untuk memberikan perintah kepada robot. Sebaliknya, area yang diperkirakan disadari operator diterjemahkan menjadi area tempat robot boleh bergerak.</p>
+
+    <figure class="paper-figure line-art figure-1">
+      <a href="../../../works/masters-thesis-hmi-design/assets/figure-1.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-1.webp" width="1136" height="1060" loading="lazy" decoding="async" alt="Gambar dari atas. Di depan robot, bidang pandang pusat operator digambarkan sebagai kerucut. Objek A yang berada di dalam kerucut ditunjukkan dengan penanda putih, sedangkan objek B, C, dan D yang berada di luar ditunjukkan dengan kotak gelap, dengan dua orang berdiri di dalam dan di luar kerucut."></a>
+      <figcaption>Objek A dapat dioperasikan karena berada dalam bidang pandang pusat operator. Objek B, C, dan D berada di luarnya dan dilindungi. Manusia selalu dilindungi, baik di dalam maupun di luar bidang pandang.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Desain perilaku — Tidak berhenti atau mulai bergerak secara mendadak</h2>
+    <p>Saya tidak memperlakukan batas bidang pandang sebagai sakelar hidup-mati sederhana. Saya menetapkan lima aturan perilaku agar operator dapat memperkirakan gerakan robot berikutnya.</p>
+    <ol class="work-list">
+      <li>Objek dalam bidang pandang pusat operator dapat disentuh tanpa pembatasan.</li>
+      <li>Saat mendekati objek di luar bidang pandang, lengan melambat secara bertahap dan berhenti sebelum menyentuhnya.</li>
+      <li>Ketika operator melihat ke arah lengan yang berhenti, pembatasan dilepas secara bertahap.</li>
+      <li>Jika operator mengalihkan pandangan dari objek yang sudah disentuh, pekerjaan tidak dihentikan.</li>
+      <li>Robot tidak boleh mendekati manusia, baik saat operator melihatnya maupun tidak.</li>
+    </ol>
+    <p>Saya menetapkan aturan keempat karena gerakan yang terhenti hanya akibat operator mengalihkan pandangan saat sedang menggenggam justru dapat membuat operasi tidak stabil. Tujuannya bukan memperlambat semua pekerjaan demi keselamatan, melainkan memungkinkan operator menggunakan kekuatan robot sepenuhnya di area yang disadarinya dan melindungi hanya area yang luput dari perhatiannya.</p>
+
+    <figure class="paper-figure line-art figure-2">
+      <a href="../../../works/masters-thesis-hmi-design/assets/figure-2.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-2.webp" width="956" height="1326" loading="lazy" decoding="async" alt="Diagram alur kendali yang dimulai dari gerakan bebas. Keputusan memeriksa apakah ada objek di dekat robot, apakah objek tersebut manusia, apakah manipulator bergerak mendekati manusia itu, dan apakah objek berada dalam area pandang. Cabangnya mengarah ke gerakan presisi, penghentian bertahap, atau penguncian gerakan."></a>
+      <figcaption>Alur pengambilan keputusan. Hanya satu keputusan yang membaca kondisi operator: apakah objek berada dalam area pandang. Semua percabangan lain menggunakan data sensor.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Prototipe — Memeriksa gerakan robot fisik terlebih dahulu di ruang virtual</h2>
+    <p>Saya menggunakan sensor lidar pada robot untuk merekam lingkungan sekitar sebagai awan titik, lalu menyusunnya dalam ruang virtual sebagai voxel dengan deteksi tabrakan. Kembaran digital robot bergerak di ruang itu selaras dengan robot fisik. Ketika lengan kembaran digital mendekati voxel di luar bidang pandang, sistem mengirim peringatan ke robot fisik dan lengannya melambat hingga berhenti.</p>
+    <p>Saya merepresentasikan bidang pandang pusat operator sebagai volume pandang 60° horizontal dan 55° vertikal. Dalam prototipe ini, orientasinya diperkirakan dari arah depan headset VR yang dikenakan operator.</p>
+
+    <figure class="paper-figure">
+      <a href="../../../works/masters-thesis-hmi-design/assets/figure-5.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-5.webp" width="1400" height="1179" loading="lazy" decoding="async" alt="Pemandangan dalam ruang virtual. Voxel kuning merekonstruksi sekeliling, dan area merah transparan bertuliskan 'bidang pandang tengah operator' menembusnya, sementara robot kembaran digital putih merentangkan tangan ke arah rintangan yang berada di luar area tersebut."></a>
+      <figcaption>Ruang virtual. Voxel kuning merepresentasikan lingkungan sekitar yang dipindai, area merah menunjukkan bidang pandang pusat operator, dan robot putih adalah kembaran digital. Lengannya sedang mendekati rintangan di luar bidang pandang.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Evaluasi — Robot bergerak sesuai aturan dalam semua lima uji</h2>
+    <p>Operator mendekatkan lengan ke tiang sambil melihat ke samping. Setelah memastikan bahwa peringatan muncul dan lengan berhenti, operator menghadap ke arah lengan untuk melepas pembatasan. Lalu, sambil tetap melihat bola, operator menggenggamnya di atas tiang. Rangkaian operasi ini diuji lima kali: empat kali oleh operator berpengalaman dan sekali oleh operator yang baru kedua kalinya menaiki robot. Pada semua uji, robot bergerak sesuai aturan.</p>
+
+    <div class="figure-pair bleed">
+      <figure>
+        <a href="../../../works/masters-thesis-hmi-design/assets/figure-3.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-3.webp" width="1400" height="955" loading="lazy" decoding="async" alt="Foto robot. Di bingkai atasnya, operator menaikinya dan menghadap ke samping. Tangan robot berhenti di depan bola biru dan kuning di atas tiang kuning, dan jarak yang tersisa ditunjukkan."></a>
+        <figcaption>Saat mendekati objek yang tidak dilihat operator, lengan berhenti sebelum menyentuhnya.</figcaption>
+      </figure>
+      <figure>
+        <a href="../../../works/masters-thesis-hmi-design/assets/figure-4.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-4.webp" width="1400" height="875" loading="lazy" decoding="async" alt="Foto dari sudut bawah. Operator melihat ke arah bola, dan tangan robot menangkap bola biru dan kuning di atas tiang kuning."></a>
+        <figcaption>Saat objek berada dalam pandangan, operator dapat menyentuhnya dengan gerakan yang sama.</figcaption>
+      </figure>
+    </div>
+
+    <p class="work-note">Evaluasi awal ini memeriksa apakah hubungan antara arah bidang pandang dan izin untuk menyentuh objek berlaku pada robot fisik sesuai rancangan.</p>
+  </section>
+
+  <section>
+    <h2>Pelajaran yang saya peroleh</h2>
+    <p>Dalam penelitian ini, yang saya rancang bukanlah gerakan robot satu per satu, melainkan hubungan antara kesadaran situasional manusia dan batas tindakan mesin. Perilaku yang diizinkan bagi robot terhadap objek yang sama berubah sesuai dengan apakah operator menyadari keberadaan objek tersebut.</p>
+    <p>Menentukan perilaku teknologi dengan menggunakan keadaan manusia sebagai acuan: cara berpikir ini menjadi titik awal bagi karya-karya saya selanjutnya.</p>
+  </section>
+
+  <section class="work-materials">
+    <h2>Sumber</h2>
 
     <!-- The defence deck, rendered to still images rather than embedded as the
          41 MB PDF it was exported from or as the Keynote HTML export, which
@@ -132,14 +222,12 @@
          Slides carry their text as pixels, which the rest of this site refuses
          to do (OPERATIONS.md §2). The exception holds because the deck is a
          reproduction of an artefact, not the page's own prose: every claim it
-         makes is also written out in the sections below, in HTML a translator
+         makes is also written out in the sections above, in HTML a translator
          and a crawler can both read. Each slide links to its own full-size
          image so its smaller type stays reachable. -->
-    <hr class="section-break">
-
     <figure class="deck-figure bleed">
       <ol class="deck" tabindex="0" role="group" aria-label="Salindia presentasi asli dalam bahasa Inggris. Gulir secara horizontal.">
-        <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-01.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-01.webp" width="1600" height="1200" alt="Salindia judul: “Awareness-Based Collision Prevention for Human-Controlled Robotic Manipulation”, program magister Design &amp; Engineering di Politecnico di Milano, 2020–2021."></a></li>
+        <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-01.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-01.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Salindia judul: “Awareness-Based Collision Prevention for Human-Controlled Robotic Manipulation”, program magister Design &amp; Engineering di Politecnico di Milano, 2020–2021."></a></li>
         <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-02.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-02.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Latar belakang: topik tesis muncul selama magang penelitian di Jinki Ittai Co., Ltd., yang mengembangkan robot humanoid untuk pekerjaan berat dengan sistem kendali master–slave."></a></li>
         <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-03.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-03.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Perbandingan robot otonom dan robot yang dioperasikan manusia: robot otonom bekerja secara efisien di lingkungan khusus berpagar, sedangkan robot yang dioperasikan manusia bekerja bersama orang di lingkungan yang lebih sulit diprediksi."></a></li>
         <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-04.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-04.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Statistik dari Eropa, Amerika Serikat, dan Jepang menunjukkan bahwa kontak dengan benda bergerak merupakan bagian yang cukup besar dari kecelakaan di lokasi konstruksi."></a></li>
@@ -155,93 +243,12 @@
         <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-14.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-14.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Langkah berikutnya: mendeteksi manusia di ruang kerja, meneliti cara lain untuk memperkirakan arah pandangan, dan melakukan evaluasi kuantitatif di lapangan."></a></li>
         <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-15.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-15.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Kesimpulan: topik penelitian, kontribusi dan kebaruan metode, serta evaluasi prototipe."></a></li>
       </ol>
-      <figcaption>Salindia asli proyek (bahasa Inggris).</figcaption>
-    </figure>
-  </section>
-
-  <hr class="section-break">
-
-  <section>
-    <h2>Masalah: Penyiapan keselamatan dapat membatasi pekerjaan lapangan</h2>
-    <p>Robot yang dioperasikan manusia dibutuhkan di lingkungan yang belum disiapkan untuk operasi otonom. Di lokasi konstruksi dan daerah bencana, posisi orang dan peralatan serta objek yang perlu disentuh robot berubah-ubah. Agar kekuatan mesin dapat dimanfaatkan, operator harus dapat bekerja dengan objek tersebut sambil menghindari kontak yang tidak disengaja.</p>
-    <p>Pendekatan penghindaran tabrakan yang sudah ada mencakup pemasangan sensor jarak dekat di seluruh robot dan rekonstruksi lingkungan dalam ruang virtual menggunakan sensor kedalaman. Pada pendekatan yang ditelaah di sini, objek harus diklasifikasikan terlebih dahulu sebagai “dapat dioperasikan” atau “dilindungi”. Tanpa klasifikasi tersebut, robot akan menghindari semua kontak; mengklasifikasikan setiap objek memerlukan penyiapan dan kalibrasi khusus untuk tiap lokasi. Persiapan ini mengurangi kepraktisan penggunaan robot di berbagai lokasi.</p>
-  </section>
-
-  <section>
-    <h2>Gagasan: Menggunakan pandangan untuk menentukan kapan kontak diizinkan</h2>
-    <p>Dalam loop kontrol robot yang dikendalikan manusia, sudah ada orang yang menilai situasinya. Saya berpikir jika kita bisa menyampaikan ke mana perhatian manusia tertuju kepada mesin, maka alih-alih mendaftarkan target sebelumnya, mungkin kita bisa memperkirakan niat untuk melakukan kontak selama pekerjaan berlangsung.</p>
-    <p>Saya menggunakan bidang pandang pusat operator sebagai batas. Objek di dalamnya diklasifikasikan sebagai “dapat dioperasikan”, dengan asumsi bahwa operator menyadari keberadaannya. Objek di luarnya diklasifikasikan sebagai “dilindungi” karena mungkin luput dari perhatian. Desain menetapkan bahwa manusia harus selalu dilindungi, terlepas dari arah pandangan.</p>
-    <p>Sistem tidak menggunakan pandangan untuk memberikan perintah secara langsung. Sebaliknya, area tempat operator diasumsikan menyadari keberadaan objek diterjemahkan menjadi kondisi yang membatasi gerakan robot.</p>
-
-    <figure class="paper-figure line-art figure-1">
-      <a href="../../../works/masters-thesis-hmi-design/assets/figure-1.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-1.webp" width="1136" height="1060" loading="lazy" decoding="async" alt="Gambar dari atas. Di depan robot, bidang pandang pusat operator digambarkan sebagai kerucut. Objek A yang berada di dalam kerucut ditunjukkan dengan penanda putih, sedangkan objek B, C, dan D yang berada di luar ditunjukkan dengan kotak gelap, dengan dua orang berdiri di dalam dan di luar kerucut."></a>
-      <figcaption>Diagram asli berbahasa Inggris. Menurut aturan yang diusulkan, objek A dapat dioperasikan karena berada dalam bidang pandang pusat operator. Objek B, C, dan D berada di luarnya dan dilindungi. Manusia selalu diklasifikasikan sebagai dilindungi, terlepas dari posisi maupun arah pandangan operator. Namun, deteksi manusia belum diimplementasikan dalam prototipe ini.</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>Desain interaksi</h2>
-    <p>Sistem memperlakukan pandangan lebih dari sekadar sakelar hidup/mati. Saat lengan mendekati objek di luar bidang pandang operator, gerakannya melambat secara bertahap sesuai jarak dan berhenti sebelum terjadi kontak. Mengarahkan pandangan ke objek kemudian melepaskan pembatasan secara bertahap. Saya merancang transisi ini agar lengan tidak berhenti atau mulai bergerak secara mendadak dan agar perubahan gerak lebih mudah diperkirakan.</p>
-    <p>Mengalihkan pandangan sejenak dari objek yang sudah bersentuhan dengan robot tidak menghentikan pekerjaan. Menghentikan genggaman atau manipulasi hanya karena operator berpaling dapat membuat operasi kurang stabil. Desain memperlakukan gerakan mendekati manusia secara terpisah: gerakan ini harus tetap dibatasi terlepas dari arah pandangan operator. Deteksi manusia belum diimplementasikan dalam prototipe ini.</p>
-    <p>Tujuannya adalah mempertahankan kemampuan robot di area yang disadari operator dan membatasi gerakan di area yang mungkin luput dari perhatiannya. Pendekatan ini dimaksudkan untuk menyeimbangkan keselamatan dan kemudahan operasi tanpa memperlambat semua tindakan.</p>
-
-    <figure class="paper-figure line-art figure-2">
-      <a href="../../../works/masters-thesis-hmi-design/assets/figure-2.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-2.webp" width="956" height="1326" loading="lazy" decoding="async" alt="Diagram alur kendali yang dimulai dari gerakan bebas. Keputusan memeriksa apakah ada objek di dekat robot, apakah objek tersebut manusia, apakah manipulator bergerak mendekati manusia itu, dan apakah objek berada dalam area pandang. Cabangnya mengarah ke gerakan presisi, penghentian bertahap, atau penguncian gerakan."></a>
-      <figcaption>Diagram asli berbahasa Inggris. Hanya satu keputusan dalam diagram alur yang menggunakan masukan aktif operator: apakah objek berada dalam area pandang. Semua percabangan lain menggunakan data sensor pasif. Label keputusan menanyakan apakah ada objek di dekat robot, apakah objek itu manusia, apakah manipulator bergerak mendekatinya, dan apakah objek berada dalam area pandang. Label tindakannya berarti gerakan bebas, gerakan presisi, penghentian bertahap, dan gerakan terkunci; “yes” dan “no” berarti “ya” dan “tidak”.</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>Skenario penggunaan yang diharapkan</h2>
-    <p>Konteks yang dituju adalah lokasi konstruksi dan daerah bencana, tempat mesin mengerahkan gaya besar di dekat manusia. Lingkungan semacam ini sulit dipagari sepenuhnya, dan mendaftarkan setiap objek terlebih dahulu tidak praktis. Mengatur ulang keselamatan setiap kali tata letak berubah akan mengurangi kemampuan adaptasi sistem dan memperlambat penggunaannya dalam situasi mendesak.</p>
-    <p>Klasifikasi berdasarkan pandangan memanfaatkan kesadaran operator dari saat ke saat, alih-alih klasifikasi lingkungan yang tetap. Pendekatan ini berpotensi mengurangi persiapan lokasi sambil membatasi gerakan mendekati objek yang luput dari perhatian. Namun, penelitian ini hanya mengonfirmasi bahwa sistem berperilaku sesuai spesifikasi; dampaknya terhadap pengurangan kecelakaan dalam penggunaan nyata belum dievaluasi.</p>
-  </section>
-
-  <section>
-    <h2>Prototipe dan evaluasi awal</h2>
-
-    <h3>Implementasi</h3>
-    <p>Sistem ini diimplementasikan pada robot setinggi 1,9 m dengan berat 600 kg dan 30 derajat kebebasan, yang memiliki bentuk mirip dengan bagian atas tubuh manusia. Operator menggunakan headset VR dan mengoperasikan robot dengan menyelaraskan pandangan dan arah kepala robot dengan gerakan mereka sendiri.</p>
-    <p>Sensor lidar pada robot merekam ruang kerja sebagai awan titik, yang direpresentasikan di lingkungan virtual sebagai voxel dengan deteksi tabrakan. Kembaran digital menyinkronkan robot virtual dengan mesin fisik. Saya merepresentasikan bidang pandang pusat operator sebagai volume pandang 60° × 55°, menggunakan arah depan headset untuk memperkirakan orientasinya. Ketika lengan mendekati voxel di luar area tersebut, sistem mengirim peringatan ke robot fisik untuk memperlambat atau menghentikan gerakan.</p>
-
-    <figure class="paper-figure">
-      <img src="../../../works/masters-thesis-hmi-design/assets/figure-5.webp" width="1400" height="1179" loading="lazy" decoding="async" alt="Pemandangan dalam ruang virtual. Voxel kuning merekonstruksi sekeliling, dan area merah transparan bertuliskan 'bidang pandang tengah operator' menembusnya, sementara robot kembaran digital putih merentangkan tangan ke arah rintangan yang berada di luar area tersebut.">
-      <figcaption>Lingkungan virtual berisi kembaran digital robot dan awan titik hasil pemindaian. Adegan ini memperlihatkan hambatan di luar perkiraan bidang pandang pusat operator.</figcaption>
+      <figcaption>Salindia presentasi tesis magister (15 salindia, dalam bahasa Inggris). Dapat digulir secara horizontal.</figcaption>
     </figure>
 
-    <h3>Evaluasi awal</h3>
-    <p>Setiap uji mengikuti urutan yang sama: mendekati objek di luar perkiraan bidang pandang operator, mengarahkan headset ke objek setelah lengan berhenti untuk melepaskan pembatasan, lalu menggenggam bola. Operator berpengalaman melakukan empat dari lima uji; satu uji lainnya dilakukan oleh operator yang baru menggunakan kokpit untuk kedua kalinya. Dalam setiap uji, lengan berhenti saat objek berada di luar perkiraan bidang pandang dan dapat melanjutkan gerakan ketika objek masuk ke area tersebut. Uji ini memeriksa apakah perilaku yang diharapkan berfungsi pada robot fisik. Efektivitasnya belum dievaluasi melalui studi pengguna.</p>
-
-    <figure class="paper-figure">
-      <img src="../../../works/masters-thesis-hmi-design/assets/figure-3.webp" width="1400" height="955" loading="lazy" decoding="async" alt="Foto robot. Di bingkai atasnya, operator menaikinya dan menghadap ke samping. Tangan robot berhenti di depan bola biru dan kuning di atas tiang kuning, dan jarak yang tersisa ditunjukkan.">
-      <figcaption>Objek berada di luar perkiraan bidang pandang operator, dan lengan berhenti sebelum mencapainya.</figcaption>
-    </figure>
-
-    <figure class="paper-figure">
-      <img src="../../../works/masters-thesis-hmi-design/assets/figure-4.webp" width="1400" height="875" loading="lazy" decoding="async" alt="Foto dari sudut bawah. Operator melihat ke arah bola, dan tangan robot menangkap bola biru dan kuning di atas tiang kuning.">
-      <figcaption>Ketika objek masuk ke perkiraan bidang pandang operator, gerakan yang sama dapat dilanjutkan tanpa pembatasan.</figcaption>
-    </figure>
+    <p class="citation">Takafumi Horiuchi, Katsuya Kanaoka, “Gaze-based Unintended Contact Prevention for Human-Operated Robots,” The 39th Annual Conference of the Robotics Society of Japan, 2021, 2J2-07. <a class="ext" href="https://ac.rsj-web.org/2021/material/Detailed_RSJ2021_pg_0831.pdf">Program konferensi</a></p>
+    <p class="citation">Saya melakukan penelitian ini selama magang di Jinki Ittai Co., Ltd. sebagai bagian dari program magister Design &amp; Engineering di Politecnico di Milano. Saya sangat berterima kasih kepada kedua organisasi atas kesempatan ini.</p>
   </section>
-
-  <section>
-    <h2>Keterbatasan dan langkah berikutnya</h2>
-    <p>Prototipe belum mencakup deteksi manusia. Meskipun desain menetapkan bahwa manusia harus selalu dilindungi, sistem untuk penggunaan nyata memerlukan cara yang andal untuk mengenali mereka. Prototipe juga menggunakan arah depan headset sebagai perkiraan arah pandangan, sehingga gerakan mata yang terpisah dari gerakan kepala tidak dapat dideteksi.</p>
-    <p>Kamera tetap atau kacamata pintar dengan pelacakan mata akan mengubah kebutuhan perangkat yang dikenakan dan ketepatan perkiraan pandangan. Memperluas sistem ke robot bergerak juga memerlukan pemrosesan awan titik yang memperhitungkan perubahan posisi robot itu sendiri.</p>
-    <p>Evaluasi terbatas pada konfirmasi kualitatif melalui lima percobaan demonstrasi. Untuk menilai keamanan, kecepatan kerja, dan beban operator, diperlukan perbandingan kuantitatif dengan metode konvensional dalam kondisi kerja yang sebenarnya.</p>
-  </section>
-
-  <section>
-    <h2>Pelajaran yang saya peroleh</h2>
-    <p>Penelitian ini menggunakan perkiraan bidang pandang operator untuk menentukan tindakan mesin yang diizinkan. Perilaku robot terhadap objek yang sama berubah sesuai perkiraan kesadaran operator akan objek tersebut. Fokus saya adalah hubungan antara perkiraan kesadaran operator dan ruang lingkup tindakan mesin, bukan gerakan satu per satu.</p>
-    <p>Cara pandang ini terus membentuk karya-karya dalam portofolio saya: memahami kondisi seseorang, menerjemahkannya menjadi batasan yang harus dipatuhi sistem, lalu membiarkan mesin atau AI bekerja di dalam batas tersebut. Penelitian magister saya menjadi titik awal pendekatan ini.</p>
-  </section>
-
-  <section>
-    <h2>Ucapan terima kasih</h2>
-    <p>Saya melakukan penelitian ini selama magang di Jinki Ittai Co., Ltd. sebagai bagian dari program magister Design &amp; Engineering di Politecnico di Milano. Saya berterima kasih kepada kedua organisasi yang telah memungkinkan penelitian ini terlaksana.</p>
-  </section>
-
-  <p class="citation publication-citation">Takafumi Horiuchi, Katsuya Kanaoka, “Gaze-based Unintended Contact Prevention for Human-Operated Robots,” The 39th Annual Conference of the Robotics Society of Japan, 2021, 2J2-07. <a class="ext" href="https://ac.rsj-web.org/2021/material/Detailed_RSJ2021_pg_0831.pdf">Program konferensi</a></p>
 
   <nav aria-label="Navigasi portofolio">
     <ul>

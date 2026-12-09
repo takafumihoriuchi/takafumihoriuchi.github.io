@@ -28,6 +28,7 @@
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="stylesheet" href="../../../style.css">
 <link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/masters-project-piano-action/page.css?v=20260904-6">
 <script src="../../../works/home-mark.js" defer></script>
 <meta property="og:type" content="article">
@@ -55,7 +56,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -68,9 +70,7 @@
       "image": "https://takafumihoriuchi.github.io/works/masters-project-piano-action/assets/og.jpg",
       "datePublished": "2020-01",
       "inLanguage": "zh-Hans",
-      "author": {
-        "@id": "https://takafumihoriuchi.github.io/#person"
-      }
+      "author": { "@id": "https://takafumihoriuchi.github.io/#person" }
     }
   ]
 }
@@ -95,6 +95,7 @@
 
   <header>
     <h1>钢琴击弦机的运动分析</h1>
+    <p class="work-subtitle">通过3D模型仿真，考察手指按下琴键的动作如何转化为琴槌的速度和对琴弦的力</p>
     <p class="dateline">2020年1月</p>
   </header>
 
@@ -116,15 +117,126 @@
 
   <section>
     <h2>概述</h2>
-    <p class="lead">在三角钢琴内部，按下琴键的动作经由多重连杆逐级传递，最终使琴槌向上弹起，转化为琴弦的振动。这套让琴键被按下时能够带动琴槌击弦的杠杆系统，称为「击弦机」。本项目在SolidWorks*上把这套击弦机重建为3D模型，并用运动分析考察琴键上的输入如何转化为琴槌的速度和琴弦的反作用力。</p>
-    <p>分析之前，先依据参考图片从零开始对琴键机构做了3D建模，再用这个模型进行了两项运动分析：一项是下沉的琴键与弹起的琴槌之间的速度关系，另一项是施加在琴键上的力与作用到琴弦上的力之间的关系。3D模型上得到的仿真数值，与依据尺寸和支点位置推算出的理论值相互对照，以确认运动与力在模型内部是怎样传递的。</p>
-    <p class="citation">* SolidWorks：3D CAD系统。在设计阶段即可进行考察零件强度的结构分析，以及确认运动情况的运动分析。</p>
+    <p class="lead">按下钢琴琴键时，动作会经过一系列杠杆传递，使琴槌弹起并击打琴弦。我们三人组成团队，依据剖面图在SolidWorks中重建了这个称为“钢琴击弦机”的机构的3D模型，并通过运动分析考察手指的输入如何转化为琴槌的速度和对琴弦的力。分析结果显示，琴槌的速度约为琴键的4.17倍；以15 N的力按下琴键时，琴弦的最大反作用力为31 N。两项结果都接近根据零件尺寸求得的计算值。</p>
 
-    <hr class="section-break">
+    <figure class="paper-figure model-figure">
+      <img src="../../../works/masters-project-piano-action/assets/model.webp" width="904" height="600" decoding="async" alt="以木纹质感呈现的钢琴击弦机3D模型。长琴键向右前方延伸，后方组装着联动器、顶杆、琴槌和制音器，整体置于框架上。">
+      <figcaption>在SolidWorks中组装的钢琴击弦机3D模型。向右前方延伸的长部件是琴键，按下其前端，后方的琴槌就会抬起。</figcaption>
+    </figure>
+
+    <dl class="work-facts">
+      <dt>类型</dt>
+      <dd>硕士阶段项目</dd>
+      <dt>时间</dt>
+      <dd>2020年1月</dd>
+      <dt>团队</dt>
+      <dd>三人团队。我们共同完成了模型制作、分析和幻灯片制作</dd>
+      <dt>方法与工具</dt>
+      <dd>使用SolidWorks（3D CAD）建模和进行运动分析，并与根据尺寸求得的计算值进行对照</dd>
+      <dt>项目产出</dt>
+      <dd>3D模型、两项分析、17页演示幻灯片（英语）</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>问题——手指的输入传到琴槌时如何变化</h2>
+    <p>演奏者能看到的只有琴键下落的动作。我们将琴键后方发生的转换分成两组输入与输出进行考察。</p>
+
+    <div class="figure-pair bleed">
+      <figure class="paper-figure">
+        <a href="../../../works/masters-project-piano-action/assets/question-velocity.webp"><img src="../../../works/masters-project-piano-action/assets/question-velocity.webp" width="1414" height="620" loading="lazy" decoding="async" alt="钢琴击弦机的侧视图。最右端的琴键前端标有向下的箭头和v key，左上方的琴槌头部标有向上的箭头和v hammer，箭头和文字均为红色。"></a>
+        <figcaption>分析1——速度。琴键前端以一定速度（<em>v</em><sub>key</sub>）下落时，琴槌以多快的速度（<em>v</em><sub>hammer</sub>）上升？</figcaption>
+      </figure>
+      <figure class="paper-figure">
+        <a href="../../../works/masters-project-piano-action/assets/question-force.webp"><img src="../../../works/masters-project-piano-action/assets/question-force.webp" width="1452" height="678" loading="lazy" decoding="async" alt="琴键被按下、琴槌与上方琴弦接触时的侧视图。琴键前端标有向下的箭头和F key，琴槌与琴弦的接触点标有向上的箭头和V string，箭头和文字均为红色。"></a>
+        <figcaption>分析2——力。以一定的力（<em>F</em><sub>key</sub>）按下琴键时，被琴槌击中的琴弦会对琴槌施加多大的反作用力（<em>V</em><sub>string</sub>）？</figcaption>
+      </figure>
+    </div>
+
+    <p>我们将两项结果与把机构简化为杠杆后求得的计算值进行了比较。</p>
+  </section>
+
+  <section>
+    <h2>模型——描摹剖面图，重新组装成可运动的机构</h2>
+    <p>我们没有使用现成的CAD数据，而是以剖面图为底图，逐一制作了9个可动零件和框架。因为要考察运动，就需要自行确定各零件绕哪个支点转动，以及在哪里与下一个零件接触。</p>
+
+    <figure class="paper-figure">
+      <a href="../../../works/masters-project-piano-action/assets/modeling-process.webp"><img src="../../../works/masters-project-piano-action/assets/modeling-process.webp" width="1424" height="932" loading="lazy" decoding="async" alt="SolidWorks界面。左上方是作为参考的钢琴击弦机剖面图，中央将同一剖面图设为半透明底图，并沿其轮廓建立3D模型的零件。左侧显示零件和铰链列表。"></a>
+      <figcaption>将剖面图（左上）设为半透明底图，在其上逐一建立零件。</figcaption>
+    </figure>
+
+    <p>仅仅将零件排列到位，模型还无法运动。我们通过固定约束和旋转约束设定零件之间的关系。原有的54个自由度，因固定2个零件减少12个，因给7个零件设置旋转关节减少35个，剩余7个。</p>
+    <p class="formula" role="math" aria-label="54减12减35等于7">54 − 12 − 35 = 7</p>
+
+    <figure class="paper-figure">
+      <a href="../../../works/masters-project-piano-action/assets/constraints-overview.webp"><img src="../../../works/masters-project-piano-action/assets/constraints-overview.webp" width="1492" height="808" loading="lazy" decoding="async" alt="3D模型中的零件标有英文名称：damper（制音器）、wire（金属丝）、hammer（琴槌）、repetition lever（复振杠杆）、jack（顶杆）、wippen（联动器）、key（琴键）、capstan（调节螺钉）、damper lever（制音杠杆）和frame（框架）。右上角是SolidWorks诊断结果：9个可动零件有54个自由度，7个旋转关节减少35个，2个固定零件减少12个；估计和实际自由度均为7，冗余约束为0。"></a>
+      <figcaption>零件名称与SolidWorks的约束诊断。自由度为7，与手算结果相同；冗余约束为0。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>速度——琴槌的运动速度约为琴键的4倍</h2>
+    <p>在琴键前端施加5 N的向下力后，琴键前端随即达到1,027 mm/s，琴槌达到4,284 mm/s。琴槌的速度约为琴键的4.17倍。</p>
+
+    <figure class="paper-figure line-art keeps-colour">
+      <a href="../../../works/masters-project-piano-action/assets/velocity-graphs.webp"><img src="../../../works/masters-project-piano-action/assets/velocity-graphs.webp" width="1600" height="884" loading="lazy" decoding="async" alt="上下排列的两张速度随时间变化的曲线图，上方为琴键，下方为琴槌。两张图在1.0秒后不久都有一个尖锐峰值，并用红圈标出。标注的峰值分别为琴键每秒1027毫米、琴槌每秒4284毫米。"></a>
+      <figcaption>分析得到的速度（摘自演示幻灯片第13页）。上图为琴键，下图为琴槌。</figcaption>
+    </figure>
+
+    <p>我们也根据尺寸计算了这个速度比。将机构简化为琴键、中间机构和琴槌三个刚体，在3D模型上测量各刚体的支点到接收运动点和传递运动点的半径。将三段的“传递侧半径÷接收侧半径”相乘，就得到速度比。</p>
+    <p class="formula formula-long formula-wrap" role="math" aria-label="琴槌速度除以琴键速度，等于88、78和111的乘积除以200、53和16的乘积，约为4.49"><span>v<sub>hammer</sub> / v<sub>key</sub></span> <span>= (88 × 78 × 111) / (200 × 53 × 16)</span> <span>≈ 4.49</span></p>
+
+    <figure class="paper-figure">
+      <a href="../../../works/masters-project-piano-action/assets/analysis-1-comparison.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-1-comparison.webp" width="1500" height="720" loading="lazy" decoding="async" alt="3D模型的侧视图上叠加了表示三个刚体转动的蓝色圆圈。红色虚线表示支点到各点的半径，标注为r1等于200毫米、r1撇等于88毫米、r2等于53毫米、r2撇等于78毫米、r3等于16毫米、r3撇等于111毫米。"></a>
+      <figcaption>计算所用的六个半径。带撇号的是传递运动一侧的半径，不带撇号的是接收运动一侧的半径。</figcaption>
+    </figure>
+
+    <dl class="piano-stats">
+      <div><dt>琴键（分析）</dt><dd>1,027<small>mm/s</small></dd></div>
+      <div><dt>琴槌（分析）</dt><dd>4,284<small>mm/s</small></dd></div>
+      <div><dt>琴槌（计算）</dt><dd>4,614<small>mm/s</small></dd></div>
+    </dl>
+
+    <p>计算所得的琴槌速度约为琴键的4.49倍，即4,614 mm/s。分析值比这一结果低约7%。</p>
+  </section>
+
+  <section>
+    <h2>力——以15 N按下琴键，琴弦的最大反作用力为31 N</h2>
+    <p>我们在琴键表面向下施加15 N的力，分析琴槌击弦时琴弦的反作用力。反作用力只在击弦瞬间急剧上升，最大值为31 N。</p>
+
+    <div class="figure-pair force-pair bleed">
+      <figure class="paper-figure">
+        <a href="../../../works/masters-project-piano-action/assets/analysis-2-lever.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-2-lever.webp" width="1240" height="522" loading="lazy" decoding="async" alt="从侧面观察的3D模型。沿琴键的红线上标有dk等于195毫米，沿琴槌柄的红线上标有dh等于94毫米。琴键前端有一个向下的F key箭头，琴槌头部有一个向上的V string箭头。"></a>
+        <figcaption>计算使用的两个力臂长度：琴键侧为195 mm，琴槌侧为94 mm。</figcaption>
+      </figure>
+      <figure class="paper-figure line-art keeps-colour">
+        <a href="../../../works/masters-project-piano-action/assets/reaction-force-graph.webp"><img src="../../../works/masters-project-piano-action/assets/reaction-force-graph.webp" width="712" height="522" loading="lazy" decoding="async" alt="琴弦反作用力随时间变化的曲线图，在1.07秒处有一个达到31牛顿的细窄峰值，其余时间反作用力几乎为0。"></a>
+        <figcaption>分析得到的琴弦反作用力。</figcaption>
+      </figure>
+    </div>
+
+    <p>根据杠杆平衡计算，反作用力为31.1 N。计算中，琴键侧力臂长度与输入力的乘积等于琴槌侧力臂长度与反作用力的乘积。</p>
+    <p class="formula formula-long formula-wrap" role="math" aria-label="琴弦的反作用力等于15乘195再除以94，即31.1牛顿"><span>V<sub>string</sub></span> <span>= (15 × 195) / 94</span> <span>= 31.1 N</span></p>
+
+    <dl class="piano-stats">
+      <div><dt>琴键输入力</dt><dd>15<small>N</small></dd></div>
+      <div><dt>琴弦反作用力（分析）</dt><dd>31<small>N</small></dd></div>
+      <div><dt>琴弦反作用力（计算）</dt><dd>31.1<small>N</small></dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>从这个项目中获得的认识</h2>
+    <p>琴键是一种将手指的动作转化为琴槌快速运动的工具。转化的方式取决于支点位置和力臂长度。工具如何响应人的操作，可以从形状和数值的角度加以解释。</p>
+    <p>我不只依靠感觉，而是用可运动的模型来验证人的动作与物体行为之间的关系。这是我在设计中连接技术与人的体验的基础方法。</p>
+  </section>
+
+  <section class="work-materials">
+    <h2>项目资料</h2>
 
     <figure class="deck-figure bleed">
       <ol class="deck" tabindex="0" role="group" aria-label="原始演示幻灯片（英语）：Motion Analysis of the Piano Action，共 17 页。可横向滚动。">
-        <li><a href="../../../works/masters-project-piano-action/assets/slide-01.webp"><img src="../../../works/masters-project-piano-action/assets/slide-01.webp" width="1600" height="1200" alt="标题页：“Motion Analysis of the Piano Action”。"></a></li>
+        <li><a href="../../../works/masters-project-piano-action/assets/slide-01.webp"><img src="../../../works/masters-project-piano-action/assets/slide-01.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="标题页：“Motion Analysis of the Piano Action”。"></a></li>
         <li><a href="../../../works/masters-project-piano-action/assets/slide-02.webp"><img src="../../../works/masters-project-piano-action/assets/slide-02.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="三角钢琴内部的照片，介绍排列在琴键后方的击弦机构。"></a></li>
         <li><a href="../../../works/masters-project-piano-action/assets/slide-03.webp"><img src="../../../works/masters-project-piano-action/assets/slide-03.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="3D模型，展示按下琴键时击弦机各部分如何联动。"></a></li>
         <li><a href="../../../works/masters-project-piano-action/assets/slide-04.webp"><img src="../../../works/masters-project-piano-action/assets/slide-04.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="击弦机的剖面模型，展示按下琴键后琴槌抬起并击打琴弦。"></a></li>
@@ -142,132 +254,11 @@
         <li><a href="../../../works/masters-project-piano-action/assets/slide-16.webp"><img src="../../../works/masters-project-piano-action/assets/slide-16.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="琴弦反作用力最大值31牛顿，与依杠杆原理求得的理论值31.1牛顿的对比。"></a></li>
         <li><a href="../../../works/masters-project-piano-action/assets/slide-17.webp"><img src="../../../works/masters-project-piano-action/assets/slide-17.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="有关击弦机力学模型的参考文献一览。"></a></li>
       </ol>
-      <figcaption>原始汇报幻灯片（英语）。</figcaption>
-    </figure>
-  </section>
-
-  <hr class="section-break">
-
-  <section>
-    <h2>把击弦机做成可供分析的3D模型</h2>
-    <h3>把一次触键变成一次击弦的机构</h3>
-    <p>击弦机是把琴键的向下运动转换为琴槌向上运动的机构。按下琴键后，顶杆螺钉、联动杆、击弦机顶杆、复振杠杆等随之联动，琴槌被抬起并击打琴弦。演奏者看到的只是一次触键，而在其内部，多个零件分别绕着不同的支点转动，在彼此接触中把运动传递下去。</p>
-    <p>三维模型包含琴键、琴槌、顶杆、联动杆、复振杠杆、顶杆螺钉、制音器、制音杠杆、金属丝及其支撑框架。为了模拟运动，需要明确每个零件的支点，以及它与其他零件的接触位置。</p>
-
-    <h3>从剖面图做出3D模型</h3>
-    <p>本项目没有采用现成的CAD数据，而是以击弦机的剖面资料为底图描摹各零件的轮廓，逐个建立3D模型。随后把零件组装为装配体，并设定与实际机构相对应的固定关系和转动关系。这道工序把一个供人观看形状的模型，变成了一个可以施力、可以运动的分析模型。</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/modeling-process.webp"><img src="../../../works/masters-project-piano-action/assets/modeling-process.webp" width="1424" height="932" loading="lazy" decoding="async" alt="在SolidWorks界面中，把作为参考的钢琴击弦机剖面图设为半透明底图，并沿其轮廓建立3D模型。左侧显示着Windows任务栏与零件树。"></a>
-      <figcaption>把作为参考的剖面图置于背面作半透明底图，沿其轮廓在SolidWorks中建立了3D模型。</figcaption>
+      <figcaption>演示幻灯片（共17页，英语），可横向滚动查看。</figcaption>
     </figure>
 
-    <figure class="paper-figure model-figure">
-      <a href="../../../works/masters-project-piano-action/assets/solidworks-model.webp"><img src="../../../works/masters-project-piano-action/assets/solidworks-model.webp" width="1452" height="916" loading="lazy" decoding="async" alt="在Windows上运行的SolidWorks界面。左侧是Windows任务栏与零件树，中央是所建立的钢琴击弦机3D模型。"></a>
-      <figcaption>在SolidWorks上实际建立的击弦机3D模型。</figcaption>
-    </figure>
-
-    <h3>以自由度确认约束条件</h3>
-    <p>除去固定的框架，可动零件共9个，若无约束则合计具有54个自由度。把顶杆螺钉与金属丝固定到其他零件上，减少12个自由度；再以转动副约束其余7个零件，又减少35个。因此，该CAD装配体的自由度为7，如下所示。</p>
-    <p class="formula" role="math" aria-label="54减12减35等于7">54 − 12 − 35 = 7</p>
-    <p>SolidWorks的约束诊断也显示，估计自由度与实际自由度均为7，冗余约束为0。这并不是断定实物击弦机整体自由度的数值，而是确认本项目所设定的零件构成与约束条件确实按预期装配完成。</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/constraints-overview.webp"><img src="../../../works/masters-project-piano-action/assets/constraints-overview.webp" width="1492" height="808" loading="lazy" decoding="async" alt="标注了零件名称的击弦机模型及自由度计算：54 个初始自由度，减去固定连接消除的 12 个和转动副消除的 35 个，剩余 7 个。"></a>
-      <figcaption>零件名称与约束条件。SolidWorks的诊断同样显示模型的自由度为7、冗余约束为0。</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>两项分析——琴键输入如何被转换</h2>
-    <p>模型的行为分两项分析来考察。分析1是「琴键运动的快慢如何转换为琴槌的快慢」，分析2是「施加在琴键上的力如何以琴弦一侧的反作用力呈现」。每次只截取一组输入与输出，就能把复杂连杆机构的行为，化为可用几何速度比与杠杆力平衡来说明的形式。</p>
-    <p>比较的基准，是把机构置换为简单转动构件后的理论计算。理论值与仿真值若相接近，至少可以判断模型内部的运动，符合由所设定的尺寸与约束条件所应当期待的关系。</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/analysis-overview.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-overview.webp" width="1518" height="968" loading="lazy" decoding="async" alt="两幅示意图，表示分析1对应琴键与琴槌的线速度，分析2对应施加在琴键上的力与琴弦的反作用力。"></a>
-      <figcaption>两项分析的输入与输出。分析1比较琴键与琴槌的线速度，分析2比较施加在琴键上的力与琴弦的反作用力。</figcaption>
-    </figure>
-
-    <h3>分析1——琴键的速度在琴槌处被放大了多少</h3>
-    <p>在速度分析中，把复杂的击弦机简化为琴键、以联动杆为中心的中间机构、琴槌这三个在接触中传递运动的刚体。把运动理解为依次从图中的①传到③，多零件构成的机构便可作三级转动来计算。</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/analysis-1-components.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-1-components.webp" width="1206" height="532" loading="lazy" decoding="async" alt="把击弦机以颜色区分为三个刚体的示意图：①琴键、②以联动杆为中心的中间机构、③琴槌。"></a>
-      <figcaption>为便于分析，把机构简化为①琴键、②中间机构、③琴槌这三个刚体。</figcaption>
-    </figure>
-
-    <p>同一刚体上的各点具有相同的角速度。如果 <em>r</em> 为某点到支点的距离，<em>v</em> 为该点的线速度，则 <em>v</em> = <em>ωr</em>。假设速度在接触点处无损耗地传递，将三级机构各自的输出半径与输入半径之比相乘，再乘以琴键速度，即可求得琴槌速度。</p>
-    <p class="formula formula-long" role="math" aria-label="琴槌速度等于r1撇、r2撇、r3撇之积，除以r1、r2、r3之积，再乘以琴键速度">v<sub>hammer</sub> = (r<sub>1</sub>′ r<sub>2</sub>′ r<sub>3</sub>′ / r<sub>1</sub> r<sub>2</sub> r<sub>3</sub>) v<sub>key</sub></p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/analysis-1-radii.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-1-radii.webp" width="1300" height="754" loading="lazy" decoding="async" alt="针对三个刚体，把各支点到输入点与输出点的距离标为r1、r1撇、r2、r2撇、r3、r3撇的示意图。"></a>
-      <figcaption>每个支点到输入点和输出点的距离构成相应的半径。将三级机构各自的输出半径与输入半径之比相乘，便得到整体速度比。</figcaption>
-    </figure>
-
-    <h4>输入条件与观测结果</h4>
-    <p>在SolidWorks Motion Analysis中，于琴键末端向下施加5 N，观测琴键末端与琴槌的线速度。开始施力后不久出现的峰值速度，琴键为1,027 mm/s，琴槌为4,284 mm/s。也就是说，在仿真中琴槌的速度约为琴键的4.17倍。</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/slide-13.webp"><img src="../../../works/masters-project-piano-action/assets/slide-13.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="琴键与琴槌速度随时间变化的两幅曲线图，输入开始后不久的峰值分别标为每秒1027毫米与4284毫米。"></a>
-      <figcaption>琴键与琴槌的线速度。两者都在输入开始后随即达到最大值，且琴槌一侧的速度被放大。</figcaption>
-    </figure>
-
-    <table class="results-table">
-      <caption>分析1的峰值速度</caption>
-      <thead>
-        <tr><th scope="col">观测·计算对象</th><th scope="col">速度</th></tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row">琴键（仿真）</th><td>1,027 mm/s</td></tr>
-        <tr><th scope="row">琴槌（理论计算）</th><td>4,614 mm/s</td></tr>
-        <tr><th scope="row">琴槌（仿真）</th><td>4,284 mm/s</td></tr>
-      </tbody>
-    </table>
-
-    <h4>与理论值的比较</h4>
-    <p>从模型上量得的半径为<em>r</em><sub>1</sub> = 200 mm、<em>r</em><sub>1</sub>′ = 88 mm、<em>r</em><sub>2</sub> = 53 mm、<em>r</em><sub>2</sub>′ = 78 mm、<em>r</em><sub>3</sub> = 16 mm、<em>r</em><sub>3</sub>′ = 111 mm。代入公式后，理想化的速度比约为4.49倍，据此可预测：对应1,027 mm/s的琴键速度，琴槌速度应为4,614 mm/s。</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/analysis-1-comparison.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-1-comparison.webp" width="1500" height="720" loading="lazy" decoding="async" alt="在SolidWorks的3D模型上，标出用于速度比计算的六个半径实测值的示意图。"></a>
-      <figcaption>在3D模型上量得的六个半径。由这些数值算出琴槌的理论速度4,614 mm/s。</figcaption>
-    </figure>
-
-    <p>仿真的琴槌速度为 4,284 mm/s，比理论值低约 7%，但两者呈现出相近的速度放大程度。理论计算将机构简化为三个理想刚体，而仿真分别表示各个零件。仅凭数值差异，尚不能确定差异的成因。</p>
-
-    <h3>分析2——琴键上的力在琴弦一侧如何呈现</h3>
-    <p>第二项分析在琴键表面向下施加15 N，观测击弦时出现在琴弦一侧的反作用力。琴键一侧的输入<em>F</em><sub>key</sub>自1.0秒起上升至15 N，而在击弦的瞬间，琴弦一侧的反作用力<em>V</em><sub>string</sub>出现了最大31 N的峰值。</p>
-
-    <figure class="paper-figure graph-figure line-art">
-      <a href="assets/force-key-graph-zh-Hans.svg"><img src="assets/force-key-graph-zh-Hans.svg" width="1060" height="750" loading="lazy" decoding="async" alt="琴键输入F key随时间变化的说明用曲线图。自1秒起上升，维持15牛顿后回到0牛顿。"></a>
-      <figcaption>琴键一侧的输入<em>F</em><sub>key</sub>。自1.0秒起施力，输入为15 N。</figcaption>
-    </figure>
-
-    <figure class="paper-figure graph-figure line-art">
-      <a href="assets/force-string-graph-zh-Hans.svg"><img src="assets/force-string-graph-zh-Hans.svg" width="1060" height="750" loading="lazy" decoding="async" alt="琴弦一侧反作用力V string随时间变化的说明用曲线图，在击弦的瞬间出现31牛顿的尖锐峰值。"></a>
-      <figcaption>琴弦一侧的反作用力<em>V</em><sub>string</sub>。在击弦的瞬间录得最大31 N。</figcaption>
-    </figure>
-
-    <p>作为对照，利用琴键侧与琴槌侧的力臂长度，进行了简化的杠杆平衡计算。</p>
-    <p class="formula formula-long" role="math" aria-label="杠杆平衡的对照值等于15乘195再除以94，即31.1牛顿">V<sub>string</sub> = (15 × 195) / 94 = 31.1 N</p>
-    <p>输入侧力臂取 195 mm、琴弦侧力臂取 94 mm，所得静态杠杆平衡对照值为 31.1 N，比仿真峰值 31 N 高 0.1 N。要将这一静态计算用于击弦瞬间的反作用力峰值，其适用条件仍需确认。</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/analysis-2-lever.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-2-lever.webp" width="1240" height="522" loading="lazy" decoding="async" alt="力平衡示意图，标出自琴键支点至输入点的195毫米与至琴弦一侧作用点的94毫米。"></a>
-      <figcaption>以 15 N 的琴键输入和对应力臂进行静态杠杆平衡计算，得到对照值 31.1 N，与仿真峰值 31 N 接近。</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>仿真结果与理论值的对照</h2>
-    <h3>两项比较的结果</h3>
-    <p>分析 1 中，琴槌速度的理论值为 4,614 mm/s，仿真值为 4,284 mm/s。分析 2 中，静态杠杆平衡的对照值为 31.1 N，仿真峰值为 31 N。在这两项比较中，三维模型的仿真结果与理论计算均较为接近。</p>
-
-    <h3>如何解读差异</h3>
-    <p>理论计算将击弦机简化为三个刚体，并假定运动与力在接触点处无损耗地传递。仿真则分别表示各个零件。这种建模方式的区别有助于解读结果，但要将剩余差异归因于能量损耗或材料变形，还需确认仿真设置。</p>
-
-    <h3>结论</h3>
-    <p>在琴槌速度与琴弦反作用力的比较中，三维仿真与理论对照值较为接近。在这些比较的范围内，根据剖面图建立的模型再现了由指定几何尺寸与约束条件所预期的运动和力的传递。</p>
-    <p>这个项目贯通了建模的多个阶段：解读剖面图，将零件之间的关系转化为 CAD 约束，再针对不同分析将装配体简化为相应的力学模型。</p>
+    <p class="citation">由Horiuchi、Hou、Sun三人共同制作（按幻灯片封面所列）。</p>
+    <p class="citation">据幻灯片所列，用作底图的剖面图出自Arthur A. Reblitz的《Piano Servicing, Tuning, and Rebuilding: For the Professional, the Student, and the Hobbyist》，Vestal Press，1997年。其他参考文献列于第17页幻灯片。</p>
   </section>
 
   <nav aria-label="作品集导航">

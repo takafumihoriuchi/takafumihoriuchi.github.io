@@ -28,6 +28,7 @@
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="stylesheet" href="../../../style.css">
 <link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/masters-project-piano-action/page.css?v=20260904-6">
 <script src="../../../works/home-mark.js" defer></script>
 <meta property="og:type" content="article">
@@ -55,7 +56,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -68,9 +70,7 @@
       "image": "https://takafumihoriuchi.github.io/works/masters-project-piano-action/assets/og.jpg",
       "datePublished": "2020-01",
       "inLanguage": "id",
-      "author": {
-        "@id": "https://takafumihoriuchi.github.io/#person"
-      }
+      "author": { "@id": "https://takafumihoriuchi.github.io/#person" }
     }
   ]
 }
@@ -95,6 +95,7 @@
 
   <header>
     <h1>Analisis gerak mekanisme aksi piano</h1>
+    <p class="work-subtitle">Meneliti bagaimana gerakan jari yang menekan tuts berubah menjadi kecepatan palu dan gaya pada dawai melalui simulasi model 3D</p>
     <p class="dateline">Januari 2020</p>
   </header>
 
@@ -116,15 +117,126 @@
 
   <section>
     <h2>Ringkasan</h2>
-    <p class="lead">Mekanisme aksi pada piano grand adalah rangkaian tuas yang meneruskan tekanan tuts ke palu. Palu terangkat, memukul dawai, dan membuatnya bergetar. Proyek ini membangun ulang mekanisme tersebut sebagai model 3D di SolidWorks* dan menggunakan analisis gerak untuk menelaah bagaimana masukan pada tuts diteruskan menjadi kecepatan palu dan gaya reaksi pada dawai.</p>
-    <p>Mekanisme dimodelkan dari nol berdasarkan gambar rujukan, lalu ditelaah melalui dua analisis: hubungan antara kecepatan turun tuts dan kecepatan naik palu, serta hubungan antara gaya pada tuts dan gaya reaksi pada dawai. Hasil simulasi dibandingkan dengan nilai teoretis yang dihitung dari dimensi model dan posisi titik tumpu untuk memeriksa bagaimana model meneruskan gerak serta gaya.</p>
-    <p class="citation">* SolidWorks adalah sistem CAD 3D dengan alat untuk analisis struktur komponen dan analisis gerak mekanisme.</p>
+    <p class="lead">Ketika tuts piano ditekan, gerakannya diteruskan melalui beberapa tuas sehingga palu terangkat dan memukul dawai. Dalam tim beranggotakan tiga orang, kami membangun ulang mekanisme yang disebut mekanisme aksi piano ini sebagai model 3D di SolidWorks berdasarkan gambar potongan. Kami menggunakan analisis gerak untuk meneliti bagaimana masukan dari jari berubah menjadi kecepatan palu dan gaya pada dawai. Dalam analisis, palu bergerak sekitar 4,17 kali lebih cepat daripada tuts. Ketika tuts ditekan dengan gaya 15 N, dawai memberikan gaya reaksi maksimum 31 N. Kedua hasil tersebut mendekati nilai yang dihitung dari dimensi komponen.</p>
 
-    <hr class="section-break">
+    <figure class="paper-figure model-figure">
+      <img src="../../../works/masters-project-piano-action/assets/model.webp" width="904" height="600" decoding="async" alt="Model 3D mekanisme aksi piano dengan tekstur serat kayu. Di belakang tuts yang memanjang ke kanan depan, terpasang wippen, jack, palu, dan damper. Seluruh rakitan berada di atas rangka.">
+      <figcaption>Model 3D mekanisme aksi piano yang dirakit di SolidWorks. Komponen panjang yang menjulur ke kanan depan adalah tuts. Menekan ujungnya akan mengangkat palu di belakang.</figcaption>
+    </figure>
+
+    <dl class="work-facts">
+      <dt>Jenis</dt>
+      <dd>Proyek magister</dd>
+      <dt>Waktu</dt>
+      <dd>Januari 2020</dd>
+      <dt>Tim</dt>
+      <dd>Tim beranggotakan tiga orang. Kami bekerja bersama mulai dari membuat model, melakukan analisis, hingga menyiapkan salindia.</dd>
+      <dt>Metode dan alat</dt>
+      <dd>Pemodelan dan analisis gerak dengan SolidWorks (CAD 3D), serta pembandingan dengan perhitungan berdasarkan dimensi komponen</dd>
+      <dt>Hasil</dt>
+      <dd>Model 3D, dua analisis, dan 17 salindia presentasi dalam bahasa Inggris</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Pertanyaan — Bagaimana masukan dari jari berubah hingga sampai ke palu?</h2>
+    <p>Yang terlihat oleh pemain hanyalah gerakan tuts yang turun. Untuk meneliti perubahan yang terjadi di baliknya, kami membaginya menjadi dua pasangan masukan dan keluaran.</p>
+
+    <div class="figure-pair bleed">
+      <figure class="paper-figure">
+        <a href="../../../works/masters-project-piano-action/assets/question-velocity.webp"><img src="../../../works/masters-project-piano-action/assets/question-velocity.webp" width="1414" height="620" loading="lazy" decoding="async" alt="Diagram mekanisme aksi piano dilihat dari samping. Di ujung tuts paling kanan terdapat panah ke bawah dan label v key, sedangkan di kepala palu di kiri atas terdapat panah ke atas dan label v hammer. Panah dan labelnya berwarna merah."></a>
+        <figcaption>Analisis 1 — Kecepatan. Jika ujung tuts turun dengan kecepatan tertentu (<em>v</em><sub>key</sub>), berapa kecepatan palu saat naik (<em>v</em><sub>hammer</sub>)?</figcaption>
+      </figure>
+      <figure class="paper-figure">
+        <a href="../../../works/masters-project-piano-action/assets/question-force.webp"><img src="../../../works/masters-project-piano-action/assets/question-force.webp" width="1452" height="678" loading="lazy" decoding="async" alt="Diagram tampak samping saat tuts ditekan dan palu menyentuh dawai di atasnya. Di ujung tuts terdapat panah ke bawah dan label F key, sedangkan di titik sentuh palu dan dawai terdapat panah ke atas dan label V string. Panah dan labelnya berwarna merah."></a>
+        <figcaption>Analisis 2 — Gaya. Jika tuts ditekan dengan gaya tertentu (<em>F</em><sub>key</sub>), berapa besar gaya reaksi dawai saat dipukul palu (<em>V</em><sub>string</sub>)?</figcaption>
+      </figure>
+    </div>
+
+    <p>Kami membandingkan kedua hasil tersebut dengan nilai yang dihitung dengan menyederhanakan mekanisme menjadi rangkaian tuas sederhana.</p>
+  </section>
+
+  <section>
+    <h2>Model — Menjiplak gambar potongan dan membangun ulang mekanisme yang dapat bergerak</h2>
+    <p>Tanpa menggunakan data CAD yang sudah tersedia, kami membuat sembilan komponen bergerak dan rangka satu per satu dengan gambar potongan sebagai acuan. Untuk meneliti gerakannya, kami perlu menentukan sendiri titik putar setiap komponen dan titik sentuhnya dengan komponen berikutnya.</p>
+
+    <figure class="paper-figure">
+      <a href="../../../works/masters-project-piano-action/assets/modeling-process.webp"><img src="../../../works/masters-project-piano-action/assets/modeling-process.webp" width="1424" height="932" loading="lazy" decoding="async" alt="Di jendela SolidWorks, gambar potongan mekanisme aksi piano yang dijadikan rujukan terlihat di kiri atas. Di tengah, gambar potongan yang sama dipakai sebagai acuan semitransparan, dan komponen model 3D dibuat mengikuti konturnya. Di sebelah kiri tampak daftar komponen dan engsel."></a>
+      <figcaption>Gambar potongan di kiri atas digunakan sebagai acuan semitransparan untuk membuat komponen di atasnya.</figcaption>
+    </figure>
+
+    <p>Menempatkan komponen saja tidak cukup untuk membuat model bergerak. Kami menetapkan hubungan antarkomponen sebagai kekangan tetap dan rotasi. Dari 54 derajat kebebasan, penetapan dua komponen mengurangi 12 dan sambungan rotasi pada tujuh komponen mengurangi 35, sehingga tersisa 7.</p>
+    <p class="formula" role="math" aria-label="54 dikurangi 12 dikurangi 35 sama dengan 7">54 − 12 − 35 = 7</p>
+
+    <figure class="paper-figure">
+      <a href="../../../works/masters-project-piano-action/assets/constraints-overview.webp"><img src="../../../works/masters-project-piano-action/assets/constraints-overview.webp" width="1492" height="808" loading="lazy" decoding="async" alt="Model 3D dengan label komponen damper, wire, hammer, repetition lever, jack, wippen, key, capstan, damper lever, dan frame. Di kanan atas, hasil diagnostik SolidWorks menunjukkan 54 derajat kebebasan untuk 9 komponen bergerak, dikurangi 35 untuk 7 sambungan rotasi dan 12 untuk 2 komponen tetap. Derajat kebebasan perkiraan dan aktual sama-sama 7, dengan 0 kekangan berlebih."></a>
+      <figcaption>Nama komponen dan diagnostik kekangan oleh SolidWorks. Derajat kebebasannya 7, sama seperti hasil perhitungan manual, dan kekangan berlebihnya 0.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Kecepatan — Palu bergerak sekitar 4 kali lebih cepat daripada tuts</h2>
+    <p>Sesaat setelah gaya 5 N diberikan ke bawah pada ujung tuts, ujung tuts mencapai kecepatan 1.027 mm/s dan palu mencapai 4.284 mm/s. Palu bergerak sekitar 4,17 kali lebih cepat daripada tuts.</p>
+
+    <figure class="paper-figure line-art keeps-colour">
+      <a href="../../../works/masters-project-piano-action/assets/velocity-graphs.webp"><img src="../../../works/masters-project-piano-action/assets/velocity-graphs.webp" width="1600" height="884" loading="lazy" decoding="async" alt="Dua grafik kecepatan terhadap waktu tersusun vertikal: tuts di atas dan palu di bawah. Keduanya memiliki puncak tajam sesaat setelah 1,0 detik yang dilingkari merah. Nilai puncaknya tercatat 1.027 milimeter per detik untuk tuts dan 4.284 milimeter per detik untuk palu."></a>
+      <figcaption>Kecepatan yang diperoleh dari analisis, diambil dari salindia ke-13 presentasi. Grafik atas menunjukkan tuts, grafik bawah menunjukkan palu.</figcaption>
+    </figure>
+
+    <p>Kami juga menghitung rasio kecepatan ini dari dimensi komponen. Mekanisme disederhanakan menjadi tiga benda kaku: tuts, mekanisme perantara, dan palu. Pada model 3D, kami mengukur jari-jari dari titik putar ke titik penerima gerakan dan ke titik penerus gerakan. Rasio kecepatan diperoleh dengan mengalikan rasio “jari-jari penerus ÷ jari-jari penerima” pada ketiga tahap.</p>
+    <p class="formula formula-long formula-wrap" role="math" aria-label="Kecepatan palu dibagi kecepatan tuts sama dengan hasil perkalian 88, 78, dan 111 dibagi hasil perkalian 200, 53, dan 16, yaitu sekitar 4,49."><span>v<sub>hammer</sub> / v<sub>key</sub></span> <span>= (88 × 78 × 111) / (200 × 53 × 16)</span> <span>≈ 4.49</span></p>
+
+    <figure class="paper-figure">
+      <a href="../../../works/masters-project-piano-action/assets/analysis-1-comparison.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-1-comparison.webp" width="1500" height="720" loading="lazy" decoding="async" alt="Model 3D dilihat dari samping, dengan lingkaran biru yang menunjukkan rotasi tiga benda kaku. Garis putus-putus merah menunjukkan jari-jari dari titik putar ke masing-masing titik. Labelnya menyatakan r1 sebesar 200 milimeter, r1 prima 88 milimeter, r2 53 milimeter, r2 prima 78 milimeter, r3 16 milimeter, dan r3 prima 111 milimeter."></a>
+      <figcaption>Enam jari-jari yang digunakan dalam perhitungan. Jari-jari bertanda prima berada di sisi penerus gerakan, sedangkan yang tanpa tanda prima berada di sisi penerima.</figcaption>
+    </figure>
+
+    <dl class="piano-stats">
+      <div><dt>Tuts (analisis)</dt><dd>1,027<small>mm/s</small></dd></div>
+      <div><dt>Palu (analisis)</dt><dd>4,284<small>mm/s</small></dd></div>
+      <div><dt>Palu (perhitungan)</dt><dd>4,614<small>mm/s</small></dd></div>
+    </dl>
+
+    <p>Menurut perhitungan, kecepatan palu sekitar 4,49 kali kecepatan tuts, yaitu 4.614 mm/s. Nilai analisis sekitar 7% lebih rendah.</p>
+  </section>
+
+  <section>
+    <h2>Gaya — Gaya 15 N pada tuts menghasilkan gaya reaksi maksimum 31 N pada dawai</h2>
+    <p>Kami memberikan gaya 15 N ke bawah pada permukaan tuts dan menganalisis gaya reaksi dawai saat dipukul palu. Gaya reaksi melonjak tajam hanya pada saat pukulan, dengan nilai maksimum 31 N.</p>
+
+    <div class="figure-pair force-pair bleed">
+      <figure class="paper-figure">
+        <a href="../../../works/masters-project-piano-action/assets/analysis-2-lever.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-2-lever.webp" width="1240" height="522" loading="lazy" decoding="async" alt="Model 3D dilihat dari samping. Garis merah di sepanjang tuts bertuliskan dk = 195 mm, dan garis merah di sepanjang tangkai palu bertuliskan dh = 94 mm. Di ujung tuts terdapat panah F key yang mengarah ke bawah, dan di kepala palu terdapat panah V string yang mengarah ke atas."></a>
+        <figcaption>Dua panjang lengan tuas yang digunakan dalam perhitungan: 195 mm di sisi tuts dan 94 mm di sisi palu.</figcaption>
+      </figure>
+      <figure class="paper-figure line-art keeps-colour">
+        <a href="../../../works/masters-project-piano-action/assets/reaction-force-graph.webp"><img src="../../../works/masters-project-piano-action/assets/reaction-force-graph.webp" width="712" height="522" loading="lazy" decoding="async" alt="Grafik gaya reaksi dawai terhadap waktu, dengan satu puncak sempit yang mencapai 31 newton pada 1,07 detik. Pada waktu lainnya, gaya reaksi hampir 0."></a>
+        <figcaption>Gaya reaksi dawai yang diperoleh dari analisis.</figcaption>
+      </figure>
+    </div>
+
+    <p>Berdasarkan keseimbangan momen pada tuas, gaya reaksinya adalah 31,1 N. Perhitungan ini mengasumsikan bahwa panjang lengan di sisi tuts dikalikan gaya masukan sama dengan panjang lengan di sisi palu dikalikan gaya reaksi.</p>
+    <p class="formula formula-long formula-wrap" role="math" aria-label="Gaya reaksi dawai sama dengan 15 dikali 195 dibagi 94, yaitu 31,1 newton"><span>V<sub>string</sub></span> <span>= (15 × 195) / 94</span> <span>= 31.1 N</span></p>
+
+    <dl class="piano-stats">
+      <div><dt>Gaya masukan pada tuts</dt><dd>15<small>N</small></dd></div>
+      <div><dt>Gaya reaksi dawai (analisis)</dt><dd>31<small>N</small></dd></div>
+      <div><dt>Gaya reaksi dawai (perhitungan)</dt><dd>31.1<small>N</small></dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Perspektif yang saya peroleh dari proyek ini</h2>
+    <p>Tuts adalah alat yang mengubah gerakan jari menjadi gerakan palu yang lebih cepat. Cara perubahan itu terjadi ditentukan oleh posisi titik putar dan panjang lengan tuas. Bagaimana alat merespons tindakan manusia dapat dijelaskan melalui bentuk dan angka.</p>
+    <p>Alih-alih hanya mengandalkan intuisi, saya menggunakan model yang dapat digerakkan untuk memeriksa hubungan antara gerakan tubuh dan perilaku suatu benda. Pendekatan ini menjadi dasar cara saya merancang untuk menghubungkan teknologi dan pengalaman manusia.</p>
+  </section>
+
+  <section class="work-materials">
+    <h2>Dokumentasi</h2>
 
     <figure class="deck-figure bleed">
       <ol class="deck" tabindex="0" role="group" aria-label="17 salindia asli Motion Analysis of the Piano Action dalam bahasa Inggris. Gulir secara horizontal.">
-        <li><a href="../../../works/masters-project-piano-action/assets/slide-01.webp"><img src="../../../works/masters-project-piano-action/assets/slide-01.webp" width="1600" height="1200" alt="Salindia judul: “Motion Analysis of the Piano Action”."></a></li>
+        <li><a href="../../../works/masters-project-piano-action/assets/slide-01.webp"><img src="../../../works/masters-project-piano-action/assets/slide-01.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Salindia judul: “Motion Analysis of the Piano Action”."></a></li>
         <li><a href="../../../works/masters-project-piano-action/assets/slide-02.webp"><img src="../../../works/masters-project-piano-action/assets/slide-02.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Foto bagian dalam piano grand yang memperkenalkan deretan mekanisme aksi di belakang tuts."></a></li>
         <li><a href="../../../works/masters-project-piano-action/assets/slide-03.webp"><img src="../../../works/masters-project-piano-action/assets/slide-03.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Model 3D yang menunjukkan bagaimana bagian-bagian mekanisme bergerak bersama ketika sebuah tuts ditekan."></a></li>
         <li><a href="../../../works/masters-project-piano-action/assets/slide-04.webp"><img src="../../../works/masters-project-piano-action/assets/slide-04.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Model potongan mekanisme aksi piano yang menunjukkan bahwa menekan tuts mengangkat palu hingga memukul dawai."></a></li>
@@ -142,132 +254,11 @@
         <li><a href="../../../works/masters-project-piano-action/assets/slide-16.webp"><img src="../../../works/masters-project-piano-action/assets/slide-16.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Perbandingan gaya reaksi maksimum pada dawai sebesar 31 newton dengan nilai teoretis 31,1 newton dari prinsip tuas."></a></li>
         <li><a href="../../../works/masters-project-piano-action/assets/slide-17.webp"><img src="../../../works/masters-project-piano-action/assets/slide-17.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Daftar rujukan pustaka tentang model mekanika dari mekanisme aksi piano."></a></li>
       </ol>
-      <figcaption>Salindia asli proyek (bahasa Inggris).</figcaption>
-    </figure>
-  </section>
-
-  <hr class="section-break">
-
-  <section>
-    <h2>Dari mekanisme aksi piano ke model yang dapat dianalisis</h2>
-    <h3>Mekanisme yang mengubah satu tekanan tuts menjadi pukulan pada dawai</h3>
-    <p>Mekanisme aksi piano adalah mekanisme yang mengubah gerak turun sebuah tuts menjadi gerak naik sebuah palu. Ketika tuts ditekan, capstan, wippen, jack, dan tuas repetisi bergerak bersama, lalu palu terangkat dan memukul dawai. Yang terlihat oleh pemain adalah satu tekanan tuts; di dalamnya, beberapa komponen berputar pada titik tumpu yang berbeda-beda dan meneruskan gerak melalui kontak.</p>
-    <p>Model 3D mencakup tuts, palu, jack, wippen, tuas repetisi, capstan, peredam, tuas peredam, dan kawat, beserta rangka penopangnya. Untuk memodelkan gerakan, titik tumpu setiap komponen dan titik kontaknya dengan komponen lain harus ditentukan.</p>
-
-    <h3>Membuat model 3D dari gambar potongan</h3>
-    <p>Setiap komponen dimodelkan dari nol dalam 3D dengan menjiplak konturnya pada gambar potongan mekanisme aksi piano. Komponen kemudian dirakit dengan sambungan tetap dan sambungan putar yang sesuai dengan mekanisme fisiknya. Hubungan ini mengubah model geometri menjadi model analisis yang dapat bergerak saat diberi gaya.</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/modeling-process.webp"><img src="../../../works/masters-project-piano-action/assets/modeling-process.webp" width="1424" height="932" loading="lazy" decoding="async" alt="Di jendela SolidWorks, gambar potongan sebuah mekanisme aksi piano dipakai sebagai alas semitransparan, dan model 3D dibangun mengikuti konturnya. Di sebelah kiri tampak bilah tugas Windows dan pohon komponen."></a>
-      <figcaption>Gambar potongan acuan digunakan sebagai lapisan dasar semitransparan untuk menjiplak dan memodelkan komponen di SolidWorks.</figcaption>
+      <figcaption>Salindia presentasi (17 salindia, dalam bahasa Inggris). Dapat digulir secara horizontal.</figcaption>
     </figure>
 
-    <figure class="paper-figure model-figure">
-      <a href="../../../works/masters-project-piano-action/assets/solidworks-model.webp"><img src="../../../works/masters-project-piano-action/assets/solidworks-model.webp" width="1452" height="916" loading="lazy" decoding="async" alt="Jendela SolidWorks yang berjalan di Windows. Di sebelah kiri terdapat bilah tugas Windows dan pohon komponen, dan di tengah model 3D mekanisme aksi piano."></a>
-      <figcaption>Model 3D mekanisme aksi piano yang telah selesai dibuat di SolidWorks.</figcaption>
-    </figure>
-
-    <h3>Memverifikasi derajat kebebasan rakitan</h3>
-    <p>Tanpa menghitung rangka yang terpasang tetap, ada sembilan komponen yang dapat bergerak, yang tanpa kekangan memberikan total 54 derajat kebebasan. Menetapkan capstan dan kawat pada komponen lain mengurangi 12, dan mengekang tujuh komponen sisanya dengan sambungan putar mengurangi 35 lagi. Dengan demikian rakitan CAD ini memiliki 7 derajat kebebasan, sebagai berikut.</p>
-    <p class="formula" role="math" aria-label="54 dikurangi 12 dikurangi 35 sama dengan 7">54 − 12 − 35 = 7</p>
-    <p>Diagnostik kekangan SolidWorks juga melaporkan 7 derajat kebebasan yang diperkirakan dan 7 yang sebenarnya, tanpa kekangan berlebih. Hasil ini mengonfirmasi bahwa komponen dan kekangan yang ditetapkan dalam proyek telah dirakit sesuai rancangan; hasil tersebut tidak menetapkan derajat kebebasan semua mekanisme aksi piano fisik.</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/constraints-overview.webp"><img src="../../../works/masters-project-piano-action/assets/constraints-overview.webp" width="1492" height="808" loading="lazy" decoding="async" alt="Model mekanisme aksi piano dengan nama komponennya dan perhitungan derajat kebebasan: dari 54, sambungan tetap mengurangi 12 dan sambungan putar mengurangi 35, sehingga tersisa 7."></a>
-      <figcaption>Nama komponen dan kekangan. Diagnostik SolidWorks sendiri juga memberi model ini 7 derajat kebebasan dan 0 kekangan berlebih.</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>Dua analisis — bagaimana masukan pada tuts diubah</h2>
-    <p>Perilaku model ditelaah dalam dua analisis terpisah. Analisis 1 menanyakan bagaimana kecepatan gerak tuts diubah menjadi kecepatan palu; analisis 2 menanyakan bagaimana gaya yang diberikan pada tuts muncul sebagai gaya reaksi di sisi dawai. Dengan mengambil satu pasang masukan dan keluaran sekaligus, perilaku rangkaian tuas yang rumit menjadi dapat dijelaskan lewat perbandingan kecepatan secara geometris dan keseimbangan gaya pada tuas.</p>
-    <p>Acuan pembandingnya adalah perhitungan teoretis yang mengganti mekanisme itu dengan elemen berputar sederhana. Jika nilai teoretis dan nilai simulasi berdekatan, setidaknya dapat disimpulkan bahwa gerak di dalam model mengikuti hubungan yang diharapkan dari dimensi dan kekangan yang ditetapkan.</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/analysis-overview.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-overview.webp" width="1518" height="968" loading="lazy" decoding="async" alt="Dua diagram yang menunjukkan bahwa analisis 1 memasangkan kecepatan linier tuts dan palu, sedangkan analisis 2 memasangkan gaya pada tuts dengan gaya reaksi pada dawai."></a>
-      <figcaption>Masukan dan keluaran kedua analisis. Analisis 1 membandingkan kecepatan linier tuts dan palu; analisis 2 membandingkan gaya pada tuts dengan gaya reaksi pada dawai.</figcaption>
-    </figure>
-
-    <h3>Analisis 1: Dari kecepatan tuts ke kecepatan palu</h3>
-    <p>Untuk perhitungan kecepatan, mekanisme disederhanakan menjadi tiga benda tegar: tuts, mekanisme perantara yang berpusat pada <em>wippen</em>, dan palu. Dengan memandang gerakan sebagai rangkaian kontak dari ① hingga ③, rangkaian tuas dapat dianalisis sebagai tiga tahap rotasi.</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/analysis-1-components.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-1-components.webp" width="1206" height="532" loading="lazy" decoding="async" alt="Diagram yang membedakan mekanisme aksi piano dengan warna menjadi tiga benda tegar: ① tuts, ② mekanisme perantara yang berpusat pada wippen, dan ③ palu."></a>
-      <figcaption>Untuk analisis, mekanisme disederhanakan menjadi tiga benda tegar: ① tuts, ② mekanisme perantara, dan ③ palu.</figcaption>
-    </figure>
-
-    <p>Semua titik pada benda tegar memiliki kecepatan sudut yang sama. Jika <em>r</em> adalah jarak dari titik tumpu dan <em>v</em> adalah kecepatan linier pada titik tersebut, maka <em>v</em> = <em>ωr</em>. Dengan mengasumsikan bahwa kecepatan diteruskan tanpa kehilangan pada setiap titik kontak, kecepatan palu dapat dihitung dengan mengalikan rasio jari-jari keluaran terhadap masukan pada ketiga tahap, lalu mengalikan hasilnya dengan kecepatan tuts.</p>
-    <p class="formula formula-long" role="math" aria-label="Kecepatan palu sama dengan hasil kali r satu aksen, r dua aksen, dan r tiga aksen, dibagi hasil kali r satu, r dua, dan r tiga, dikalikan kecepatan tuts">v<sub>hammer</sub> = (r<sub>1</sub>′ r<sub>2</sub>′ r<sub>3</sub>′ / r<sub>1</sub> r<sub>2</sub> r<sub>3</sub>) v<sub>key</sub></p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/analysis-1-radii.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-1-radii.webp" width="1300" height="754" loading="lazy" decoding="async" alt="Diagram yang menandai, untuk ketiga benda tegar, jarak dari tiap titik tumpu ke titik masukan dan titik keluaran sebagai r1, r1 aksen, r2, r2 aksen, r3, dan r3 aksen."></a>
-      <figcaption>Jarak dari setiap titik tumpu ke titik masukan dan keluaran menentukan jari-jarinya. Hasil kali ketiga rasio jari-jari keluaran terhadap masukan memberikan rasio kecepatan keseluruhan.</figcaption>
-    </figure>
-
-    <h4>Kondisi masukan dan hasil pengamatan</h4>
-    <p>Di SolidWorks Motion Analysis, gaya 5 N diberikan ke bawah pada ujung tuts, dan kecepatan linier ujung tuts serta palu diamati. Tepat setelah gaya mulai diberikan, kecepatan puncaknya adalah 1.027 mm/s pada tuts dan 4.284 mm/s pada palu. Jadi dalam simulasi, palu bergerak sekitar 4,17 kali lebih cepat daripada tuts.</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/slide-13.webp"><img src="../../../works/masters-project-piano-action/assets/slide-13.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Dua grafik kecepatan tuts dan palu terhadap waktu, dengan puncak tepat setelah masukan dimulai ditandai pada 1.027 dan 4.284 milimeter per detik."></a>
-      <figcaption>Kecepatan tuts dan palu sama-sama mencapai puncak tepat setelah gaya diberikan. Palu mencapai kecepatan yang lebih tinggi.</figcaption>
-    </figure>
-
-    <table class="results-table">
-      <caption>Kecepatan puncak pada analisis 1</caption>
-      <thead>
-        <tr><th scope="col">Yang diamati atau dihitung</th><th scope="col">Kecepatan</th></tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row">Tuts (simulasi)</th><td>1.027 mm/s</td></tr>
-        <tr><th scope="row">Palu (perhitungan teoretis)</th><td>4.614 mm/s</td></tr>
-        <tr><th scope="row">Palu (simulasi)</th><td>4.284 mm/s</td></tr>
-      </tbody>
-    </table>
-
-    <h4>Perbandingan dengan nilai teoretis</h4>
-    <p>Jari-jari yang diukur dari model adalah <i>r</i><sub>1</sub> = 200 mm, <i>r</i><sub>1</sub>′ = 88 mm, <i>r</i><sub>2</sub> = 53 mm, <i>r</i><sub>2</sub>′ = 78 mm, <i>r</i><sub>3</sub> = 16 mm, dan <i>r</i><sub>3</sub>′ = 111 mm. Memasukkan nilai-nilai ini ke dalam rumus menghasilkan rasio kecepatan ideal sekitar 4,49. Dengan kecepatan tuts 1.027 mm/s, kecepatan palu yang diperkirakan adalah 4.614 mm/s.</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/analysis-1-comparison.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-1-comparison.webp" width="1500" height="720" loading="lazy" decoding="async" alt="Diagram yang menandai, pada model 3D SolidWorks, enam jari-jari terukur yang dipakai dalam perhitungan perbandingan kecepatan."></a>
-      <figcaption>Enam jari-jari yang diukur pada model 3D. Dari nilai-nilai inilah kecepatan teoretis palu 4.614 mm/s dihitung.</figcaption>
-    </figure>
-
-    <p>Kecepatan palu pada simulasi, 4.284 mm/s, sekitar 7% lebih rendah daripada nilai teoretis, tetapi menunjukkan tingkat penguatan kecepatan yang serupa. Perhitungan teoretis menggunakan tiga benda tegar yang diidealkan, sedangkan simulasi merepresentasikan setiap komponen secara terpisah. Selisih numeriknya saja tidak cukup untuk memastikan penyebab perbedaan tersebut.</p>
-
-    <h3>Analisis 2: Dari gaya pada tuts ke gaya reaksi pada dawai</h3>
-    <p>Analisis kedua memberikan gaya 15 N ke bawah pada permukaan tuts dan mengamati gaya reaksi yang muncul di sisi dawai pada saat pukulan. Masukan di sisi tuts, <em>F</em><sub>key</sub>, naik mulai detik 1,0 hingga mencapai 15 N, dan pada saat dawai dipukul gaya reaksi <em>V</em><sub>string</sub> memuncak pada 31 N.</p>
-
-    <figure class="paper-figure graph-figure line-art">
-      <a href="assets/force-key-graph-id.svg"><img src="assets/force-key-graph-id.svg" width="1060" height="750" loading="lazy" decoding="async" alt="Grafik penjelas masukan pada tuts F key terhadap waktu. Naik mulai detik 1, bertahan pada 15 newton, lalu kembali ke 0 newton."></a>
-      <figcaption>Masukan di sisi tuts, <em>F</em><sub>key</sub>. Gaya diberikan mulai detik 1,0, dengan masukan 15 N.</figcaption>
-    </figure>
-
-    <figure class="paper-figure graph-figure line-art">
-      <a href="assets/force-string-graph-id.svg"><img src="assets/force-string-graph-id.svg" width="1060" height="750" loading="lazy" decoding="async" alt="Grafik penjelas gaya reaksi di sisi dawai V string terhadap waktu, dengan puncak tajam 31 newton pada saat pukulan."></a>
-      <figcaption>Gaya reaksi di sisi dawai, <em>V</em><sub>string</sub>. Nilainya mencapai maksimum 31 N pada saat pukulan.</figcaption>
-    </figure>
-
-    <p>Sebagai pembanding, dilakukan perhitungan keseimbangan tuas sederhana menggunakan panjang lengan di sisi tuts dan sisi palu.</p>
-    <p class="formula formula-long" role="math" aria-label="Nilai pembanding keseimbangan tuas sama dengan 15 dikali 195 dibagi 94, yaitu 31,1 newton">V<sub>string</sub> = (15 × 195) / 94 = 31.1 N</p>
-    <p>Dengan panjang lengan 195 mm di sisi masukan dan 94 mm di sisi dawai, diperoleh nilai pembanding keseimbangan tuas statis sebesar 31,1 N. Nilai ini 0,1 N lebih tinggi daripada puncak simulasi sebesar 31 N. Kondisi yang memungkinkan perhitungan statis ini diterapkan pada puncak gaya reaksi sesaat ketika terjadi tumbukan masih perlu dikonfirmasi.</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/analysis-2-lever.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-2-lever.webp" width="1240" height="522" loading="lazy" decoding="async" alt="Diagram keseimbangan gaya yang menunjukkan jarak 195 milimeter dari titik tumpu tuts ke titik masukan dan 94 milimeter ke titik kerja di sisi dawai."></a>
-      <figcaption>Perhitungan pembanding keseimbangan tuas statis dengan masukan 15 N pada tuts dan panjang lengan yang ditentukan menghasilkan 31,1 N, mendekati puncak simulasi sebesar 31 N.</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>Mencocokkan simulasi dengan nilai teoretis</h2>
-    <h3>Hasil kedua perbandingan</h3>
-    <p>Pada analisis 1, kecepatan palu teoretis adalah 4.614 mm/s, dibandingkan dengan 4.284 mm/s dalam simulasi. Pada analisis 2, nilai pembanding keseimbangan tuas statis adalah 31,1 N, dibandingkan dengan puncak simulasi sebesar 31 N. Kedua perbandingan menunjukkan kedekatan hasil antara model 3D dan perhitungan teoretis.</p>
-
-    <h3>Menafsirkan perbedaan</h3>
-    <p>Perhitungan teoretis menyederhanakan mekanisme menjadi tiga benda tegar dan mengasumsikan gerak serta gaya diteruskan tanpa kehilangan melalui titik kontaknya. Simulasi merepresentasikan komponen-komponennya secara terpisah. Perbedaan representasi ini penting untuk menafsirkan hasil, tetapi mengaitkan selisih yang tersisa dengan kehilangan energi atau deformasi material memerlukan konfirmasi pengaturan simulasi.</p>
-
-    <h3>Kesimpulan</h3>
-    <p>Hasil simulasi 3D mendekati nilai pembanding teoretis untuk kecepatan palu dan gaya reaksi pada dawai. Dalam lingkup perbandingan ini, model yang dibangun dari gambar potongan mereproduksi penerusan gerak dan gaya yang diharapkan dari geometri serta kekangan yang ditentukan.</p>
-    <p>Proyek ini menghubungkan beberapa tahap pemodelan: menafsirkan gambar potongan, menerjemahkan hubungan antarkomponen menjadi kekangan CAD, lalu menyederhanakan rakitan menjadi model mekanika yang sesuai untuk setiap analisis.</p>
+    <p class="citation">Proyek ini dikerjakan oleh tiga orang: Horiuchi, Hou, dan Sun, sesuai nama yang tercantum pada sampul salindia.</p>
+    <p class="citation">Menurut keterangan pada salindia, gambar potongan yang digunakan sebagai acuan berasal dari Arthur A. Reblitz, Piano Servicing, Tuning, and Rebuilding: For the Professional, the Student, and the Hobbyist, Vestal Press, 1997. Referensi lainnya tercantum pada salindia ke-17.</p>
   </section>
 
   <nav aria-label="Navigasi portofolio">

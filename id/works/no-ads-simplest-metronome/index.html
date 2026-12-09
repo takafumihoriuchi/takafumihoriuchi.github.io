@@ -52,7 +52,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -65,14 +66,13 @@
       "image": "https://takafumihoriuchi.github.io/works/no-ads-simplest-metronome/assets/og.jpg",
       "datePublished": "2026-09",
       "inLanguage": "id",
-      "author": {
-        "@id": "https://takafumihoriuchi.github.io/#person"
-      }
+      "author": { "@id": "https://takafumihoriuchi.github.io/#person" }
     }
   ]
 }
 </script>
 <link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/no-ads-simplest-metronome/page.css">
 <script src="../../../works/home-mark.js" defer></script>
 <script src="../../../works/figures.js" defer></script>
@@ -96,6 +96,7 @@
 
   <header>
     <h1>Metronom yang berdenyut</h1>
+    <p class="work-subtitle">Metronom iPhone satu layar dengan lingkaran yang berdenyut untuk menunjukkan ketukan</p>
     <p class="dateline">September 2026</p>
   </header>
 
@@ -127,24 +128,49 @@
         <span class="device__stopped" aria-hidden="true"></span>
         <label class="device__button" for="device-stop"></label>
       </div>
-      <figcaption>Layar ini bergerak di dalam halaman dengan persamaan yang sama seperti aplikasi (120&nbsp;BPM, empat ketukan per birama). Ketuk lingkaran untuk menghentikannya.</figcaption>
+      <figcaption>Animasi di halaman ini menggunakan rumus yang sama dengan aplikasi (120 BPM, empat ketukan per birama). Ketuk lingkaran untuk menghentikannya.</figcaption>
       <p class="device__sound" hidden><button class="sound-toggle" type="button"><span class="sound-toggle__box"><span class="sound-toggle__on">Nyalakan suara</span><span class="sound-toggle__off">Matikan suara</span></span></button></p>
     </figure>
 
-    <p>Saya membuatnya untuk latihan saksofon tenor saya sendiri. Buka dan langsung mulai; ketukan tetap terlihat saat bunyinya sulit terdengar. Semuanya saya kerjakan sendiri, dari konsep dan desain hingga implementasi dengan SwiftUI dan sintesis bunyi klik.</p>
+    <p>Saya membuatnya untuk latihan saksofon tenor saya sendiri. Aplikasi bisa langsung dibunyikan begitu dibuka; ketukan tetap terlihat saat bunyinya sulit terdengar.</p>
+
+    <dl class="work-facts">
+      <dt>Jenis proyek</dt>
+      <dd>Aplikasi iPhone (proyek individu)</dd>
+      <dt>Waktu</dt>
+      <dd>September 2026</dd>
+      <dt>Peran</dt>
+      <dd>Konsep, desain, implementasi, dan sintesis bunyi klik</dd>
+      <dt>Metode dan alat</dt>
+      <dd>SwiftUI tanpa pustaka eksternal, panel penyesuaian dan halaman perbandingan bunyi buatan sendiri</dd>
+      <dt>Ketersediaan</dt>
+      <dd><a class="ext" href="https://apps.apple.com/jp/app/id6817134229">App Store</a> (sejak 16 Oktober 2026)</dd>
+    </dl>
 
     <aside class="mn-download" aria-label="Unduh aplikasi">
-      <p class="mn-download__message">Pada 16 Oktober 2026, saya merilis No Ads Simplest Metronome di App Store. Anda dapat mencobanya di iPhone.</p>
+      <p class="mn-download__message">Saya merilis Metronom yang berdenyut di App Store pada 16 Oktober 2026. Anda dapat mencobanya langsung di iPhone.</p>
       <div class="mn-download__actions">
-        <!-- Apple-provided English badge, unchanged. -->
+        <!-- Apple-provided Japanese badge, unchanged. -->
         <a class="mn-download__badge" href="https://apps.apple.com/jp/app/id6817134229">
-          <img src="../../../works/practice-log-n-share/assets/app-store-badge-en.svg" width="132" height="44" alt="Unduh di App Store (lencana bahasa Inggris)">
+          <img src="../../../works/practice-log-n-share/assets/app-store-badge-en.svg" width="120" height="44" alt="Unduh di App Store (lencana bahasa Inggris)">
         </a>
         <a class="mn-download__qr" href="https://apps.apple.com/jp/app/id6817134229">
           <img src="../../../works/no-ads-simplest-metronome/assets/app-store-qr.png" width="123" height="123" alt="Kode QR menuju No Ads Simplest Metronome di App Store">
         </a>
       </div>
     </aside>
+
+    <!-- The product page as captured on the date in the caption (ja-JP, 1280px
+         wide, top 928px). The link goes to the store, not to a larger copy. -->
+    <figure class="store-page">
+      <a href="https://apps.apple.com/jp/app/id6817134229">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../../../works/no-ads-simplest-metronome/assets/app-store-page-ja-dark.webp">
+          <img src="../../../works/no-ads-simplest-metronome/assets/app-store-page-ja.webp" width="1600" height="1160" loading="lazy" decoding="async" alt="Halaman produk di App Store menampilkan ikon dan nama aplikasi, 広告のないシンプルなメトロノーム (Metronom Sederhana tanpa Iklan), nilai 5,0 dari 4 penilaian, nama pengembang Takafumi Horiuchi, video pratinjau, dan tiga tangkapan layar.">
+        </picture>
+      </a>
+      <figcaption>Halaman produk di App Store per 8 Desember 2026. Nama aplikasi saat ini adalah 広告のないシンプルなメトロノーム (Metronom Sederhana tanpa Iklan).</figcaption>
+    </figure>
   </section>
 
   <section>
@@ -160,7 +186,7 @@
         </div>
         <div class="touch-map__note touch-map__note--dots">
           <dt>Titik ketukan</dt>
-          <dd>Ketuk untuk menambah satu ketukan, dari satu hingga tujuh ketukan per birama. Geser untuk menambah atau mengurangi jumlah ketukan.</dd>
+          <dd>Ketuk untuk menambah satu ketukan (1–7 ketukan per birama). Usap titik untuk menambah atau mengurangi ketukan.</dd>
         </div>
         <div class="touch-map__note touch-map__note--circle">
           <dt>Lingkaran</dt>
@@ -177,18 +203,18 @@
 
   <section>
     <h2>Denyut: Menyesuaikan waktu dan kuat-lemah setiap klik</h2>
-    <p>Waktu denyut lingkaran diatur agar selaras dengan klik menggunakan latensi keluaran yang dilaporkan iOS. Earphone Bluetooth dapat menimbulkan jeda sekitar 0,1–0,3 detik. Besarnya pemuaian lingkaran sebanding dengan volume klik: klik ketukan pertama bernada lebih tinggi dan lebih keras, dengan denyut yang tampak lebih besar.</p>
+    <p>Saya menggunakan informasi latensi keluaran audio dari iOS agar lingkaran berdenyut saat klik terdengar. Dengan earphone Bluetooth, keterlambatan bisa sekitar 0,1–0,3 detik. Lingkaran membesar sebanding dengan volume klik. Pada ketukan pertama, bunyinya lebih tinggi dan keras, dan lingkaran membesar lebih jauh.</p>
 
     <figure class="diagram">
       <picture>
         <source media="(max-width: 36rem)" srcset="../../../works/no-ads-simplest-metronome/assets/pulse-narrow.svg" width="420" height="188">
         <img src="../../../works/no-ads-simplest-metronome/assets/pulse.svg" width="720" height="231" loading="lazy" decoding="async" alt="Grafik klik dan ukuran lingkaran selama satu birama empat ketukan. Kurva langsung naik pada setiap klik, mencapai 1,25 kali ukuran diam pada ketukan pertama dan 1,15 pada ketukan 2–4, lalu turun sedikit di bawah 1 sebelum kembali.">
       </picture>
-      <figcaption>Klik (bidang terisi) dan ukuran lingkaran (garis) selama satu birama pada 120 BPM, dengan empat ketukan per birama. Lingkaran mencapai ukuran terbesar 0,02 detik setelah klik dimulai, lalu menyusut sedikit melewati ukuran diamnya sebelum kembali stabil, seperti jeli.</figcaption>
+      <figcaption>Bunyi klik (bidang berarsir) dan ukuran lingkaran (garis) selama satu birama empat ketukan pada 120 BPM. Lingkaran mencapai ukuran maksimal 0,02 detik setelah bunyi, lalu menyusut hingga sedikit lebih kecil dari ukuran semula seperti jeli sebelum berhenti.</figcaption>
     </figure>
 
-    <p>Thread audio menjadwalkan setiap ketukan dengan ketelitian tingkat sampel. Perhitungan waktunya menghindari kesalahan kumulatif, sehingga penyimpangan tetap dalam 0,5 sampel bahkan setelah satu jam pemutaran terus-menerus.</p>
-    <p>Cakupan dan kondisi perhitungan di balik angka 0,5 sampel tersebut masih perlu dikonfirmasi. Angka itu tidak boleh dibaca sebagai ukuran waktu ketika bunyi sampai ke pendengar atau ukuran sinkronisasi dengan tampilan.</p>
+    <p>Thread audio menjadwalkan setiap ketukan dengan ketelitian tingkat sampel. Perhitungan waktunya menghindari kesalahan kumulatif. Dalam pengujian yang menghitung ketukan selama satu jam (44,1 kHz, 137 BPM), posisi awal setiap ketukan berada dalam 0,5 sampel (sekitar 0,01 milidetik) dari waktu idealnya.</p>
+    <p class="work-note">Angka ini hanya berlaku untuk pengujian perhitungan posisi penulisan klik dalam aliran audio.</p>
   </section>
 
   <section>
@@ -200,28 +226,28 @@
         <source media="(max-width: 36rem)" srcset="../../../works/no-ads-simplest-metronome/assets/jelly-narrow.svg" width="420" height="334">
         <img src="../../../works/no-ads-simplest-metronome/assets/jelly.svg" width="720" height="146" loading="lazy" decoding="async" alt="Enam bingkai kontur setelah satu ketukan di tepi atas. Tepi melesak pada 0,03 detik, mulai kembali pada 0,08 detik, sedikit berubah bentuk vertikal dan horizontal pada 0,17 dan 0,3 detik, lalu kembali bulat pada 1,3 detik.">
       </picture>
-      <figcaption>Kontur setelah satu ketukan di tepi atas, digambar dari persamaan yang sama seperti aplikasi. Garis putus-putus adalah lingkaran sempurna.</figcaption>
+      <figcaption>Kontur lingkaran setelah satu ketukan di tepi atas, digambar dengan rumus yang sama seperti di aplikasi. Garis putus-putus menunjukkan lingkaran sempurna.</figcaption>
     </figure>
 
     <figure class="tuning">
       <a href="../../../works/no-ads-simplest-metronome/assets/screen-jelly-tuning.webp"><img class="tuning__screen" src="../../../works/no-ads-simplest-metronome/assets/screen-jelly-tuning.webp" width="880" height="1912" loading="lazy" decoding="async" alt="Versi pengembangan aplikasi. Lingkaran berwarna abu-abu dalam mode tempo lewat ketukan. Di bawahnya ada panel berbahasa Jepang “Penyetelan jeli”, dengan penggeser dan penjelasan, termasuk “Elastisitas (kecepatan osilasi): 3,6 siklus/detik” dan “Viskositas (peredaman): 0,10”."></a>
-      <figcaption>Saya menyetel goyangan melalui panel yang hanya tersedia dalam versi pengembangan. Saya menyesuaikan sepuluh parameter, termasuk elastisitas dan viskositas, menggunakan penggeser sambil mengetuk lingkaran untuk merasakan hasilnya. Setelah membandingkan preset “puding”, “warabi mochi”, dan “lebih cair”, saya memilih “jeli” sebagai standar: pantulan yang hidup dan mereda dalam sekitar 0,9 detik.</figcaption>
+      <figcaption>Saya menentukan gerakan goyangan melalui panel penyesuaian yang hanya ada dalam versi pengembangan aplikasi. Saya mengubah sepuluh nilai, termasuk elastisitas dan viskositas, dengan penggeser sambil mengetuk lingkaran untuk memeriksanya. Saya juga membandingkan pengaturan “Puding”, “Warabi mochi”, dan “Lebih cair”, lalu memilih “Jeli” sebagai standar karena memantul dengan baik dan berhenti dalam sekitar 0,9 detik.</figcaption>
     </figure>
 
-    <p>Aplikasi sengaja tidak berbunyi saat Anda mengetuk. Respons bunyi langsung akan terdengar terlambat lewat Bluetooth dan bertumpuk dengan klik metronom. Setelah ketukan berhenti, klik dengan tempo tersebut mulai nyaris tak terdengar, lalu mencapai volume biasa dalam enam detik.</p>
+    <p>Saya sengaja membuat aplikasi tetap hening selama pengguna mengetuk. Jika setiap ketukan menghasilkan bunyi, bunyinya akan terdengar terlambat melalui Bluetooth dan bertumpuk dengan klik metronom. Setelah pengguna berhenti mengetuk, klik mulai terdengar samar pada tempo tersebut, lalu mencapai volume biasa dalam enam detik.</p>
 
     <figure class="diagram">
       <picture>
         <source media="(max-width: 36rem)" srcset="../../../works/no-ads-simplest-metronome/assets/handover-narrow.svg" width="420" height="194">
         <img src="../../../works/no-ads-simplest-metronome/assets/handover.svg" width="720" height="217" loading="lazy" decoding="async" alt="Setelah lima ketukan, titik getaran perlahan mengecil, sementara batang klik tumbuh dari tingkat nyaris tak terdengar selama enam detik.">
       </picture>
-      <figcaption>Lima ketukan pada 120&nbsp;BPM, lalu berhenti. Dari bawah: ketukan, getaran (lebih kecil berarti lebih lemah), dan klik (lebih tinggi berarti lebih keras). Volume naik merata dalam desibel, sehingga bunyi lirih tidak tiba-tiba melonjak.</figcaption>
+      <figcaption>Lima ketukan pada 120 BPM, diikuti jeda. Dari bawah ke atas: ketukan, getaran (titik yang lebih kecil berarti getaran lebih lemah), dan bunyi klik (batang yang lebih tinggi berarti bunyi lebih keras). Volume naik secara merata dalam desibel, sehingga bunyi yang awalnya samar tidak tiba-tiba menjadi keras.</figcaption>
     </figure>
   </section>
 
   <section>
     <h2>Bunyi — memilih nada yang tetap terdengar di antara suara saksofon</h2>
-    <p>Klik disintesis dari gelombang sinus, tanpa berkas audio rekaman. Saya membuat halaman pembanding dan membandingkan bunyinya melalui pengeras suara iPhone sebanyak tiga kali sambil memainkan saksofon tenor. Saya memilih 1875 Hz dan 1250 Hz, yaitu 1,25 kali frekuensi awal. Keduanya berada di atas rentang konsentrasi energi terkuat saksofon dan di bawah rentang yang cenderung terdengar menusuk.</p>
+    <p>Saya menyintesis bunyi klik dari gelombang sinus tanpa menggunakan berkas audio. Saya membuat halaman untuk membandingkan bunyi, lalu mendengarkannya tiga kali melalui speaker iPhone sambil memainkan saksofon tenor. Saya memilih 1875 Hz dan 1250 Hz, yaitu 1,25 kali frekuensi awalnya. Keduanya berada di atas rentang terkuat saksofon dan di bawah rentang yang cenderung terdengar menusuk.</p>
 
     <figure class="diagram">
       <picture>
@@ -244,21 +270,21 @@
       <dt>Layar pengaturan</dt>
       <dd>Semuanya selesai dalam satu layar.</dd>
       <dt>Pilihan warna bunyi</dt>
-      <dd>Dua bunyi sudah cukup: satu untuk ketukan beraksen dan satu untuk ketukan tanpa aksen. Pilihan tambahan dapat menimbulkan keraguan.</dd>
+      <dd>Dua bunyi sudah cukup: satu untuk ketukan kuat dan satu untuk ketukan lemah. Pilihan tambahan akan membuat pengguna ragu.</dd>
       <dt>Penggeser volume</dt>
       <dd>Tombol volume perangkat sudah cukup.</dd>
       <dt>Mode terang</dt>
       <dd>Satu layar dengan latar hitam.</dd>
-      <dt>Delapan ketukan atau lebih per birama</dt>
-      <dd>Hitung 12/8 dalam empat ketukan dan 9/8 dalam tiga.</dd>
-      <dt>Subdivisi (not seperdelapan, triol, seperenam belas)</dt>
+      <dt>8 ketukan atau lebih per birama</dt>
+      <dd>Birama 12/8 dihitung sebagai 4 ketukan, dan 9/8 sebagai 3 ketukan.</dd>
+      <dt>Pembagian ketukan (not seperdelapan, triplet, not seperenam belas)</dt>
       <dd>Fitur ini tidak diperlukan untuk fungsi utama aplikasi, tetapi menjadi tambahan pertama yang akan saya pertimbangkan.</dd>
       <dt>Mengetik angka tempo</dt>
       <dd>Tombol −/+ dan gerakan menyeret sudah cukup.</dd>
     </dl>
   </section>
 
-  <p class="colophon">Dibuat dengan SwiftUI tanpa pustaka eksternal, aplikasi ini berjalan pada iPhone dengan iOS 17 atau lebih baru. Nama bahasa Inggrisnya adalah <em>No Ads Simplest Metronome</em>. Petunjuk lengkap dan kebijakan privasi tersedia di <a class="ext" href="https://simplest-metronome.pages.dev/en/">halaman bantuan (bahasa Inggris)</a>.</p>
+  <p class="colophon">Dibuat dengan SwiftUI tanpa pustaka eksternal, aplikasi ini berjalan pada iPhone dengan iOS 17 atau lebih baru. Nama bahasa Inggrisnya di App Store adalah Simple Metronome with No Ads. Petunjuk lengkap dan kebijakan privasi tersedia di <a class="ext" href="https://simplest-metronome.pages.dev/ja/">halaman bantuan</a>.</p>
 
   <nav aria-label="Navigasi portofolio">
     <ul>

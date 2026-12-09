@@ -52,7 +52,8 @@
       "description": "Industrial Design x AI",
       "sameAs": [
         "https://www.linkedin.com/in/takafumi-horiuchi-3b66a21a0/",
-        "https://github.com/takafumihoriuchi"
+        "https://github.com/takafumihoriuchi",
+        "https://note.com/lovely_donkey395"
       ]
     },
     {
@@ -66,13 +67,8 @@
       "datePublished": "2021-07-01",
       "inLanguage": "zh-Hant",
       "author": [
-        {
-          "@id": "https://takafumihoriuchi.github.io/#person"
-        },
-        {
-          "@type": "Person",
-          "name": "Katsuya Kanaoka"
-        }
+        { "@id": "https://takafumihoriuchi.github.io/#person" },
+        { "@type": "Person", "name": "Katsuya Kanaoka" }
       ],
       "publisher": {
         "@type": "Organization",
@@ -83,9 +79,10 @@
 }
 </script>
 <link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/masters-thesis-hmi-design/page.css">
 <script src="../../../works/home-mark.js" defer></script>
-<script defer src="../../../works/figures.js"></script>
+<script src="../../../works/figures.js" defer></script>
 <script type="module" src="/ascii/ascii-hero.js?v=20260930-2"></script>
 </head>
 <body>
@@ -105,6 +102,7 @@
 
   <header>
     <h1>人與機器人互動設計碩士論文</h1>
+    <p class="work-subtitle">以操作者的視野界定機器人可接觸範圍的碰撞迴避系統</p>
     <p class="dateline">2021年7月</p>
   </header>
 
@@ -112,16 +110,108 @@
     <pre class="ascii-hero__canvas" aria-hidden="true" translate="no">   o            /------------------------------\              .-------.
   /|\  ------&gt; /      [ ]      ( o )      [ ]   \        ____|  [o]  |
   / \         &lt;  [ ]          &lt;------o-----------o------/    | /| |\ |
-               \         [ ]                [ ]  /             '-o---o-'
+               \         [ ]                [ ]  /             &#x27;-o---o-&#x27;
                 \----------------------------/
                          [ x ] &lt;-----o-----|!</pre>
   </ascii-hero>
 
   <section>
     <h2>概要</h2>
-    <p class="lead">對於由人操作的大型機器人，僅靠環境感測器，可能難以區分有意接近作業目標與無意接近被忽略障礙物的動作。我設計了一套碰撞預防系統，以操作者的估計視野作為判斷接觸意圖的線索；機械臂接近該視野外的物件時，系統會使其減速或停止。</p>
-    <p>物件無須事先分類為「可操作」或「保護對象」；分類會隨操作者環顧四周而更新。原型以頭戴裝置的朝向作為視線的替代指標。我在高 1.9 公尺的人形重型機器人上實作這套系統，並在五次示範試驗中確認了預期行為。<a class="ext" href="https://youtu.be/-DvWxzJvK3I">示範影片</a>呈現了系統的實際運作。</p>
-    <p>我在株式会社人機一體（Jinki Ittai Co., Ltd.）實習期間進行這項研究，作為米蘭理工大學設計與工程碩士論文，並於<a class="ext" href="https://ac.rsj-web.org/2021/material/Detailed_RSJ2021_pg_0831.pdf">第 39 屆日本機器人學會學術演講會（RSJ2021）</a>發表。</p>
+    <p class="lead">人員搭乘操作的大型機器人必須能接觸作業物件，同時避免碰觸其他人員或設備。我提出了一套碰撞迴避系統，不必逐一登錄物件，而是根據操作者當下的視野來區分兩者。機器人可以直接接觸視野內的物件；接近視野外的物件時，機械臂則會減速並在接觸前停下。</p>
+    <p>我將原型系統安裝於身高 1.9 公尺、重量 600 公斤的人形重型機器人上，並在五次示範試驗中確認系統皆依設計運作。</p>
+
+    <figure class="video-embed">
+      <iframe src="https://www.youtube-nocookie.com/embed/-DvWxzJvK3I" title="以視野為基礎的碰撞迴避系統示範影片" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      <figcaption>示範影片：記錄實體機器人的機械臂在視野外的物件前停下，以及操作者將物件納入視野後繼續操作的過程。</figcaption>
+    </figure>
+
+    <dl class="work-facts">
+      <dt>類型</dt>
+      <dd>碩士論文（米蘭理工大學設計與工程）</dd>
+      <dt>時間</dt>
+      <dd>2021 年，於株式会社人機一體研究實習期間進行</dd>
+      <dt>負責項目</dt>
+      <dd>問題定義、互動設計、原型系統實作及示範驗證（機器人本體由株式会社人機一體開發）</dd>
+      <dt>系統組成</dt>
+      <dd>人形重型機器人、光達、VR 頭戴裝置、Unity</dd>
+      <dt>發表</dt>
+      <dd><a class="ext" href="https://ac.rsj-web.org/2021/material/Detailed_RSJ2021_pg_0831.pdf">第 39 屆日本機器人學會學術演講會<span class="no-break">（RSJ2021）</span></a></dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>問題——事先登錄物件以確保安全，卻限制了現場作業</h2>
+    <p>在未針對自主機器人運作而規劃的環境中，需要人員操作的機器人。建築工地與災區的人員、設備位置不斷改變，機器人可以接觸的物件也隨作業而異。無法以圍欄隔開周圍所有區域。</p>
+    <p>既有碰撞迴避方法需要將周圍物件事先分類為「可操作」或「保護對象」。缺乏分類時，機器人會避免所有接觸；若逐一分類每個物件，又需要針對各個現場設定與校準。這些準備工作降低了機器人在不同地點使用的實用性。</p>
+  </section>
+
+  <section>
+    <h2>構想：以視線定義允許接觸的條件</h2>
+    <p>人工操作機器人的控制迴路中，本來就有人在判斷現場狀況。我認為，若讓機器知道操作者當下將注意力放在哪裡，就能在作業中推測是否有接觸意圖，而無須事先登錄物件。</p>
+    <p>我以操作者的中心視野作為邊界。視野內的物件視為操作者已注意到，因此「可操作」；視野外的物件可能被忽略，則列為「保護對象」。</p>
+    <p>這套系統不是用視線向機器人下達指令，而是將操作者估計能掌握的範圍，轉化為機器人可以移動的範圍。</p>
+
+    <figure class="paper-figure line-art figure-1">
+      <a href="../../../works/masters-thesis-hmi-design/assets/figure-1.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-1.webp" width="1136" height="1060" loading="lazy" decoding="async" alt="機器人與操作者中心視野的俯視圖。估計視野內的目標 A 為白色圓形；外側的目標 B、C、D 為深色方形。視野內外各站著一個人。"></a>
+      <figcaption>目標 A 位於操作者中心視野內，因此可操作；目標 B、C、D 位於外側，列為保護對象。人員不論位於視野內或外，都列為保護對象。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>行為設計——不突然停止，也不突然啟動</h2>
+    <p>我沒有將視野內外的區分設計成單純的開關，而是訂出五項規則，讓操作者能預測機器人的下一步動作。</p>
+    <ol class="work-list">
+      <li>機器人可以不受限制地接觸操作者中心視野內的物件。</li>
+      <li>接近視野外的物件時，機械臂會逐漸減速，並在接觸前停下。</li>
+      <li>操作者看向停下的機械臂時，限制會逐漸解除。</li>
+      <li>即使操作者將視線從已接觸的物件移開，作業也不會停止。</li>
+      <li>無論操作者是否看著人員，機器人都不能接近人員。</li>
+    </ol>
+    <p>我訂立第四項規則，是因為抓取過程中若只因操作者移開視線就中斷動作，反而會造成不穩定。目標不是為了安全而一律降低作業速度，而是讓操作者在能掌握狀況的範圍內充分運用機器人的力量，只保護注意力未及的範圍。</p>
+
+    <figure class="paper-figure line-art figure-2">
+      <a href="../../../works/masters-thesis-hmi-design/assets/figure-2.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-2.webp" width="956" height="1326" loading="lazy" decoding="async" alt="從不受限動作開始的控制流程圖。依序判斷附近是否有物件、是否為人員、機械臂是否朝人員移動，以及物件是否位於視野區域內，再進入精細動作、逐步停止或鎖定等狀態。"></a>
+      <figcaption>判斷流程中，只有「目標是否位於視野區域內」這一項會讀取操作者的狀態，其餘分支皆依據感測器資料。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>原型製作——先在虛擬空間確認實體機器人的動作</h2>
+    <p>機器人上的光達將周圍環境擷取為點雲，再於虛擬環境中以具備碰撞偵測功能的體素表示。與實體機器人同步的數位分身在該空間中移動。數位分身的機械臂接近視野外的體素時，系統會向實體機器人發出警告，使機械臂減速並停下。</p>
+    <p>我以水平 60°、垂直 55° 的視野區域表示操作者的中心視野。這個原型以操作者配戴的 VR 頭戴裝置的正面朝向近似視野朝向。</p>
+
+    <figure class="paper-figure">
+      <a href="../../../works/masters-thesis-hmi-design/assets/figure-5.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-5.webp" width="1400" height="1179" loading="lazy" decoding="async" alt="以黃色體素重建的虛擬工作空間。半透明紅色區域標示操作者的中心視野，白色機器人數位分身則向區域外的障礙物伸手。"></a>
+      <figcaption>虛擬工作空間：黃色體素代表掃描到的周圍環境，紅色區域代表操作者的中心視野，白色機器人則是數位分身。機械臂正接近視野外的障礙物。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>驗證——五次試驗皆依照規則運作</h2>
+    <p>操作者先看向別處，同時將機械臂移向桿子；確認警告出現、機械臂停下後，再轉頭看向機械臂以解除限制，並在保持視線的情況下抓取桿子上方的球。這套操作共試驗了五次，其中四次由熟練操作者執行，一次由第二次搭乘機器人的操作者執行。機器人在所有試驗中皆依照規則運作。</p>
+
+    <div class="figure-pair bleed">
+      <figure>
+        <a href="../../../works/masters-thesis-hmi-design/assets/figure-3.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-3.webp" width="1400" height="955" loading="lazy" decoding="async" alt="操作者坐在機器人上方框架內，看向側邊。機器人的手停在黃色桿子上的藍黃相間球體前方；圖中標示了剩餘距離。"></a>
+        <figcaption>機械臂接近操作者沒有看著的物件時，會在接觸前停下。</figcaption>
+      </figure>
+      <figure>
+        <a href="../../../works/masters-thesis-hmi-design/assets/figure-4.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-4.webp" width="1400" height="875" loading="lazy" decoding="async" alt="低角度照片：操作者看向藍黃相間的球，機器人的手抓住黃色桿子上方的球體。"></a>
+        <figcaption>物件位於視野內時，以相同動作即可直接接觸。</figcaption>
+      </figure>
+    </div>
+
+    <p class="work-note">這項初步評估旨在確認實體機器人能否依照設計，根據視野方向決定是否允許接觸物件。</p>
+  </section>
+
+  <section>
+    <h2>研究心得</h2>
+    <p>這項研究設計的不是機器人的個別動作，而是人的狀況認知與機器人權限之間的關係。即使是同一個物件，機器人被允許採取的動作也會隨操作者是否注意到該物件而改變。</p>
+    <p>以人的狀態為線索，決定技術如何運作。這個想法成為我後續作品的出發點。</p>
+  </section>
+
+  <section class="work-materials">
+    <h2>資料</h2>
 
     <!-- The defence deck, rendered to still images rather than embedded as the
          41 MB PDF it was exported from or as the Keynote HTML export, which
@@ -132,14 +222,12 @@
          Slides carry their text as pixels, which the rest of this site refuses
          to do (OPERATIONS.md §2). The exception holds because the deck is a
          reproduction of an artefact, not the page's own prose: every claim it
-         makes is also written out in the sections below, in HTML a translator
+         makes is also written out in the sections above, in HTML a translator
          and a crawler can both read. Each slide links to its own full-size
          image so its smaller type stays reachable. -->
-    <hr class="section-break">
-
     <figure class="deck-figure bleed">
       <ol class="deck" tabindex="0" role="group" aria-label="原始英文簡報投影片，可水平捲動。">
-        <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-01.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-01.webp" width="1600" height="1200" alt="標題投影片：Awareness-Based Collision Prevention for Human-Controlled Robotic Manipulation。米蘭理工大學設計與工程碩士課程，2020–2021 學年度。"></a></li>
+        <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-01.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-01.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="標題投影片：Awareness-Based Collision Prevention for Human-Controlled Robotic Manipulation。米蘭理工大學設計與工程碩士課程，2020–2021 學年度。"></a></li>
         <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-02.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-02.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="背景：論文題目源自在株式会社人機一體的研究實習。該公司開發以主從式控制系統操作的人形重型機器人。"></a></li>
         <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-03.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-03.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="自主機器人與人工操作機器人的比較：前者在專門規劃、設有圍欄的環境中高效率運作；後者在較難預測的環境中與人一起工作。"></a></li>
         <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-04.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-04.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="歐洲、美國、日本的統計。與移動物體的接觸，在建築工地事故中占相當的比例。"></a></li>
@@ -155,92 +243,12 @@
         <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-14.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-14.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="後續工作：偵測工作空間中的人、研究其他估計視線方向的方法，並進行實地量化評估。"></a></li>
         <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-15.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-15.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="結論：研究主題、方法的貢獻與新穎性，以及原型評估。"></a></li>
       </ol>
-    <figcaption>原始英文簡報投影片（歷史資料，內容維持原樣）。</figcaption></figure>
-  </section>
-
-  <hr class="section-break">
-
-  <section>
-    <h2>問題：安全設定可能限制現場作業</h2>
-    <p>在尚未為自主運作整備的環境中，需要由人操作機器人。建築工地與災區的人員、設備位置不斷改變，機器人需要接觸的物件也會變動。為了運用機械的力量，操作者必須能處理這些物件，同時避免非預期接觸。</p>
-    <p>既有碰撞迴避方法包括以近接感測器覆蓋機器人，或利用深度感測器在虛擬空間中重建周圍環境。在本研究檢視的方法中，物件必須事先分類為「可操作」或「保護對象」。缺乏分類時，機器人會避免所有接觸；若逐一分類每個物件，又需要針對各個現場設定與校準。這些準備工作降低了機器人在不同地點使用的便利性。</p>
-  </section>
-
-  <section>
-    <h2>構想：以視線定義允許接觸的條件</h2>
-    <p>人工操作機器人的控制迴路中，本來就有人在判斷現場狀況。我想知道，若向機器提供操作者注意力的線索，是否就能在作業中推測接觸意圖，而無須事先登錄物件。</p>
-    <p>我以操作者的中心視野作為邊界，假設操作者已注意到視野內的物件，因此將其分類為「可操作」；視野外的物件可能被忽略，則分類為「保護對象」。設計規定，人員必須始終受到保護，不受視線方向影響。</p>
-    <p>系統不直接透過視線下達指令，而是將「假定操作者能注意到物件的區域」轉化為限制機器人動作的條件。</p>
-
-    <figure class="paper-figure line-art figure-1">
-      <a href="../../../works/masters-thesis-hmi-design/assets/figure-1.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-1.webp" width="1136" height="1060" loading="lazy" decoding="async" alt="機器人與操作者中心視野的俯視圖。估計視野內的目標 A 為白色圓形；外側的目標 B、C、D 為深色方形。視野內外各站著一個人。"></a>
-      <figcaption>依照所提規則，目標 A 位於操作者中心視野內，因此列為可操作對象；目標 B、C、D 位於外側，列為保護對象。設計規定，人員不論位置或操作者的視線方向，都應受到保護。不過，這個原型尚未實作人員偵測。</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>互動設計</h2>
-    <p>機械臂接近操作者視野外的物件時，會隨距離縮短逐漸減速，並在接觸前停止。之後若操作者轉向該物件，限制也會逐步解除。我如此設計轉換過程，是為了避免突然停止或啟動，讓動作變化更容易預期。</p>
-    <p>若機器人已接觸物件，操作者短暫移開視線並不會中斷作業。僅因操作者看向別處，就停止抓握或操作，可能使作業更不穩定。設計將接近人員的情況另行處理：不論操作者的視線朝向何處，都應維持限制。不過，這個原型尚未實作人員偵測。</p>
-    <p>目標是在操作者能注意到周圍狀況的範圍內，保留機器人的作業能力；在注意力可能未及之處限制動作。這項設計希望兼顧安全與操作便利性，而不必降低所有動作的速度。</p>
-
-    <figure class="paper-figure line-art figure-2">
-      <a href="../../../works/masters-thesis-hmi-design/assets/figure-2.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-2.webp" width="956" height="1326" loading="lazy" decoding="async" alt="從不受限動作開始的控制流程圖。依序判斷附近是否有物件、是否為人員、機械臂是否朝人員移動，以及物件是否位於視野區域內，再進入精細動作、逐步停止或鎖定等狀態。"></a>
-      <figcaption>流程圖中，只有「目標是否位於視野區域內」這一項判斷採用操作者的主動輸入，其餘分支皆依據被動感測器資料。</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>預期應用情境</h2>
-    <p>預期應用於建築工地與災區等機械在人員附近施加巨大力量的場所。這類環境很難完全以圍欄隔離，事先登錄所有物件也不切實際。若配置每次改變都必須重設安全參數，便會降低系統的適應能力，也難以在緊急情況下迅速部署。</p>
-    <p>以視線為依據的分類，利用操作者當下可能注意到的範圍，而非對環境中物件的固定分類。它或許能減少現場準備工作，同時限制機器人接近被忽略的物件。不過，本研究僅確認系統是否按照設定運作，並未評估這種方法在實際使用中能否減少事故。</p>
-  </section>
-
-  <section>
-    <h2>原型和初步評估</h2>
-
-    <h3>實作</h3>
-    <p>我將系統實作於一台外形類似人類上半身的機器人，其高度為 1.9 公尺、重量為 600 公斤，具有 30 個自由度。操作者佩戴 VR 頭戴裝置，使機器人的視野與頭部朝向隨自己的動作同步變化。</p>
-    <p>機器人上的光達將工作空間擷取為點雲，再於虛擬環境中以具備碰撞偵測功能的體素表示。數位分身讓虛擬機器人與實體機器同步。我以 60° × 55° 的視野區域表示操作者的中心視野，並以頭戴裝置的正前方近似其朝向。機械臂接近該區域外的體素時，系統會向實體機器人發出警告，使其減速或停止。</p>
-
-    <figure class="paper-figure">
-      <img src="../../../works/masters-thesis-hmi-design/assets/figure-5.webp" width="1400" height="1179" loading="lazy" decoding="async" alt="以黃色體素重建的虛擬工作空間。半透明紅色區域標示操作者的中心視野，白色機器人數位分身則向區域外的障礙物伸手。">
-      <figcaption>虛擬環境包含機器人的數位分身與掃描點雲。畫面呈現位於操作者估計中心視野之外的障礙物。</figcaption>
+      <figcaption>碩士論文發表投影片（共 15 張，英文），可水平捲動。</figcaption>
     </figure>
 
-    <h3>初步評估</h3>
-    <p>每次試驗都採取相同步驟：機械臂接近操作者估計視野外的目標；停止後，操作者將頭戴裝置轉向目標以解除限制；最後抓起球。五次試驗中，四次由熟練操作者執行，另一次由僅第二次使用駕駛艙的操作者執行。每次試驗中，目標位於估計視野外時，機械臂都會停止；目標進入該區域後，動作便可繼續。這些試驗檢查了預期行為能否在實體機器人上運作，並未透過使用者研究評估其有效性。</p>
-
-    <figure class="paper-figure">
-      <img src="../../../works/masters-thesis-hmi-design/assets/figure-3.webp" width="1400" height="955" loading="lazy" decoding="async" alt="操作者坐在機器人上方框架內，看向側邊。機器人的手停在黃色桿子上的藍黃相間球體前方；圖中標示了剩餘距離。">
-      <figcaption>目標位於操作者的估計視野之外，機械臂在抵達目標前停止。</figcaption>
-    </figure>
-
-    <figure class="paper-figure">
-      <img src="../../../works/masters-thesis-hmi-design/assets/figure-4.webp" width="1400" height="875" loading="lazy" decoding="async" alt="低角度照片：操作者看向藍黃相間的球，機器人的手抓住黃色桿子上方的球體。">
-      <figcaption>目標進入操作者的估計視野後，同一動作便可不受限制地繼續。</figcaption>
-    </figure>
+    <p class="citation">Takafumi Horiuchi, Katsuya Kanaoka, “Gaze-based Unintended Contact Prevention for Human-Operated Robots,” The 39th Annual Conference of the Robotics Society of Japan, 2021, 2J2-07. <a class="ext" href="https://ac.rsj-web.org/2021/material/Detailed_RSJ2021_pg_0831.pdf">會議議程</a></p>
+    <p class="citation">我在米蘭理工大學設計與工程碩士課程期間，於株式会社人機一體實習並完成這項研究。衷心感謝兩個機構提供這個機會。</p>
   </section>
-
-  <section>
-    <h2>限制與後續工作</h2>
-    <p>原型未包含人員偵測。雖然設計規定人員必須始終受到保護，但實際部署的系統仍需要可靠的人員辨識方法。此外，原型以頭戴裝置的正前方作為視線的替代指標，因此無法偵測獨立於頭部動作的眼球運動。</p>
-    <p>若改用固定式攝影機或具備眼動追蹤功能的智慧眼鏡，佩戴裝置的需求與視線估計精度都會不同。若將系統延伸至移動式機器人，點雲處理也必須將機器人自身位置的變化納入考量。</p>
-    <p>評估僅限於五次示範試驗中的質性檢查。若要評估安全性、作業速度與操作者負荷，仍需要在實際作業條件下，與傳統方法進行量化比較。</p>
-  </section>
-
-  <section>
-    <h2>研究心得</h2>
-    <p>這項研究以操作者的估計視野，定義機器人可執行的動作。同一個物件，會因操作者是否看似注意到它，而引發不同的機器人行為。我的設計重點是「推估的注意範圍」與「機器可執行的動作範圍」之間的關係，而非個別動作。</p>
-    <p>這個觀點至今仍影響<a href="../../">我的作品集</a>中的專案：理解人的狀態，將它轉化為系統必須遵守的約束，再讓機器或 AI 在這些界限內運作。碩士研究是這種設計方法的起點。</p>
-  </section>
-
-  <section>
-    <h2>致謝</h2>
-    <p>我在米蘭理工大學設計與工程碩士課程期間，於株式会社人機一體實習並完成這項研究。感謝兩個機構提供這個機會。</p>
-  </section>
-
-  <p class="citation publication-citation">Takafumi Horiuchi, Katsuya Kanaoka, “Gaze-based Unintended Contact Prevention for Human-Operated Robots,” The 39th Annual Conference of the Robotics Society of Japan, 2021, 2J2-07. <a class="ext" href="https://ac.rsj-web.org/2021/material/Detailed_RSJ2021_pg_0831.pdf">會議議程</a></p>
 
   <nav aria-label="作品集導覽">
     <ul>
