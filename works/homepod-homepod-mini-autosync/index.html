@@ -37,7 +37,7 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A menu bar icon with its panel open against a background that fades from light blue to purple. The panel shows both speakers’ volume levels and the status “2台で再生中” (Playing on both speakers).">
+<meta property="og:image:alt" content="A menu bar icon and its open panel against a background that shifts from light blue to purple. The panel shows the volume of each speaker and the status “2台で再生中” (Playing on both speakers).">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -99,20 +99,105 @@
   </header>
 
   <section>
-    <h2>Overview</h2>
-    <p class="lead">A HomePod in the living room, a HomePod mini in the kitchen. The two models can’t form a stereo pair, so to hear the same music on both, you have to add the other speaker every time you start playback. Pods Synchronizer removes that step. Start playback on either speaker and the other joins automatically.</p>
-    <p>The app stays in the Mac menu bar. Once you choose the two speakers during setup, there’s nothing else you need to do. So my focus wasn’t on the steps for using the app, but on how to show what both speakers are doing in an icon 16 points tall.</p>
+    <h2>The starting point — The sound didn’t reach my desk</h2>
+    <p class="lead">A wall partly divides my room, with the dining area on one side and my desk on the other. I had a single HomePod (2nd generation) on the dining table. I had trouble hearing it from my desk.</p>
+    <p>If I turned up the volume, I could hear it at my desk. But I worried that my neighbors could hear it too, so I was reluctant to turn it up that far.</p>
 
-    <figure class="ps-stage bleed">
+    <figure class="paper-figure line-art keeps-colour">
+      <img src="assets/floor-plan-before.webp" width="1200" height="692" loading="lazy" decoding="async" alt="A hand-drawn floor plan shows two rooms side by side, connected by an opening in the wall between them. In the room on the left, arcs around a HomePod on a round dining table show how the sound spreads. In the room on the right, a person stands in front of a desk against the back wall.">
+      <figcaption>The original setup. With just one HomePod on the dining table, the sound was hard to hear at my desk on the other side of the wall.</figcaption>
+    </figure>
+
+    <p>The second-generation HomePod mini came out in October 2026. I wondered if putting one by my desk and playing it in sync with the HomePod would give me even sound throughout the room without turning up the volume.</p>
+
+    <figure class="paper-figure line-art keeps-colour">
+      <img src="assets/floor-plan-after.webp" width="1200" height="692" loading="lazy" decoding="async" alt="The same floor plan, now with a HomePod mini just to the right of the desk. Arcs show the sound traveling toward the person standing in front of the desk.">
+      <figcaption>The setup I had in mind: a HomePod mini by my desk, with the two speakers playing in sync.</figcaption>
+    </figure>
+
+    <div class="figure-pair">
+      <figure>
+        <img src="assets/room-homepod.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="A dark gray HomePod on a wood-grain dining table. The top of the cylindrical speaker glows softly in shades of white and pale purple.">
+        <figcaption>The HomePod (2nd generation) on my dining table.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/room-homepod-mini.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="A spherical HomePod mini sits on a black desktop. The top of the speaker glows pink, and the base of a monitor is visible behind it to the left.">
+        <figcaption>The HomePod mini (2nd generation) at my desk.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Existing features — Playing on both speakers takes an extra step every time</h2>
+    <p>Once I had the HomePod mini, I learned what the two speakers could and couldn’t do. Two HomePods of the same model can form a stereo pair, with one playing the left channel and the other the right. My HomePod and HomePod mini couldn’t form a stereo pair because they’re different models.</p>
+    <p>There is a way to play audio on two different models at the same time. If I select both the HomePod and the HomePod mini as AirPlay destinations on my iPhone, they play in sync. But every time I start playback, I have to select the second speaker manually.</p>
+    <p>It’s a small step, but doing it every day gets tedious. Eventually I’d skip it. To make listening on both speakers part of my routine, I wanted a single familiar action to start playback on both: holding my iPhone near either HomePod while the phone was playing music, or saying, “Hey Siri, play some music.”</p>
+    <p>Cutting steps mattered in the design of the iPod, too. According to biographer Walter Isaacson, Steve Jobs insisted on being able to reach whatever he wanted in three clicks. He even questioned the screen that asked whether to search by song, album, or artist—“Why do we need that screen?”—and the team realized they didn’t need it.</p>
+    <p>I could ask the same question about having to select the other speaker every time I started playback.</p>
+    <p class="work-note">Sources: The stereo pair requirement is from Apple Support’s “<a class="ext" href="https://support.apple.com/guide/homepod/apd1ed62a52a/homepod">Set up a HomePod stereo pair</a>.” The iPod account is from the “Simplify” section of Walter Isaacson’s “<a class="ext" href="https://hbr.org/2012/04/the-real-leadership-lessons-of-steve-jobs">The Real Leadership Lessons of Steve Jobs</a>” (<cite>Harvard Business Review</cite>, April 2012).</p>
+  </section>
+
+  <section>
+    <h2>The result — Hold an iPhone near one HomePod or ask Siri, and both speakers play</h2>
+    <p>I built Pods Synchronizer, an app that stays in the Mac menu bar. When playback starts on one HomePod, the app automatically adds the other to the same session.</p>
+
+    <figure class="ps-stage">
       <div class="ps-stage__ground">
         <div class="ps-stage__bar" aria-hidden="true"><span class="ps-stage__item"><svg class="ps-glyph" viewBox="0 0 24 16" width="30" height="20" aria-hidden="true" focusable="false"><mask id="psg1" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="16"><rect width="24" height="16" fill="#fff"/><circle cx="15.35" cy="8.5" r="5.95" fill="#000"/></mask><g mask="url(#psg1)"><rect x="4.6" y="2.75" width="8.5" height="10.5" rx="3.2" fill="currentColor"/></g><circle cx="15.35" cy="8.5" r="4.75" fill="currentColor"/></svg></span></div>
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="assets/panel-grouped-dark.webp">
-          <img class="ps-stage__panel" src="assets/panel-grouped.webp" width="310" height="420" alt="The panel is open below the menu bar icon. From top to bottom, it shows the automatic sync switch, volume sliders for the living room speaker, the kitchen speaker, and “グループ” (Group), a status box that reads “2台で再生中” (Playing on both speakers), and the Settings and Quit commands.">
+          <img class="ps-stage__panel" src="assets/panel-grouped.webp" width="310" height="420" alt="The panel is open below the menu bar icon. From top to bottom: the automatic sync switch; volume sliders for the living room speaker, the kitchen speaker, and “グループ” (Group); a status box that reads “2台で再生中” (Playing on both speakers); and the Settings and Quit menu items.">
         </picture>
       </div>
       <figcaption>The menu bar icon and the panel it opens. The HomePod mini in the kitchen has joined playback that started on the HomePod in the living room. The device names are fictional.</figcaption>
     </figure>
+
+    <p>Here’s how it works in three steps:</p>
+    <ol class="work-list">
+      <li>The Mac monitors playback on the two speakers on its network.</li>
+      <li>When playback starts on one HomePod, the Mac tells it to add the other speaker.</li>
+      <li>The audio doesn’t pass through the Mac. The two HomePods play in sync.</li>
+    </ol>
+    <p>I limited automation to that one step. The app doesn’t stop playback or change tracks, and it changes the volume only when you adjust it.</p>
+    <p>Ask Siri, tap the top of a speaker, or use an automation. You can start playback just as you always have.</p>
+
+    <figure class="ps-sequence bleed">
+      <ol class="ps-sequence__steps" tabindex="0" aria-label="Three stages from the start of playback on one speaker to both speakers playing in sync">
+        <li>
+          <span class="ps-sequence__glyph"><svg class="ps-glyph" viewBox="0 0 24 16" width="48" height="32" aria-hidden="true" focusable="false"><rect x="3.475" y="3.5" width="7" height="9" rx="2.45" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.725" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="assets/panel-waiting-dark.webp">
+            <img src="assets/panel-waiting.webp" width="310" height="420" loading="lazy" decoding="async" alt="The icon shows two outlines. The panel’s status box reads “待機中” (Idle), and neither speaker is playing.">
+          </picture>
+          <span class="ps-sequence__label">Idle</span>
+        </li>
+        <li>
+          <span class="ps-sequence__glyph"><svg class="ps-glyph" viewBox="0 0 24 16" width="48" height="32" aria-hidden="true" focusable="false"><rect x="2.725" y="2.75" width="8.5" height="10.5" rx="3.2" fill="currentColor"/><circle cx="17.725" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="assets/panel-adding-dark.webp">
+            <img src="assets/panel-adding.webp" width="310" height="420" loading="lazy" decoding="async" alt="Only the rectangle on the left of the icon is filled in. The panel shows that the living room speaker is playing, and the status box says the kitchen speaker is being added.">
+          </picture>
+          <span class="ps-sequence__label">Playback starts on one speaker</span>
+        </li>
+        <li>
+          <span class="ps-sequence__glyph"><svg class="ps-glyph" viewBox="0 0 24 16" width="48" height="32" aria-hidden="true" focusable="false"><mask id="psg2" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="16"><rect width="24" height="16" fill="#fff"/><circle cx="15.35" cy="8.5" r="5.95" fill="#000"/></mask><g mask="url(#psg2)"><rect x="4.6" y="2.75" width="8.5" height="10.5" rx="3.2" fill="currentColor"/></g><circle cx="15.35" cy="8.5" r="4.75" fill="currentColor"/></svg></span>
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="assets/panel-grouped-dark.webp">
+            <img src="assets/panel-grouped.webp" width="310" height="420" loading="lazy" decoding="async" alt="The icon shows two overlapping filled shapes. The panel’s status box reads “2台で再生中” (Playing on both speakers).">
+          </picture>
+          <span class="ps-sequence__label">Playing on both speakers</span>
+        </li>
+      </ol>
+      <figcaption>The icon and panel as playback starts on one speaker and the other joins. In prototype tests on the speakers, I measured the time from when the app detected playback to when it showed both speakers in the group: 2.2 seconds when playback started on the HomePod and 3.7 seconds when it started on the HomePod mini. I recorded each case once. The HomePod mini time includes a 2-second wait to confirm that playback was continuing.</figcaption>
+    </figure>
+
+    <p>It worked as I’d hoped. When I asked Siri to play music on the HomePod, the other speaker joined automatically and both played the same music in sync. When I held my iPhone near the HomePod mini to hand off playback, the HomePod joined automatically too.</p>
+    <p>In prototype tests on the speakers, I timed how long it took the other speaker to join after the app detected playback: 2.2 seconds when I asked Siri to play music and 1.2 seconds when I held my iPhone near a speaker to hand off playback. I could now hear the music at my desk without turning up the HomePod in the dining area.</p>
+  </section>
+
+  <section>
+    <h2>Release — Available to anyone on the Mac App Store</h2>
+    <p>I released the app on the Mac App Store in December 2026. Anyone can download it.</p>
 
     <dl class="work-facts">
       <dt>Project type</dt>
@@ -148,7 +233,7 @@
       <a href="https://apps.apple.com/jp/app/pods-synchronizer/id6843652275?mt=12">
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="assets/app-store-page-ja-dark.webp">
-          <img src="assets/app-store-page-ja.webp" width="1600" height="1160" loading="lazy" decoding="async" alt="The Mac App Store product page shows the app icon, the name “Pods Synchronizer,” and the subtitle “HomePodとHomePod miniを同期再生” (Play audio in sync on HomePod and HomePod mini). It lists Takafumi Horiuchi as the developer and includes two screenshots.">
+          <img src="assets/app-store-page-ja.webp" width="1600" height="1160" loading="lazy" decoding="async" alt="The Mac App Store product page shows the app icon, the name “Pods Synchronizer,” and the subtitle “HomePodとHomePod miniを同期再生” (Sync playback on HomePod and HomePod mini). It lists Takafumi Horiuchi as the developer and includes two screenshots.">
         </picture>
       </a>
       <figcaption>The Mac App Store product page as of December 9, 2026.</figcaption>
@@ -156,43 +241,8 @@
   </section>
 
   <section>
-    <h2>How it works — Adding the other speaker is the only automatic step</h2>
-    <ol class="work-list">
-      <li>The Mac monitors playback on the two speakers on its network.</li>
-      <li>When playback starts on one HomePod, the Mac tells it to add the other speaker.</li>
-      <li>The audio doesn’t pass through the Mac. The two HomePods play in sync.</li>
-    </ol>
-    <p>I limited automation to that one step. The app doesn’t stop playback or change tracks, and it changes the volume only when you adjust it. Ask Siri, tap the top of a speaker, or use an automation. You can start playback just as you always have.</p>
-
-    <figure class="ps-sequence bleed">
-      <ol class="ps-sequence__steps" tabindex="0" aria-label="Three stages from the start of playback on one speaker to both speakers playing in sync">
-        <li>
-          <span class="ps-sequence__glyph"><svg class="ps-glyph" viewBox="0 0 24 16" width="48" height="32" aria-hidden="true" focusable="false"><rect x="3.475" y="3.5" width="7" height="9" rx="2.45" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.725" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="assets/panel-waiting-dark.webp">
-            <img src="assets/panel-waiting.webp" width="310" height="420" loading="lazy" decoding="async" alt="The icon shows two outlines. The panel’s status box reads “待機中” (Idle), and neither speaker is playing.">
-          </picture>
-          <span class="ps-sequence__label">Idle</span>
-        </li>
-        <li>
-          <span class="ps-sequence__glyph"><svg class="ps-glyph" viewBox="0 0 24 16" width="48" height="32" aria-hidden="true" focusable="false"><rect x="2.725" y="2.75" width="8.5" height="10.5" rx="3.2" fill="currentColor"/><circle cx="17.725" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="assets/panel-adding-dark.webp">
-            <img src="assets/panel-adding.webp" width="310" height="420" loading="lazy" decoding="async" alt="Only the rectangle on the left of the icon is filled in. The panel shows that the living room speaker is playing, and the status box says the kitchen speaker is being added.">
-          </picture>
-          <span class="ps-sequence__label">Playback starts on one speaker</span>
-        </li>
-        <li>
-          <span class="ps-sequence__glyph"><svg class="ps-glyph" viewBox="0 0 24 16" width="48" height="32" aria-hidden="true" focusable="false"><mask id="psg2" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="16"><rect width="24" height="16" fill="#fff"/><circle cx="15.35" cy="8.5" r="5.95" fill="#000"/></mask><g mask="url(#psg2)"><rect x="4.6" y="2.75" width="8.5" height="10.5" rx="3.2" fill="currentColor"/></g><circle cx="15.35" cy="8.5" r="4.75" fill="currentColor"/></svg></span>
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="assets/panel-grouped-dark.webp">
-            <img src="assets/panel-grouped.webp" width="310" height="420" loading="lazy" decoding="async" alt="The icon shows two overlapping, filled shapes. The panel’s status box reads “2台で再生中” (Playing on both speakers).">
-          </picture>
-          <span class="ps-sequence__label">Playing on both speakers</span>
-        </li>
-      </ol>
-      <figcaption>The icon and panel as playback starts on one speaker and the other joins. In prototype tests on the speakers, I measured the time from when the app detected playback to when it showed both speakers in the group: 2.2 seconds when playback started on the HomePod and 3.7 seconds when it started on the HomePod mini. I recorded each case once. The HomePod mini time includes a 2-second wait to confirm that playback was continuing.</figcaption>
-    </figure>
+    <h2>Supplement — The design details I cared about</h2>
+    <p>The rest of this page is a supplement on the design details I cared about. Once you choose the two speakers during setup, there’s nothing else you need to do. So my focus wasn’t on the steps for using the app, but on showing what both speakers are doing in an icon 16 points tall.</p>
   </section>
 
   <section>
@@ -270,9 +320,9 @@
       <figure>
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="assets/panel-sender-dark.webp">
-          <img src="assets/panel-sender.webp" width="310" height="420" loading="lazy" decoding="async" alt="The current panel shows the switch first, followed by rows for the two speakers, the “グループ” (Group) row, and the status box. The volume sliders are on the same rows as the speaker names. The box gives the reason for the current state and the next step.">
+          <img src="assets/panel-sender.webp" width="310" height="420" loading="lazy" decoding="async" alt="The current panel. Below the switch are rows for the two speakers and “グループ” (Group), followed by the status box. Each speaker’s volume slider is on the same row as its name. The status box explains why the speakers are in their current state and what to do next.">
         </picture>
-        <figcaption>In the current design, I put the volume control on the same row as the speaker’s name and grouped the status information in a box. I also added the “グループ” (Group) row to adjust both speakers’ volumes while keeping them in proportion.</figcaption>
+        <figcaption>In the current design, I placed each volume control on the same row as the speaker’s name and grouped the status information in a box. I also added a “グループ” (Group) row so you can adjust both speakers’ volumes together while keeping their levels in proportion.</figcaption>
       </figure>
     </div>
   </section>

@@ -37,7 +37,7 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Sur un fond dégradé du bleu clair au violet, une icône de la barre des menus et le panneau qu’elle ouvre. Le panneau affiche le volume des deux enceintes et l’état « 2台で再生中 » (lecture sur les deux enceintes).">
+<meta property="og:image:alt" content="Sur un fond passant du bleu clair au violet, une icône de la barre des menus et le panneau qu’elle ouvre. Le panneau affiche le volume des deux enceintes et l’état « 2台で再生中 » (lecture sur les deux enceintes).">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -99,20 +99,105 @@
   </header>
 
   <section>
-    <h2>Présentation</h2>
-    <p class="lead">Un HomePod dans le salon, un HomePod mini dans la cuisine. Ces deux modèles ne peuvent pas former une paire stéréo&nbsp;: pour écouter la même musique sur les deux, il faut ajouter l’autre enceinte à chaque démarrage de la lecture. Pods Synchronizer supprime cette étape. Dès que la lecture démarre sur l’une des enceintes, l’autre s’y ajoute automatiquement.</p>
-    <p>L’application reste dans la barre des menus du Mac. Une fois les deux enceintes sélectionnées au premier lancement, aucune autre action n’est nécessaire. J’ai donc choisi de centrer la conception non sur les étapes d’utilisation, mais sur la manière de montrer l’état des deux enceintes à l’aide d’une icône de 16 points de haut.</p>
+    <h2>Point de départ — Le son n’atteint pas mon bureau</h2>
+    <p class="lead">Ma pièce comprend un coin repas et un coin bureau, séparés par un mur mais communicants. J’avais placé un seul HomePod (2e génération) sur la table à manger. Depuis mon bureau, je l’entendais difficilement.</p>
+    <p>En augmentant le volume, je pouvais l’entendre depuis mon bureau. Mais j’hésitais à le faire, de peur que le son ne dérange les voisins.</p>
 
-    <figure class="ps-stage bleed">
+    <figure class="paper-figure line-art keeps-colour">
+      <img src="../../../works/homepod-homepod-mini-autosync/assets/floor-plan-before.webp" width="1200" height="692" loading="lazy" decoding="async" alt="Plan dessiné à la main. Deux pièces côte à côte communiquent par une ouverture dans le mur qui les sépare. Dans la pièce de gauche, un HomePod est posé sur une table à manger ronde, entouré d’arcs représentant la propagation du son. Dans la pièce de droite, une personne se tient devant un bureau placé contre le mur du fond.">
+      <figcaption>La disposition initiale. Avec un seul HomePod sur la table à manger, le son atteint difficilement le bureau, de l’autre côté du mur.</figcaption>
+    </figure>
+
+    <p>En octobre 2026, le HomePod mini de 2e génération est sorti. Je me suis demandé si, en le plaçant près du bureau et en le synchronisant avec le HomePod, je pourrais entendre le son uniformément dans toute la pièce sans augmenter le volume.</p>
+
+    <figure class="paper-figure line-art keeps-colour">
+      <img src="../../../works/homepod-homepod-mini-autosync/assets/floor-plan-after.webp" width="1200" height="692" loading="lazy" decoding="async" alt="Le même plan, avec un HomePod mini ajouté juste à droite du bureau. Des arcs représentent le son se propageant vers la personne devant le bureau.">
+      <figcaption>La disposition envisagée&nbsp;: un HomePod mini près du bureau, synchronisé avec l’autre enceinte.</figcaption>
+    </figure>
+
+    <div class="figure-pair">
+      <figure>
+        <img src="../../../works/homepod-homepod-mini-autosync/assets/room-homepod.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="Un HomePod gris foncé posé sur une table à manger en bois. Le dessus de l’enceinte cylindrique émet une légère lueur blanche et violet pâle.">
+        <figcaption>Le HomePod (2e génération) posé sur la table à manger.</figcaption>
+      </figure>
+      <figure>
+        <img src="../../../works/homepod-homepod-mini-autosync/assets/room-homepod-mini.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="Un HomePod mini sphérique posé sur un bureau noir. Son dessus émet une lueur rose et le pied d’un écran est visible à l’arrière-plan, à gauche.">
+        <figcaption>Le HomePod mini (2e génération) placé près du bureau.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Fonctions existantes — Écouter sur les deux enceintes demande une manipulation à chaque lecture</h2>
+    <p>Une fois le HomePod mini installé, j’ai découvert les possibilités des deux enceintes. Deux HomePod de même modèle peuvent former une paire stéréo et diffuser séparément les canaux gauche et droit. Mais une paire stéréo ne peut être composée que de deux appareils du même modèle&nbsp;: impossible donc d’associer le HomePod et le HomePod mini.</p>
+    <p>Il existe un moyen de diffuser le son simultanément sur deux modèles différents. Si je sélectionne à la fois le HomePod et le HomePod mini comme sorties AirPlay sur l’iPhone, les deux enceintes diffusent le son de manière synchronisée. Mais à chaque nouvelle lecture, il faut ajouter manuellement la seconde enceinte.</p>
+    <p>Cette manipulation est simple, mais à force de la répéter chaque jour, elle devient contraignante et finit par être abandonnée. Pour que l’usage s’installe durablement dans le quotidien, il faut qu’un seul geste habituel suffise. Mon objectif était que la musique commence sur les deux enceintes en approchant simplement l’iPhone en cours de lecture de l’un des HomePod, ou en demandant simplement «&nbsp;Dis Siri, mets de la musique&nbsp;».</p>
+    <p>L’importance de réduire le nombre de manipulations apparaît aussi dans le développement de l’iPod. Selon le biographe Walter Isaacson, Steve Jobs exigeait que l’on puisse atteindre ce que l’on cherchait en trois clics. Même devant l’écran demandant si l’on voulait chercher par morceau, album ou artiste, il aurait posé la question «&nbsp;Pourquoi avons-nous besoin de cet écran&nbsp;?&nbsp;». L’équipe aurait alors compris qu’il n’était pas nécessaire.</p>
+    <p>La même question peut se poser pour l’ajout de la seconde enceinte à chaque lecture.</p>
+    <p class="work-note">Sources&nbsp;: les conditions de création d’une paire stéréo proviennent de l’article de l’assistance Apple «&nbsp;<a class="ext" href="https://support.apple.com/fr-fr/guide/homepod/apd1ed62a52a/homepod">Configurer une paire stéréo de HomePod</a>&nbsp;». L’anecdote sur l’iPod provient de la section «&nbsp;Simplify&nbsp;» de l’article de Walter Isaacson «&nbsp;<a class="ext" href="https://hbr.org/2012/04/the-real-leadership-lessons-of-steve-jobs">The Real Leadership Lessons of Steve Jobs</a>&nbsp;» (<cite>Harvard Business Review</cite>, numéro d’avril 2012). La traduction de la citation est de l’auteur.</p>
+  </section>
+
+  <section>
+    <h2>Résultat — Un geste ou une demande suffit à lancer la lecture sur les deux enceintes</h2>
+    <p>J’ai donc créé Pods Synchronizer, une application qui reste dans la barre des menus du Mac. Lorsque la lecture démarre sur l’un des HomePod, elle ajoute automatiquement l’autre à la même lecture.</p>
+
+    <figure class="ps-stage">
       <div class="ps-stage__ground">
         <div class="ps-stage__bar" aria-hidden="true"><span class="ps-stage__item"><svg class="ps-glyph" viewBox="0 0 24 16" width="30" height="20" aria-hidden="true" focusable="false"><mask id="psg1" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="16"><rect width="24" height="16" fill="#fff"/><circle cx="15.35" cy="8.5" r="5.95" fill="#000"/></mask><g mask="url(#psg1)"><rect x="4.6" y="2.75" width="8.5" height="10.5" rx="3.2" fill="currentColor"/></g><circle cx="15.35" cy="8.5" r="4.75" fill="currentColor"/></svg></span></div>
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="../../../works/homepod-homepod-mini-autosync/assets/panel-grouped-dark.webp">
-          <img class="ps-stage__panel" src="../../../works/homepod-homepod-mini-autosync/assets/panel-grouped.webp" width="310" height="420" alt="Le panneau ouvert sous l’icône de la barre des menus. De haut en bas : le commutateur de synchronisation automatique, les curseurs de volume des enceintes du salon et de la cuisine et du « グループ » (groupe), un encadré indiquant « 2台で再生中 » (lecture sur les deux enceintes), puis les commandes de réglages et pour quitter l’application.">
+          <img class="ps-stage__panel" src="../../../works/homepod-homepod-mini-autosync/assets/panel-grouped.webp" width="310" height="420" alt="Panneau ouvert sous l’icône de la barre des menus. De haut en bas figurent le commutateur de synchronisation automatique ; les curseurs de volume des enceintes du salon et de la cuisine et du « グループ » (groupe) ; un encadré indiquant l’état « 2台で再生中 » (lecture sur les deux enceintes) ; puis les options Réglages et Quitter.">
         </picture>
       </div>
       <figcaption>L’icône de la barre des menus et le panneau qu’elle ouvre. Le HomePod mini de la cuisine a rejoint la lecture commencée sur le HomePod du salon. Les noms des appareils sont fictifs.</figcaption>
     </figure>
+
+    <p>L’application fonctionne en trois étapes&nbsp;:</p>
+    <ol class="work-list">
+      <li>Le Mac surveille la lecture sur les deux enceintes présentes sur le même réseau.</li>
+      <li>Lorsque la lecture démarre sur l’un des HomePod, le Mac lui demande d’ajouter l’autre enceinte.</li>
+      <li>Le son ne passe pas par le Mac. Les deux HomePod diffusent le son de manière synchronisée.</li>
+    </ol>
+    <p>J’ai limité l’automatisation à ce seul ajout. L’application n’arrête pas la lecture et ne change pas de morceau. Elle ne modifie le volume que lorsque l’utilisateur le règle.</p>
+    <p>Demander à Siri, toucher le dessus de l’enceinte ou utiliser une automatisation&nbsp;: rien ne change dans la manière de lancer la lecture.</p>
+
+    <figure class="ps-sequence bleed">
+      <ol class="ps-sequence__steps" tabindex="0" aria-label="Les trois étapes entre le début de la lecture sur une enceinte et la lecture synchronisée sur les deux enceintes">
+        <li>
+          <span class="ps-sequence__glyph"><svg class="ps-glyph" viewBox="0 0 24 16" width="48" height="32" aria-hidden="true" focusable="false"><rect x="3.475" y="3.5" width="7" height="9" rx="2.45" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.725" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="../../../works/homepod-homepod-mini-autosync/assets/panel-waiting-dark.webp">
+            <img src="../../../works/homepod-homepod-mini-autosync/assets/panel-waiting.webp" width="310" height="420" loading="lazy" decoding="async" alt="L’icône montre deux contours. L’encadré du panneau indique « 待機中 » (en attente) ; aucune des deux enceintes ne diffuse de son.">
+          </picture>
+          <span class="ps-sequence__label">En attente</span>
+        </li>
+        <li>
+          <span class="ps-sequence__glyph"><svg class="ps-glyph" viewBox="0 0 24 16" width="48" height="32" aria-hidden="true" focusable="false"><rect x="2.725" y="2.75" width="8.5" height="10.5" rx="3.2" fill="currentColor"/><circle cx="17.725" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="../../../works/homepod-homepod-mini-autosync/assets/panel-adding-dark.webp">
+            <img src="../../../works/homepod-homepod-mini-autosync/assets/panel-adding.webp" width="310" height="420" loading="lazy" decoding="async" alt="Seul le rectangle de gauche de l’icône est rempli. Le panneau indique que l’enceinte du salon diffuse du son et que celle de la cuisine est en cours d’ajout.">
+          </picture>
+          <span class="ps-sequence__label">Début de la lecture sur une enceinte</span>
+        </li>
+        <li>
+          <span class="ps-sequence__glyph"><svg class="ps-glyph" viewBox="0 0 24 16" width="48" height="32" aria-hidden="true" focusable="false"><mask id="psg2" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="16"><rect width="24" height="16" fill="#fff"/><circle cx="15.35" cy="8.5" r="5.95" fill="#000"/></mask><g mask="url(#psg2)"><rect x="4.6" y="2.75" width="8.5" height="10.5" rx="3.2" fill="currentColor"/></g><circle cx="15.35" cy="8.5" r="4.75" fill="currentColor"/></svg></span>
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="../../../works/homepod-homepod-mini-autosync/assets/panel-grouped-dark.webp">
+            <img src="../../../works/homepod-homepod-mini-autosync/assets/panel-grouped.webp" width="310" height="420" loading="lazy" decoding="async" alt="L’icône montre deux formes pleines superposées. L’encadré du panneau indique « 2台で再生中 » (lecture sur les deux enceintes).">
+          </picture>
+          <span class="ps-sequence__label">Lecture sur les deux enceintes</span>
+        </li>
+      </ol>
+      <figcaption>L’icône et le panneau, du début de la lecture sur une enceinte jusqu’à la lecture sur les deux. Lors des essais du prototype sur les appareils, j’ai mesuré le temps entre la détection de la lecture et l’affichage de la configuration à deux enceintes&nbsp;: 2,2 secondes lorsque la lecture commençait sur le HomePod et 3,7 secondes lorsqu’elle commençait sur le HomePod mini. Chaque cas a été mesuré une fois. La seconde mesure comprend une attente de 2 secondes pour vérifier que la lecture se poursuit.</figcaption>
+    </figure>
+
+    <p>Le résultat correspondait à mes attentes. Lorsque j’ai demandé à Siri de lancer de la musique sur le HomePod, l’autre enceinte s’est ajoutée automatiquement et les deux ont diffusé la même musique de manière synchronisée. Lorsque j’ai approché mon iPhone du HomePod mini pour lui transférer la lecture, le HomePod s’est également ajouté automatiquement.</p>
+    <p>Lors des essais du prototype sur les appareils, le temps écoulé entre la détection de la lecture et l’ajout de la seconde enceinte était de 2,2&nbsp;secondes pour une lecture demandée à Siri et de 1,2&nbsp;seconde pour une lecture transférée en approchant l’iPhone. Je pouvais désormais entendre la musique près du bureau sans augmenter le volume du HomePod dans le coin repas.</p>
+  </section>
+
+  <section>
+    <h2>Publication — Accessible à tous sur le Mac App Store</h2>
+    <p>J’ai publié l’application sur le Mac App Store en décembre 2026. Tout le monde peut la télécharger.</p>
 
     <dl class="work-facts">
       <dt>Type de projet</dt>
@@ -148,7 +233,7 @@
       <a href="https://apps.apple.com/jp/app/pods-synchronizer/id6843652275?mt=12">
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="../../../works/homepod-homepod-mini-autosync/assets/app-store-page-ja-dark.webp">
-          <img src="../../../works/homepod-homepod-mini-autosync/assets/app-store-page-ja.webp" width="1600" height="1160" loading="lazy" decoding="async" alt="La page produit du Mac App Store présente l’icône de l’application, le nom « Pods Synchronizer », le sous-titre « HomePodとHomePod miniを同期再生 » (lecture synchronisée sur HomePod et HomePod mini), le nom du développeur Takafumi Horiuchi et deux captures d’écran.">
+          <img src="../../../works/homepod-homepod-mini-autosync/assets/app-store-page-ja.webp" width="1600" height="1160" loading="lazy" decoding="async" alt="Page produit du Mac App Store. Elle présente l’icône de l’application, le nom « Pods Synchronizer », le sous-titre « HomePodとHomePod miniを同期再生 » (lecture synchronisée sur HomePod et HomePod mini), le nom du développeur Takafumi Horiuchi et deux captures d’écran.">
         </picture>
       </a>
       <figcaption>La page produit du Mac App Store au 9 décembre 2026.</figcaption>
@@ -156,43 +241,8 @@
   </section>
 
   <section>
-    <h2>Fonctionnement — Seul l’ajout de la seconde enceinte est automatique</h2>
-    <ol class="work-list">
-      <li>Le Mac surveille la lecture sur les deux enceintes présentes sur le même réseau.</li>
-      <li>Lorsque la lecture démarre sur l’un des HomePod, le Mac lui demande d’ajouter l’autre enceinte.</li>
-      <li>Le son ne passe pas par le Mac. Les deux HomePod diffusent le son de manière synchronisée.</li>
-    </ol>
-    <p>J’ai limité l’automatisation à ce seul ajout. L’application n’arrête pas la lecture et ne change pas de morceau. Elle ne modifie le volume que lorsque l’utilisateur agit sur celui-ci. Demander à Siri, toucher le dessus de l’enceinte ou utiliser une automatisation&nbsp;: rien ne change dans la manière de lancer la lecture.</p>
-
-    <figure class="ps-sequence bleed">
-      <ol class="ps-sequence__steps" tabindex="0" aria-label="Les trois étapes entre le début de la lecture sur une enceinte et la lecture synchronisée sur les deux enceintes">
-        <li>
-          <span class="ps-sequence__glyph"><svg class="ps-glyph" viewBox="0 0 24 16" width="48" height="32" aria-hidden="true" focusable="false"><rect x="3.475" y="3.5" width="7" height="9" rx="2.45" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.725" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="../../../works/homepod-homepod-mini-autosync/assets/panel-waiting-dark.webp">
-            <img src="../../../works/homepod-homepod-mini-autosync/assets/panel-waiting.webp" width="310" height="420" loading="lazy" decoding="async" alt="L’icône montre deux contours. L’encadré du panneau indique « 待機中 » (en attente) ; aucune des deux enceintes ne diffuse de son.">
-          </picture>
-          <span class="ps-sequence__label">En attente</span>
-        </li>
-        <li>
-          <span class="ps-sequence__glyph"><svg class="ps-glyph" viewBox="0 0 24 16" width="48" height="32" aria-hidden="true" focusable="false"><rect x="2.725" y="2.75" width="8.5" height="10.5" rx="3.2" fill="currentColor"/><circle cx="17.725" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="../../../works/homepod-homepod-mini-autosync/assets/panel-adding-dark.webp">
-            <img src="../../../works/homepod-homepod-mini-autosync/assets/panel-adding.webp" width="310" height="420" loading="lazy" decoding="async" alt="Seul le rectangle de gauche de l’icône est rempli. Le panneau indique que l’enceinte du salon diffuse du son et que celle de la cuisine est en cours d’ajout.">
-          </picture>
-          <span class="ps-sequence__label">Début de la lecture sur une enceinte</span>
-        </li>
-        <li>
-          <span class="ps-sequence__glyph"><svg class="ps-glyph" viewBox="0 0 24 16" width="48" height="32" aria-hidden="true" focusable="false"><mask id="psg2" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="16"><rect width="24" height="16" fill="#fff"/><circle cx="15.35" cy="8.5" r="5.95" fill="#000"/></mask><g mask="url(#psg2)"><rect x="4.6" y="2.75" width="8.5" height="10.5" rx="3.2" fill="currentColor"/></g><circle cx="15.35" cy="8.5" r="4.75" fill="currentColor"/></svg></span>
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="../../../works/homepod-homepod-mini-autosync/assets/panel-grouped-dark.webp">
-            <img src="../../../works/homepod-homepod-mini-autosync/assets/panel-grouped.webp" width="310" height="420" loading="lazy" decoding="async" alt="L’icône montre deux formes remplies qui se chevauchent. L’encadré du panneau indique « 2台で再生中 » (lecture sur les deux enceintes).">
-          </picture>
-          <span class="ps-sequence__label">Lecture sur les deux enceintes</span>
-        </li>
-      </ol>
-      <figcaption>L’icône et le panneau, du début de la lecture sur une enceinte jusqu’à la lecture sur les deux. Lors des essais du prototype sur les appareils, j’ai mesuré le temps entre la détection de la lecture et l’affichage de la configuration à deux enceintes&nbsp;: 2,2 secondes lorsque la lecture commençait sur le HomePod et 3,7 secondes lorsqu’elle commençait sur le HomePod mini. Chaque cas a été mesuré une fois. La seconde mesure comprend une attente de 2 secondes pour vérifier que la lecture se poursuit.</figcaption>
-    </figure>
+    <h2>Complément — Les détails de conception auxquels j’ai tenu</h2>
+    <p>Je présente ici, en complément, les points auxquels j’ai accordé une attention particulière dans le design. Une fois les deux enceintes sélectionnées au premier lancement, aucune autre action n’est nécessaire. J’ai donc choisi de centrer la conception non sur les étapes d’utilisation, mais sur la manière de montrer l’état des deux enceintes à l’aide d’une icône de 16&nbsp;points de haut.</p>
   </section>
 
   <section>
@@ -270,9 +320,9 @@
       <figure>
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="../../../works/homepod-homepod-mini-autosync/assets/panel-sender-dark.webp">
-          <img src="../../../works/homepod-homepod-mini-autosync/assets/panel-sender.webp" width="310" height="420" loading="lazy" decoding="async" alt="Panneau actuel. Il présente, dans l’ordre, le commutateur, les lignes des deux enceintes et de « グループ » (groupe), puis l’encadré d’état. Les curseurs de volume se trouvent sur la même ligne que les noms des enceintes. L’encadré indique la raison de l’état actuel et la marche à suivre.">
+          <img src="../../../works/homepod-homepod-mini-autosync/assets/panel-sender.webp" width="310" height="420" loading="lazy" decoding="async" alt="Panneau actuel. Sous le commutateur figurent les lignes des deux enceintes et du « グループ » (groupe), suivies de l’encadré d’état. Les curseurs de volume sont sur la même ligne que le nom des enceintes. L’encadré explique la raison de l’état actuel et la marche à suivre.">
         </picture>
-        <figcaption>Version actuelle. J’ai placé le volume sur la même ligne que le nom et regroupé les informations d’état dans un encadré. J’ai aussi ajouté une ligne «&nbsp;グループ&nbsp;» (groupe) pour régler le volume des deux enceintes tout en conservant le rapport entre leurs volumes.</figcaption>
+        <figcaption>La version actuelle. J’ai placé chaque réglage de volume sur la même ligne que le nom de l’enceinte et réuni les informations d’état dans un encadré. J’ai aussi ajouté une ligne «&nbsp;グループ&nbsp;» (groupe) pour modifier le volume des deux enceintes en conservant le rapport entre leurs niveaux.</figcaption>
       </figure>
     </div>
   </section>

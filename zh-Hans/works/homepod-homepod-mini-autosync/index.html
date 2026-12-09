@@ -99,11 +99,49 @@
   </header>
 
   <section>
-    <h2>概述</h2>
-    <p class="lead">客厅里有一台HomePod，厨房里有一台HomePod mini。两台设备型号不同，无法组成一对立体声音箱；要用它们听同样的音乐，每次开始播放时都得手动加入另一台。Pods Synchronizer省去了这一步。只要其中一台开始播放，另一台就会自动加入播放。</p>
-    <p>应用常驻Mac菜单栏。首次选定两台设备后，就不再需要操作。因此，我的设计重点不是操作步骤，而是如何用一个高度为16点的图标显示两台设备的当前状态。</p>
+    <h2>起因——声音难以传到书桌旁</h2>
+    <p class="lead">我的房间里，餐厅一侧和书桌一侧被墙隔开，但仍然相通。我原本只在餐桌上放了一台HomePod（第二代），在书桌旁不容易听清它的声音。</p>
+    <p>调大音量后，在书桌旁也能听到。但我担心这样的音量会影响邻居，因此不愿意调得那么大。</p>
 
-    <figure class="ps-stage bleed">
+    <figure class="paper-figure line-art keeps-colour">
+      <img src="../../../works/homepod-homepod-mini-autosync/assets/floor-plan-before.webp" width="1200" height="692" loading="lazy" decoding="async" alt="手绘平面图。左右两个房间通过中间墙上的开口相连。左侧房间的圆形餐桌上放着一台HomePod，周围的弧线表示声音的传播范围。右侧房间靠后墙处有一张书桌，一个人站在书桌前。">
+      <figcaption>原有布置。仅靠餐桌上的一台HomePod，声音难以传到墙另一侧的书桌旁。</figcaption>
+    </figure>
+
+    <p>2026年10月，HomePod mini第二代上市。我想到，如果把它放在书桌旁，与HomePod同步播放，或许不用调大音量，就能在房间各处均匀地听到声音。</p>
+
+    <figure class="paper-figure line-art keeps-colour">
+      <img src="../../../works/homepod-homepod-mini-autosync/assets/floor-plan-after.webp" width="1200" height="692" loading="lazy" decoding="async" alt="同一张平面图。书桌右侧增加了一台HomePod mini，弧线表示声音传向站在书桌前的人。">
+      <figcaption>设想的布置。在书桌旁放置HomePod mini，让两台设备同步播放。</figcaption>
+    </figure>
+
+    <div class="figure-pair">
+      <figure>
+        <img src="../../../works/homepod-homepod-mini-autosync/assets/room-homepod.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="木纹餐桌上放着一台深灰色HomePod。圆柱形机身的顶部泛着柔和的白色和淡紫色光。">
+        <figcaption>放在餐桌上的HomePod（第二代）。</figcaption>
+      </figure>
+      <figure>
+        <img src="../../../works/homepod-homepod-mini-autosync/assets/room-homepod-mini.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="黑色书桌桌面上放着一台球形的HomePod mini。顶部亮着粉色的光，左后方可见显示器底座。">
+        <figcaption>放在书桌旁的HomePod mini（第二代）。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>现有功能——两台设备虽能同时播放，每次仍需多一步操作</h2>
+    <p>实际用上HomePod mini后，我了解到，同型号的两台HomePod可以组成一对立体声音箱，分别播放左右声道。但立体声组合只能由两台相同型号的设备组成，HomePod和HomePod mini无法组合。</p>
+    <p>如果只是让两台不同型号的设备同时播放，倒是有办法。在iPhone的AirPlay中将HomePod和HomePod mini都选为播放目标，两台设备就能同步播放。不过，每次开始播放时，都必须手动将另一台加进来。</p>
+    <p>这一步操作虽小，每天重复也会变得麻烦，最终就不会再做了。要让两台设备同步播放真正成为日常习惯，就需要通过平时的一个动作完成。我希望只需将正在播放音乐的iPhone靠近其中一台HomePod，或说一句“嘿Siri，播放音乐”，两台设备就能一起开始播放音乐。</p>
+    <p>减少操作步骤的重要性，在iPod的开发中也有体现。据传记作家沃尔特·艾萨克森记述，史蒂夫·乔布斯在讨论iPod操作界面时，要求用户点击三次就能找到想要的内容。面对询问用户要按歌曲、专辑还是艺术家搜索的界面，他甚至问道：“为什么需要这个界面？”团队随后意识到，这个界面其实可以省去。</p>
+    <p>对于每次播放时手动添加另一台设备的操作，也可以提出同样的问题。</p>
+    <p class="work-note">资料来源：立体声组合的条件见Apple支持文章《<a class="ext" href="https://support.apple.com/zh-cn/guide/homepod/apd1ed62a52a/homepod">设置 HomePod 立体声组合</a>》。iPod的事例见Walter Isaacson的《<a class="ext" href="https://hbr.org/2012/04/the-real-leadership-lessons-of-steve-jobs">The Real Leadership Lessons of Steve Jobs</a>》（<cite>Harvard Business Review</cite>，2012年4月号）中“Simplify”一节。引文由笔者翻译。</p>
+  </section>
+
+  <section>
+    <h2>结果——手机靠近音箱或向Siri说一声，两台设备就能播放</h2>
+    <p>于是，我制作了常驻Mac菜单栏的应用Pods Synchronizer。一台HomePod开始播放时，应用会自动将另一台加入播放。</p>
+
+    <figure class="ps-stage">
       <div class="ps-stage__ground">
         <div class="ps-stage__bar" aria-hidden="true"><span class="ps-stage__item"><svg class="ps-glyph" viewBox="0 0 24 16" width="30" height="20" aria-hidden="true" focusable="false"><mask id="psg1" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="16"><rect width="24" height="16" fill="#fff"/><circle cx="15.35" cy="8.5" r="5.95" fill="#000"/></mask><g mask="url(#psg1)"><rect x="4.6" y="2.75" width="8.5" height="10.5" rx="3.2" fill="currentColor"/></g><circle cx="15.35" cy="8.5" r="4.75" fill="currentColor"/></svg></span></div>
         <picture>
@@ -113,6 +151,53 @@
       </div>
       <figcaption>菜单栏图标和从图标打开的面板。客厅里的HomePod开始播放后，厨房里的HomePod mini已加入播放。设备名称为虚构名称。</figcaption>
     </figure>
+
+    <p>工作过程分为以下三个步骤：</p>
+    <ol class="work-list">
+      <li>Mac监测同一网络中两台设备的播放状态。</li>
+      <li>其中一台开始播放时，Mac会通知该HomePod将另一台设备加入播放。</li>
+      <li>音频不经过Mac，两台HomePod同步播放。</li>
+    </ol>
+    <p>我将自动操作限定为加入设备这一步。应用不会停止播放或切换曲目，只在用户操作时调整音量。</p>
+    <p>无论是让Siri播放、触碰设备顶部，还是通过自动化播放，开始播放的方式都与以往一样。</p>
+
+    <figure class="ps-sequence bleed">
+      <ol class="ps-sequence__steps" tabindex="0" aria-label="从一台设备开始播放到两台设备同步播放的三个阶段">
+        <li>
+          <span class="ps-sequence__glyph"><svg class="ps-glyph" viewBox="0 0 24 16" width="48" height="32" aria-hidden="true" focusable="false"><rect x="3.475" y="3.5" width="7" height="9" rx="2.45" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.725" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="../../../works/homepod-homepod-mini-autosync/assets/panel-waiting-dark.webp">
+            <img src="../../../works/homepod-homepod-mini-autosync/assets/panel-waiting.webp" width="310" height="420" loading="lazy" decoding="async" alt="图标显示两个轮廓。面板状态框显示“待機中”（待机中），两台设备均未播放。">
+          </picture>
+          <span class="ps-sequence__label">待机中</span>
+        </li>
+        <li>
+          <span class="ps-sequence__glyph"><svg class="ps-glyph" viewBox="0 0 24 16" width="48" height="32" aria-hidden="true" focusable="false"><rect x="2.725" y="2.75" width="8.5" height="10.5" rx="3.2" fill="currentColor"/><circle cx="17.725" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="../../../works/homepod-homepod-mini-autosync/assets/panel-adding-dark.webp">
+            <img src="../../../works/homepod-homepod-mini-autosync/assets/panel-adding.webp" width="310" height="420" loading="lazy" decoding="async" alt="图标中只有左侧的方形被填充。面板显示客厅设备正在播放，状态框显示正在加入厨房设备。">
+          </picture>
+          <span class="ps-sequence__label">一台设备开始播放</span>
+        </li>
+        <li>
+          <span class="ps-sequence__glyph"><svg class="ps-glyph" viewBox="0 0 24 16" width="48" height="32" aria-hidden="true" focusable="false"><mask id="psg2" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="16"><rect width="24" height="16" fill="#fff"/><circle cx="15.35" cy="8.5" r="5.95" fill="#000"/></mask><g mask="url(#psg2)"><rect x="4.6" y="2.75" width="8.5" height="10.5" rx="3.2" fill="currentColor"/></g><circle cx="15.35" cy="8.5" r="4.75" fill="currentColor"/></svg></span>
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="../../../works/homepod-homepod-mini-autosync/assets/panel-grouped-dark.webp">
+            <img src="../../../works/homepod-homepod-mini-autosync/assets/panel-grouped.webp" width="310" height="420" loading="lazy" decoding="async" alt="图标中两个填充的形状相互重叠。面板状态框显示“2台で再生中”（两台设备正在播放）。">
+          </picture>
+          <span class="ps-sequence__label">两台设备正在播放</span>
+        </li>
+      </ol>
+      <figcaption>从一台设备开始播放到两台设备同步播放的图标与面板。在原型阶段的实机测试中，从检测到播放到显示两台设备的组合状态，从HomePod开始播放时耗时2.2秒，从HomePod mini开始播放时耗时3.7秒（各记录一次；后者包含2秒的等待，用于确认播放仍在继续）。</figcaption>
+    </figure>
+
+    <p>结果符合预期。我通过Siri让HomePod播放音乐时，另一台设备自动加入，两台设备同步播放了相同的音乐。我将iPhone靠近HomePod mini以接续播放时，HomePod也自动加入了播放。</p>
+    <p>在原型阶段的实机测试中，从检测到播放到两台设备同步播放，通过Siri请求播放时耗时2.2秒，靠近设备接续播放时耗时1.2秒。不用调大餐厅里HomePod的音量，我也能在书桌旁听到音乐了。</p>
+  </section>
+
+  <section>
+    <h2>发布——任何人都可以从Mac App Store获取</h2>
+    <p>我于2026年12月在Mac App Store发布了这款应用，任何人都可以下载。</p>
 
     <dl class="work-facts">
       <dt>项目类型</dt>
@@ -156,43 +241,8 @@
   </section>
 
   <section>
-    <h2>工作原理——只自动执行“加入”操作</h2>
-    <ol class="work-list">
-      <li>Mac监测同一网络中两台设备的播放状态。</li>
-      <li>其中一台开始播放时，Mac会通知该HomePod将另一台设备加入播放。</li>
-      <li>音频不经过Mac，两台HomePod同步播放。</li>
-    </ol>
-    <p>我将自动操作限定为加入设备这一步。应用不会停止播放或切换曲目，只在用户操作时调整音量。无论是让Siri播放、触碰设备顶部，还是通过自动化播放，开始播放的方式都与以往一样。</p>
-
-    <figure class="ps-sequence bleed">
-      <ol class="ps-sequence__steps" tabindex="0" aria-label="从一台设备开始播放到两台设备同步播放的三个阶段">
-        <li>
-          <span class="ps-sequence__glyph"><svg class="ps-glyph" viewBox="0 0 24 16" width="48" height="32" aria-hidden="true" focusable="false"><rect x="3.475" y="3.5" width="7" height="9" rx="2.45" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.725" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="../../../works/homepod-homepod-mini-autosync/assets/panel-waiting-dark.webp">
-            <img src="../../../works/homepod-homepod-mini-autosync/assets/panel-waiting.webp" width="310" height="420" loading="lazy" decoding="async" alt="图标显示两个轮廓。面板状态框显示“待機中”（待机中），两台设备均未播放。">
-          </picture>
-          <span class="ps-sequence__label">待机中</span>
-        </li>
-        <li>
-          <span class="ps-sequence__glyph"><svg class="ps-glyph" viewBox="0 0 24 16" width="48" height="32" aria-hidden="true" focusable="false"><rect x="2.725" y="2.75" width="8.5" height="10.5" rx="3.2" fill="currentColor"/><circle cx="17.725" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="../../../works/homepod-homepod-mini-autosync/assets/panel-adding-dark.webp">
-            <img src="../../../works/homepod-homepod-mini-autosync/assets/panel-adding.webp" width="310" height="420" loading="lazy" decoding="async" alt="图标中只有左侧的方形被填充。面板显示客厅设备正在播放，状态框显示正在加入厨房设备。">
-          </picture>
-          <span class="ps-sequence__label">一台设备开始播放</span>
-        </li>
-        <li>
-          <span class="ps-sequence__glyph"><svg class="ps-glyph" viewBox="0 0 24 16" width="48" height="32" aria-hidden="true" focusable="false"><mask id="psg2" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="16"><rect width="24" height="16" fill="#fff"/><circle cx="15.35" cy="8.5" r="5.95" fill="#000"/></mask><g mask="url(#psg2)"><rect x="4.6" y="2.75" width="8.5" height="10.5" rx="3.2" fill="currentColor"/></g><circle cx="15.35" cy="8.5" r="4.75" fill="currentColor"/></svg></span>
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="../../../works/homepod-homepod-mini-autosync/assets/panel-grouped-dark.webp">
-            <img src="../../../works/homepod-homepod-mini-autosync/assets/panel-grouped.webp" width="310" height="420" loading="lazy" decoding="async" alt="图标中两个填充的形状相互重叠。面板状态框显示“2台で再生中”（两台设备正在播放）。">
-          </picture>
-          <span class="ps-sequence__label">两台设备正在播放</span>
-        </li>
-      </ol>
-      <figcaption>从一台设备开始播放到两台设备同步播放的图标与面板。在原型阶段的实机测试中，从检测到播放到显示两台设备的组合状态，从HomePod开始播放时耗时2.2秒，从HomePod mini开始播放时耗时3.7秒（各记录一次；后者包含2秒的等待，用于确认播放仍在继续）。</figcaption>
-    </figure>
+    <h2>补充——我在设计中注重的细节</h2>
+    <p>以下补充介绍我在设计中注重的细节。首次选定两台设备后，就不再需要操作。因此，我的设计重点不是操作步骤，而是如何用一个高度为16点的图标显示两台设备的当前状态。</p>
   </section>
 
   <section>

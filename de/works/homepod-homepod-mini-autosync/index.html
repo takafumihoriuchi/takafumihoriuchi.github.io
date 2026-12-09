@@ -37,7 +37,7 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Ein Menüleisten-Icon mit geöffnetem Panel vor einem Hintergrund, der von Hellblau zu Violett verläuft. Das Panel zeigt die Lautstärke beider Lautsprecher und den Status „2台で再生中“ (Wiedergabe auf beiden Lautsprechern).">
+<meta property="og:image:alt" content="Auf einem Hintergrund mit einem Verlauf von Hellblau zu Violett sind ein Menüleisten-Icon und das darunter geöffnete Panel zu sehen. Das Panel zeigt die Lautstärke beider Lautsprecher und den Status „2台で再生中“ (Wiedergabe auf beiden Lautsprechern).">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -99,20 +99,105 @@
   </header>
 
   <section>
-    <h2>Überblick</h2>
-    <p class="lead">Ein HomePod im Wohnzimmer, ein HomePod mini in der Küche. Die beiden unterschiedlichen Modelle lassen sich nicht zu einem Stereopaar verbinden. Um auf beiden dieselbe Musik zu hören, muss man daher bei jedem Start der Wiedergabe den zweiten Lautsprecher hinzufügen. Pods Synchronizer macht diesen Schritt überflüssig: Sobald auf einem Lautsprecher die Wiedergabe beginnt, wird der andere automatisch hinzugefügt.</p>
-    <p>Die App bleibt in der Menüleiste des Mac. Nach der einmaligen Auswahl der beiden Lautsprecher ist keine weitere Bedienung nötig. Im Mittelpunkt des Entwurfs standen daher nicht die Bedienschritte, sondern die Frage, wie ein 16 Punkt hohes Icon den aktuellen Zustand beider Lautsprecher vermitteln kann.</p>
+    <h2>Ausgangspunkt – der Ton erreicht den Schreibtisch nicht</h2>
+    <p class="lead">Mein Zimmer besteht aus einem Essbereich und einem Bereich mit Schreibtisch, die durch eine Wand teilweise voneinander getrennt sind. Auf dem Esstisch stand ein einzelner HomePod (2. Generation). Am Schreibtisch konnte ich ihn nur schwer hören.</p>
+    <p>Wenn ich die Lautstärke erhöhte, konnte ich ihn auch am Schreibtisch hören. Ich zögerte aber, sie so weit aufzudrehen, weil ich befürchtete, dass der Ton auch bei den Nachbarn zu hören wäre.</p>
 
-    <figure class="ps-stage bleed">
+    <figure class="paper-figure line-art keeps-colour">
+      <img src="../../../works/homepod-homepod-mini-autosync/assets/floor-plan-before.webp" width="1200" height="692" loading="lazy" decoding="async" alt="Ein handgezeichneter Grundriss zeigt zwei nebeneinanderliegende Räume, die durch eine Öffnung in der Wand verbunden sind. Auf dem runden Esstisch im linken Raum steht ein HomePod; Bögen um ihn herum zeigen die Ausbreitung des Schalls. Im rechten Raum steht ein Schreibtisch an der hinteren Wand, davor steht eine Person.">
+      <figcaption>Die Ausgangssituation. Mit nur einem HomePod auf dem Esstisch ist der Ton am Schreibtisch auf der anderen Seite der Wand kaum zu hören.</figcaption>
+    </figure>
+
+    <p>Im Oktober 2026 erschien der HomePod mini der 2. Generation. Ich überlegte, ob der Ton im ganzen Zimmer gleichmäßig zu hören wäre, ohne die Lautstärke zu erhöhen: indem ich ihn beim Schreibtisch aufstelle und synchron mit dem HomePod spielen lasse.</p>
+
+    <figure class="paper-figure line-art keeps-colour">
+      <img src="../../../works/homepod-homepod-mini-autosync/assets/floor-plan-after.webp" width="1200" height="692" loading="lazy" decoding="async" alt="Derselbe Grundriss, ergänzt um einen HomePod mini rechts neben dem Schreibtisch. Bögen zeigen, wie sich der Schall in Richtung der Person vor dem Schreibtisch ausbreitet.">
+      <figcaption>Die angestrebte Anordnung: ein HomePod mini beim Schreibtisch, der synchron mit dem HomePod spielt.</figcaption>
+    </figure>
+
+    <div class="figure-pair">
+      <figure>
+        <img src="../../../works/homepod-homepod-mini-autosync/assets/room-homepod.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="Ein dunkelgrauer HomePod steht auf einem Esstisch mit Holzmaserung. Die Oberseite des zylinderförmigen Geräts leuchtet schwach in Weiß und Hellviolett.">
+        <figcaption>Der HomePod (2. Generation) auf dem Esstisch.</figcaption>
+      </figure>
+      <figure>
+        <img src="../../../works/homepod-homepod-mini-autosync/assets/room-homepod-mini.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="Ein kugelförmiger HomePod mini steht auf einer schwarzen Schreibtischplatte. Seine Oberseite leuchtet pink, links dahinter ist der Standfuß eines Monitors zu sehen.">
+        <figcaption>Der HomePod mini (2. Generation) beim Schreibtisch.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Vorhandene Funktionen – beide Lautsprecher spielen, aber jedes Mal bleibt ein zusätzlicher Schritt</h2>
+    <p>Als ich den HomePod mini hatte, stellte ich fest: Zwei HomePods desselben Modells lassen sich zu einem Stereopaar verbinden, das den linken und rechten Kanal getrennt wiedergibt. Ein Stereopaar ist jedoch nur mit zwei Geräten desselben Modells möglich; HomePod und HomePod mini ließen sich nicht kombinieren.</p>
+    <p>Es gibt eine Möglichkeit, zwei unterschiedliche Modelle gleichzeitig spielen zu lassen: Wähle ich auf dem iPhone über AirPlay sowohl den HomePod als auch den HomePod mini als Wiedergabeziele aus, spielen sie synchron. Allerdings muss ich jedes Mal, wenn ich die Wiedergabe starte, den zweiten Lautsprecher von Hand hinzufügen.</p>
+    <p>Dieser zusätzliche Schritt ist klein, wird aber bei täglicher Wiederholung lästig, bis man ihn irgendwann auslässt. Damit sich die Nutzung beider Lautsprecher im Alltag fest etabliert, muss eine einzige gewohnte Handlung genügen. Mein Ziel war, dass die Musik auf beiden Lautsprechern beginnt, sobald ich mein iPhone während der Musikwiedergabe an einen der beiden HomePods halte oder einfach sage: „Hey Siri, spiel Musik.“</p>
+    <p>Wie wichtig es ist, Bedienschritte zu reduzieren, zeigt auch die Entwicklung des iPod. Laut dem Biografen Walter Isaacson verlangte Steve Jobs bei der Gestaltung der iPod-Oberfläche, dass sich alles Gewünschte mit drei Klicks erreichen ließ. Selbst bei dem Bildschirm, auf dem man zwischen der Suche nach Titel, Album oder Interpret wählte, fragte er: „Warum brauchen wir diesen Bildschirm?“ Daraufhin erkannte das Team, dass er nicht nötig war.</p>
+    <p>Dieselbe Frage lässt sich auch bei der Auswahl des zweiten Lautsprechers für jede Wiedergabe stellen.</p>
+    <p class="work-note">Quellen: Die Voraussetzungen für ein Stereopaar stehen im Apple-Support-Artikel „<a class="ext" href="https://support.apple.com/de-de/guide/homepod/apd1ed62a52a/homepod">HomePod-Stereopaar einrichten</a>“. Die iPod-Anekdote stammt aus dem Abschnitt „Simplify“ von Walter Isaacsons „<a class="ext" href="https://hbr.org/2012/04/the-real-leadership-lessons-of-steve-jobs">The Real Leadership Lessons of Steve Jobs</a>“ (<cite>Harvard Business Review</cite>, April 2012). Das Zitat wurde vom Autor übersetzt.</p>
+  </section>
+
+  <section>
+    <h2>Ergebnis – iPhone hinhalten oder Siri bitten, und beide Lautsprecher spielen</h2>
+    <p>Deshalb habe ich Pods Synchronizer entwickelt, eine App, die in der Menüleiste des Mac bleibt. Sobald auf einem HomePod die Wiedergabe beginnt, fügt sie den anderen automatisch zur selben Wiedergabe hinzu.</p>
+
+    <figure class="ps-stage">
       <div class="ps-stage__ground">
         <div class="ps-stage__bar" aria-hidden="true"><span class="ps-stage__item"><svg class="ps-glyph" viewBox="0 0 24 16" width="30" height="20" aria-hidden="true" focusable="false"><mask id="psg1" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="16"><rect width="24" height="16" fill="#fff"/><circle cx="15.35" cy="8.5" r="5.95" fill="#000"/></mask><g mask="url(#psg1)"><rect x="4.6" y="2.75" width="8.5" height="10.5" rx="3.2" fill="currentColor"/></g><circle cx="15.35" cy="8.5" r="4.75" fill="currentColor"/></svg></span></div>
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="../../../works/homepod-homepod-mini-autosync/assets/panel-grouped-dark.webp">
-          <img class="ps-stage__panel" src="../../../works/homepod-homepod-mini-autosync/assets/panel-grouped.webp" width="310" height="420" alt="Das unter dem Menüleisten-Icon geöffnete Panel. Von oben nach unten folgen der Schalter für die automatische Synchronisierung, Lautstärkeregler für die Lautsprecher im Wohnzimmer und in der Küche sowie für „グループ“ (Gruppe), ein Statusfeld mit „2台で再生中“ (Wiedergabe auf beiden Lautsprechern) und die Menüpunkte für Einstellungen und Beenden.">
+          <img class="ps-stage__panel" src="../../../works/homepod-homepod-mini-autosync/assets/panel-grouped.webp" width="310" height="420" alt="Unter dem Menüleisten-Icon ist das Panel geöffnet. Von oben nach unten folgen der Schalter für die automatische Synchronisierung, Lautstärkeregler für die Lautsprecher im Wohnzimmer und in der Küche sowie für „グループ“ (Gruppe), ein Statusfeld mit „2台で再生中“ (Wiedergabe auf beiden Lautsprechern) und die Menüpunkte für Einstellungen und Beenden.">
         </picture>
       </div>
       <figcaption>Das Menüleisten-Icon und das Panel, das sich darüber öffnen lässt. Der HomePod mini in der Küche wurde zur Wiedergabe hinzugefügt, die auf dem HomePod im Wohnzimmer begann. Die Gerätenamen sind fiktiv.</figcaption>
     </figure>
+
+    <p>Die Funktionsweise in drei Schritten:</p>
+    <ol class="work-list">
+      <li>Der Mac überwacht den Wiedergabestatus der beiden Lautsprecher im selben Netzwerk.</li>
+      <li>Beginnt auf einem HomePod die Wiedergabe, weist der Mac ihn an, den anderen Lautsprecher hinzuzufügen.</li>
+      <li>Das Audiosignal läuft nicht über den Mac. Die beiden HomePods geben den Ton synchron wieder.</li>
+    </ol>
+    <p>Ich habe die automatische Steuerung auf dieses Hinzufügen beschränkt. Die App stoppt weder die Wiedergabe noch wechselt sie Titel. Die Lautstärke ändert sie nur, wenn Nutzende sie einstellen.</p>
+    <p>Ob per Siri, durch Berühren der Oberseite oder per Automation: Die Wiedergabe lässt sich wie bisher starten.</p>
+
+    <figure class="ps-sequence bleed">
+      <ol class="ps-sequence__steps" tabindex="0" aria-label="Drei Schritte vom Beginn der Wiedergabe auf einem Lautsprecher bis zur Wiedergabe auf beiden">
+        <li>
+          <span class="ps-sequence__glyph"><svg class="ps-glyph" viewBox="0 0 24 16" width="48" height="32" aria-hidden="true" focusable="false"><rect x="3.475" y="3.5" width="7" height="9" rx="2.45" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.725" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="../../../works/homepod-homepod-mini-autosync/assets/panel-waiting-dark.webp">
+            <img src="../../../works/homepod-homepod-mini-autosync/assets/panel-waiting.webp" width="310" height="420" loading="lazy" decoding="async" alt="Das Icon zeigt zwei Umrisse. Das Statusfeld im Panel zeigt „待機中“ (Bereit); keiner der beiden Lautsprecher spielt.">
+          </picture>
+          <span class="ps-sequence__label">Bereit</span>
+        </li>
+        <li>
+          <span class="ps-sequence__glyph"><svg class="ps-glyph" viewBox="0 0 24 16" width="48" height="32" aria-hidden="true" focusable="false"><rect x="2.725" y="2.75" width="8.5" height="10.5" rx="3.2" fill="currentColor"/><circle cx="17.725" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="../../../works/homepod-homepod-mini-autosync/assets/panel-adding-dark.webp">
+            <img src="../../../works/homepod-homepod-mini-autosync/assets/panel-adding.webp" width="310" height="420" loading="lazy" decoding="async" alt="Im Icon ist nur das linke Rechteck ausgefüllt. Das Panel zeigt, dass der Lautsprecher im Wohnzimmer spielt; das Statusfeld zeigt an, dass der Lautsprecher in der Küche gerade hinzugefügt wird.">
+          </picture>
+          <span class="ps-sequence__label">Wiedergabebeginn auf einem Lautsprecher</span>
+        </li>
+        <li>
+          <span class="ps-sequence__glyph"><svg class="ps-glyph" viewBox="0 0 24 16" width="48" height="32" aria-hidden="true" focusable="false"><mask id="psg2" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="16"><rect width="24" height="16" fill="#fff"/><circle cx="15.35" cy="8.5" r="5.95" fill="#000"/></mask><g mask="url(#psg2)"><rect x="4.6" y="2.75" width="8.5" height="10.5" rx="3.2" fill="currentColor"/></g><circle cx="15.35" cy="8.5" r="4.75" fill="currentColor"/></svg></span>
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="../../../works/homepod-homepod-mini-autosync/assets/panel-grouped-dark.webp">
+            <img src="../../../works/homepod-homepod-mini-autosync/assets/panel-grouped.webp" width="310" height="420" loading="lazy" decoding="async" alt="Das Icon zeigt zwei überlappende ausgefüllte Formen. Das Statusfeld im Panel zeigt „2台で再生中“ (Wiedergabe auf beiden Lautsprechern).">
+          </picture>
+          <span class="ps-sequence__label">Wiedergabe auf beiden Lautsprechern</span>
+        </li>
+      </ol>
+      <figcaption>Icon und Panel vom Beginn der Wiedergabe auf einem Lautsprecher bis zur Wiedergabe auf beiden. Bei Tests mit den Geräten in der Prototypenphase vergingen von der Erkennung der Wiedergabe bis zur Anzeige der Konfiguration mit beiden Lautsprechern 2,2 Sekunden, wenn die Wiedergabe auf dem HomePod begann, und 3,7 Sekunden, wenn sie auf dem HomePod mini begann. Beide Fälle wurden je einmal gemessen. Der zweite Wert umfasst eine Wartezeit von 2 Sekunden, um zu prüfen, ob die Wiedergabe weiterläuft.</figcaption>
+    </figure>
+
+    <p>Das Ergebnis entsprach meinen Erwartungen. Als ich Siri auf dem HomePod bat, Musik zu spielen, wurde der andere Lautsprecher automatisch hinzugefügt, und beide spielten dieselbe Musik synchron. Auch als ich mein iPhone an den HomePod mini hielt, um die Wiedergabe zu übergeben, wurde der HomePod automatisch hinzugefügt.</p>
+    <p>Bei Tests mit den Geräten in der Prototypenphase vergingen von der Erkennung der Wiedergabe bis zur Wiedergabe auf beiden Lautsprechern 2,2 Sekunden beim Start per Siri und 1,2 Sekunden bei der Übergabe durch Hinhalten des iPhones. Am Schreibtisch konnte ich nun Musik hören, ohne die Lautstärke des HomePod im Essbereich zu erhöhen.</p>
+  </section>
+
+  <section>
+    <h2>Veröffentlichung – für alle im Mac App Store erhältlich</h2>
+    <p>Ich habe die App im Dezember 2026 im Mac App Store veröffentlicht. Sie kann von allen heruntergeladen werden.</p>
 
     <dl class="work-facts">
       <dt>Projektart</dt>
@@ -148,7 +233,7 @@
       <a href="https://apps.apple.com/jp/app/pods-synchronizer/id6843652275?mt=12">
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="../../../works/homepod-homepod-mini-autosync/assets/app-store-page-ja-dark.webp">
-          <img src="../../../works/homepod-homepod-mini-autosync/assets/app-store-page-ja.webp" width="1600" height="1160" loading="lazy" decoding="async" alt="Die Produktseite im Mac App Store zeigt das App-Icon, den Namen „Pods Synchronizer“ und den Untertitel „HomePodとHomePod miniを同期再生“ (HomePod und HomePod mini synchron abspielen). Daneben stehen der Entwicklername Takafumi Horiuchi und zwei Screenshots.">
+          <img src="../../../works/homepod-homepod-mini-autosync/assets/app-store-page-ja.webp" width="1600" height="1160" loading="lazy" decoding="async" alt="Die Produktseite im Mac App Store zeigt das App-Icon, den Namen „Pods Synchronizer“ und den Untertitel „HomePodとHomePod miniを同期再生“ (HomePod und HomePod mini synchron abspielen). Als Entwickler ist Takafumi Horiuchi angegeben; außerdem sind zwei Screenshots zu sehen.">
         </picture>
       </a>
       <figcaption>Die Produktseite im Mac App Store, Stand 9. Dezember 2026.</figcaption>
@@ -156,43 +241,8 @@
   </section>
 
   <section>
-    <h2>Funktionsweise – Nur das Hinzufügen des zweiten Lautsprechers erfolgt automatisch</h2>
-    <ol class="work-list">
-      <li>Der Mac überwacht den Wiedergabestatus der beiden Lautsprecher im selben Netzwerk.</li>
-      <li>Beginnt auf einem HomePod die Wiedergabe, weist der Mac ihn an, den anderen Lautsprecher hinzuzufügen.</li>
-      <li>Das Audiosignal läuft nicht über den Mac. Die beiden HomePods geben den Ton synchron wieder.</li>
-    </ol>
-    <p>Ich habe die automatische Steuerung auf dieses Hinzufügen beschränkt. Die App stoppt weder die Wiedergabe noch wechselt sie Titel. Die Lautstärke ändert sie nur, wenn sie von Nutzenden eingestellt wird. Ob per Siri, durch Berühren der Oberseite oder per Automation: Die Wiedergabe lässt sich wie bisher starten.</p>
-
-    <figure class="ps-sequence bleed">
-      <ol class="ps-sequence__steps" tabindex="0" aria-label="Drei Schritte vom Beginn der Wiedergabe auf einem Lautsprecher bis zur Wiedergabe auf beiden">
-        <li>
-          <span class="ps-sequence__glyph"><svg class="ps-glyph" viewBox="0 0 24 16" width="48" height="32" aria-hidden="true" focusable="false"><rect x="3.475" y="3.5" width="7" height="9" rx="2.45" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.725" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="../../../works/homepod-homepod-mini-autosync/assets/panel-waiting-dark.webp">
-            <img src="../../../works/homepod-homepod-mini-autosync/assets/panel-waiting.webp" width="310" height="420" loading="lazy" decoding="async" alt="Das Icon zeigt zwei Umrisse. Das Statusfeld im Panel zeigt „待機中“ (Bereit); keiner der beiden Lautsprecher spielt.">
-          </picture>
-          <span class="ps-sequence__label">Bereit</span>
-        </li>
-        <li>
-          <span class="ps-sequence__glyph"><svg class="ps-glyph" viewBox="0 0 24 16" width="48" height="32" aria-hidden="true" focusable="false"><rect x="2.725" y="2.75" width="8.5" height="10.5" rx="3.2" fill="currentColor"/><circle cx="17.725" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="../../../works/homepod-homepod-mini-autosync/assets/panel-adding-dark.webp">
-            <img src="../../../works/homepod-homepod-mini-autosync/assets/panel-adding.webp" width="310" height="420" loading="lazy" decoding="async" alt="Im Icon ist nur das linke Rechteck ausgefüllt. Das Panel zeigt, dass der Lautsprecher im Wohnzimmer spielt; das Statusfeld zeigt an, dass der Lautsprecher in der Küche gerade hinzugefügt wird.">
-          </picture>
-          <span class="ps-sequence__label">Wiedergabebeginn auf einem Lautsprecher</span>
-        </li>
-        <li>
-          <span class="ps-sequence__glyph"><svg class="ps-glyph" viewBox="0 0 24 16" width="48" height="32" aria-hidden="true" focusable="false"><mask id="psg2" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="16"><rect width="24" height="16" fill="#fff"/><circle cx="15.35" cy="8.5" r="5.95" fill="#000"/></mask><g mask="url(#psg2)"><rect x="4.6" y="2.75" width="8.5" height="10.5" rx="3.2" fill="currentColor"/></g><circle cx="15.35" cy="8.5" r="4.75" fill="currentColor"/></svg></span>
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="../../../works/homepod-homepod-mini-autosync/assets/panel-grouped-dark.webp">
-            <img src="../../../works/homepod-homepod-mini-autosync/assets/panel-grouped.webp" width="310" height="420" loading="lazy" decoding="async" alt="Das Icon zeigt zwei sich überlappende, ausgefüllte Formen. Das Statusfeld im Panel zeigt „2台で再生中“ (Wiedergabe auf beiden Lautsprechern).">
-          </picture>
-          <span class="ps-sequence__label">Wiedergabe auf beiden Lautsprechern</span>
-        </li>
-      </ol>
-      <figcaption>Icon und Panel vom Beginn der Wiedergabe auf einem Lautsprecher bis zur Wiedergabe auf beiden. Bei Tests mit den Geräten in der Prototypenphase vergingen von der Erkennung der Wiedergabe bis zur Anzeige der Konfiguration mit beiden Lautsprechern 2,2 Sekunden, wenn die Wiedergabe auf dem HomePod begann, und 3,7 Sekunden, wenn sie auf dem HomePod mini begann. Beide Fälle wurden je einmal gemessen. Der zweite Wert umfasst eine Wartezeit von 2 Sekunden, um zu prüfen, ob die Wiedergabe weiterläuft.</figcaption>
-    </figure>
+    <h2>Ergänzung – worauf ich bei der Gestaltung geachtet habe</h2>
+    <p>Im Folgenden ergänze ich, worauf ich bei der Gestaltung geachtet habe. Nach der einmaligen Auswahl der beiden Lautsprecher ist keine weitere Bedienung nötig. Im Mittelpunkt des Entwurfs standen daher nicht die Bedienschritte, sondern die Frage, wie ein 16 Punkt hohes Icon den aktuellen Zustand beider Lautsprecher vermitteln kann.</p>
   </section>
 
   <section>
@@ -270,9 +320,9 @@
       <figure>
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="../../../works/homepod-homepod-mini-autosync/assets/panel-sender-dark.webp">
-          <img src="../../../works/homepod-homepod-mini-autosync/assets/panel-sender.webp" width="310" height="420" loading="lazy" decoding="async" alt="Das aktuelle Panel. Auf den Schalter folgen die Zeilen für die beiden Geräte und „グループ“ (Gruppe), darunter der Statuskasten. Die Lautstärkeregler stehen in derselben Zeile wie die Gerätenamen. Der Statuskasten nennt den Grund für den Zustand und den nächsten Schritt.">
+          <img src="../../../works/homepod-homepod-mini-autosync/assets/panel-sender.webp" width="310" height="420" loading="lazy" decoding="async" alt="Das aktuelle Panel. Unter dem Schalter stehen die Zeilen für die beiden Geräte und „グループ“ (Gruppe), gefolgt vom Statusfeld. Die Lautstärkeregler stehen in derselben Zeile wie die Gerätenamen. Das Statusfeld nennt den Grund für den aktuellen Zustand und den nächsten Schritt.">
         </picture>
-        <figcaption>Die aktuelle Fassung. Die Lautstärke steht in derselben Zeile wie der Name, der Status ist in einem Kasten zusammengefasst. Hinzu kam die Zeile „グループ“ (Gruppe), mit der sich die Lautstärke beider Geräte ändern lässt, ohne ihr Verhältnis zueinander zu verändern.</figcaption>
+        <figcaption>Die aktuelle Form. Ich habe die Lautstärkeregler in dieselbe Zeile wie die Namen gesetzt und den Status in einem Kasten zusammengefasst. Außerdem habe ich die Zeile „グループ“ (Gruppe) ergänzt, mit der sich die Lautstärke beider Geräte ändern lässt, ohne ihr Lautstärkeverhältnis zu verändern.</figcaption>
       </figure>
     </div>
   </section>

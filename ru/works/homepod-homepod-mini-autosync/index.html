@@ -37,7 +37,7 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="На фоне с переходом от голубого к фиолетовому — значок в строке меню и открытая из него панель. На панели показаны уровни громкости обеих колонок и состояние «2台で再生中» (воспроизведение на обеих колонках).">
+<meta property="og:image:alt" content="На фоне, переходящем от голубого к фиолетовому, показаны значок в строке меню и открытая под ним панель. На панели отображаются громкость обеих колонок и состояние «2台で再生中» (воспроизведение на обеих колонках).">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -102,20 +102,105 @@
   </header>
 
   <section>
-    <h2>Обзор</h2>
-    <p class="lead">HomePod в гостиной и HomePod mini на кухне. Эти колонки разных моделей нельзя объединить в стереопару, поэтому, чтобы слушать на них одну и ту же музыку, каждый раз после начала воспроизведения нужно добавлять вторую колонку. Pods Synchronizer избавляет от этого действия: когда на одной колонке начинается воспроизведение, вторая подключается автоматически.</p>
-    <p>Приложение постоянно находится в строке меню Mac. Достаточно один раз выбрать две колонки, и больше ничего делать не нужно. Поэтому я сосредоточился не на последовательности действий, а на том, как показать текущее состояние обеих колонок в значке высотой 16 пунктов.</p>
+    <h2>Отправная точка — звук не доходит до рабочего стола</h2>
+    <p class="lead">Моя комната разделена стеной на обеденную зону и зону с рабочим столом, но они остаются частью одного пространства. На обеденном столе стоял один HomePod (2-го поколения). У рабочего стола его было плохо слышно.</p>
+    <p>Если прибавить громкость, звук слышен и у рабочего стола. Но я опасался, что при такой громкости его услышат соседи, и потому не решался её повышать.</p>
 
-    <figure class="ps-stage bleed">
+    <figure class="paper-figure line-art keeps-colour">
+      <img src="../../../works/homepod-homepod-mini-autosync/assets/floor-plan-before.webp" width="1200" height="692" loading="lazy" decoding="async" alt="Нарисованный от руки план. Две части комнаты слева и справа соединены проёмом в разделяющей их стене. На круглом обеденном столе слева стоит HomePod; дуги вокруг него показывают распространение звука. Справа у дальней стены стоит рабочий стол, перед ним — человек.">
+      <figcaption>Исходное расположение. Одного HomePod на обеденном столе недостаточно, чтобы звук хорошо доходил до рабочего стола за стеной.</figcaption>
+    </figure>
+
+    <p>В октябре 2026 года вышел HomePod mini 2-го поколения. Я подумал: если поставить его рядом с рабочим столом и синхронизировать с HomePod, возможно, звук будет равномерно слышен по всей комнате без увеличения громкости.</p>
+
+    <figure class="paper-figure line-art keeps-colour">
+      <img src="../../../works/homepod-homepod-mini-autosync/assets/floor-plan-after.webp" width="1200" height="692" loading="lazy" decoding="async" alt="Тот же план. Справа от рабочего стола добавлен HomePod mini; дуги показывают распространение звука в сторону человека, стоящего перед столом.">
+      <figcaption>Задуманное расположение. HomePod mini стоит рядом с рабочим столом, обе колонки воспроизводят звук синхронно.</figcaption>
+    </figure>
+
+    <div class="figure-pair">
+      <figure>
+        <img src="../../../works/homepod-homepod-mini-autosync/assets/room-homepod.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="Тёмно-серый HomePod на обеденном столе с древесной текстурой. Верхняя панель цилиндрической колонки мягко светится белым и светло-фиолетовым.">
+        <figcaption>HomePod (2-го поколения) на обеденном столе.</figcaption>
+      </figure>
+      <figure>
+        <img src="../../../works/homepod-homepod-mini-autosync/assets/room-homepod-mini.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="Шарообразный HomePod mini на чёрной столешнице рабочего стола. Верхняя панель светится розовым; слева за колонкой видна подставка монитора.">
+        <figcaption>HomePod mini (2-го поколения) рядом с рабочим столом.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Существующие функции — две колонки работают вместе, но каждый раз требуется дополнительное действие</h2>
+    <p>Когда я приобрёл HomePod mini, выяснилось следующее. Два HomePod одной модели можно объединить в стереопару, чтобы они воспроизводили левый и правый каналы. Но стереопара возможна только между устройствами одной модели, поэтому объединить HomePod и HomePod mini не удалось.</p>
+    <p>Воспроизводить звук одновременно на двух разных моделях всё же можно. Если выбрать HomePod и HomePod mini в качестве устройств вывода AirPlay на iPhone, они будут воспроизводить звук синхронно. Но при каждом запуске воспроизведения вторую колонку нужно добавлять вручную.</p>
+    <p>Это небольшое действие, но повторять его каждый день надоедает, и со временем перестаёшь это делать. Чтобы прослушивание на двух колонках вошло в привычку, нужно, чтобы всё запускалось одним привычным действием. Я поставил цель: музыка должна начинать играть на обеих колонках, когда я просто подношу iPhone с играющей музыкой к одной из них или говорю: «Привет, Siri, включи музыку».</p>
+    <p>Важность сокращения числа действий видна и в разработке iPod. По словам биографа Уолтера Айзексона, при проектировании интерфейса iPod Стив Джобс требовал, чтобы до нужного можно было добраться за три нажатия. Даже об экране, на котором предлагалось выбрать поиск по песне, альбому или исполнителю, он спросил: «Зачем нужен этот экран?» После этого команда поняла, что экран не нужен.</p>
+    <p>Тот же вопрос можно задать и о добавлении второй колонки при каждом запуске воспроизведения.</p>
+    <p class="work-note">Источники: условия создания стереопары — статья службы поддержки Apple «<a class="ext" href="https://support.apple.com/guide/homepod/apd1ed62a52a/homepod">Set up a HomePod stereo pair</a>». История об iPod — раздел «Simplify» статьи Walter Isaacson «<a class="ext" href="https://hbr.org/2012/04/the-real-leadership-lessons-of-steve-jobs">The Real Leadership Lessons of Steve Jobs</a>» (<cite>Harvard Business Review</cite>, апрель 2012 года). Перевод цитаты мой.</p>
+  </section>
+
+  <section>
+    <h2>Результат — достаточно поднести iPhone или попросить Siri, и обе колонки играют</h2>
+    <p>Для этого я создал Pods Synchronizer — приложение, которое постоянно находится в строке меню Mac. Когда на одном HomePod начинается воспроизведение, приложение автоматически добавляет к воспроизведению второй.</p>
+
+    <figure class="ps-stage">
       <div class="ps-stage__ground">
         <div class="ps-stage__bar" aria-hidden="true"><span class="ps-stage__item"><svg class="ps-glyph" viewBox="0 0 24 16" width="30" height="20" aria-hidden="true" focusable="false"><mask id="psg1" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="16"><rect width="24" height="16" fill="#fff"/><circle cx="15.35" cy="8.5" r="5.95" fill="#000"/></mask><g mask="url(#psg1)"><rect x="4.6" y="2.75" width="8.5" height="10.5" rx="3.2" fill="currentColor"/></g><circle cx="15.35" cy="8.5" r="4.75" fill="currentColor"/></svg></span></div>
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="../../../works/homepod-homepod-mini-autosync/assets/panel-grouped-dark.webp">
-          <img class="ps-stage__panel" src="../../../works/homepod-homepod-mini-autosync/assets/panel-grouped.webp" width="310" height="420" alt="Панель открыта под значком в строке меню. Сверху вниз расположены переключатель автоматической синхронизации, ползунки громкости колонок в гостиной и на кухне и ползунок «グループ» (группа), блок состояния с надписью «2台で再生中» (воспроизведение на обеих колонках), пункты настроек и выхода.">
+          <img class="ps-stage__panel" src="../../../works/homepod-homepod-mini-autosync/assets/panel-grouped.webp" width="310" height="420" alt="Панель, открытая под значком в строке меню. Сверху вниз расположены переключатель автоматической синхронизации; ползунки громкости колонок в гостиной и на кухне и ползунок «グループ» (группа); блок состояния с надписью «2台で再生中» (воспроизведение на обеих колонках); пункты настройки и выхода.">
         </picture>
       </div>
       <figcaption>Значок в строке меню и панель, которая открывается при нажатии на него. HomePod mini на кухне подключился к воспроизведению, начатому на HomePod в гостиной. Названия устройств вымышлены.</figcaption>
     </figure>
+
+    <p>Приложение работает в три этапа:</p>
+    <ol class="work-list">
+      <li>Mac следит за воспроизведением на двух колонках в той же сети.</li>
+      <li>Когда на одной колонке начинается воспроизведение, Mac передаёт этому HomePod команду добавить вторую.</li>
+      <li>Звук не проходит через Mac. Два HomePod воспроизводят его синхронно.</li>
+    </ol>
+    <p>Я ограничил автоматизацию только добавлением второй колонки. Приложение не останавливает воспроизведение и не переключает треки, а громкость меняет только по команде пользователя.</p>
+    <p>Можно попросить Siri, коснуться верхней панели колонки или включить воспроизведение с помощью автоматизации. Способы запуска остаются прежними.</p>
+
+    <figure class="ps-sequence bleed">
+      <ol class="ps-sequence__steps" tabindex="0" aria-label="Три этапа: от начала воспроизведения на одной колонке до синхронного воспроизведения на двух">
+        <li>
+          <span class="ps-sequence__glyph"><svg class="ps-glyph" viewBox="0 0 24 16" width="48" height="32" aria-hidden="true" focusable="false"><rect x="3.475" y="3.5" width="7" height="9" rx="2.45" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.725" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="../../../works/homepod-homepod-mini-autosync/assets/panel-waiting-dark.webp">
+            <img src="../../../works/homepod-homepod-mini-autosync/assets/panel-waiting.webp" width="310" height="420" loading="lazy" decoding="async" alt="Значок состоит из двух контуров. В блоке состояния на панели написано «待機中» (ожидание); ни одна из колонок не воспроизводит звук.">
+          </picture>
+          <span class="ps-sequence__label">Ожидание</span>
+        </li>
+        <li>
+          <span class="ps-sequence__glyph"><svg class="ps-glyph" viewBox="0 0 24 16" width="48" height="32" aria-hidden="true" focusable="false"><rect x="2.725" y="2.75" width="8.5" height="10.5" rx="3.2" fill="currentColor"/><circle cx="17.725" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="../../../works/homepod-homepod-mini-autosync/assets/panel-adding-dark.webp">
+            <img src="../../../works/homepod-homepod-mini-autosync/assets/panel-adding.webp" width="310" height="420" loading="lazy" decoding="async" alt="В значке залит только прямоугольник слева. На панели показано, что колонка в гостиной воспроизводит звук, а в блоке состояния — что колонка на кухне подключается.">
+          </picture>
+          <span class="ps-sequence__label">Начало воспроизведения на одной колонке</span>
+        </li>
+        <li>
+          <span class="ps-sequence__glyph"><svg class="ps-glyph" viewBox="0 0 24 16" width="48" height="32" aria-hidden="true" focusable="false"><mask id="psg2" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="16"><rect width="24" height="16" fill="#fff"/><circle cx="15.35" cy="8.5" r="5.95" fill="#000"/></mask><g mask="url(#psg2)"><rect x="4.6" y="2.75" width="8.5" height="10.5" rx="3.2" fill="currentColor"/></g><circle cx="15.35" cy="8.5" r="4.75" fill="currentColor"/></svg></span>
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="../../../works/homepod-homepod-mini-autosync/assets/panel-grouped-dark.webp">
+            <img src="../../../works/homepod-homepod-mini-autosync/assets/panel-grouped.webp" width="310" height="420" loading="lazy" decoding="async" alt="Значок состоит из двух перекрывающихся закрашенных фигур. В блоке состояния на панели написано «2台で再生中» (воспроизведение на обеих колонках).">
+          </picture>
+          <span class="ps-sequence__label">Воспроизведение на обеих колонках</span>
+        </li>
+      </ol>
+      <figcaption>Значок и панель с момента начала воспроизведения на одной колонке до подключения второй. При испытаниях прототипа на реальных устройствах от обнаружения воспроизведения до отображения обеих колонок в группе прошло 2,2 секунды при запуске на HomePod и 3,7 секунды при запуске на HomePod mini. В каждом случае измерение проводилось один раз. Во второй результат входят 2 секунды ожидания для проверки того, что воспроизведение продолжается.</figcaption>
+    </figure>
+
+    <p>Результат соответствовал ожиданиям. Когда я попросил Siri включить музыку на HomePod, вторая колонка автоматически подключилась, и обе синхронно воспроизвели одну и ту же музыку. Когда я поднёс iPhone к HomePod mini, чтобы передать ему воспроизведение, HomePod тоже автоматически подключился.</p>
+    <p>При испытаниях прототипа на реальных устройствах от обнаружения воспроизведения до подключения второй колонки прошло 2,2 секунды при запуске через Siri и 1,2 секунды при передаче воспроизведения с iPhone поднесением к колонке. Теперь я мог слышать музыку у рабочего стола, не увеличивая громкость HomePod в обеденной зоне.</p>
+  </section>
+
+  <section>
+    <h2>Публикация — приложение доступно всем в Mac App Store</h2>
+    <p>Я опубликовал приложение в Mac App Store в декабре 2026 года. Его может скачать любой желающий.</p>
 
     <dl class="work-facts">
       <dt>Тип проекта</dt>
@@ -151,7 +236,7 @@
       <a href="https://apps.apple.com/jp/app/pods-synchronizer/id6843652275?mt=12">
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="../../../works/homepod-homepod-mini-autosync/assets/app-store-page-ja-dark.webp">
-          <img src="../../../works/homepod-homepod-mini-autosync/assets/app-store-page-ja.webp" width="1600" height="1160" loading="lazy" decoding="async" alt="Страница приложения в Mac App Store: значок, название «Pods Synchronizer», подзаголовок «HomePodとHomePod miniを同期再生» (синхронное воспроизведение на HomePod и HomePod mini), имя разработчика Takafumi Horiuchi и два скриншота.">
+          <img src="../../../works/homepod-homepod-mini-autosync/assets/app-store-page-ja.webp" width="1600" height="1160" loading="lazy" decoding="async" alt="Страница приложения в Mac App Store. Показаны значок и название «Pods Synchronizer», подзаголовок «HomePodとHomePod miniを同期再生» (синхронное воспроизведение на HomePod и HomePod mini), имя разработчика Takafumi Horiuchi и два снимка экрана.">
         </picture>
       </a>
       <figcaption>Страница приложения в Mac App Store по состоянию на 9 декабря 2026 года.</figcaption>
@@ -159,43 +244,8 @@
   </section>
 
   <section>
-    <h2>Принцип работы — автоматически выполняется только добавление второй колонки</h2>
-    <ol class="work-list">
-      <li>Mac следит за воспроизведением на двух колонках в той же сети.</li>
-      <li>Когда на одной колонке начинается воспроизведение, Mac передаёт этому HomePod команду добавить вторую.</li>
-      <li>Звук не проходит через Mac. Два HomePod воспроизводят его синхронно.</li>
-    </ol>
-    <p>Я ограничил автоматизацию только добавлением второй колонки. Приложение не останавливает воспроизведение и не переключает треки, а громкость меняет только по команде пользователя. Можно попросить Siri, коснуться верхней панели колонки или включить воспроизведение с помощью автоматизации. Способы запуска остаются прежними.</p>
-
-    <figure class="ps-sequence bleed">
-      <ol class="ps-sequence__steps" tabindex="0" aria-label="Три этапа: от начала воспроизведения на одной колонке до синхронного воспроизведения на двух">
-        <li>
-          <span class="ps-sequence__glyph"><svg class="ps-glyph" viewBox="0 0 24 16" width="48" height="32" aria-hidden="true" focusable="false"><rect x="3.475" y="3.5" width="7" height="9" rx="2.45" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.725" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="../../../works/homepod-homepod-mini-autosync/assets/panel-waiting-dark.webp">
-            <img src="../../../works/homepod-homepod-mini-autosync/assets/panel-waiting.webp" width="310" height="420" loading="lazy" decoding="async" alt="Значок состоит из двух контуров. В блоке состояния на панели написано «待機中» (ожидание); ни одна из колонок не воспроизводит звук.">
-          </picture>
-          <span class="ps-sequence__label">Ожидание</span>
-        </li>
-        <li>
-          <span class="ps-sequence__glyph"><svg class="ps-glyph" viewBox="0 0 24 16" width="48" height="32" aria-hidden="true" focusable="false"><rect x="2.725" y="2.75" width="8.5" height="10.5" rx="3.2" fill="currentColor"/><circle cx="17.725" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="../../../works/homepod-homepod-mini-autosync/assets/panel-adding-dark.webp">
-            <img src="../../../works/homepod-homepod-mini-autosync/assets/panel-adding.webp" width="310" height="420" loading="lazy" decoding="async" alt="В значке залит только прямоугольник слева. На панели показано, что колонка в гостиной воспроизводит звук, а в блоке состояния — что колонка на кухне подключается.">
-          </picture>
-          <span class="ps-sequence__label">Начало воспроизведения на одной колонке</span>
-        </li>
-        <li>
-          <span class="ps-sequence__glyph"><svg class="ps-glyph" viewBox="0 0 24 16" width="48" height="32" aria-hidden="true" focusable="false"><mask id="psg2" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="16"><rect width="24" height="16" fill="#fff"/><circle cx="15.35" cy="8.5" r="5.95" fill="#000"/></mask><g mask="url(#psg2)"><rect x="4.6" y="2.75" width="8.5" height="10.5" rx="3.2" fill="currentColor"/></g><circle cx="15.35" cy="8.5" r="4.75" fill="currentColor"/></svg></span>
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="../../../works/homepod-homepod-mini-autosync/assets/panel-grouped-dark.webp">
-            <img src="../../../works/homepod-homepod-mini-autosync/assets/panel-grouped.webp" width="310" height="420" loading="lazy" decoding="async" alt="Значок состоит из двух перекрывающихся залитых фигур. В блоке состояния на панели написано «2台で再生中» (воспроизведение на обеих колонках).">
-          </picture>
-          <span class="ps-sequence__label">Воспроизведение на обеих колонках</span>
-        </li>
-      </ol>
-      <figcaption>Значок и панель с момента начала воспроизведения на одной колонке до подключения второй. При испытаниях прототипа на реальных устройствах от обнаружения воспроизведения до отображения обеих колонок в группе прошло 2,2 секунды при запуске на HomePod и 3,7 секунды при запуске на HomePod mini. В каждом случае измерение проводилось один раз. Во второй результат входят 2 секунды ожидания для проверки того, что воспроизведение продолжается.</figcaption>
-    </figure>
+    <h2>Дополнение — детали дизайна, которым я уделил особое внимание</h2>
+    <p>Далее я расскажу о деталях дизайна, которым уделил особое внимание. Достаточно один раз выбрать две колонки, и больше ничего делать не нужно. Поэтому я сосредоточился не на последовательности действий, а на том, как показать текущее состояние обеих колонок в значке высотой 16 пунктов.</p>
   </section>
 
   <section>
@@ -273,9 +323,9 @@
       <figure>
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="../../../works/homepod-homepod-mini-autosync/assets/panel-sender-dark.webp">
-          <img src="../../../works/homepod-homepod-mini-autosync/assets/panel-sender.webp" width="310" height="420" loading="lazy" decoding="async" alt="Текущая панель. Сверху вниз расположены переключатель, строки двух колонок, строка «グループ» (группа) и блок состояния. Ползунки громкости находятся в тех же строках, что и названия колонок. В блоке состояния указаны причина и следующее действие.">
+          <img src="../../../works/homepod-homepod-mini-autosync/assets/panel-sender.webp" width="310" height="420" loading="lazy" decoding="async" alt="Текущая панель. Под переключателем расположены строки двух колонок и строка «グループ» (группа), а затем блок состояния. Ползунок громкости находится в одной строке с названием устройства; в блоке состояния указаны причина и следующее действие.">
         </picture>
-        <figcaption>Текущий вариант. Я разместил регуляторы громкости в одной строке с названиями колонок, а сведения о состоянии собрал в блоке. Также добавил строку «グループ» (Группа), чтобы менять громкость обеих колонок, сохраняя соотношение между ними.</figcaption>
+        <figcaption>Текущий вариант. Я расположил регуляторы громкости в одной строке с названиями колонок и собрал сведения о состоянии в отдельном блоке. Также я добавил строку «グループ» (группа), чтобы менять громкость обеих колонок, сохраняя соотношение между ними.</figcaption>
       </figure>
     </div>
   </section>
