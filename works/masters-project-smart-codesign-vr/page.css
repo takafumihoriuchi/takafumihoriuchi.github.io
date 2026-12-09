@@ -155,3 +155,53 @@ h3 + h4 { margin-top: 1.5rem; }
 
   .results-table th + td { padding-inline-start: 0.75rem; }
 }
+
+/* ------------------------------------------------------------------------
+   Added 2026-12 for the rewritten Japanese edition. Nothing above this line
+   was changed; the other editions do not use the class below.
+
+   Three views that are read in order — pick, define, paint; try, decide,
+   carry out. Each is its own <figure> with its own caption, so the caption is
+   the step. Set with `.bleed` on the same element, hence `margin-block`: the
+   shorthand would cancel the negative start margin that widens it. One column
+   on a narrow screen, where a third of the width would be too small to show
+   a hand holding anything. */
+.figure-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem 1rem;
+  align-items: start;
+  margin-block: 2.5rem;
+}
+
+.figure-trio > figure { margin: 0; }
+
+.figure-trio img {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 34rem) {
+  .figure-trio { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+}
+
+/* ------------------------------------------------------------------------
+   Added 2026-12-09 (design rules, B7). Nothing above this line was changed.
+
+   The Japanese edition loads works/work.css, which sets a pair of figures to
+   two equal columns 1.25rem apart and one column under 34rem. The older rule
+   in this file (1rem, 32rem) comes later in the cascade and was overriding
+   it, so the pair on this page sat a few pixels off the pair on every other.
+   Scoped to Japanese: the other editions keep the values they were laid out
+   with. */
+:lang(ja) .figure-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1.25rem;
+}
+
+@media (max-width: 34rem) {
+  :lang(ja) .figure-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+}

@@ -1272,11 +1272,15 @@ function whenDrawable() {
 
 /* What the reveal is waiting for before it measures anything.
  *
- * The fonts are waited for whatever it costs. Every cover is a grid of cells
- * laid over the boxes real graphemes occupy, so one measured against a
- * fallback face is a cover standing beside the words it is meant to be over.
- * The page sets no @font-face and asks for no font over the network, so this
- * settles locally.
+ * The fonts are waited for, because every cover is a grid of cells laid over
+ * the boxes real graphemes occupy, and one measured against a fallback face is
+ * a cover standing beside the words it is meant to be over. On every page but
+ * one no font is asked for over the network and this settles locally. The
+ * Japanese index is the one: its introduction is set in a face made for it
+ * (style.css, "TH Grid"), and that is a request that can hang. So the fonts
+ * share the deadline below. Past it the reveal measures the fallback face,
+ * which holds the same full-width cell; only the few Latin words in that one
+ * paragraph can stand a little off their cover.
  *
  * The drawn marks are waited for on the same terms and for the same reason:
  * the stylesheet carries them as data URIs, so they settle locally too, and a
@@ -1292,7 +1296,7 @@ function whenDrawable() {
 function whenPageIsReady() {
   const remaining = Math.max(0, READY_DEADLINE - performance.now());
   return Promise.all([
-    document.fonts.ready,
+    Promise.race([document.fonts.ready, afterDelay(remaining)]),
     loadDrawnMarks(),
     Promise.race([
       Promise.all([afterPageLoad(), settledAsciiLoadHolds()]),

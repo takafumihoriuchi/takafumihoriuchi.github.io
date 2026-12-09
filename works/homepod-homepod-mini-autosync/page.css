@@ -1,0 +1,352 @@
+/* Pods Synchronizer. Shared by every language version of the page.
+   The shared work-page components (subtitle, facts, lists, figure pairs) are in
+   works/work.css; this file holds what only this work needs. See
+   OPERATIONS.md §9. */
+
+/* The justified text, the way a heading may break, and the caption of a figure
+   wider than the column are the same on every work page and are written once,
+   in works/work.css. An edition that sets its text ragged says so here. */
+:lang(id) section p,
+:lang(id) figcaption {
+  text-align: start;
+}
+
+/* The app's own colours, taken from its icon: sky to blue to violet. Used for
+   the one stage at the top of the page and nowhere else. */
+main {
+  --ps-ground: linear-gradient(135deg, #3cc4f4 0%, #2f76f6 46%, #7d5af1 100%);
+  --ps-bar: rgba(255, 255, 255, 0.2);
+  --ps-item: rgba(255, 255, 255, 0.26);
+  --ps-tile: rgba(26, 26, 26, 0.045);
+  --ps-shadow: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.16));
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) main {
+    --ps-ground: linear-gradient(135deg, #14506f 0%, #173a83 46%, #3d2a86 100%);
+    --ps-bar: rgba(0, 0, 0, 0.24);
+    --ps-item: rgba(255, 255, 255, 0.2);
+    --ps-tile: rgba(232, 232, 229, 0.07);
+    --ps-shadow: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.5));
+  }
+}
+
+:root[data-theme="dark"] main {
+  --ps-ground: linear-gradient(135deg, #14506f 0%, #173a83 46%, #3d2a86 100%);
+  --ps-bar: rgba(0, 0, 0, 0.24);
+  --ps-item: rgba(255, 255, 255, 0.2);
+  --ps-tile: rgba(232, 232, 229, 0.07);
+  --ps-shadow: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.5));
+}
+
+/* The menu bar glyph, drawn in the page rather than shipped as a picture: the
+   same geometry as the app (24 x 16 pt), painted in the colour of the text it
+   sits with, so it follows the theme the way a template image follows the
+   menu bar. */
+.ps-glyph {
+  display: block;
+  flex: none;
+  max-width: none;
+}
+
+/* ------------------------------------------------------------- the stage --
+   A strip of menu bar with the glyph in it, and the panel hanging from it, as
+   it does on a Mac. `margin-block`, not `margin`: the shorthand would cancel
+   the inline margin `.bleed` uses to centre the wide figure. */
+.ps-stage { margin-block: 2.5rem; }
+
+.ps-stage__ground {
+  display: grid;
+  justify-items: center;
+  padding-block-end: clamp(2rem, 6vw, 3.5rem);
+  background: var(--ps-ground);
+  overflow: hidden;
+}
+
+.ps-stage__bar {
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  block-size: 2rem;
+  background: var(--ps-bar);
+  color: #fff;
+}
+
+.ps-stage__item {
+  display: grid;
+  place-items: center;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.375rem;
+  background: var(--ps-item);
+}
+
+.ps-stage__panel {
+  inline-size: min(310px, 84%);
+  margin-block-start: 0.375rem;
+  filter: drop-shadow(0 18px 36px rgba(8, 18, 60, 0.38));
+}
+
+/* Every captured panel sits in a <picture>. Left as a box, the <picture> is
+   the grid item and shrinks to its content, so the image's percentage width
+   has nothing to resolve against until the file has loaded — a lazy image
+   arrived 0 px wide and stayed blank. As `contents`, the image itself is the
+   grid item and is sized from its column before it loads. */
+.ps-stage picture,
+.ps-sequence picture,
+.ps-panels picture { display: contents; }
+
+/* ---------------------------------------------------------- the sequence --
+   Three moments side by side, each with the glyph the menu bar shows at that
+   moment. Narrower than three readable panels, the row becomes a strip that
+   scrolls sideways and lands on a panel. */
+.ps-sequence { margin-block: 2.5rem; }
+
+.ps-sequence__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: ps-step;
+}
+
+.ps-sequence__steps > li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.875rem;
+  margin: 0;
+}
+
+.ps-sequence__steps img {
+  inline-size: 100%;
+  max-inline-size: 310px;
+  filter: var(--ps-shadow);
+}
+
+.ps-sequence__label {
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--fg-muted);
+  text-align: center;
+}
+
+.ps-sequence__label::before {
+  counter-increment: ps-step;
+  content: counter(ps-step);
+  margin-inline-end: 0.6em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+@media (max-width: 54rem) {
+  .ps-sequence__steps {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(74vw, 280px);
+    gap: 1.25rem;
+    padding-block-end: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+  }
+
+  .ps-sequence__steps > li { scroll-snap-align: center; }
+}
+
+/* ------------------------------------------------------------ the states --
+   Each state on a tile, three times its size on the menu bar. */
+.ps-states,
+.ps-pairs,
+.ps-balance,
+.ps-candidates,
+.ps-window,
+.ps-appicon { margin-block: 2.5rem; }
+
+.ps-states__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ps-states__list > li {
+  display: grid;
+  align-content: start;
+  margin: 0;
+}
+
+.ps-states__icon {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 2 / 1;
+  margin-block-end: 0.75rem;
+  background: var(--ps-tile);
+  color: var(--fg);
+}
+
+.ps-states__name {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.ps-states__desc {
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--fg-muted);
+}
+
+/* The four pairs: each drawn apart and together. */
+.ps-pairs__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ps-pairs__list > li {
+  display: grid;
+  justify-items: center;
+  gap: 0.625rem;
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--fg-muted);
+  text-align: center;
+}
+
+.ps-pairs__glyphs {
+  display: flex;
+  gap: 0.75rem;
+  color: var(--fg);
+}
+
+@media (max-width: 34rem) {
+  .ps-states__list,
+  .ps-pairs__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ----------------------------------------------------------- the balance --
+   The glyph pale, so the two lines drawn over it are what is read: the centre
+   of the frame, and the centre of the ink. */
+.ps-balance__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ps-balance__list > li {
+  display: grid;
+  align-content: start;
+  margin: 0;
+}
+
+.ps-balance__glyph {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  margin-block-end: 0.75rem;
+  background: var(--ps-tile);
+  color: var(--fg-muted);
+}
+
+.ps-balance__ink { opacity: 0.5; }
+
+/* Line weights in screen pixels, not in points of the drawing, so the lines
+   read the same whether the tile is 160 px wide or 310. */
+.ps-balance__frame,
+.ps-balance__centre,
+.ps-balance__mass { vector-effect: non-scaling-stroke; }
+
+.ps-balance__frame {
+  fill: none;
+  stroke: var(--fg-muted);
+  stroke-width: 1px;
+}
+
+.ps-balance__centre {
+  stroke: var(--accent);
+  stroke-width: 1.5px;
+}
+
+.ps-balance__mass {
+  stroke: var(--fg);
+  stroke-width: 1.5px;
+  stroke-dasharray: 4px 3px;
+}
+
+.ps-balance__label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.ps-balance__value {
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Kept two across on a phone: each row is one shape before and after, and
+   that comparison is the figure. Stacked, it ran to four screen-heights. */
+@media (max-width: 34rem) {
+  .ps-balance__list { gap: 1.25rem 0.75rem; }
+}
+
+/* ------------------------------------------------------- captured images --
+   Panels and windows are captured with their own rounded corners and no
+   ground, so the shadow is drawn from their shape rather than from a box. */
+.ps-enlarge {
+  display: block;
+  cursor: zoom-in;
+}
+
+.ps-candidates img { inline-size: 100%; }
+
+.ps-panels img,
+.ps-window img { filter: var(--ps-shadow); }
+
+.ps-panels > figure {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+}
+
+.ps-panels img { max-inline-size: 310px; }
+
+/* The first draft's panel was 280 pt wide, the current one 310 pt. Drawn at
+   one scale, so the comparison is of the layout, not of the type size. */
+.ps-panels img[width="280"] {
+  inline-size: calc(100% * 280 / 310);
+  max-inline-size: 280px;
+}
+
+.ps-window img {
+  inline-size: 100%;
+  max-inline-size: 580px;
+  margin-inline: auto;
+}
+
+.ps-appicon {
+  display: grid;
+  justify-items: center;
+}
+
+.ps-appicon img { inline-size: 6rem; }
+
+.ps-appicon figcaption { justify-self: stretch; }
+
+/* The way to the store is Apple's own Mac App Store badge beside the QR code
+   (`.work-download`, work.css). The trademark notice is in the footer
+   (`.work-credit`, work.css). */

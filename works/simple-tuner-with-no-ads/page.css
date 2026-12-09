@@ -1,0 +1,183 @@
+/* 広告のないシンプルなチューナー（Tuner with No Ads）— what only this page needs.
+   Shared parts live in works/work.css. */
+
+/* The justified text and the way a heading may break are the same on every
+   work page and are written once, in works/work.css. */
+
+/* The values in the facts list are short terms set off by commas. A line may
+   end at a comma, at a bracket or at a <wbr>, not inside a term. */
+:lang(ja) .work-facts dd {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* The app's own colours (SimpleTuner/UI/TunerStyle.swift). The screen is
+   near-black in either theme of the page, so the drawings of it are too. */
+main {
+  --tn-screen: #090b0a;
+  --tn-text: #edf2e8;
+  --tn-note: #c8ad96;
+}
+
+
+/* --------------------------------------------------------------- screens --
+
+   The app's screen, two or three at a time and never one alone: a tall black
+   rectangle by itself is a hole in a light page, and what the screen says is
+   said by the difference between one state and the next. The corner is the
+   display's own, as on the metronome page (62 pt on a 440 pt wide screen);
+   the hairline is invisible on the light page and is the edge of the phone on
+   the dark one. Each screen enlarges (figures.js), since at a third of the
+   column its small print is not for reading. */
+.tn-screens { margin: 2.5rem 0; }
+
+.tn-screens__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tn-screens__list > li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  text-align: center;
+}
+
+.tn-screens__list a { width: 100%; }
+
+.tn-screens__list img {
+  width: 100%;
+  height: auto;
+  border-radius: 14.1% / 6.49%;
+  background: var(--tn-screen);
+  box-shadow: 0 0 0 1px var(--rule);
+}
+
+.tn-screens__label {
+  margin-top: 0.85rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.tn-screens__value {
+  margin-top: 0.15rem;
+  color: var(--fg-muted);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 34rem) {
+  .tn-screens__list { gap: 0.6rem; }
+  .tn-screens__label { font-size: 0.75rem; }
+}
+
+
+/* -------------------------------------------------------------- diagrams --
+
+   Drawn in the page, not shipped as pictures, so their words are text. Each
+   is 340 units wide and never shown much wider than that: text in an SVG
+   grows and shrinks with it, and this keeps its labels near caption size on
+   both a desk and a phone. */
+.tn-diagram { margin: 2.5rem 0; }
+
+.tn-diagram > svg {
+  width: 100%;
+  max-width: 26rem;
+  margin-inline: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A piece of the screen, redrawn: the app's ground, its text colour, its
+   green and red. The marks that are not on the screen — dimension lines and
+   their words — take a third colour so they are not read as part of it. */
+.tn-card {
+  border-radius: 14px;
+  background: var(--tn-screen);
+  box-shadow: 0 0 0 1px var(--rule);
+}
+.tn-card__note { stroke: var(--tn-note); }
+.tn-card__label { fill: var(--tn-note); }
+
+/* A plot, on the page's own ground and in its own ink. */
+.tn-chart__grid { fill: none; stroke: var(--rule); stroke-width: 0.8; }
+.tn-chart__axis { fill: var(--fg-muted); }
+.tn-chart__title { fill: var(--fg); font-weight: 600; }
+.tn-chart__in {
+  fill: none;
+  stroke: var(--fg-muted);
+  stroke-width: 0.7;
+  stroke-linejoin: round;
+  opacity: 0.75;
+}
+.tn-chart__out {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 1.9;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.tn-chart__dot { fill: var(--fg); }
+
+
+/* ------------------------------------------------------------------ icon --
+
+   The icon beside what it is a picture of. Small, with the corner iOS gives
+   it; the file itself is a full square. */
+.tn-appicon {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  column-gap: 1.25rem;
+  align-items: center;
+  margin: 2.5rem 0;
+}
+.tn-appicon img {
+  width: 100%;
+  height: auto;
+  border-radius: 22.5%;
+  box-shadow: 0 0 0 1px var(--rule);
+}
+.tn-appicon figcaption { margin: 0; }
+
+
+/* --------------------------------------------------------------- omitted --
+
+   What was left out, struck through, each with why: the metronome page's
+   list, for the same kind of decision. Two columns while there is room;
+   under that, each reason sits under its word. */
+.tn-omitted {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.85rem 1.75rem;
+  margin: 2.25rem 0 0;
+  padding: 1.75rem 0 0;
+  border-top: 1px solid var(--rule);
+}
+.tn-omitted dt {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--accent);
+}
+.tn-omitted dd {
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 34rem) {
+  .tn-omitted {
+    grid-template-columns: 1fr;
+    row-gap: 0.2rem;
+  }
+  .tn-omitted dd + dt { margin-top: 0.75rem; }
+}

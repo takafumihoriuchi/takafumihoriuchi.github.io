@@ -95,3 +95,42 @@ h3 {
 :is(:lang(ja), :lang(zh), :lang(ko)) .lead { font-size: inherit; }
 :is(:lang(ja), :lang(zh), :lang(ko)) h3 { font-size: 0.875rem; }
 :is(:lang(ja), :lang(zh), :lang(ko)) .citation { font-size: 0.75rem; }
+
+/* ------------------------------------------------- share of the run time --
+ *
+ * One number drawn to scale: how much of a run went to one routine. Two cells
+ * of a grid, sized by the percentages themselves, under a line of labels. It
+ * is markup rather than an image so that the labels are text a translator and
+ * a screen reader can reach, and so that it takes the page's own colours in
+ * either theme without a second file.
+ *
+ * The smaller cell is 4% of the column, about 13px on a phone, which is why
+ * its label sits above the bar at the end of the line rather than inside it. */
+.share__labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.share__labels span:last-child {
+  flex: none;
+  color: var(--fg-muted);
+}
+
+.share__bar {
+  display: grid;
+  grid-template-columns: 96fr 4fr;
+  gap: 2px;
+  height: 1.75rem;
+}
+
+.share__bar span:first-child { background: var(--fg); }
+
+.share__bar span:last-child {
+  background: var(--fg-muted);
+  opacity: 0.45;
+}

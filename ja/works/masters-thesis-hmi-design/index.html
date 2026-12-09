@@ -78,6 +78,7 @@
 }
 </script>
 <link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/masters-thesis-hmi-design/page.css">
 <script src="../../../works/home-mark.js" defer></script>
 <script src="../../../works/figures.js" defer></script>
@@ -100,6 +101,7 @@
 
   <header>
     <h1>人と<wbr>ロボットの<wbr>インタラクション・<wbr>デザインに<wbr>関する<wbr>修士論文</h1>
+    <p class="work-subtitle">操作者が見ている範囲を、<wbr>ロボットが触れてよい範囲に変える<wbr>衝突回避システム</p>
     <p class="dateline">2021年7月</p>
   </header>
 
@@ -114,9 +116,101 @@
 
   <section>
     <h2>概要</h2>
-    <p class="lead">人が操作する大型ロボットでは、作業対象へ近づく動きと、見落とした障害物へ向かう動きを、周囲のセンサだけで区別するのが難しい。そこで、操作者の推定視野を「触れてよい」という意思の手がかりに使い、見ていない対象へ近づくとアームを減速・停止させる衝突回避システムを設計した。</p>
-    <p>対象をあらかじめ「操作可能」「保護対象」に登録する必要はない。その区別は、操作者の視野を手がかりに更新する。今回のプロトタイプでは、視線を直接計測せず、VRヘッドセットの正面方向から視野の向きを近似した。身長1.9mの人型重機ロボットに実装し、5回のデモ試行で、定義した振る舞いが成立することを確認した。実際の動作は<a class="ext" href="https://youtu.be/-DvWxzJvK3I">デモ映像</a>で見られる。</p>
-    <p>ミラノ工科大学 Design &amp; Engineering の修士論文として、株式会社人機一体での研究インターンシップ中に取り組み、<a class="ext" href="https://ac.rsj-web.org/2021/material/Detailed_RSJ2021_pg_0831.pdf">第39回日本ロボット学会学術講演会（RSJ2021）</a>で発表した。</p>
+    <p class="lead">人が搭乗して動かす大型ロボットは、作業の対象には触れ、それ以外の人や設備には触れてはならない。この区別を、対象を一つずつ登録して決めるのではなく、操作者がいま見ている範囲から決める衝突回避システムを提案した。見ている対象にはそのまま触れられ、見ていない対象へ近づくと、アームは減速して手前で止まる。</p>
+    <p>身長1.9m、重量600kgの人型重機に試作システムを実装し、5回のデモ試行のすべてで、設計した振る舞いどおりに動くことを確認した。</p>
+
+    <figure class="video-embed">
+      <iframe src="https://www.youtube-nocookie.com/embed/-DvWxzJvK3I" title="視野に基づく衝突回避システムのデモ映像" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      <figcaption>デモ映像。実機のロボットで、視野の外にある対象の手前でアームが止まり、対象を視野に入れると操作を続けられる様子を記録した。</figcaption>
+    </figure>
+
+    <dl class="work-facts">
+      <dt>種別</dt>
+      <dd>修士論文（ミラノ工科大学 Design &amp; Engineering）</dd>
+      <dt>時期</dt>
+      <dd>2021年。株式会社人機一体での研究インターンシップ中に取り組んだ</dd>
+      <dt>担当</dt>
+      <dd>課題の設定、インタラクションの設計、試作システムの実装、デモによる検証（ロボット本体は株式会社人機一体の開発）</dd>
+      <dt>構成</dt>
+      <dd>人型重機ロボット、LIDAR、VRヘッドセット、Unity</dd>
+      <dt>発表</dt>
+      <dd><a class="ext" href="https://ac.rsj-web.org/2021/material/Detailed_RSJ2021_pg_0831.pdf">第39回日本ロボット学会学術講演会<span class="no-break">（RSJ2021）&#8288;</span></a></dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>課題&thinsp;——&thinsp;安全のための<wbr>事前登録が、<wbr>現場を縛る</h2>
+    <p>人が操作するロボットが必要とされるのは、自律ロボットのために整えられていない場所である。建設現場や災害現場では、人や設備の配置が変わり、何に触れてよいかも作業ごとに変わる。周囲をすべて柵で分けることはできない。</p>
+    <p>従来の衝突回避は、周囲の対象を「操作してよいもの」と「守るもの」に、あらかじめ分類しておく必要があった。何も登録しなければ何にも触れられず、すべてを登録するには現場ごとの設定と較正が要る。この準備の負担が、場所を移して使うロボットの実用性を下げていた。</p>
+  </section>
+
+  <section>
+    <h2>着想&thinsp;——&thinsp;視線を<wbr>「触れてよい条件」に<wbr>変える</h2>
+    <p>人が操作するロボットの制御ループには、すでに状況を判断している人がいる。その人がいまどこへ注意を向けているかを機械に渡せば、対象を事前に登録しなくても、触れる意図があるかどうかを作業中に推定できると考えた。</p>
+    <p>境界にしたのは、操作者の中心視野である。内側にある対象は、操作者が把握しているものとして「操作してよい」。外側にある対象は、見落としているかもしれないものとして「守る」。</p>
+    <p>視線でロボットに命令する仕組みではない。操作者が把握していると推定できる範囲を、ロボットが動いてよい範囲に読み替える仕組みである。</p>
+
+    <figure class="paper-figure line-art figure-1">
+      <a href="../../../works/masters-thesis-hmi-design/assets/figure-1.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-1.webp" width="1136" height="1060" loading="lazy" decoding="async" alt="上から見た図。ロボットの前方に、操作者の推定した中心視野が領域として描かれている。領域の内側にある対象Aは白い丸、外側にある対象B・C・Dは濃い四角で示され、二人の人物が領域の内と外に立っている。"></a>
+      <figcaption>操作者の中心視野の内側にある対象Aは操作でき、外側にある対象B・C・Dは守られる。人は、視野の内外にかかわらず常に守る対象とした。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>振る舞いの設計&thinsp;——&thinsp;急に止めない、<wbr>急に動かさない</h2>
+    <p>視野の内か外かを、単純なオン・オフのスイッチにはしなかった。操作者がロボットの次の動きを予測できるように、振る舞いを五つの規則として定めた。</p>
+    <ol class="work-list">
+      <li>操作者の中心視野にある対象には、制限なく触れられる。</li>
+      <li>視野の外にある対象へ近づくと、アームは徐々に減速し、触れる前に止まる。</li>
+      <li>止まったアームへ視線を向けると、制限は徐々に解ける。</li>
+      <li>すでに触れている対象から目を離しても、作業は止めない。</li>
+      <li>人には、操作者が見ていても見ていなくても近づけない。</li>
+    </ol>
+    <p>四つめの規則は、掴んでいる途中で目を離しただけで動作が中断されると、かえって不安定になるために置いた。狙ったのは、安全のために作業を一律に遅くすることではない。操作者が把握している範囲ではロボットの力をそのまま使え、注意が届いていない範囲だけを守ることである。</p>
+
+    <figure class="paper-figure line-art figure-2">
+      <a href="../../../works/masters-thesis-hmi-design/assets/figure-2.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-2.webp" width="956" height="1326" loading="lazy" decoding="async" alt="自由動作の状態から始まるフローチャート。対象が近くにあるか、それが人か、マニピュレータが人へ近づく方向にあるか、対象が注視領域にあるかで分岐し、精密動作、段階的な停止、あるいはロックへと至る。"></a>
+      <figcaption>判断の流れ。操作者の状態を読むのは「対象が注視領域にあるか」の一か所だけで、ほかの分岐はすべてセンサの情報で決まる。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>試作&thinsp;——&thinsp;実機の動きを、<wbr>仮想空間で<wbr>先に確かめる</h2>
+    <p>ロボットに載せたLIDARで周囲を点群として取り込み、仮想空間の中に、衝突判定を持つボクセルとして並べた。その中を、実機と同期したロボットのデジタルツインが動く。デジタルツインのアームが視野の外のボクセルに近づくと、実機へ警告が送られ、アームが減速して止まる。</p>
+    <p>操作者の中心視野は、水平60°、垂直55°の領域として表した。この試作では、操作者が装着するVRヘッドセットの正面方向で、視野の向きを近似している。</p>
+
+    <figure class="paper-figure">
+      <a href="../../../works/masters-thesis-hmi-design/assets/figure-5.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-5.webp" width="1400" height="1179" loading="lazy" decoding="async" alt="仮想空間の情景。黄色いボクセルが周囲を再構成し、「操作者の中心視野」と記された半透明の赤い領域がその中を貫き、白いデジタルツインのロボットが、その領域の外にある障害物に手を伸ばしている。"></a>
+      <figcaption>仮想空間。黄色のボクセルがスキャンした周囲、赤い領域が操作者の中心視野、白いロボットがデジタルツインである。アームは、視野の外にある障害物へ近づいている。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>検証&thinsp;——&thinsp;5回の試行すべてで、<wbr>規則どおりに<wbr>動いた</h2>
+    <p>よそ見をしたまま、アームをポールへ近づける。警告が出てアームが止まったことを確かめる。止まったアームへ顔を向けて、制限を解く。視野に入れたまま、ポールの上のボールを掴む。この一連の操作を5回試した。4回は熟練した操作者、1回は搭乗2回目の操作者が行い、すべての試行で規則どおりに動いた。</p>
+
+    <div class="figure-pair bleed">
+      <figure>
+        <a href="../../../works/masters-thesis-hmi-design/assets/figure-3.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-3.webp" width="1400" height="955" loading="lazy" decoding="async" alt="ロボットの写真。その上方のフレームに操作者が搭乗し、脇を向いている。ロボットハンドは黄色いポールの上の青と黄のボールの手前で止まり、残った距離が示されている。"></a>
+        <figcaption>見ていない対象には、近づいても手前で止まる。</figcaption>
+      </figure>
+      <figure>
+        <a href="../../../works/masters-thesis-hmi-design/assets/figure-4.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-4.webp" width="1400" height="875" loading="lazy" decoding="async" alt="下からの角度の写真。操作者がボールのほうを見ており、ロボットハンドが黄色いポールの上の青と黄のボールを掴んでいる。"></a>
+        <figcaption>見ている対象には、同じ動作でそのまま触れられる。</figcaption>
+      </figure>
+    </div>
+
+    <p class="work-note">視野の向きと、対象に触れられるかどうかの関係が、設計したとおりに実機の上で成り立つかを確かめる予備評価である。</p>
+  </section>
+
+  <section>
+    <h2>この研究から得た視点</h2>
+    <p>この研究でデザインしたのは、ロボットの個々の動作ではなく、人の状況認識と機械の権限の関係である。同じ対象でも、操作者が把握しているかどうかで、ロボットに許される振る舞いが変わる。</p>
+    <p>人の状態を手がかりにして、技術の振る舞いを決める。この考え方は、その後の制作の出発点になっている。</p>
+  </section>
+
+  <section class="work-materials">
+    <h2>資料</h2>
 
     <!-- The defence deck, rendered to still images rather than embedded as the
          41 MB PDF it was exported from or as the Keynote HTML export, which
@@ -127,14 +221,12 @@
          Slides carry their text as pixels, which the rest of this site refuses
          to do (OPERATIONS.md §2). The exception holds because the deck is a
          reproduction of an artefact, not the page's own prose: every claim it
-         makes is also written out in the sections below, in HTML a translator
+         makes is also written out in the sections above, in HTML a translator
          and a crawler can both read. Each slide links to its own full-size
          image so its smaller type stays reachable. -->
-    <hr class="section-break">
-
     <figure class="deck-figure bleed">
       <ol class="deck" tabindex="0" role="group" aria-label="プレゼンテーションのスライド。横にスクロールできます">
-        <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-01.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-01.webp" width="1600" height="1200" alt="タイトルスライド。Awareness-Based Collision Prevention for Human-Controlled Robotic Manipulation、ミラノ工科大学 Design &amp; Engineering 修士課程、2020–2021年度。"></a></li>
+        <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-01.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-01.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="タイトルスライド。Awareness-Based Collision Prevention for Human-Controlled Robotic Manipulation、ミラノ工科大学 Design &amp; Engineering 修士課程、2020–2021年度。"></a></li>
         <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-02.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-02.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="背景。論文テーマは、人型重機を開発し master-slave 方式で操作する企業、株式会社人機一体での研究インターンシップ中に決まった。"></a></li>
         <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-03.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-03.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="自律ロボットと人間操作ロボットの比較。前者は柵の内側の設計された空間で効率よく働き、後者は不確実な空間で人とともに働く。"></a></li>
         <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-04.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-04.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="欧州・米国・日本の統計。動いている物体との接触が、建設現場の事故のうち相当な割合を占めることを示している。"></a></li>
@@ -150,96 +242,16 @@
         <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-14.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-14.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="今後の課題。作業空間内の人の検出、視線方向を測る他の手法の検証、そして実地での定量評価。"></a></li>
         <li><a href="../../../works/masters-thesis-hmi-design/assets/slide-15.webp"><img src="../../../works/masters-thesis-hmi-design/assets/slide-15.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="結論のまとめ。研究テーマ、手法の価値、新規性、そしてシステムをどう検証したか。"></a></li>
       </ol>
-    </figure>
-  </section>
-
-  <hr class="section-break">
-
-  <section>
-    <h2>課題&thinsp;——&thinsp;安全のための事前設定が、現場を縛る</h2>
-    <p>人間操作ロボットが必要とされるのは、自律ロボット向けに整備されていない場所である。建設現場や災害現場のように、人や設備の配置が変わり、何に触れてよいかも作業ごとに変わる。機械の大きな力を使うには、意図しない接触を防ぎながら、必要な対象には触れられなければならない。</p>
-    <p>既存の衝突回避には、ロボットを近接センサで覆う方法や、深度センサで周囲を仮想空間に再現する方法がある。本研究で参照した方式では、対象を「操作可能」か「保護対象」かに事前分類する必要がある。何も登録しなければ安全のために何にも触れられず、すべて登録するには現場ごとの設定と較正が要る。この準備負担が、場所を移動して使うロボットの実用性を下げていた。</p>
-  </section>
-
-  <section>
-    <h2>着想&thinsp;——&thinsp;視線を「触れてよい条件」に変える</h2>
-    <p>人間操作ロボットの制御ループには、すでに状況を判断する人がいる。人がどこへ注意を向けているかを機械へ渡せれば、対象を事前登録する代わりに、接触の意図を作業中に推定できるのではないかと考えた。</p>
-    <p>そこで、操作者の中心視野を境界として使う。視野の内側にある対象は、操作者が把握していると仮定し、「操作可能な対象」とする。外側にある対象は、見落としている可能性のある「保護対象」とする。人は視線の位置にかかわらず、常に保護対象とする。</p>
-    <p>これは視線でロボットへ命令を送る仕組みではない。操作者が対象を把握していると推定される範囲を、ロボットが動いてよい条件へ変換する仕組みである。</p>
-
-    <figure class="paper-figure line-art figure-1">
-      <a href="../../../works/masters-thesis-hmi-design/assets/figure-1.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-1.webp" width="1136" height="1060" loading="lazy" decoding="async" alt="上から見た図。ロボットの前方に、操作者の推定した中心視野が領域として描かれている。領域の内側にある対象Aは白い丸、外側にある対象B・C・Dは濃い四角で示され、二人の人物が領域の内と外に立っている。"></a>
-      <figcaption>操作者の中心視野の内側にある対象Aは操作可能、外側にある対象B・C・Dは保護対象となる。設計規則では、人は位置や操作者の視線にかかわらず常に保護対象に分類する。ただし、このプロトタイプには人の検出を実装していない。</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>インタラクションの設計</h2>
-    <p>システムは、視線の位置を単純なオン・オフのスイッチにはしない。見ていない対象へ近づくと、アームは距離に応じて徐々に減速し、接触する前に止まる。停止後に操作者が対象へ視線を向けると、制限も徐々に解除される。突然止まる、突然動き出すという挙動を避け、操作者が変化を予測できるようにした。</p>
-    <p>一方、すでに触れている対象から一時的に目を離しても、進行中の作業は止めない。視線を外しただけで把持や操作が中断されると、かえって不安定になるためである。設計規則では、人への接近だけは別扱いとし、操作者が見ていてもいなくても制限する。人の検出は、このプロトタイプでは未実装である。</p>
-    <p>狙ったのは、安全のために作業を一律に遅くすることではない。操作者が把握している範囲ではロボットの能力を保ち、注意が届いていない範囲だけを保護することで、安全と作業性を両立させることである。</p>
-
-    <figure class="paper-figure line-art figure-2">
-      <a href="../../../works/masters-thesis-hmi-design/assets/figure-2.webp"><img src="../../../works/masters-thesis-hmi-design/assets/figure-2.webp" width="956" height="1326" loading="lazy" decoding="async" alt="自由動作の状態から始まるフローチャート。対象が近くにあるか、それが人か、マニピュレータが人へ近づく方向にあるか、対象が注視領域にあるかで分岐し、精密動作、段階的な停止、あるいはロックへと至る。"></a>
-      <figcaption>判断の過程で操作者の能動的パラメータを読むノードは「対象が注視領域にあるか」の一つだけである。他の分岐はすべて受動的なセンサ情報で動く。</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>想定した利用場面</h2>
-    <p>対象にしたのは、建設現場や災害現場のように、人の近くで大きな力を扱う場面である。こうした場所では、周囲を完全に柵で分けることも、あらゆる対象を事前に登録することも難しい。配置が変わるたびに安全設定をやり直す仕組みでは、緊急性や汎用性が失われる。</p>
-    <p>視線に基づく区別は、固定された環境モデルの代わりに、その瞬間の人の状況認識を利用する。現場準備の負担を減らしながら、見落とした対象への接近を抑える可能性がある。ただし、この研究で確認したのはシステムが定義どおりに動くことまでであり、事故低減の効果は実地評価していない。</p>
-  </section>
-
-  <section>
-    <h2>プロトタイプと予備評価</h2>
-
-    <h3>実装</h3>
-    <p>システムは、人の上半身に似た形を持つ、身長1.9m、重量600kg、30自由度のロボットに実装した。操作者はVRヘッドセットを装着し、ロボットの視界と頭の向きを自分の動きに同期させて操作する。</p>
-    <p>ロボット上のLIDARで作業空間を点群として取得し、仮想空間では衝突判定を持つボクセルとして表現した。その空間を実機と同期するデジタルツインが動く。操作者の中心視野は、60°×55°の視野領域として表し、VRヘッドセットの正面方向で向きを近似した。アームが視野外のボクセルへ近づくと警告を実機へ送り、減速・停止させる。</p>
-
-    <figure class="paper-figure">
-      <img src="../../../works/masters-thesis-hmi-design/assets/figure-5.webp" width="1400" height="1179" loading="lazy" decoding="async" alt="仮想空間の情景。黄色いボクセルが周囲を再構成し、「操作者の中心視野」と記された半透明の赤い領域がその中を貫き、白いデジタルツインのロボットが、その領域の外にある障害物に手を伸ばしている。">
-      <figcaption>ロボットのデジタルツインとスキャンした点群を表示した仮想空間。操作者の推定視野の外側にも障害物がある。</figcaption>
+      <figcaption>修士論文の発表スライド（全15枚、英語）。横にスクロールできる。</figcaption>
     </figure>
 
-    <h3>予備評価</h3>
-    <p>対象が操作者の推定視野から外れた状態でアームを近づけ、停止後にヘッドセットを対象へ向けて制限を解除し、最後にボールを掴む一連の操作を試した。5回の試行のうち4回は熟練した操作者、1回は搭乗2回目の操作者が担当した。すべての試行で、対象が推定視野の外にあると停止し、範囲に入ると操作を継続できた。これは有効性を測るユーザー実験ではなく、設計した振る舞いが実機上で成立するかを確認する予備評価である。</p>
-
-    <figure class="paper-figure">
-      <img src="../../../works/masters-thesis-hmi-design/assets/figure-3.webp" width="1400" height="955" loading="lazy" decoding="async" alt="ロボットの写真。その上方のフレームに操作者が搭乗し、脇を向いている。ロボットハンドは黄色いポールの上の青と黄のボールの手前で止まり、残った距離が示されている。">
-      <figcaption>対象が操作者の推定視野の外にあり、アームは対象から距離を置いて停止する。</figcaption>
-    </figure>
-
-    <figure class="paper-figure">
-      <img src="../../../works/masters-thesis-hmi-design/assets/figure-4.webp" width="1400" height="875" loading="lazy" decoding="async" alt="下からの角度の写真。操作者がボールのほうを見ており、ロボットハンドが黄色いポールの上の青と黄のボールを掴んでいる。">
-      <figcaption>対象が操作者の推定視野に入ると、同じ動作が制限なく進む。</figcaption>
-    </figure>
+    <p class="citation">堀内 貴文、金岡 克弥「Gaze-based Unintended Contact Prevention for Human-Operated Robots」第39回日本ロボット学会学術講演会、2021年、2J2-07。<a class="ext" href="https://ac.rsj-web.org/2021/material/Detailed_RSJ2021_pg_0831.pdf">大会プログラム</a></p>
+    <p class="citation">本研究は、ミラノ工科大学 Design &amp; Engineering の修士課程の一部として、株式会社人機一体でのインターンシップ期間中に行った。この機会を実現してくださった両組織に深く感謝する。</p>
   </section>
-
-  <section>
-    <h2>限界と次の検証</h2>
-    <p>プロトタイプには人の検出を実装していない。人は視線にかかわらず常に保護するという規則を置いたが、実環境では人を確実に識別する機構が必要になる。また、視線そのものではなく、ヘッドセットの正面方向を代理値として用いたため、目だけを動かした場合は捉えられない。</p>
-    <p>据え置きカメラや視線計測付きスマートグラスを使えば、装着機器や推定精度の条件は変わる。移動ロボットへ展開する場合は、ロボット自身の位置変化に追従できる点群処理も必要になる。</p>
-    <p>評価は5回のデモ試行による定性的な確認にとどまる。安全性、作業速度、操作者の負担を判断するには、実際の作業条件で、従来方式との定量比較が必要である。</p>
-  </section>
-
-  <section>
-    <h2>この研究から得た視点</h2>
-    <p>この研究では、操作者の推定視野を、機械の行動を許可する条件として扱った。操作者が対象を把握していると推定される範囲に応じて、同じ対象へのロボットの振る舞いが変わる。デザインしたのは個別の動作ではなく、推定した人の状況認識と機械の権限の関係である。</p>
-    <p>この考え方は、現在の<a href="../../">ポートフォリオに掲載している制作</a>の進め方にもつながっている。人の状態を理解し、それをシステムが守るべき制約へ変換し、その内側で機械やAIが能力を発揮する。修士研究は、その出発点になった。</p>
-  </section>
-
-  <section>
-    <h2>謝辞</h2>
-    <p>本研究は、ミラノ工科大学 Design &amp; Engineering の修士課程の一部として、株式会社人機一体でのインターンシップ期間中に行われた。この機会を実現してくださった両組織に深く感謝する。</p>
-  </section>
-
-  <p class="citation publication-citation">堀内 貴文、金岡 克弥「Gaze-based Unintended Contact Prevention for Human-Operated Robots」第39回日本ロボット学会学術講演会、2021年、2J2-07。<a class="ext" href="https://ac.rsj-web.org/2021/material/Detailed_RSJ2021_pg_0831.pdf">大会プログラム</a></p>
 
   <nav aria-label="ポートフォリオのナビゲーション">
     <ul>
-      <li><a class="home-button" href="../../"><span class="home-button__box">Takafumi Horiuchi のポートフォリオトップへ</span></a></li>
+      <li><a class="home-button" href="../../"><span class="home-button__box">Takafumi Horiuchi の<wbr>ポートフォリオ<wbr>トップへ</span></a></li>
     </ul>
   </nav>
 

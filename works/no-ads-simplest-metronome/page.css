@@ -642,3 +642,60 @@ html:not([lang="ja"]) .omitted {
    captions and small print at 12px, the notes on the screen a step above. */
 :is(:lang(ja), :lang(zh), :lang(ko)) .colophon { font-size: 0.75rem; }
 :is(:lang(ja), :lang(zh), :lang(ko)) .omitted dd { font-size: 0.8125rem; }
+
+
+/* ----------------------------------------------------------- store page --
+
+   The App Store product page as it stood on the day its caption names: the
+   proof that the app is out, beside the badge that opens it. A capture of
+   someone else's page, so it gets a hairline to say where it ends. The image
+   links to the store and not to a larger copy of itself, so it hands back the
+   zoom pointer figures.css gives to images that enlarge. */
+.store-page { margin: 2.5rem 0; }
+.store-page a {
+  display: block;
+  cursor: pointer;
+}
+.store-page img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+.store-page figcaption { margin-top: 1rem; }
+
+/* The facts close with a rule; the invitation to download starts a new
+   thought under it, at the distance a figure keeps from the text. */
+.work-facts + .mn-download { margin-top: 2.5rem; }
+
+/* The values in the facts list are short terms set off by commas. A line may
+   end at a comma, at a bracket or at a <wbr>, not inside a term: at a phone's
+   width the default breaking left one kanji of 「合成」 on a line of its own. */
+:lang(ja) .work-facts dd {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* ── Added 2026-12-09 (design rules, B5) ───────────────────────────────────
+   Nothing above this line is changed; scoped to the Japanese page.
+
+   Captions on the Japanese work pages start at the left edge, 12px under
+   their figure, and a figure keeps 40px either side (DESIGN.md §2.3). The
+   caption of the running screen was centred under it 20px down, the drawings'
+   captions sat 16px down, and the screen and the annotated screen kept 56px
+   and 48px. The button that turns the sound on is a control, not a caption,
+   and stays centred. */
+:lang(ja) .device,
+:lang(ja) .touch-map { margin-block: 2.5rem; }
+
+:lang(ja) .device figcaption {
+  max-width: none;
+  margin: 0.75rem 0 0;
+  text-align: justify;
+  word-break: normal;
+  text-wrap: wrap;
+}
+
+:lang(ja) .diagram figcaption,
+:lang(ja) .touch-map figcaption,
+:lang(ja) .store-page figcaption { margin-top: 0.75rem; }

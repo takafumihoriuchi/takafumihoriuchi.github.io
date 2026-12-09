@@ -70,3 +70,172 @@ html[lang] main figcaption {
   box-shadow: 0 0 0 1px var(--rule);
 }
 .arpeggicho-pair__provenance { display: block; margin-block-start: .5rem; }
+
+/* ── Added 2026-12-08 for the rewritten Japanese page ──────────────────────
+   Only new class names from here down. Nothing above is changed, so the
+   language versions that still use the earlier markup are unaffected. */
+
+/* A single screen, or a crop of one, with the hairline and corner the portrait
+   pair already has. `margin-block`, not `margin`: with `.bleed` on the same
+   figure the shorthand would cancel the negative start margin that widens it. */
+.arpeggicho-shot { margin-block: 3rem; }
+.arpeggicho-shot a { display: block; cursor: zoom-in; }
+.arpeggicho-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .5rem;
+  box-shadow: 0 0 0 1px var(--rule);
+}
+
+/* A widened screen keeps its caption on the measure the text reads at. */
+.arpeggicho-shot.bleed figcaption {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+/* A crop from the foot of a portrait screen. At the full column its two
+   buttons would be drawn larger than they are on the phone, so the image is
+   held near the phone's own width. The caption keeps the column. */
+.arpeggicho-shot--narrow a {
+  max-width: 26rem;
+  margin-inline: auto;
+}
+
+/* How one played note becomes a sustained one: a piece of its stable part is
+   lifted out and repeated. Drawn in HTML rather than as an image, so its
+   labels are text — they follow the theme, scale with the reader's type size,
+   and can be translated with the rest of the page. The widths are schematic,
+   not to scale: at scale the two excluded ends would be too narrow to label.
+
+   Three marks carry the meaning. A dashed outline is sound that is not used,
+   the solid outline is the stable part of the note, and the blue fill — the
+   blue of the bands on the staff — is the piece that is kept. */
+.arpeggicho-loop { margin-block: 3rem; }
+
+.arpeggicho-loop__diagram {
+  --arpeggicho-band: rgba(74, 144, 226, .3);
+  display: grid;
+  gap: .5rem;
+  font-size: .8125rem;
+  line-height: 1.5;
+}
+
+html[lang] main .arpeggicho-loop__label {
+  margin: 0;
+  color: var(--fg-muted);
+  text-align: start;
+}
+
+html[lang] main .arpeggicho-loop__label:not(:first-child) { margin-block-start: 1rem; }
+
+.arpeggicho-loop__row {
+  display: grid;
+  grid-template-columns: minmax(4.75em, 2fr) 6fr minmax(4.75em, 2fr);
+  gap: 3px;
+}
+
+.arpeggicho-loop__cell {
+  display: grid;
+  place-items: center;
+  min-block-size: 3rem;
+  padding: .25rem .375rem;
+  border-radius: .25rem;
+  text-align: center;
+}
+
+.arpeggicho-loop__cell--skip {
+  border: 1px dashed var(--fg-muted);
+  color: var(--fg-muted);
+}
+
+.arpeggicho-loop__cell--keep { background: var(--arpeggicho-band); }
+
+.arpeggicho-loop__stable {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--fg-muted);
+  border-radius: .25rem;
+  overflow: hidden;
+}
+
+.arpeggicho-loop__stable > .arpeggicho-loop__cell { border-radius: 0; }
+
+/* The kept piece, repeated. Each copy is as wide as the piece above it; the
+   row runs off its right edge and fades, because the sound goes on for as
+   long as the note is held, which no row of boxes can show by its length. */
+.arpeggicho-loop__row--loop {
+  display: flex;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, #000 45%, transparent);
+  mask-image: linear-gradient(to right, #000 45%, transparent);
+}
+
+.arpeggicho-loop__row--loop > .arpeggicho-loop__cell { flex: 0 0 30%; }
+
+/* A list, a figure or a note that closes a chapter gives its bottom margin
+   back, so every chapter ends the same distance above the next rule. */
+.arpeggicho-chapter > :is(.arpeggicho-shot, .arpeggicho-loop, .work-list, .work-note):last-child {
+  margin-block-end: 0;
+}
+
+/* The before-and-after pair that closes the staff chapter gives its bottom
+   margin back too, like the figures above. */
+.arpeggicho-chapter > .arpeggicho-pair:last-child { margin-block-end: 0; }
+
+/* ── Added 2026-12-09: the Japanese edition on the shared scale ─────────────
+   Nothing above this line is changed. Every rule below is scoped to
+   `:lang(ja)` (or to a class only the Japanese page uses), so the other
+   editions keep the rhythm written above.
+
+   The Japanese work pages are set on one scale (DESIGN.md §2): body 14px on a
+   1.75 leading, section headings 24px with 14px under them, the date 14px,
+   captions 12px starting at the left edge 12px under their figure, 40px
+   around a figure, and sections parted by space alone — 96px and no rule.
+   This page had followed the practice-log page a step larger (16px on 1.85),
+   with centred captions and a hairline between chapters. */
+html[lang]:lang(ja) main {
+  --space-para: 1.25rem;
+  font-size: var(--text);
+  line-height: var(--leading);
+}
+html[lang]:lang(ja) main h1 { line-height: 1.3; }
+html[lang]:lang(ja) main .dateline { margin-block: .35rem 0; font-size: inherit; line-height: inherit; }
+html[lang]:lang(ja) main h2 { font-size: 1.5rem; line-height: var(--leading); margin-block: 0 .875rem; }
+html[lang]:lang(ja) main h3 { font-size: .9375rem; font-weight: 600; line-height: 1.4; margin-block: 2.5rem .75rem; }
+/* Outranks the `auto-phrase` rule above, so a heading turns only at the <wbr>
+   written into it (works/work.css has the rest of the rule). */
+html[lang]:lang(ja) main :is(h2, h3) { word-break: keep-all; }
+
+/* Chapters are parted by the section space, without a rule. */
+:lang(ja) .arpeggicho-chapter {
+  margin-block-start: var(--space-section);
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+
+/* Figures and the video keep 40px either side. */
+:lang(ja) .video-embed,
+:lang(ja) .arpeggicho-pair,
+:lang(ja) .arpeggicho-shot,
+:lang(ja) .arpeggicho-loop { margin-block: 2.5rem; }
+:lang(ja) .arpeggicho-chapter > :is(.arpeggicho-pair, .arpeggicho-shot, .arpeggicho-loop):last-child { margin-block-end: 0; }
+
+/* Captions: 12px, 12px under the figure, from the left edge. */
+html[lang]:lang(ja) main figcaption {
+  margin-block-start: .75rem;
+  font-size: .75rem;
+  line-height: var(--leading);
+  text-align: justify;
+  text-wrap: wrap;
+}
+
+/* A widened screen keeps its caption on the text column on a phone too, where
+   the figure runs a few pixels past the column (works/work.css, restated
+   because the rule above for `.arpeggicho-shot.bleed` outranks it). */
+:lang(ja) .arpeggicho-shot.bleed figcaption { max-width: min(var(--measure), calc(100vw - 3rem)); }
+
+/* The two whole portrait screens take the display's own corner, as the whole
+   screens on the other app pages do. Crops of a screen keep the small radius
+   above. The class is on the Japanese page only. */
+.arpeggicho-pair--phone .arpeggicho-pair__screens img { border-radius: 14.1% / 6.49%; }

@@ -79,6 +79,7 @@
 }
 </script>
 <link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/bachelors-thesis-constraint-programming/page.css">
 <script src="../../../works/home-mark.js" defer></script>
 <script src="../../../works/figures.js" defer></script>
@@ -101,6 +102,7 @@
 
   <header>
     <h1>制約型プログラミングに<wbr>関する<wbr>卒業論文</h1>
+    <p class="work-subtitle">二度と成り立たない条件を<wbr>探索から外し、<wbr>シミュレーションを速くする手法</p>
     <p class="dateline">2019年6月</p>
   </header>
 
@@ -117,93 +119,90 @@ o-|\
 
   <section>
     <h2>概要</h2>
-    <p class="lead">シミュレータは、起こりうる出来事が増えるほど、多くの条件を繰り返し調べる。では、進行状況から「この条件はもう二度と成立しない」と判断できるなら、その検査を安全にやめられないか。値の変化する向きを手がかりに、不要になった条件を実行中の探索から外す手法を、ハイブリッドシステムのモデリング言語HydLa向けに設計・実装した。</p>
-    <p>評価モデルでは、シミュレーション結果を変えずに、実行時間を従来のおよそ半分まで短縮した。重要なのは、すべての計算を一様に速くしたことではない。問題の構造を使って、考慮すべき可能性そのものを減らしたことである。</p>
-    <p>この研究で学んだ制約型プログラミングの考え方は、現在の<a href="../../">ポートフォリオに掲載している制作</a>の進め方にもつながっている。結果を一つずつ直接指定するのではなく、規則、優先度、境界を定義し、その内側から成立する解を導くという姿勢である。</p>
-  </section>
-
-  <hr class="section-break">
-
-  <section>
-    <h2>課題&thinsp;——&thinsp;可能性が増えるほど、計算が遅くなる</h2>
-    <p>HydLaは、連続的な変化と離散的な出来事が組み合わさる「ハイブリッドシステム」を、数学的・論理的な制約として記述するための言語である。手続きの順番をすべて書かなくても、何が成立すべきかを宣言することで、条件を満たす振る舞いをシミュレーションできる。</p>
-    <p>一方、条件に応じて有効になる規則が多いモデルでは、シミュレータは大量の候補を繰り返し検査する。すでに通り過ぎ、将来も成立しない条件まで候補に残り続けるため、モデルが大きくなるほど不要な計算が積み上がっていた。</p>
-  </section>
-
-  <section>
-    <h2>題材&thinsp;——&thinsp;連続と離散が混ざるシステム</h2>
-    <p>跳ねるボールは、ハイブリッドシステムのわかりやすい例である。空中では位置と速度が連続的に変わり、床へ当たった瞬間には、跳ね返るという離散的な出来事が起きる。サーモスタット、自動車、ロボットも、規模は違っても同じ二種類の変化を内側に持つ。</p>
-    <p>評価には、水平に進むボールが、複数の区画に分かれた面で跳ね返るモデルを使った。面の区画ごとに「ボールがこの範囲へ来たら跳ね返る」という条件付きの規則がある。区画を増やせば、表現できる対象が増える一方、シミュレータが調べる条件も増える。</p>
-
-    <figure class="paper-figure line-art figure-1">
-      <a href="../../../works/bachelors-thesis-constraint-programming/assets/figure-1.webp"><img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-1.webp" width="950" height="600" alt="水平に動くボールと、隣り合うN個の面の区画のいずれかで跳ね返る挙動を定義したHydLaのソースコード。"></a>
-      <figcaption>短いHydLaのモデルが、一つのボールと、<em>N</em>個のガード付き区画に分割された面を記述している。</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>ボトルネック&thinsp;——&thinsp;条件の数が計算量を押し上げる</h2>
-    <p>条件が満たされたときだけ有効になる規則を「ガード付き制約」と呼ぶ。評価モデルでは、ボールが床へ到達し、その水平位置が特定の区画内にあるときだけ、その区画の跳ね返り規則が有効になる。</p>
-    <p>区画数を10から200まで増やすと、従来のシミュレータはおよそ区画数の二乗に比例して遅くなった。規模の大きなモデルでは、物体、接触領域、起こりうる出来事が増えるため、同じ問題がより大きくなる。</p>
-  </section>
-
-  <section>
-    <h2>調査&thinsp;——&thinsp;処理時間の96%はどこにあったか</h2>
-    <p>処理時間を計測すると、区画数100のモデルでは、全体の96%が<code>FindMinTime</code>に使われていた。これは、候補の中から「次に起こる最も早い出来事」を探す処理である。そこで、すべてのガード条件が繰り返し評価されていた。</p>
-    <p>改善すべき場所は明確になった。計算方法全体を作り直すのではなく、<code>FindMinTime</code>へ渡す候補を、安全に減らせばよい。シミュレーション結果を変えず、調べる必要のない可能性だけを外すことを目標にした。</p>
-  </section>
-
-  <section>
-    <h2>アプローチ&thinsp;——&thinsp;二度と成立しない条件を安全に外す</h2>
-    <p>階段を跳ねながら下っていくボールを思い描いてほしい。ボールがある段を通り過ぎ、そのまま前へ進み続けるなら、その段はもうボールに影響しえない。図を見た人間は、ボールの後ろにある段をただちに無視する。元のアルゴリズムは、その一つ一つを検査し続けていた。</p>
+    <p class="lead">跳ねるボールのように、連続的な変化（落下）と離散的な切り替え（跳ね返り）が混ざる系を、ハイブリッドシステムと呼ぶ。HydLaは、その振る舞いを、手順ではなく制約（成り立つべき条件）として書く言語である。評価に使ったモデルでは、実行時間の96%が「次にどの条件が成り立つか」の探索に使われていた（区画数100のとき）。</p>
+    <p>そこで、値が一方向にしか動かないことを手がかりに、二度と成り立たない条件を実行中の探索から外す手法を設計し、実装した。評価に使ったモデルでは、結果を変えずに、実行時間がおよそ半分になった。</p>
 
     <figure class="paper-figure line-art keeps-colour">
       <a href="../../../works/bachelors-thesis-constraint-programming/assets/figure-2.webp"><img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-2.webp" width="1070" height="438" loading="lazy" decoding="async" alt="赤い軌跡が、黒い階段の段を跳ねながら下っていくボールを示している。網掛けの領域は、すでに通り過ぎてもはや関係のない段を表す。"></a>
-      <figcaption>ボールが右へ進むにつれ、その後ろにある網掛けの段のガードは省ける。</figcaption>
+      <figcaption>階段を跳ねながら下るボール（赤）。右へ進み続けるかぎり、通り過ぎた段（網掛け）の条件は、もう調べなくてよい。</figcaption>
     </figure>
 
-    <p>難しいのは、取り除いたガードが後になって必要にならないことを示す側だ。いま偽だからという理由だけで取り除けば、それが再び真になったとき、誤った結果を黙って返しかねない。そこで提案手法は単調性を使う&thinsp;——&thinsp;ある変数が、ある時間区間にわたって増加し続ける、あるいは減少し続けると保証できるかどうかである。</p>
+    <dl class="work-facts">
+      <dt>種別</dt>
+      <dd>卒業論文（制約型プログラミング）</dd>
+      <dt>対象</dt>
+      <dd>ハイブリッドシステムのモデリング言語HydLaと、そのシミュレータ</dd>
+      <dt>担当</dt>
+      <dd>手法の設計、実装、評価（論文は上田 和紀氏との共著）</dd>
+      <dt>手法</dt>
+      <dd>単調性に基づく、ガード付き制約の動的な削減</dd>
+      <dt>発表</dt>
+      <dd><a class="ext" href="https://doi.org/10.11517/pjsai.JSAI2019.0_1E3OS3b02">2019年度人工知能学会全国大会（第33回、JSAI 2019）</a></dd>
+    </dl>
+  </section>
 
-    <h3>変化の向きが変わらない場合</h3>
-    <p>一つ目の対応は、変数がシミュレーション全体を通じて一方向に動く場合にあてはまる。面を分割したモデルでは、ボールの水平位置はつねに増加する。ある区画を越えて進んでしまえば、その区画の条件は二度と満たされない。この性質はモデル検査の技術によってシミュレーション前に確かめられるので、実行が進むにつれて不要になったガードを、安全に取り除いていける。</p>
+  <section>
+    <h2>題材&thinsp;——&thinsp;区画を<wbr>増やすほど、<wbr>調べる条件が<wbr>増える</h2>
+    <p>評価には、水平に進むボールが、<em>N</em>個の区画に分かれた面で跳ね返るモデルを使った。区画ごとに、「ボールがこの範囲で床に着いたら跳ね返る」という条件付きの規則（ガード付き制約）がある。</p>
+    <p>区画数を10から200まで増やすと、従来のシミュレータは、およそ区画数の二乗に比例して遅くなった。</p>
 
-    <figure class="paper-figure line-art keeps-colour figure-3">
-      <img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-3.webp" width="1010" height="345" loading="lazy" decoding="async" alt="時刻0のαから最大時刻のβへ向かって上昇する赤い線が、シミュレーションを通して増加し続ける変数を表している。">
-      <figcaption>一様な単調性とは、変化の向きがシミュレートされる区間全体で保たれることを意味する。</figcaption>
-    </figure>
-
-    <h3>変化の向きが途中で変わる場合</h3>
-    <p>現実のシステムの多くは、いつまでも一方向に動くわけではない。変数は増加し、向きを変え、そして減少しうる。そこで論文は二つ目の対応を示した。まず向きを仮定し、その仮定をアサーションで監視し、向きが変わった時点から削減の処理をやり直す。一つの単調な区間のために取り除いたガードは、次の区間が始まるときに戻される。この方式は設計までで、本プロジェクトでは実装・評価していない。</p>
-
-    <figure class="paper-figure line-art keeps-colour figure-5">
-      <img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-5.webp" width="1010" height="1490" loading="lazy" decoding="async" alt="五つの図が、増加を仮定した区間、アサーションの失敗、新たな減少の区間、二度目の失敗、そして単調な区間が次々に確定していく様子を示している。">
-      <figcaption>アサーションの失敗が、変化する振る舞いを、それぞれ単調として扱える区間へ分割する。</figcaption>
+    <figure class="paper-figure line-art figure-1">
+      <a href="../../../works/bachelors-thesis-constraint-programming/assets/figure-1.webp"><img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-1.webp" width="950" height="600" loading="lazy" decoding="async" alt="水平に動くボールと、隣り合うN個の面の区画のいずれかで跳ね返る挙動を定義したHydLaのソースコード。"></a>
+      <figcaption>評価に使ったHydLaのモデル。<code>BOUNCE(l,r)</code>が区画一つ分の規則で、<code>BOUNCES</code>がそれを<em>N</em>個並べる。</figcaption>
     </figure>
   </section>
 
   <section>
-    <h2>結果&thinsp;——&thinsp;評価モデルの実行時間を約半分に</h2>
-    <p>一様な単調性への対応を実装し、面を分割したモデルで評価した。元のアルゴリズムも提案手法も、区画数が増えれば所要時間は伸びる。ただし提案手法のほうが、一貫して仕事量が少なかった。当てはめた曲線を比べると、最高次の係数は1.1463から0.6083へ下がり、このベンチマークではシミュレーション全体の所要時間がおよそ半分になった。</p>
-    <p>これは、あらゆるHydLaのモデルが二倍速くなるという主張ではない。示しているのは、この手法が効く場所である&thinsp;——&thinsp;ガードを持つ対象が多く、変化の向きが証明でき、実行中にガードが恒久的に無関係になっていくようなモデルだ。</p>
+    <h2>調査&thinsp;——&thinsp;時間の96%は、<wbr>次の出来事を<wbr>探す処理だった</h2>
+    <p>区画数100のモデルで計測すると、実行時間の96%が<code>FindMinTime</code>に使われていた。候補の条件をすべて評価して、「次に起こるもっとも早い出来事」を探す処理である。</p>
+
+    <figure class="paper-figure share-figure">
+      <div class="share" role="img" aria-label="区画数100のモデルの実行時間の内訳。FindMinTimeが96%、そのほかの処理が4%。">
+        <div class="share__labels"><span><code>FindMinTime</code> 96%</span><span>ほか 4%</span></div>
+        <div class="share__bar"><span></span><span></span></div>
+      </div>
+      <figcaption>区画数100のモデルで計測した、実行時間の内訳。</figcaption>
+    </figure>
+
+    <p>直す場所は一つに絞れた。<code>FindMinTime</code>に渡す候補を、結果を変えない範囲で減らせばよい。</p>
+  </section>
+
+  <section>
+    <h2>手法&thinsp;——&thinsp;一方向に<wbr>動く値なら、<wbr>安全に外せる</h2>
+    <p>難しいのは、外した条件が後で必要にならないと保証することである。いま成り立っていないという理由だけで外すと、再び成り立ったときに、誤った結果を黙って返してしまう。</p>
+    <p>そこで単調性を使った。ある値が増え続ける（または減り続ける）と保証できれば、通り過ぎた範囲の条件は二度と成り立たない。</p>
+    <p>評価モデルでは、ボールの水平位置がつねに増加する。この性質はモデル検査の技術でシミュレーションの前に確かめられるので、実行中は条件を安全に外していける。</p>
+
+    <figure class="paper-figure line-art keeps-colour figure-3">
+      <img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-3.webp" width="1010" height="345" loading="lazy" decoding="async" alt="時刻0のαから最大時刻のβへ向かって上昇する赤い線が、シミュレーションを通して増加し続ける変数を表している。">
+      <figcaption>単調性。値の変化の向きが、シミュレーションする区間の全体で変わらないことを指す。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>結果&thinsp;——&thinsp;ベンチマークの<wbr>実行時間が、<wbr>およそ半分に</h2>
+    <p>この手法を実装し、区画数10から200のモデルで、従来のアルゴリズムと比べた。どちらも区画が増えれば遅くなるが、提案手法は一貫して短い時間で終わった。当てはめた曲線の最高次の係数は1.1463から0.6083へ下がり、実行時間はおよそ半分になった。</p>
 
     <figure class="paper-figure line-art result-figure">
       <a href="../../../works/bachelors-thesis-constraint-programming/assets/figure-4.webp"><img src="../../../works/bachelors-thesis-constraint-programming/assets/figure-4.webp" width="1060" height="750" loading="lazy" decoding="async" alt="Nに対するシミュレーション時間のグラフ。面の区画数10から200の全域で提案手法が元の手法を下回り、N=200では約470秒に対して約250秒に収まっている。"></a>
-      <figcaption>評価したモデルでは、提案手法（四角）が元のアルゴリズム（丸）のおよそ半分の時間で済んでいる。</figcaption>
+      <figcaption>区画数<em>N</em>（横軸）とシミュレーション時間（縦軸、秒）。丸が従来のアルゴリズム、四角が提案手法である。</figcaption>
     </figure>
   </section>
 
   <section>
     <h2>この研究から得た視点</h2>
-    <p>この研究で行ったのは、個々の計算を少しずつ速くすることではない。システムの振る舞いについてわかっていることを使い、考慮すべき可能性の集合を小さくすることだった。結果を変えずに探索空間を狭めるという考え方が、制約型プログラミングの強みである。</p>
-    <p>実装・評価したのは、変数が一方向に動き続ける場合である。変化の向きが途中で変わる場合は設計までにとどまり、評価は今後の課題として残った。単調性以外の性質を使い、不要な制約をさらに見つける余地もある。</p>
-    <p>現在の私が、AIの出力を直接デザインするのではなく、AIが探索できる条件や境界をデザインしようとするのも、この経験につながっている。複雑な結果を扱うとき、何を計算するかと同じくらい、何を考えなくてよいかを定義することが重要である。</p>
+    <p>階段の図を見た人は、ボールの後ろにある段をすぐに無視する。従来のアルゴリズムは、その一段一段を調べ続けていた。この研究で行ったのは、人が見れば分かるその判断を、機械が安全に使える条件として書き直すことである。</p>
+    <p>無駄な探索を、対象の性質を見て減らす。何を計算するかと同じくらい、何を調べなくてよいかを決めることが、設計の対象になる。</p>
   </section>
 
-  <p class="citation publication-citation">堀内 貴文、上田 和紀「Dynamic Reduction of Guarded Constraints for the Hybrid Systems Modeling Language HydLa」2019年度人工知能学会全国大会（第33回）、2019年。DOI: <a class="ext" href="https://doi.org/10.11517/pjsai.JSAI2019.0_1E3OS3b02">10.11517/pjsai.JSAI2019.0_1E3OS3b02</a></p>
+  <section class="work-materials">
+    <h2>資料</h2>
+    <p class="citation">堀内 貴文、上田 和紀「Dynamic Reduction of Guarded Constraints for the Hybrid Systems Modeling Language HydLa」2019年度人工知能学会全国大会（第33回）、2019年。DOI: <a class="ext" href="https://doi.org/10.11517/pjsai.JSAI2019.0_1E3OS3b02">10.11517/pjsai.JSAI2019.0_1E3OS3b02</a></p>
+  </section>
 
-  <nav aria-label="サイト">
+  <nav aria-label="ポートフォリオのナビゲーション">
     <ul>
-      <li><a class="home-button" href="../../"><span class="home-button__box">Takafumi Horiuchi のポートフォリオトップへ</span></a></li>
+      <li><a class="home-button" href="../../"><span class="home-button__box">Takafumi Horiuchi の<wbr>ポートフォリオ<wbr>トップへ</span></a></li>
     </ul>
   </nav>
 

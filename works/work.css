@@ -1,0 +1,226 @@
+/* Parts every work page uses, written once.
+
+   Each work keeps its own page.css for what only that work needs. What lives
+   here is what the pages share: the one-line statement under the title, the
+   facts a reader wants before deciding whether to read on, short lists, and a
+   pair of images that only mean something side by side.
+
+   Loaded after figures.css and before the work's own page.css, so a work can
+   still override anything here. Sizes are in `rem` against the Japanese scale
+   (15 / 14 / 13 / 12), where the body is 14px; the Latin pages do not load
+   this file yet. */
+
+/* The statement under the title: what the work is, in one line. The title
+   names the work; this says what it does. Phrase-level breaks are written into
+   the text as <wbr>, and `keep-all` holds a line to them. */
+.work-subtitle {
+  margin-block: 0.5rem 0;
+  line-height: 1.65;
+  text-wrap: pretty;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* The facts: what kind of work, when, what I did, with what, and where it
+   went. Two columns of a grid rather than a table, because it is a list of
+   name–value pairs and reads as one in a screen reader.
+
+   The rule under each row is drawn on both cells, with the gap between the
+   columns made of padding rather than `column-gap`, so the two halves meet
+   and read as one line. */
+.work-facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  margin: 2.5rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+
+.work-facts dt,
+.work-facts dd {
+  margin: 0;
+  padding-block: 0.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.work-facts dt {
+  padding-inline-end: 1.75rem;
+  color: var(--fg-muted);
+}
+
+/* A figure that follows the facts sits closer to them than a figure in the
+   middle of a section does: the two together are the page's opening. */
+.work-facts + figure { margin-top: 2.5rem; }
+
+/* Short lists inside the text: rules, steps, limits. The browser's 40px
+   indent is cut to the width of the marker, so the items stay on the column
+   the paragraphs read on. */
+.work-list {
+  margin: 1.25rem 0 var(--space-para);
+  padding-inline-start: 1.5em;
+}
+
+.work-list li { margin-block: 0.45rem; }
+.work-list li::marker { color: var(--fg-muted); }
+
+ol.work-list li::marker { font-variant-numeric: tabular-nums; }
+
+/* Two images that are read against each other: before and after, seen and
+   unseen. `margin-block`, not `margin` — with `.bleed` on the same element the
+   shorthand would cancel the negative start margin that widens it. */
+.figure-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1.25rem;
+  align-items: start;
+  margin-block: 2.5rem;
+}
+
+.figure-pair > figure { margin: 0; }
+.figure-pair img { width: 100%; }
+
+@media (max-width: 34rem) {
+  .figure-pair { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+}
+
+/* A remark that qualifies what was just said — what a test did not cover,
+   what a number does not mean. Smaller and quieter than the text it follows. */
+.work-note {
+  font-size: 0.8125rem;
+  color: var(--fg-muted);
+}
+
+/* The closing "materials" section: decks, papers, credits. Its paragraphs are
+   reference matter, so they are set a step below the body. */
+.work-materials p {
+  font-size: 0.8125rem;
+}
+
+/* A hosted video, at the width of the text column. The height is declared as
+   a ratio so that the text below does not jump when the frame arrives. */
+.video-embed { margin-block: 2.5rem; }
+
+.video-embed iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+/* An app that is out: one line saying so, Apple's badge that opens the store
+   page, and a QR code for opening it on a phone. The measures are the ones the
+   practice log and the metronome pages wrote for themselves first: Apple's
+   artwork keeps its 44px height and 12px clear space (40px and 10px on narrow
+   screens), and the QR image carries its own white four-module quiet zone. */
+.work-download { margin-block: 2.5rem var(--space-para); }
+
+.work-download__message {
+  margin-block-end: 0.75rem;
+  color: var(--fg-muted);
+  font-size: 0.875rem;
+  line-height: 1.75;
+}
+
+.work-download__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.work-download__badge,
+.work-download__qr { flex: none; cursor: pointer; }
+.work-download__badge { padding: 12px; }
+.work-download__badge img { width: auto; height: 44px; }
+.work-download__qr img { width: 123px; height: 123px; }
+
+@media (max-width: 36rem) {
+  .work-download__actions { gap: 0.75rem; }
+  .work-download__badge { padding: 10px; }
+  .work-download__badge img { height: 40px; }
+}
+
+/* The store's own product page, shown as it stood on the day in its caption:
+   proof that the app is out. A capture of someone else's page, so it gets a
+   hairline to say where it ends. The image links to the store and not to a
+   larger copy of itself, so it hands back the zoom pointer figures.css gives
+   to images that enlarge. */
+.store-page { margin: 2.5rem 0; }
+.store-page a { display: block; cursor: pointer; }
+
+.store-page img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+
+
+/* ---- Rules every Japanese work page is held to (DESIGN.md) ---------------
+
+   What follows was written page by page first — the same declarations in
+   several page.css files, or in none — and is set here once so that the ten
+   pages read the same way. */
+
+/* Work pages are set justified; the index is not. Each older page.css carries
+   this rule for the language versions that do not load this file; the pages
+   written after it take it from here. */
+section p,
+figcaption {
+  text-align: justify;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+
+/* Where a heading may break. The headings are statements — `topic —— claim` —
+   short enough that the place a line turns is visible. `keep-all` removes
+   every break the browser would invent between two characters, the <wbr>
+   written at the phrase boundaries (and the thin spaces either side of the
+   dash) put back the ones the author accepts, and `balance` picks the most
+   even set of lines from those. `break-word` is the net for a heading written
+   without any. The leading is left at the 1.75 the page sets. */
+:lang(ja) main :is(h2, h3, h4) {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+/* The title, on a phone. At 32px a Japanese title holds ten characters to a
+   line of a 390px screen, which is less than the phrases the <wbr> in it mark
+   off; a step down and the line turns where the markup says it may. Reaches
+   32px again at 640px, the width of the text column. */
+:lang(ja) h1 { font-size: clamp(1.75rem, 5vw, 2rem); }
+
+/* A list straight under a heading sits as close to it as a paragraph does. */
+h2 + .work-list { margin-top: 0; }
+
+/* A figure wider than the text column keeps its caption on the column, so the
+   caption starts where the paragraph above it started — also on a phone,
+   where the figure runs a few pixels past the column on either side. */
+main .bleed figcaption {
+  max-width: min(var(--measure), calc(100vw - 3rem));
+  margin-inline: auto;
+}
+
+/* The last word of a link and the arrow after it, kept on one line. The arrow
+   is generated content and cannot be bound to the word from the stylesheet,
+   so the word is wrapped in the markup. */
+.work-facts .no-break { white-space: nowrap; }
+
+/* The way back to the index: the same drawn box as the index's "more" control,
+   so the same size and weight (style.css gives the Japanese scale to that one
+   only). The label turns at the <wbr> written into it, never inside a word. */
+:lang(ja) .home-button__box {
+  font-size: 0.875rem;
+  font-weight: 400;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+/* Trademark notices close the footer, under the copyright line, on every page
+   that shows Apple's badge or names its products. */
+footer .work-credit { margin-block-start: 1rem; }

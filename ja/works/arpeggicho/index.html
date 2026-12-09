@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="../../../theme.js"></script>
 <script>document.documentElement.classList.add("ascii-load-pending");setTimeout(()=>{if(!document.documentElement.dataset.asciiLoad)document.documentElement.classList.remove("ascii-load-pending")},2500);</script>
-<title>Arpeggicho アルペジオを和音として聴く（2026年10月） — 堀内 貴文</title>
+<title>Arpeggicho — 堀内 貴文</title>
 <meta name="description" content="開発中のArpeggicho。演奏した音を一音ずつ録音して重ね、アルペジオを和音としてリアルタイムに聴ける仕組み。">
 <link rel="canonical" href="https://takafumihoriuchi.github.io/ja/works/arpeggicho/">
 <link rel="alternate" hreflang="x-default" href="https://takafumihoriuchi.github.io/works/arpeggicho/">
@@ -27,8 +27,11 @@
 <link rel="icon" href="../../../favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/arpeggicho/page.css">
 <script src="../../../works/home-mark.js" defer></script>
+<script src="../../../works/figures.js" defer></script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Takafumi Horiuchi">
 <meta property="og:locale" content="ja_JP">
@@ -89,67 +92,182 @@
 <main>
   <header>
     <h1>Arpeggicho</h1>
-    <p class="arpeggicho-subtitle">演奏された<wbr>アルペジオ（分散和音）を<wbr>コード（和音）として<wbr>リアルタイム再生するシステム</p>
+    <p class="arpeggicho-subtitle work-subtitle">演奏された<wbr>アルペジオ（分散和音）を<wbr>コード（和音）として<wbr>リアルタイム再生するシステム</p>
     <p class="dateline">2026年10月</p>
   </header>
 
   <section class="arpeggicho-overview" id="overview" aria-labelledby="overview-title">
-    <h2 id="overview-title">1. 概要</h2>
-    <p>自分が演奏した音を一音ずつ録音して重ね、アルペジオ（分散和音）をコード（和音）として聴くためのシステム。単音で演奏する楽器でも、自分の音を和音の響きとしてリアルタイムに確かめられる。</p>
+    <h2 id="overview-title">概要</h2>
+    <p class="lead">サックスでアルペジオ（分散和音）を練習するうちに、指を動かす順番は覚えても、それがどんな和音の響きになるのかは思い浮かべにくいと感じた。サックスは一度に一つの音しか鳴らせず、吹いた音は順に消えていく。Arpeggichoは、吹いた音を一音ずつその場で録って鳴らし続け、次に吹く音と重ねるiPhoneアプリである。単音の楽器でも、自分の音がつくる和音を、吹きながら耳で確かめられる。</p>
+    <p>つくりたかったのは、音程を採点するチューナーではない。注意を、指の動きから、音どうしの関係と響きへ移すための道具である。</p>
+
     <figure class="video-embed">
       <iframe src="https://www.youtube-nocookie.com/embed/JM0M0jAgjAU" title="Arpeggichoのライブデモ" width="560" height="315" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-      <figcaption>開発中のプロトタイプを使ったデモの様子</figcaption>
+      <figcaption>開発中のプロトタイプを使ったデモの様子。</figcaption>
     </figure>
+
+    <dl class="work-facts">
+      <dt>種別</dt>
+      <dd>iPhoneアプリ（iOS 18以降。個人制作、開発中）</dd>
+      <dt>時期</dt>
+      <dd>2026年9月–10月</dd>
+      <dt>担当</dt>
+      <dd>課題設定、体験と画面の設計、仕様と採否の判断、実機での確認</dd>
+      <dt>手法・ツール</dt>
+      <dd>SwiftUI、AVAudioEngine、C++17、Codex（実装）</dd>
+    </dl>
   </section>
 
-  <section class="arpeggicho-chapter" id="background" aria-labelledby="background-title">
-    <h2 id="background-title">2. 背景と課題</h2>
-    <p>サックスでアルペジオを練習するうちに、指を動かす順番や運指の形として覚えてしまい、一音ずつ吹いている音が、どのような和音の響きになるのかを頭の中で結びつけにくいと感じた。</p>
-    <p>そこで、演奏した音を実際に重ねて聴くことで、アルペジオとコードの関係を耳でつかむための道具を考えた。</p>
-  </section>
+  <section class="arpeggicho-chapter" id="experience" aria-labelledby="experience-title">
+    <h2 id="experience-title">体験&thinsp;——&thinsp;吹いた音が残り、<wbr>次の音と重なる</h2>
+    <p>C、E、Gの順に吹くと、次のように聴こえる。</p>
+    <ol class="work-list">
+      <li>Cを吹く。アプリは、まだ何も鳴らさない。</li>
+      <li>Eへ移る。直前に吹いたCが鳴り続け、Eと重なる。</li>
+      <li>Gへ移る。CとEが残り、三つの音が重なる。</li>
+      <li>吹くのをやめる。Gも加わり、自分の音だけでできた三和音を聴ける。</li>
+      <li>Eを吹き直す。前のEは引っ込み、CとGに、いま吹くEが重なる。</li>
+    </ol>
 
-  <section class="arpeggicho-chapter" id="approach" aria-labelledby="approach-title">
-    <h2 id="approach-title">3. アプローチ</h2>
-    <figure class="arpeggicho-pair">
+    <figure class="arpeggicho-pair arpeggicho-pair--phone">
       <div class="arpeggicho-pair__screens">
         <a href="../../../works/arpeggicho/assets/portrait-c-e.webp" aria-label="CとEの2音を表示した画面を拡大">
-          <img src="../../../works/arpeggicho/assets/portrait-c-e.webp" width="786" height="1704" loading="lazy" alt="CとEの2音を表示したArpeggichoの縦画面。コード名はまだ表示されていない。">
+          <img src="../../../works/arpeggicho/assets/portrait-c-e.webp" width="786" height="1704" loading="lazy" decoding="async" alt="CとEの2音を表示したArpeggichoの縦画面。コード名はまだ表示されていない。">
         </a>
         <a href="../../../works/arpeggicho/assets/portrait-c-e-g.webp" aria-label="C・E・Gの3音を表示した画面を拡大">
-          <img src="../../../works/arpeggicho/assets/portrait-c-e-g.webp" width="786" height="1704" loading="lazy" alt="C・E・Gの3音と、Cメジャーを示すコード名Cを表示したArpeggichoの縦画面。">
+          <img src="../../../works/arpeggicho/assets/portrait-c-e-g.webp" width="786" height="1704" loading="lazy" decoding="async" alt="C・E・Gの3音と、Cメジャーを示すコード名Cを表示したArpeggichoの縦画面。">
         </a>
       </div>
-      <figcaption>左：CとEの2音を鳴らした段階。右：Gが加わり、Cメジャーの三和音が完成した段階</figcaption>
+      <figcaption>左：CとEの2音を鳴らした段階。右：Gが加わり、Cメジャーの三和音が完成した段階。</figcaption>
     </figure>
-    <div class="arpeggicho-experience">
-      <h3>体験① 演奏中に和音をつくる</h3>
-      <p>一つ前までに吹いた音をシステムが鳴らし続ける。その響きを聴きながら次の音を吹くと、保持された音と今の演奏音が重なり、音程の関係や和音の響きを演奏中に確かめられる。</p>
-    </div>
-    <div class="arpeggicho-experience">
-      <h3>体験② 演奏後に響きを聴き返す</h3>
-      <p>吹き終えた後も、自分が演奏した音が和音として鳴り続ける。楽器を吹く動作から離れ、自分のアルペジオがつくった響きを客観的に聴き返せる。</p>
-    </div>
-    <div class="arpeggicho-experience">
-      <h3>ポイント：自分の演奏音を使う</h3>
-      <p>再生するのは、あらかじめ用意された楽器音ではなく、その場で録音した自分の演奏音。自分の音色や音程を含む響きを使うことで、演奏中に音を重ねる体験と、演奏後に聴き返す体験の両方を、自分の演奏に結びつける。</p>
-    </div>
+
+    <p>アプリが鳴らすのは、吹き終えた音だけである。いま吹いている音は、楽器から直接聴く。6音まで重ねられる。</p>
+    <p class="work-note">前に出した音が残り、次の音と重なって聴こえることは、iPhoneの実機で確かめた。画面の画像は、表示を確かめるための状態をiOSシミュレータで描いたものである。実際に動かした様子は、冒頭の動画にある。</p>
   </section>
 
-  <section class="arpeggicho-chapter" id="making" aria-labelledby="making-title">
-    <h2 id="making-title">4. 制作における工夫</h2>
-    <p>物理世界を扱うシステムとして、使う場所や音の入出力の条件も設計の対象になる。まず、開始時に約1秒間の環境音を測るキャリブレーションを行い、その音量を基準に、演奏音を検出するためのしきい値を調整する。</p>
-    <p>次に、同じ空間でスピーカーの再生と、新しい演奏音の収音が同時に起きる。マイクには両方の音が入るため、再生された音と新しく吹いた音をどう区別するかも、制作上の課題となった。</p>
-    <p>音程や音量が不安定な区間は採用せず、録音のうち安定した150〜300ミリ秒を選び、つなぎ目をなめらかにしたループとして再生する。音を重ねたときの出力ピークも抑え、音量が過大にならないようにしている。</p>
+  <section class="arpeggicho-chapter" id="sound" aria-labelledby="sound-title">
+    <h2 id="sound-title">音&thinsp;——&thinsp;合成音ではなく、<wbr>自分が吹いた音を<wbr>鳴らす</h2>
+    <p>鳴らし続けるのは、あらかじめ用意した楽器音ではない。その場で吹いた音から、音程と音量が安定した150–300ミリ秒を選び、つなぎ目をなめらかにして繰り返す。</p>
+
+    <!-- Drawn in HTML, not as an image: the labels are text, so they follow
+         the theme and can be translated with the page. The diagram is
+         announced as one image; its label says what the boxes show. -->
+    <figure class="arpeggicho-loop">
+      <div class="arpeggicho-loop__diagram" role="img" aria-label="吹いた一音を、吹き始め、安定した区間、次の音へ移る直前の三つに分けた図。安定した区間の一部だけを取り出し、それを繰り返して、鳴らし続ける音にする。">
+        <p class="arpeggicho-loop__label">吹いた一音</p>
+        <div class="arpeggicho-loop__row">
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--skip">吹き始め</span>
+          <span class="arpeggicho-loop__stable">
+            <span class="arpeggicho-loop__cell">安定した区間</span>
+            <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep">ここを使う</span>
+          </span>
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--skip">移る直前</span>
+        </div>
+        <p class="arpeggicho-loop__label">鳴らし続ける音（使う部分の繰り返し）</p>
+        <div class="arpeggicho-loop__row arpeggicho-loop__row--loop">
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep"></span>
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep"></span>
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep"></span>
+          <span class="arpeggicho-loop__cell arpeggicho-loop__cell--keep"></span>
+        </div>
+      </div>
+      <figcaption>使うのは、安定した区間のうち150–300ミリ秒。吹き始めの約60ミリ秒と、次の音へ移る直前の約40ミリ秒は使わない（いずれも初期の調整値）。図の幅は模式で、時間の比ではない。</figcaption>
+    </figure>
+
+    <p>自分の音色と音程をそのまま含む響きだから、聴こえた和音を自分の演奏に結びつけられる。そのため、音の高さは直さない。少し高く吹いた音は少し高いまま残り、安定した区間が取れなかった音を合成音で埋めることもしない。</p>
+    <p class="work-note">合成音を使った試験では、繰り返しにした音の高さのずれは、元の音から最大約1.25セントだった（1セントは半音の100分の1。目標は±5セント以内）。</p>
   </section>
 
-  <section class="arpeggicho-chapter" id="next" aria-labelledby="next-title">
-    <h2 id="next-title">5. 今後の課題</h2>
-    <p>現在は開発中のシステムで、一般公開は未実施。音の認識の品質向上と、練習中に扱いやすいUI/UXへの改善を進めたい。学習効果も未検証のため、実際の練習を通じて、アルペジオとコードの関係を耳でつかむ助けになるかを確かめたい。</p>
+  <section class="arpeggicho-chapter" id="staff" aria-labelledby="staff-title">
+    <h2 id="staff-title">譜面&thinsp;——&thinsp;順に吹いた音と、<wbr>重なった和音を、<wbr>一枚に描く</h2>
+    <p>アルペジオは時間の順に並び、和音は同じ時刻に重なる。この二つを一枚で見せるために、五線譜に時間の帯を足した。</p>
+    <p>音符は吹き始めた位置に置き、鳴っている間、水色の帯を右へ伸ばす。赤い線が「いま」で、そこに届いている帯の数が、いま重なっている音の数になる。</p>
+
+    <figure class="arpeggicho-shot">
+      <a href="../../../works/arpeggicho/assets/staff.webp"><img src="../../../works/arpeggicho/assets/staff.webp" width="1200" height="720" loading="lazy" decoding="async" alt="Arpeggichoの五線譜。ト音記号と、左から順に高くなるC・E・Gの音符。それぞれの音符から水色の帯が右へ伸び、右端の赤い縦線に届いている。"></a>
+      <figcaption>C・E・Gの三音が鳴っている譜面。三つの帯が、右の赤い線まで届いている。</figcaption>
+    </figure>
+
+    <ul class="work-list">
+      <li>色は、意味のあるところだけに使う。水色は音が鳴っている時間、赤は「いま」の線と消音中のマイク。ほかは白、黒、灰色にした。</li>
+      <li>五線は動かさない。音域が変わっても位置と間隔を固定し、収まらない音は端の矢印と音名で示す。</li>
+      <li>移調楽器に合わせて、表示の調とオクターブを選べる。初期設定はテナーサックスに合わせたB♭。変わるのは表示だけで、鳴る音は移調しない。</li>
+    </ul>
+    <p>「いま」の線には、当初、淡い縦の帯を重ねていた。入力とも音程とも関係のない飾りだったので外し、線そのものを赤にした。</p>
+
+    <figure class="arpeggicho-pair">
+      <div class="arpeggicho-pair__screens">
+        <a href="../../../works/arpeggicho/assets/now-line-before.webp" aria-label="変更前の譜面を拡大">
+          <img src="../../../works/arpeggicho/assets/now-line-before.webp" width="786" height="760" loading="lazy" decoding="async" alt="変更前の譜面。右寄りに灰色の細い縦線があり、その両側に淡い灰色の縦の帯が重なっている。音符の水色の帯は、その線まで伸びている。">
+        </a>
+        <a href="../../../works/arpeggicho/assets/now-line-after.webp" aria-label="変更後の譜面を拡大">
+          <img src="../../../works/arpeggicho/assets/now-line-after.webp" width="786" height="760" loading="lazy" decoding="async" alt="変更後の譜面。同じ音の並びで、縦線は赤くなり、淡い帯はなくなっている。">
+        </a>
+      </div>
+      <figcaption>左：変更前。灰色の線に、淡い帯が重なる。右：変更後。同じ音の並びで、赤い線だけが残る（五線の位置が違うのは、同じ時期に配置も変えたため）。</figcaption>
+    </figure>
   </section>
 
-  <nav class="back" aria-label="ナビゲーション">
+  <section class="arpeggicho-chapter" id="display" aria-labelledby="display-title">
+    <h2 id="display-title">表示&thinsp;——&thinsp;鳴っている音だけを、<wbr>鳴っているとおりに<wbr>示す</h2>
+    <p>画面が「鳴っている」と示すのは、実際に鳴っている音だけである。音符の塗りで、三つの状態を描き分けた。</p>
+    <ul class="work-list">
+      <li>黒：いま吹いている音</li>
+      <li>灰色：吹き終えて、鳴り続けている音</li>
+      <li>白抜き：鳴っていない音（重ねられなかった音、鳴り終えた音）</li>
+    </ul>
+
+    <figure class="arpeggicho-shot bleed">
+      <a href="../../../works/arpeggicho/assets/landscape-states.webp"><img src="../../../works/arpeggicho/assets/landscape-states.webp" width="1600" height="739" loading="lazy" decoding="async" alt="Arpeggichoの横画面。五線譜に七つの音符が並び、黒い音符が一つ、灰色の音符が三つ、白抜きの音符が三つある。黒と灰色の音符の水色の帯は右の赤い縦線まで届き、線の上にひし形と「+8¢」の表示がある。右側では「最有力コード」の欄が空欄で、「他の候補」の欄にDadd9とある。その下に、マイクとACの丸いボタンが並ぶ。"></a>
+      <figcaption>鳴っているのは、灰色のD・F♯・Aと、黒のEの四音。白抜きの音は数えない。最初に吹いたCを根音とするコードには一致しないので、左の欄は空欄のまま。右の欄に、別の根音の候補Dadd9だけが出ている。</figcaption>
+    </figure>
+
+    <p>コード名も同じ考えで出す。数えるのは鳴っている音だけで、最初に吹いた音を根音とするコードの構成音とぴったり一致したときだけ、左の欄に表示する。一致しなければ空欄のままにし、近いコードで埋めない。</p>
+    <p>音程のずれは、赤い線の上のひし形の位置と、セントの数値（図では+8¢）で示す。合っているかどうかを、色で採点しない。</p>
+  </section>
+
+  <section class="arpeggicho-chapter" id="controls" aria-labelledby="controls-title">
+    <h2 id="controls-title">操作&thinsp;——&thinsp;両手が<wbr>ふさがっていても、<wbr>練習を<wbr>続けられる</h2>
+    <p>サックスは両手で構える。そこで、演奏中の操作をマイクとAC（全音クリア）の二つのボタンだけにし、和音を解除する方法を選べるようにした。</p>
+    <ul class="work-list">
+      <li>手動（初期設定）：ACを押すまで、和音は鳴り続ける。</li>
+      <li>自動：次の音が来ないまま、その回に吹いた音の長さの平均だけ経つと、和音を解除する。画面に触れずに、次のアルペジオへ進める。</li>
+      <li>声：設定で有効にすると、「オールクリア」と言って解除できる。聞き取りは、iPhoneの中だけで処理する。</li>
+    </ul>
+    <p>当初は、無音が1.5秒続くと和音を解除していた。これでは、吹き終えてまもなく和音が消えてしまう。完成した和音を休みのあいだ聴けるように、手動を初期設定にした。</p>
+
+    <figure class="arpeggicho-shot bleed">
+      <a href="../../../works/arpeggicho/assets/landscape-muted-dark.webp"><img src="../../../works/arpeggicho/assets/landscape-muted-dark.webp" width="1600" height="739" loading="lazy" decoding="async" alt="Arpeggichoの横画面（ダーク表示）。マイクのボタンは白地に赤い斜線入りのマイクで、消音中であることを示す。五線譜では、三つの音符の帯が右の赤い縦線まで届いている。いちばん右のEの音符は白抜きで、帯は線の手前で止まっている。"></a>
+      <figcaption>演奏中に触れるのは、右の二つのボタンだけ。図は、マイクを消音したところ（ダーク表示）。新しい音は録らないが、重ねた三音は鳴り続け、帯も「いま」の線まで伸びている。</figcaption>
+    </figure>
+  </section>
+
+  <section class="arpeggicho-chapter" id="environment" aria-labelledby="environment-title">
+    <h2 id="environment-title">環境&thinsp;——&thinsp;使う場所の音も、<wbr>設計の対象にする</h2>
+    <p>物理世界を扱うシステムでは、使う場所や、音の入出力の条件も設計の対象になる。同じ部屋でスピーカーが鳴り、マイクがそれを拾うからである。</p>
+    <ul class="work-list">
+      <li>開始時に約1秒、その場の環境音を測る。その音量を基準に、演奏音を検出するしきい値を決める。</li>
+      <li>音の出口は、実際の接続に合わせて自動で選ぶ。テレビなどへの画面ミラーリングや、有線のイヤホンに対応する。</li>
+      <li>音を重ねても音量が過大にならないように、出力のピークを抑える。</li>
+      <li>入力が大きすぎるとき、接続が変わったときは、自分で止まる。止まった理由と次の操作を表示し、自動では再開しない。</li>
+      <li>音の処理は、端末の中で完結する。録音を自動で保存したり、アップロードしたりしない。</li>
+    </ul>
+
+    <figure class="arpeggicho-shot arpeggicho-shot--narrow">
+      <a href="../../../works/arpeggicho/assets/notice-stopped.webp"><img src="../../../works/arpeggicho/assets/notice-stopped.webp" width="786" height="400" loading="lazy" decoding="async" alt="Arpeggichoの画面の下部。警告の記号に続けて「音が大きすぎるため停止しました。iPhoneを音源から少し離し、マイクボタンで始め直してください。」という通知があり、その下に、赤い斜線入りのマイクのボタンと、ACのボタンが並ぶ。"></a>
+      <figcaption>入力が大きすぎて停止したときの通知。止まった理由と、次の操作を伝える。</figcaption>
+    </figure>
+  </section>
+
+  <section class="arpeggicho-chapter" id="reflection" aria-labelledby="reflection-title">
+    <h2 id="reflection-title">この制作から得た視点</h2>
+    <p>優先順位を、誤った音を残さないこと、自分の音を自然に保つこと、操作せずに練習できること、見た目を整えること、の順に決めた。合成音で埋めない、音程を直さない、一致しないコード名を出さない。これらの判断は、どれもこの順位から決まった。</p>
+    <p>指の動きとして覚えたものを、耳で聴ける響きに変える。身体の操作と、頭の中のイメージとのあいだを、技術でつなぐ試みである。</p>
+  </section>
+
+  <nav class="back" aria-label="ポートフォリオのナビゲーション">
     <ul>
-      <li><a class="home-button" href="../../"><span class="home-button__box">Takafumi Horiuchi のポートフォリオトップへ</span></a></li>
+      <li><a class="home-button" href="../../"><span class="home-button__box">Takafumi Horiuchi の<wbr>ポートフォリオ<wbr>トップへ</span></a></li>
     </ul>
   </nav>
 
@@ -173,5 +291,14 @@
     <p><span dir="ltr">© 2026 Takafumi Horiuchi</span></p>
   </footer>
 </main>
+
+<!-- The enlargement overlay, empty until a figure is clicked. It lives in the
+     document rather than being built by works/figures.js so that the two
+     strings it needs are written in this page's language, like the rest of
+     the page. -->
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="図の拡大表示" hidden>
+  <button class="lightbox__close" type="button" aria-label="拡大表示を閉じる"></button>
+  <img class="lightbox__image" alt="">
+</div>
 </body>
 </html>

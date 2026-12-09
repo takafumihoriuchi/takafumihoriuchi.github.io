@@ -55,7 +55,10 @@ DEFAULT_LANG = "en"
 
 # Pages intentionally published in a subset of languages. Keep these out of
 # PAGES until translated; they do not inherit the full site's ASCII scaffolds.
-PARTIAL_PAGES = {}
+PARTIAL_PAGES = {
+    "works/homepod-homepod-mini-autosync/": ("ja",),
+    "works/simple-tuner-with-no-ads/": ("ja",),
+}
 
 
 def page_languages(page, langs=None):

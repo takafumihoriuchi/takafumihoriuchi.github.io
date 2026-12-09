@@ -620,3 +620,110 @@ html[lang]:not(:lang(ja)) main :is(h2, h3, h4) {
   hyphens: auto;
   overflow-wrap: break-word;
 }
+
+/* The App Store product page as it stood on the day its caption names. It is a
+   capture of someone else's page, so a hairline says where it ends; it links
+   to the store rather than to a larger copy, so it takes back the zoom pointer
+   that figures.css gives to images that enlarge. */
+.store-page a { display: block; cursor: pointer; }
+.store-page img { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 6px; }
+
+/* The shared facts list (works/work.css) is sized against a 14px body. This
+   article reads at 16px, so the list moves up with it, and the download note
+   keeps the distance from its closing rule that a figure would. */
+html[lang] .work-facts { font-size: .875rem; }
+.work-facts + .pl-download { margin-block-start: 2.5rem; }
+
+/* Its values are short terms set off by commas. A line may end at a comma, at
+   a bracket or at a <wbr>, not inside a term. */
+:lang(ja) .work-facts dd { word-break: keep-all; overflow-wrap: break-word; }
+
+/* ── Added 2026-12-09: the Japanese edition on the shared scale ─────────────
+   Nothing above this line is changed. Every rule below is scoped to
+   `:lang(ja)`, so the other thirteen editions keep the article rhythm written
+   above.
+
+   The Japanese work pages are set on one scale (DESIGN.md §2): body 14px on a
+   1.75 leading, section headings 24px with 14px under them, sub-headings
+   15px, the date 14px, captions 12px starting at the left edge 12px under
+   their figure, 40px around a figure, and sections parted by space alone —
+   96px and no rule. This page had been set a step larger (16px on 1.85) with
+   centred captions and a hairline between chapters, so it read as a different
+   site from the page before it. The Japanese page has since dropped its
+   numbered headings and its contents list as well; the rules for them below
+   and above serve the other languages, which still carry both. */
+html[lang]:lang(ja) main {
+  --space-para: 1.25rem;
+  --pl-feature-gap: 2.5rem;
+  --pl-figure-gap: 2.5rem;
+  font-size: var(--text);
+  line-height: var(--leading);
+}
+html[lang]:lang(ja) main h1 { line-height: 1.3; }
+html[lang]:lang(ja) main .dateline { margin-block: .35rem 0; font-size: inherit; line-height: inherit; }
+html[lang]:lang(ja) main h2 { font-size: 1.5rem; line-height: var(--leading); margin-block: 0 .875rem; }
+html[lang]:lang(ja) main h3 { font-size: .9375rem; font-weight: 600; line-height: 1.4; margin-block: 2.5rem .75rem; }
+html[lang]:lang(ja) main h4 { font-size: .875rem; font-weight: 600; line-height: var(--leading); margin-block: 2.5rem .75rem; }
+/* Outranks the two `auto-phrase` rules above, so the headings turn only at
+   the <wbr> written into them (works/work.css has the rest of the rule). */
+html[lang]:lang(ja) main :is(h2, h3, h4) { word-break: keep-all; }
+/* A sub-heading straight under a chapter heading keeps the 14px the chapter
+   heading leaves under itself, whether or not it is wrapped in `.pl-feature`. */
+html[lang]:lang(ja) .pl-feature > h3:first-child,
+html[lang]:lang(ja) .pl-column > :is(h3, h4):first-child,
+html[lang]:lang(ja) main h2 + h3 { margin-block-start: 0; }
+
+/* Chapters are parted by the section space, without a rule. */
+html[lang]:lang(ja) main > :is(.pl-chapter, .pl-resources) {
+  margin-block-start: var(--space-section);
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+
+/* The opening paragraphs sit in a <div>, which `section p` does not reach;
+   they are justified like the paragraphs of every chapter after them. */
+html[lang]:lang(ja) .pl-intro { margin-block: 0 var(--space-para); }
+html[lang]:lang(ja) :is(.pl-overview, .pl-resources) p {
+  text-align: justify;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+
+/* Captions: 12px, 12px under the figure, from the left edge. */
+html[lang]:lang(ja) main figcaption,
+html[lang]:lang(ja) .pl-slides__caption { font-size: .75rem; line-height: var(--leading); }
+html[lang]:lang(ja) main figcaption {
+  margin-block-start: .75rem;
+  text-align: justify;
+  text-wrap: wrap;
+  word-break: normal;
+}
+
+/* Words inside a figure — the names under two drawings or two screens, the
+   title of the sample bar — are labels, not captions: 13px, centred under the
+   thing they name where there is one thing each. */
+html[lang]:lang(ja) main .pl-paper-challenges__labels {
+  font-size: .8125rem;
+  line-height: 1.6;
+  text-align: center;
+  text-wrap: balance;
+  word-break: keep-all;
+}
+html[lang]:lang(ja) .pl-evolution__screens p {
+  margin-block: .75rem 0;
+  font-size: .8125rem;
+  line-height: 1.6;
+  text-align: center;
+}
+html[lang]:lang(ja) .pl-practice-day__heading { font-size: .8125rem; line-height: 1.6; }
+
+/* The contents list keeps its form; its type comes onto the scale. */
+html[lang]:lang(ja) .pl-toc__title { font-size: .875rem; line-height: var(--leading); }
+html[lang]:lang(ja) .pl-toc a { font-size: .875rem; line-height: var(--leading); }
+
+/* The facts list returns to the 13px works/work.css sets it at. */
+html[lang]:lang(ja) .work-facts { font-size: .8125rem; }
+
+/* The line under the title says what the app does, in the weight of the text,
+   as on every other work page. It was the one subtitle set bold. */
+html[lang]:lang(ja) .pl-subtitle { font-weight: 400; }

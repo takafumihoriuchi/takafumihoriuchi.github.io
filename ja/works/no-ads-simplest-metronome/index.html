@@ -71,6 +71,7 @@
 }
 </script>
 <link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/no-ads-simplest-metronome/page.css">
 <script src="../../../works/home-mark.js" defer></script>
 <script src="../../../works/figures.js" defer></script>
@@ -94,6 +95,7 @@
 
   <header>
     <h1>鼓動する<wbr>メトロノーム</h1>
+    <p class="work-subtitle">円の鼓動で拍が見える、<wbr>一画面だけの<wbr>iPhone用メトロノーム</p>
     <p class="dateline">2026年9月</p>
   </header>
 
@@ -129,7 +131,20 @@
       <p class="device__sound" hidden><button class="sound-toggle" type="button"><span class="sound-toggle__box"><span class="sound-toggle__on">音を出す</span><span class="sound-toggle__off">音を止める</span></span></button></p>
     </figure>
 
-    <p>テナーサックスを練習するときに、自分で使うためにつくった。開けばすぐに鳴らせて、音が聞き取りにくい場面でも拍が目に見える。企画からデザイン、SwiftUIでの実装、クリック音の合成までを一人で行った。</p>
+    <p>テナーサックスを練習するときに、自分で使うためにつくった。開けばすぐに鳴らせて、音が聞き取りにくい場面でも拍が目に見える。</p>
+
+    <dl class="work-facts">
+      <dt>種別</dt>
+      <dd>iPhoneアプリ（個人制作）</dd>
+      <dt>時期</dt>
+      <dd>2026年9月</dd>
+      <dt>担当</dt>
+      <dd>企画、デザイン、実装、クリック音の合成</dd>
+      <dt>手法・ツール</dt>
+      <dd>SwiftUI（外部ライブラリなし）、自作の<wbr>調整パネルと<wbr>聴き比べページ</dd>
+      <dt>公開</dt>
+      <dd><a class="ext" href="https://apps.apple.com/jp/app/id6817134229">App Store</a>（2026年10月16日から）</dd>
+    </dl>
 
     <aside class="mn-download" aria-label="アプリのダウンロード">
       <p class="mn-download__message">2026年10月16日に「鼓動するメトロノーム」をApp Storeで公開しました。iPhoneで実際にお試しいただけます。</p>
@@ -143,6 +158,18 @@
         </a>
       </div>
     </aside>
+
+    <!-- The product page as captured on the date in the caption (ja-JP, 1280px
+         wide, top 928px). The link goes to the store, not to a larger copy. -->
+    <figure class="store-page">
+      <a href="https://apps.apple.com/jp/app/id6817134229">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../../../works/no-ads-simplest-metronome/assets/app-store-page-ja-dark.webp">
+          <img src="../../../works/no-ads-simplest-metronome/assets/app-store-page-ja.webp" width="1600" height="1160" loading="lazy" decoding="async" alt="App Storeの製品ページ。アプリのアイコンと「広告のないシンプルなメトロノーム」の名前、評価5.0（4件）、デベロッパ名のTakafumi Horiuchi、プレビュー動画とスクリーンショット3枚が並ぶ。">
+        </picture>
+      </a>
+      <figcaption>App Storeの製品ページ（2026年12月8日時点）。現在の名前は「広告のないシンプルなメトロノーム」。</figcaption>
+    </figure>
   </section>
 
   <section>
@@ -185,8 +212,8 @@
       <figcaption>1小節ぶんのクリック音（塗り）と、円の大きさ（線）。120&nbsp;BPM、4拍子。円は音から0.02秒でふくらみきり、ゼリーのように少し縮みすぎてから静止する。</figcaption>
     </figure>
 
-    <p>拍の時刻は、音声を出すスレッドがサンプル単位で決めている。誤差を積み重ねない計算にしたので、1時間鳴らし続けても、ずれは0.5サンプル以内に収まる。</p>
-    <p class="note">※ 0.5サンプルという値の対象範囲と算出条件は要確認。音が耳に届く時刻や、画面との同期精度を示す値としては扱わない。</p>
+    <p>拍の時刻は、音声を出すスレッドがサンプル単位で決めている。誤差を積み重ねない計算にしたので、1時間ぶんの拍を求めたテスト（44.1&nbsp;kHz、137&nbsp;BPM）では、どの拍の開始位置も、理想の時刻から0.5サンプル（約0.01ミリ秒）以内に収まった。</p>
+    <p class="work-note">この値は、クリックを書き出す位置の計算を確かめたもの。</p>
   </section>
 
   <section>
@@ -256,11 +283,11 @@
     </dl>
   </section>
 
-  <p class="colophon">SwiftUIで実装し、外部のライブラリは使っていない。iOS&nbsp;17以降のiPhoneで動く。英語名はNo Ads Simplest Metronome。使い方の全体とプライバシーポリシーは、<a class="ext" href="https://simplest-metronome.pages.dev/ja/">サポートページ</a>に載せている。</p>
+  <p class="colophon">SwiftUIで実装し、外部のライブラリは使っていない。iOS&nbsp;17以降のiPhoneで動く。App Storeでの英語名はSimple Metronome with No Ads。使い方の全体とプライバシーポリシーは、<a class="ext" href="https://simplest-metronome.pages.dev/ja/">サポートページ</a>に載せている。</p>
 
-  <nav aria-label="サイト">
+  <nav aria-label="ポートフォリオのナビゲーション">
     <ul>
-      <li><a class="home-button" href="../../"><span class="home-button__box">Takafumi Horiuchi のポートフォリオトップへ</span></a></li>
+      <li><a class="home-button" href="../../"><span class="home-button__box">Takafumi Horiuchi の<wbr>ポートフォリオ<wbr>トップへ</span></a></li>
     </ul>
   </nav>
 

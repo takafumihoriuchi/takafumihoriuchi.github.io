@@ -193,3 +193,95 @@ h2 + h3 { margin-top: 1.5rem; }
   .project-summary li { padding-inline-start: 2rem; }
   .deck > li { flex-basis: 92%; }
 }
+
+/* ---------------------------------------------------------------------------
+   Added for the rewritten Japanese page (2026-12). Nothing above is changed;
+   the classes below are new, so pages that do not use them are unaffected.
+   --------------------------------------------------------------------------- */
+
+/* The three projects at a glance, under the overview. Each picture is a way
+   into its section rather than an enlargement, so the pointer is the ordinary
+   link pointer and not the magnifier figures.css gives a linked image. The
+   pictures come in three shapes; a shared 5:6 frame makes them one row. */
+.studio-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+  margin-block: 2.5rem;
+}
+
+.studio-trio > figure { margin: 0; }
+
+.studio-trio a:has(> img) { cursor: pointer; }
+
+.studio-trio img {
+  width: 100%;
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+  background: #fff;
+  border: 1px solid var(--rule);
+}
+
+.studio-trio figcaption {
+  text-align: start;
+  -webkit-hyphens: manual;
+  hyphens: manual;
+  line-height: 1.6;
+}
+
+/* A sequence of stills read left to right: four across, two on a phone. The
+   step number is drawn by a counter, not baked into the photographs. */
+.studio-steps { margin-block: 2.5rem; }
+
+.studio-steps ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.studio-steps li { counter-increment: step; }
+
+.studio-steps li::after {
+  content: counter(step);
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--fg-muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.studio-steps img { width: 100%; }
+
+.studio-steps figcaption {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+/* The per-project facts sit under that project's main picture; the first
+   sub-heading after them needs the room a new topic gets. */
+.work-facts + h3 { margin-top: 3rem; }
+
+/* Inside a project, each sub-heading states one decision about the form. A
+   reader who follows only these and the pictures should still get the
+   argument, so they are set a step above the body rather than at its size. */
+h3.studio-claim { font-size: 0.9375rem; }
+
+/* In the closing materials the decks are reference matter. On a wide window
+   two slides share the strip, with the edge of a third showing; a phone keeps
+   the one-slide strip defined above. */
+@media (min-width: 48rem) {
+  .work-materials .deck > li { flex-basis: 46%; }
+}
+
+@media (max-width: 34rem) {
+  .studio-trio { gap: 0.5rem; }
+  .studio-steps ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+}
+
+/* A product name inside a heading keeps the case it is written in. */
+.studio-name { text-transform: none; }

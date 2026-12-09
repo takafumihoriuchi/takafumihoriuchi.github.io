@@ -28,6 +28,7 @@
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="stylesheet" href="../../../style.css">
 <link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/masters-project-smart-codesign-vr/page.css">
 <script src="../../../works/home-mark.js" defer></script>
 <script src="../../../works/figures.js" defer></script>
@@ -97,6 +98,7 @@
 
   <header>
     <h1>子どもの<wbr>ための<wbr>インタラクティブ・<wbr>オブジェクトの<wbr>プロトタイピング<wbr>VRシステムの<wbr>開発</h1>
+    <p class="work-subtitle">子どもが紙の上で考えた<wbr>スマートオブジェクトを、<wbr>VRの中で<wbr>自分の手で組み立てて確かめる<wbr>プロトタイピング環境</p>
     <p class="dateline">2021年2月</p>
   </header>
 
@@ -112,151 +114,139 @@
 
   <section>
     <h2>概要</h2>
-    <p class="lead">Smart Codesign VRは、インタラクティブなモノ&thinsp;——&thinsp;「スマートオブジェクト」&thinsp;——&thinsp;をVR空間で組み立て、その場で触れて確かめられるようにしたプラットフォームである。プレイヤーは環境・入力・出力の3枚のカードを選び、「どんなときに」「何が起きるか」を自分の手で定義する。完成したオブジェクトは仮想の公園に置かれ、実際に動かして確かめることができる。</p>
-    <p>元になっているのは、ミラノ工科大学のi3Labが開発した「SNaP（The Smart Nature Protagonists）」というボードゲームである。SNaPでは、子どもたちがカードを組み合わせてスマートオブジェクトを考案する。ただし、そこで生まれるのは紙の上の一文にとどまっていた。このプロジェクトは、その一文をVR空間で実体化し、自分の身体で組み立てて、触れられるものにすることを目指した。</p>
-    <p>ミラノ工科大学の授業「Advanced User Interfaces」（2020–21年度）の最終課題として、4人のチームで設計・実装した。想定した利用者は11〜13歳の子どもで、なかでも神経発達症（NDD）のある子どもを念頭に置いている。Oculus Quest 2向けにUnityとC#で実装し、カードの選択から公園での操作までが通して動くプロトタイプまで到達した。</p>
+    <p class="lead">ボードゲーム「SNaP」では、子どもがカードを組み合わせて、身のまわりのものにセンサーと反応を持たせた「スマートオブジェクト」を考える。ただ、できあがるのは紙に書いた一文までだった。その一文を、VRの中で自分の手で組み立て、動かして確かめられるようにした。</p>
+    <p>カードを掴んで選び、「どんなときに」「何をするか」を手の動きで決め、仮想の公園へ持ち出す。この流れが通して動くプロトタイプを、4人のチームでOculus Quest 2向けにつくった。</p>
 
     <figure class="video-embed">
-      <iframe src="https://www.youtube-nocookie.com/embed/iU2oaV-T-zE" title="Smart Codesign VR のデモ動画" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-      <figcaption>デモ動画。カードを選び、入力の条件と出力の振る舞いを決め、できあがったスマートオブジェクトを仮想の公園で動かすまでの一連の流れ。</figcaption>
+      <iframe src="https://www.youtube-nocookie.com/embed/iU2oaV-T-zE" title="Smart Codesign VR のデモ映像" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      <figcaption>デモ映像。カードを選び、入力の条件と出力の振る舞いを決め、仮想の公園へ移るまでの一連の流れ。</figcaption>
     </figure>
+
+    <dl class="work-facts">
+      <dt>種別</dt>
+      <dd>授業の最終課題（ミラノ工科大学「Advanced User Interfaces」2020–21年度）</dd>
+      <dt>時期</dt>
+      <dd>2020年10月–2021年2月</dd>
+      <dt>体制</dt>
+      <dd>4人のチームで設計・実装した（Takafumi Horiuchi、Paul Cozma-Ivan、Elmira Katsajeva、Olivia Ludkiewicz）</dd>
+      <dt>対象</dt>
+      <dd>11–13歳の子ども。神経発達症（NDD）のある子どもを念頭に置いた</dd>
+      <dt>手法・ツール</dt>
+      <dd>Oculus Quest 2、Unity、C#</dd>
+      <dt>公開</dt>
+      <dd><a class="ext" href="https://github.com/takafumihoriuchi/SmartCodesignVR">ソースコード（GitHub）</a></dd>
+    </dl>
   </section>
 
-  <hr class="section-break">
-
   <section>
-    <h2>SNaPというボードゲームと、設計の前提</h2>
-    <h3>子どもがデザインの主役になるゲーム</h3>
-    <p>SNaPは、2〜4人の子どもが「デザイナー」となり、進行役の大人が「市長」を務めるボードゲームである。市長がゲームの冒頭でミッションを出し、子どもたちは話し合いながらカードを組み合わせて、そのミッションを解くスマートオブジェクトを考える。狙いは、創造性と、他者と協働して自分の考えを言葉にする力を育てることにある。神経発達症のある子どもによる利用も想定したが、本プロジェクトで療育・教育効果を検証したわけではない。</p>
-
-    <h3>環境・入力・出力&thinsp;——&thinsp;3種類のカード</h3>
-    <p>SNaPのカードは3種類あり、それぞれ役割が違う。</p>
-    <p><strong>環境（Environment）カード</strong>は、スマートにする対象そのものである。木、ベンチ、ブランコ、水辺、石、街灯、ゴミ箱、自転車、橋、階段、通学かばん&thinsp;——&thinsp;公園や街のなかにある、ありふれたものが並んでいる。センサーでも機能でもなく、それらを組み込む「対象物」にあたる。</p>
-    <p><strong>入力（Input）カード</strong>は、その対象物が何を感じ取るかを決める。ボタン、動き、接触、距離、温度、湿度、明るさ、色、音、火、水位、天気予報など、センサーにあたるものである。</p>
-    <p><strong>出力（Output）カード</strong>は、その対象物が何をするかを決める。光る、音を鳴らす、振動する、動く、表示する、記録する、送信する&thinsp;——&thinsp;アクチュエータにあたるものである。</p>
-    <p>環境カードが要るのは、同じ入力と出力の組でも、どこに宿るかで意味がまるごと変わるからである。「動きを検知したら音を鳴らす」をゴミ箱に載せれば「ゴミを入れ損ねると音が鳴る」になり、街灯に載せれば「人が近づくと知らせる灯り」になる。入力と出力だけでは装置の仕様にしかならず、そこに環境を足してはじめて、身のまわりの出来事についての一文になる。</p>
+    <h2>出発点&thinsp;——&thinsp;考えたものが、<wbr>紙の上の一文で<wbr>終わっていた</h2>
+    <p>SNaP（The Smart Nature Protagonists）は、2–4人の子どもが「デザイナー」になり、進行役の大人が「市長」としてミッションを出すボードゲームである。子どもは、環境（何をスマートにするか）、入力（何を感じ取るか）、出力（何をするか）の3種類のカードを組み合わせて、ミッションを解くスマートオブジェクトを考える。</p>
+    <p>ゲームは、考えたものを一文に書き下ろしたところで終わる。ミラノ工科大学のi3Labでは、これをタブレットとArduinoで物理的に形にする「フィジカルボード」の開発が進んでいた。このプロジェクトは、研究チームがまだ試していなかったVRで、同じ課題に取り組んだ。</p>
 
     <figure class="paper-figure">
       <a href="../../../works/masters-project-smart-codesign-vr/assets/card-combination.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/card-combination.webp" width="1600" height="431" loading="lazy" decoding="async" alt="環境カード「Trash can（ゴミ箱）」、入力カード「Motion（動き）」、出力カード「Make sound（音を鳴らす）」の3枚が「＆」でつながれ、矢印の先に「Missing the trash bin creates a sound.（ゴミ箱に入れ損ねると音が鳴る）」という一文が置かれている。"></a>
-      <figcaption>3枚のカードの組み合わせが、一つのスマートオブジェクトの説明文になる。カードの枠の色が種類を表しており、緑が環境、水色が入力、黄色が出力である。</figcaption>
+      <figcaption>SNaPでは、3枚のカードの組み合わせが、一つのスマートオブジェクトを説明する一文になる。枠の緑が環境、水色が入力、黄色が出力である。</figcaption>
     </figure>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-smart-codesign-vr/assets/snap-cards.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/snap-cards.webp" width="1600" height="1113" loading="lazy" decoding="async" alt="SNaPのカード49枚を並べた一覧表。上2段が緑枠の環境カード20枚、中2段と最下段左端が水色枠の入力カード21枚、最下段の残りが黄色枠の出力カード8枚。"></a>
-      <figcaption>SNaPのカード全49枚。環境が20枚、入力が21枚、出力が8枚あり、この語彙の掛け合わせがゲームのデザイン空間になっている。</figcaption>
-    </figure>
-
-    <h3>紙の上の一文を、触れるものにする</h3>
-    <p>これまでSNaPのセッションは、考えたスマートオブジェクトを一文に書き下したところで終わっていた。i3Labでは、タブレットとArduinoを組み合わせてそれを物理的に組み立てる「フィジカルボード」も並行して開発されていた。Smart Codesign VRは、それに対するもう一つの答えとして、VRを媒体に選んだものである。研究チームがまだ試していなかった方向だった。</p>
-    <p>VRを選ぶことで、二つのことが変わる。一つは、子どもが全身の動きでプロトタイピングできること。掴む、運ぶ、光を当てる、筆で塗るといった行為が、そのまま「条件を決める」「振る舞いを決める」という操作になる。もう一つは、考えたものが視覚的に立ち上がり、その場で触れられること。抽象的な一文が、目の前にある大きさと形を持ったものになる。</p>
-    <h3>誰のために設計したか</h3>
-    <p>主な対象は11〜13歳の子どもで、なかでも神経発達症のある子どもに重点を置いた。スマートオブジェクトを構想する作業には一定の論理的思考が要るため、SNaPもこのVR版も、ある程度の年齢を前提にしている。</p>
-    <p>本プロジェクトは、手を動かして試作し、考えを他者へ伝える体験を目指した。これは設計上の目標であり、子どもを対象とした評価や療育・教育効果の検証は行っていない。</p>
-
-    <h3>空間そのものへの配慮</h3>
-    <p>本プロジェクトでは、参照した資料をもとに、音、光と色、空間構成、素材の四点を空間設計の検討項目とした。音については、聴覚過敏への配慮として遮音と音量調整ができること、静かで単調な音を使うことを考えた。光と色については、落ち着いた低彩度の背景を基本に、明るく彩度の高い色を小さな面積にとどめることを考えた。空間の境界を明確にして秩序ある配置にすること、単純で読み取りやすい形と動線を妨げない配置にすることも設計上の配慮とした。VR空間では、これらを設計者が調整できる。ただし、本プロジェクトでは、こうした配慮が利用者の快適性に与える効果を検証していない。</p>
-
-    <h3>VRという媒体そのものが持つ制約</h3>
-    <p>同時に、VRを使ううえで、機材のコスト、酔い、ヘッドセットの重さによる頭や首への負担、周囲が見えない状態での事故、長時間使用による目への負担、過度な没入に伴う依存への懸念を、設計上の検討事項とした。</p>
-    <p>これらは設計上の判断に直接効いた。インタラクションは単純に保ちつつ、学びになるだけの手応えは残すこと。視覚と音は明快で、刺激を強くしすぎないこと。そして、体験に明確な終わりを用意すること&thinsp;——&thinsp;プロトタイピングと公園での操作が終われば活動は完結する、という区切りである。仮想世界に留まり続ける設計にしない、という判断でもある。</p>
   </section>
 
-  <hr class="section-break">
+  <section>
+    <h2>方針&thinsp;——&thinsp;見本を<wbr>見せるのではなく、<wbr>自分で<wbr>決められるようにする</h2>
+    <p>VRの中で、子どもにどこまで委ねるか。三つの案を順に検討した。</p>
+    <ol class="work-list">
+      <li>用意された見本を見る。カードを選ぶと、あらかじめ作られたスマートオブジェクトが現れる。子どもが決められることはない。</li>
+      <li>条件と振る舞いを、1組だけ決める。「晴れたら赤く光る」までは、自分で定義できる。</li>
+      <li>条件と振る舞いを、複数の組で決める。「晴れたら赤、雨なら青、雪なら白に光る」のように、一つのものが状況ごとに違う応答を返す。</li>
+    </ol>
+    <p>2020年12月のレビューの時点では、一つめの案で実装を進めていた。そこでの議論を受けて、子ども自身が定義する形に設計し直し、最終的に三つめを採った。1組だけでは、つくる体験が単調になりやすかったためである。</p>
+
+    <div class="figure-pair bleed">
+      <figure>
+        <a href="../../../works/masters-project-smart-codesign-vr/assets/statement-weather.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/statement-weather.webp" width="1200" height="1199" loading="lazy" decoding="async" alt="プロトタイピングの画面。左に入力カード「Weather」の操作説明パネル、中央に「When it is about to be sunny／rain／snow」と書かれた三つの吹き出し、右に出力の吹き出しが並び、手前に木のオブジェクトと絵の具の缶がある。"></a>
+        <figcaption>条件の側。「晴れそうなとき」「雨になりそうなとき」「雪になりそうなとき」の三つが、吹き出しとして並んでいる。</figcaption>
+      </figure>
+      <figure>
+        <a href="../../../works/masters-project-smart-codesign-vr/assets/statement-lightup.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/statement-lightup.webp" width="1200" height="1202" loading="lazy" decoding="async" alt="同じ画面を右から見たところ。黄色く塗られたオブジェクトの左右に、番号の付いた入力と出力の吹き出しが矢印で結ばれて並び、下に＋と−のボタン、右端に出力カードの操作説明パネルがある。"></a>
+        <figcaption>条件と振る舞いは、番号で対になる。＋のボタンで組を増やし、−で減らす。</figcaption>
+      </figure>
+    </div>
+  </section>
 
   <section>
-    <h2>つくったもの&thinsp;——&thinsp;体験の流れと実装</h2>
-    <h3>体験の四つの場面</h3>
-    <p>アプリケーションは四つの場面で構成されている。待機画面、カード選択、プロトタイピング、そして公園での操作である。</p>
+    <h2>操作&thinsp;——&thinsp;手の動きが、<wbr>そのまま<wbr>定義になる</h2>
+    <p>クリックで選ぶ操作にはしなかった。歩く、振り向く、掴むといった動きがそのまま入力になるOculus Quest 2を前提に、カードごとに、その内容に合う手の動きを割り当てた。</p>
 
-    <h4>1. 待機画面</h4>
-    <p>起動するとまずタイトル画面が出て、コントローラのボタンを押すまで次へ進まない。装着や姿勢が整う前に本編が始まってしまわないようにするための、意図的な足止めである。</p>
+    <div class="figure-trio bleed">
+      <figure>
+        <a href="../../../works/masters-project-smart-codesign-vr/assets/card-selection.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/card-selection.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="VR空間のカード選択の場面。カードの並んだボードの手前に、input、environment、outputと書かれた半透明の箱が三つ並び、手が拡声器のオブジェクトを掴んで箱へ運んでいる。"></a>
+        <figcaption><strong>掴んで選ぶ</strong>&thinsp;——&thinsp;カードを表すオブジェクトを掴み、環境・入力・出力の箱に入れる。三つの箱が埋まると、次の場面へ進む。</figcaption>
+      </figure>
+      <figure>
+        <a href="../../../works/masters-project-smart-codesign-vr/assets/prototyping-condition.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/prototyping-condition.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="プロトタイピングの場面。手が雪だるまのオブジェクトを掴み、中央の木に向けている。左のパネルには入力カード「Weather」の手順が書かれ、「snow」と書かれた吹き出しが強調されている。"></a>
+        <figcaption><strong>当てて条件を決める</strong>&thinsp;——&thinsp;入力が「天気予報」なら、天気を表すオブジェクトの一つ（ここでは雪だるま）を掴み、そこから伸びる光線を対象に当てる。</figcaption>
+      </figure>
+      <figure>
+        <a href="../../../works/masters-project-smart-codesign-vr/assets/prototyping-behavior.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/prototyping-behavior.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="手に持った絵筆で、木のオブジェクトの葉の部分を緑に塗っているところ。塗った面が明るい緑に変わっている。"></a>
+        <figcaption><strong>塗って振る舞いを決める</strong>&thinsp;——&thinsp;出力が「光る」なら、絵筆を絵の具の缶に浸し、対象に塗る。塗った色が、光る色になる。「水」の缶に浸して塗れば、色を消せる。</figcaption>
+      </figure>
+    </div>
 
-    <h4>2. カード選択&thinsp;——&thinsp;掴んで、箱に入れる</h4>
-    <p>次の場面で、環境・入力・出力のカードを1枚ずつ選ぶ。選び方は、カードを表すオブジェクトを掴み、対応する箱まで運んで入れるというものである。クリックで選ばせるのではなく「掴んで運ぶ」にしたのは、VRが持つ3次元空間を使うためである。三つの箱すべてに中身が入ったことを検知すると、音声の案内とともにプロトタイピングの場面へ移る。順番は問わないが、三つとも埋めなければ先へは進まない。</p>
+    <p>天気のオブジェクトは、晴れ・曇り・雨・雷・雪の五つを用意した。出力が「音を鳴らす」の場合は、仮想のマイクに自分の声を吹き込んで録音する。</p>
+  </section>
 
-    <figure class="paper-figure shot-figure">
-      <a href="../../../works/masters-project-smart-codesign-vr/assets/card-selection.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/card-selection.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="VR空間のカード選択画面。カードの並んだボードの手前に、input、environment、outputと書かれた半透明の箱が三つ並び、手が拡声器のオブジェクトを掴んでいる。"></a>
-      <figcaption>カード選択の場面。手前の三つの箱が環境・入力・出力に対応し、掴んだオブジェクトを入れると選択が確定する。この段階で扱えないカードは薄く表示されている。</figcaption>
-    </figure>
+  <section>
+    <h2>確認&thinsp;——&thinsp;決めたら<wbr>その場で動かし、<wbr>違えば<wbr>戻って直す</h2>
+    <p>定義した組は、確定する前に、その場で動かして試せる。試したあとで、編集に戻るか、確定するかを選ぶ。カードの選び直しにも、メニューから戻れる。</p>
+    <p>確定すると、場面は仮想の公園に移る。つくったものを公園の中で動かすと、体験はそこで終わる。VRの中に留まり続けることへの懸念に対する、区切りでもある。</p>
 
-    <h4>3. プロトタイピング&thinsp;——&thinsp;条件と振る舞いを、身体で決める</h4>
-    <p>ここがこのシステムの中心である。選んだ入力カードについて「どんなときに」を、出力カードについて「何をするか」を定義していく。操作方法はカードごとに作り分けられており、6自由度トラッキングでなければできない動きが割り当てられている。</p>
-    <p>たとえば入力に「天気予報」を選ぶと、晴れ・曇り・雨・雷・雪をそれぞれ表すオブジェクトが手元に現れる。そのうち一つを掴み、そこから伸びる光線を対象のオブジェクトへ当てると、条件が確定する。出力に「光る」を選んだ場合は、絵筆を掴み、色ごとに置かれた絵の具の缶に穂先を浸し、対象へこすりつけることで発光色を決める。塗った色を消したいときは、「水」の缶に浸してからこすればよい。</p>
-    <p>実装のうえで大きかったのは、入力と出力の組を<strong>複数</strong>並べて定義できるようにしたことである。当初の計画では1組だけで、「晴れたら赤く光る」で終わりだった。これを複数にしたことで、「晴れたら赤、雨なら青、雪なら白に光る」というように、一つのオブジェクトが複数の状況へ違う応答を返せるようになった。定義した組は、確定する前に実際に動かして試すことができ、気に入らなければ戻って直せる。</p>
+    <div class="figure-trio bleed">
+      <figure>
+        <a href="../../../works/masters-project-smart-codesign-vr/assets/test-reaction.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/test-reaction.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="プロトタイピングの場面。手に持った雲のオブジェクトを木に向けると、木の葉の部分が赤く光っている。左右には、三組の入力と出力の吹き出しが並んでいる。"></a>
+        <figcaption><strong>試す</strong>&thinsp;——&thinsp;雲のオブジェクトを木に向けると、木が赤く光る。決めたとおりに動くかを、自分の手で確かめる。</figcaption>
+      </figure>
+      <figure>
+        <a href="../../../works/masters-project-smart-codesign-vr/assets/test-finalize.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/test-finalize.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="人物のモデルの横に吹き出しが出ており、「Do you want to keep editing or finalize?」という問いと、「back to edit」「finalize」の二つのボタンが表示されている。コントローラから伸びる光線が「finalize」を指している。"></a>
+        <figcaption><strong>確定する</strong>&thinsp;——&thinsp;「編集を続けるか、確定するか」を尋ねられる。違っていれば、戻って直せる。</figcaption>
+      </figure>
+      <figure>
+        <a href="../../../works/masters-project-smart-codesign-vr/assets/park.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/park.webp" width="1200" height="1199" loading="lazy" decoding="async" alt="仮想の公園。手前の階段から木の橋が水辺を渡り、向こう岸に木立とベンチ、その奥に街の建物が見える。"></a>
+        <figcaption><strong>持ち出す</strong>&thinsp;——&thinsp;確定すると、仮想の公園へ移る。</figcaption>
+      </figure>
+    </div>
+  </section>
 
-    <figure class="paper-figure shot-figure">
-      <div class="figure-pair">
-        <a href="../../../works/masters-project-smart-codesign-vr/assets/statement-weather.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/statement-weather.webp" width="1200" height="1199" loading="lazy" decoding="async" alt="プロトタイピング画面。左に入力カード「Weather」の操作説明パネル、中央に「When it is about to be sunny／rain／snow」と書かれた三つの吹き出し、右に出力の吹き出しが並び、手前に木のオブジェクトと絵の具の缶がある。"></a>
-        <a href="../../../works/masters-project-smart-codesign-vr/assets/statement-lightup.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/statement-lightup.webp" width="1200" height="1202" loading="lazy" decoding="async" alt="同じ画面を右から見たところ。黄色く塗られた街灯のオブジェクトの左右に、入力と出力の吹き出しが対になって並び、右端に出力カード「Light up」の操作説明パネルがある。"></a>
-      </div>
-      <figcaption>2021年制作時のプロトタイピング画面。左右の吹き出しが入力条件と出力の振る舞いを表し、番号で対応している。＋ボタンで組を増やし、−ボタンで減らす。入力側のパネルには「最大インスタンス数：5」と表示されている。</figcaption>
-    </figure>
-
-    <h4>4. 公園&thinsp;——&thinsp;できたものに触れる</h4>
-    <p>オブジェクトを確定させると、仮想の公園へ移る。ここでは、自分が組み立てたスマートオブジェクトを置き、定義した入力条件を起こして、出力の振る舞いを実際に確かめる。オブジェクトが動作したところで祝福の演出が出て、体験は終わる。</p>
-
-    <h4>全体の流れ</h4>
-    <p>以上をUMLのアクティビティ図にまとめたものが次の図である。上段が全体の流れ、下段の2枚が「天気予報」カードと「光る」カードそれぞれの操作を細かく展開したものである。カード選択のあと、指示を受けたうえで選び直しに戻れること、確定と試行のあとで再編集に戻れることが、それぞれ分岐として書かれている。</p>
+  <section>
+    <h2>流れ&thinsp;——&thinsp;4つの場面を、<wbr>ひとつの体験に<wbr>つなぐ</h2>
+    <p>体験は、待機画面、カード選択、プロトタイピング、公園の4場面からなる。待機画面は、ヘッドセットの装着が整う前に本編が始まらないように置いた。</p>
+    <p>実装では、4場面がそれぞれUnityのシーン一つに対応する。選んだカードと定義した内容は、シーンをまたいで残る一つの静的クラスが運ぶ。9枚のカードの操作を、共通の親クラスを継承する個別のクラスとして実装した（全13クラス、うち抽象クラス3）。</p>
 
     <figure class="paper-figure line-art">
       <a href="../../../works/masters-project-smart-codesign-vr/assets/activity-diagram.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/activity-diagram.webp" width="1277" height="775" loading="lazy" decoding="async" alt="UMLアクティビティ図。上段の「Overall Activity」は、待機画面から3枚のカード選択、指示、入力条件と出力振る舞いの定義、確定、動作確認、公園での操作までを示す。下段左は天気予報カードの操作、下段右は光るカードの操作を展開している。"></a>
-      <figcaption>利用者の行動を表したUMLアクティビティ図。カードの種類ごとに操作が違うため、共通の流れと、カードごとの詳細を分けて書いている。</figcaption>
+      <figcaption>利用者の行動を表したUMLアクティビティ図。上段が全体の流れで、カードの選び直しと、定義の編集に戻る経路が、分岐として描かれている。下段は「天気予報」と「光る」の操作を展開したものである。</figcaption>
     </figure>
-
-    <h3>装置とツール</h3>
-    <p>対象機はOculus Quest 2である。6自由度トラッキングを備え、回る、歩く、掴むといった動きがそのまま入力になる。仮想のオブジェクトを繰り返し手で扱うことが体験の中心にある以上、スマートフォンを差し込む3自由度の機器では成立しないと判断した。</p>
-    <p>ゲームエンジンはUnity、言語はC#、Quest 2との接続にはOculus Integrationパッケージを使い、VRカメラの挙動、描画、コントローラ入力の共通APIをそこから得ている。</p>
-
-    <h3>四つのシーンと13のクラス</h3>
-    <p>システムはUnityのシーン単位で四つに分かれており、体験の四つの場面にそのまま対応する。クラスは全部で13、うち3つは抽象クラスである。</p>
-    <p><strong>タイトルシーン</strong>は<code>TitleSceneCore</code>だけを持ち、ボタン押下で次のシーンへ移す。</p>
-    <p><strong>カード選択シーン</strong>は<code>CardSelectionSceneCore</code>と<code>CardSelectionDetector</code>からなる。前者が後者を3つ生成し、環境・入力・出力それぞれの選択ボックスに割り当てる。各ボックスは、カードを表すオブジェクトが近づいたら内側へ引き込み、その分類を「選択済み」にする振る舞いを共通して持つ。三つとも揃うと、選択の内容を<code>SmartObject</code>クラスへ書き込み、シーンを進める。<code>SmartObject</code>は静的クラスとして、実行中にシーンをまたいでデータを保持する。この一点が、四つのシーンを一つの体験としてつないでいる。</p>
-    <p><strong>プロトタイピングシーン</strong>が中心である。<code>PrototypingSceneCore</code>が手続き全体を集中管理し、カードの振る舞いは<code>Card</code>を頂点とする継承の階層で表す。<code>Card</code>の下に<code>InputCard</code>と<code>OutputCard</code>があり、さらにその下に<code>Weather</code>、<code>Fire</code>、<code>MakeSound</code>、<code>LightUp</code>といった具体的なカードのクラスが並ぶ。実際にプロトタイピングの操作を担うのは末端の具体クラスだけなので、上の3つは抽象クラスにしてある。</p>
-    <p><code>PrototypingSceneCore</code>は、入力条件のインスタンスのリストと、出力振る舞いのインスタンスのリストを持つ。選ばれたカードが「天気予報」と「光る」であれば、前者は<code>Weather</code>のインスタンス、後者は<code>LightUp</code>のインスタンスだけで埋まる。開始時にそれぞれ1つずつ自動生成し、以降はUIの追加ボタンを押すたびに増える。毎フレーム、リスト中のすべての入力条件を評価し、対応する出力の振る舞いを呼ぶ。利用者が確定すると<code>isConfirmed</code>が真になり、組み上がった振る舞いのデータが<code>SmartObject</code>の静的プロパティへ書き込まれる。</p>
-    <p><strong>インタラクションシーン</strong>は<code>InteractionSceneCore</code>だけを持ち、公園への配置、入力条件の実行と出力の観察、そして終わりの祝福の演出を受け持つ。</p>
-
-    <figure class="paper-figure line-art">
-      <a href="../../../works/masters-project-smart-codesign-vr/assets/class-diagram.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/class-diagram.webp" width="1800" height="1219" loading="lazy" decoding="async" alt="UMLクラス図。Title Scene、Card Selection Scene、Prototyping Scene、Interaction Sceneの四つのパッケージと、それらから参照される静的クラスSmart Objectが描かれている。Prototyping Scene内では、抽象クラスCardの下にInput CardとOutput Cardがあり、さらにWeather Card、Fire Card、Make Sound Card、Light Up Cardが継承している。"></a>
-      <figcaption>システムのUMLクラス図。四つのパッケージがUnityのシーンに対応し、中央下の<code>Smart Object</code>だけがシーンをまたいでデータを保持する。図の属性とメソッドは、読みやすさのために簡略化してある。</figcaption>
-    </figure>
-
-    <p class="source-link">ソースコードは次のリンクから参照できる：<br><a class="ext" href="https://github.com/takafumihoriuchi/SmartCodesignVR/tree/develop/Assets/myScripts">github.com/takafumihoriuchi/SmartCodesignVR — Assets/myScripts</a></p>
   </section>
 
   <section>
-    <h2>できたこと、残したこと</h2>
-    <h3>実装まで届いたのは49枚のうち9枚</h3>
-    <p>プロトタイプに実装したカードは9枚である。基礎となる処理&thinsp;——&thinsp;カードの選択、条件と振る舞いの定義、複数インスタンスの管理、シーン間のデータ受け渡し&thinsp;——&thinsp;は動く状態まで作れた。残りのカードは今後の実装課題である。追加6枚は操作方式を設計したが未実装で、ほかの34枚は方式の検討も含めて残っている。</p>
-
-    <table class="results-table">
-      <caption>プロトタイプでの実装状況</caption>
-      <thead>
-        <tr><th scope="col">状態</th><th scope="col">カード</th></tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row">実装済み（9枚）</th><td>環境：木、街灯、道路標識、ゴミ箱、橋<br>入力：火、天気予報<br>出力：音を鳴らす、光る</td></tr>
-        <tr><th scope="row">設計のみ（6枚）</th><td>入力：ボタン、速さ、音<br>出力：動く、振動する、送信する</td></tr>
-        <tr><th scope="row">未着手（34枚）</th><td>環境カード15枚、入力カード16枚、出力カード3枚（表示する、起動する、記録する）</td></tr>
-      </tbody>
-    </table>
-
-    <h3>評価は行っていない</h3>
-    <p>実利用者による評価は実施していない。開発期間がCOVID-19下の遠隔参加と重なり、VRヘッドセットを前提にした対面のワークショップも、遠隔での代替も組めなかった。したがってこのプロジェクトが示せているのは、設計した体験が動く形で成立するところまでであり、それが子どもにとって使いやすいか、療育の場で意味を持つかは確かめられていない。</p>
-    <p>今後評価を行うとすれば、「プロトタイピングという作業に対して、このUI/UXはどれだけ直感的か」を問いに置くことになる。完了までの所要時間、事前に考えていたスマートオブジェクトとできあがったものとの一致度、意図しないボタン操作の回数などが指標になり、SUS（System Usability Scale）にもとづく事後アンケートを併せると量的なデータが取れる。今後の評価では、操作中の身体の動きも観察するため、参加者の同意と適切な手続のもとでセッションの録画を検討する。2021年当時の計画では、SNaPの想定年齢と、その時点で参照したOculusの指針を踏まえ、評価対象を13歳とする案を考えた。今後評価する場合は、使用機器の現行条件と研究計画にもとづいて参加条件を改めて決める。</p>
-
-    <h3>この先にある作業</h3>
-    <p>時間と技量の都合で手が回らなかった仕事として、まずUI/UXの作り直しがある。カードの組み合わせを成立させる実装に時間を取られ、視覚・聴覚・触覚の表現まで練り込めなかった。とくに、VRのUIに文字をどこまで使うかは考え直す余地がある。平面向けに設計された情報には、3次元空間の空間的ユーザインタフェース（SUI）として再検討したほうがよい要素がある。神経発達症のある子どもを対象とするなら、音声によるやりとりは有力な方向である。</p>
-    <p>学術的な広がりとしては、三つの道筋を挙げた。一つは、同じi3Labで開発が進んでいたフィジカルボードとの比較である。現実の場と仮想環境で同じ協働ゲームを行い、仮想環境の側で会話の量が増えたという先行研究があり、同種の比較がこの二つの間でも成り立ちうる。二つめは、複数人での同時参加への対応である。「Codesign」という名を持つ以上、仮想空間の中で他者と一緒に組み立てられることには意味がある。三つめは、スマートオブジェクトの記述形式を標準化し、プラットフォームをまたいで持ち出せるようにすることである。</p>
-
-    <h3>まとめ</h3>
-    <p>このプロジェクトで作ったのは、完成したスマートオブジェクトの見本ではなく、それを作るための場所である。環境・入力・出力という3枚のカードを、そのまま「対象物」「条件」「振る舞い」という組み立ての単位に置き換え、掴む・当てる・塗るという身体の動作でそれらを結びつけられるようにした。ボードゲームで生まれた一文は、ここで自分の手で動かせるものになる。その条件と振る舞いのデータは、実行中のシーン間で保持される。</p>
+    <h2>このプロジェクトから得た視点</h2>
+    <p>このプロジェクトでつくったのは、スマートオブジェクトの見本ではなく、それを自分でつくって確かめるための場所である。「どんなときに」「何をするか」という抽象的な取り決めを、掴む、当てる、塗るという手の動きに置き換えた。</p>
+    <p>考えを言葉で説明してもらう代わりに、身体で扱える形にして渡す。人の認知と身体の操作から、技術との関わり方を設計するという関心は、その後の制作にも続いている。</p>
   </section>
 
-  <p class="citation publication-citation">Takafumi Horiuchi, Paul Cozma-Ivan, Elmira Katsajeva, and Olivia Ludkiewicz, “Design and Implementation of a Smart Object Prototyping Platform in Virtual Reality for Children with NDD,” Advanced User Interfaces (A.Y. 2020–21) Final Exam Project, Politecnico di Milano, 2021年2月。</p>
+  <section class="work-materials">
+    <h2>資料</h2>
 
-  <nav aria-label="サイト">
+    <figure class="paper-figure line-art">
+      <a href="../../../works/masters-project-smart-codesign-vr/assets/class-diagram.webp"><img src="../../../works/masters-project-smart-codesign-vr/assets/class-diagram.webp" width="1800" height="1219" loading="lazy" decoding="async" alt="UMLクラス図。Title Scene、Card Selection Scene、Prototyping Scene、Interaction Sceneの四つのパッケージと、それらから参照される静的クラスSmart Objectが描かれている。Prototyping Scene内では、抽象クラスCardの下にInput CardとOutput Cardがあり、さらにWeather Card、Fire Card、Make Sound Card、Light Up Cardが継承している。"></a>
+      <figcaption>システムのUMLクラス図（設計・技術文書より、英語）。四つの枠がUnityのシーンに対応し、中央下の<code>Smart Object</code>だけが、シーンをまたいでデータを持つ。</figcaption>
+    </figure>
+
+    <p class="source-link">ソースコード：<a class="ext" href="https://github.com/takafumihoriuchi/SmartCodesignVR/tree/develop/Assets/myScripts">github.com/takafumihoriuchi/SmartCodesignVR — Assets/myScripts</a></p>
+    <p class="citation">Takafumi Horiuchi, Paul Cozma-Ivan, Elmira Katsajeva, and Olivia Ludkiewicz, “Design and Implementation of a Smart Object Prototyping Platform in Virtual Reality for Children with NDD,” Advanced User Interfaces (A.Y. 2020–21) Final Exam Project, Politecnico di Milano, 2021年2月。</p>
+    <p class="citation">カードの図版は、SNaP（The Smart Nature Protagonists）ボードゲームのものである。</p>
+  </section>
+
+  <nav aria-label="ポートフォリオのナビゲーション">
     <ul>
-      <li><a class="home-button" href="../../"><span class="home-button__box">Takafumi Horiuchi のポートフォリオトップへ</span></a></li>
+      <li><a class="home-button" href="../../"><span class="home-button__box">Takafumi Horiuchi の<wbr>ポートフォリオ<wbr>トップへ</span></a></li>
     </ul>
   </nav>
 

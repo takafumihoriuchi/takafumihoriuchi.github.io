@@ -28,6 +28,7 @@
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="stylesheet" href="../../../style.css">
 <link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/masters-project-design-studio/page.css">
 <script src="../../../works/home-mark.js" defer></script>
 <script src="../../../works/figures.js" defer></script>
@@ -93,6 +94,7 @@
 
   <header>
     <h1>3つの<wbr>Design Studioプロジェクト</h1>
+    <p class="work-subtitle">共用のコーヒーマシン、<wbr>溶接工向けの呼吸用保護具、<wbr>献血前のスクリーニング端末を<wbr>チームで設計した、<wbr>3つのスタジオ課題</p>
     <p class="dateline">2019年–2020年</p>
   </header>
 
@@ -113,50 +115,242 @@
 
   <section>
     <h2>概要</h2>
-    <p class="lead">ミラノ工科大学Design &amp; Engineering専攻の「Design Studio」で、各学期に異なるチームを組み、課題設定からユーザー像、外観・機構・インタラクション、製造方法までを一つのプロダクトとして設計した。ここでは、2019年冬から2020年冬までに取り組んだ3つのプロジェクトをまとめる。</p>
-    <ol class="project-summary">
-      <li><a href="#coffee"><strong>コーヒーマシンのデザイン（2019年冬）</strong></a><span>共有空間で異なる好みに応えるコーヒーマシンのコンセプト、HUBBLE。円形UI、可動ノズル、回転する抽出部、内部機構と製造図面まで設計した。</span></li>
-      <li><a href="#papr"><strong>溶接工のためのPAPRのデザイン（2020年夏）</strong></a><span>既存の溶接面と組み合わせられるVCS-20。フード、ベスト、肩に載せる送風ユニットを統合し、実物大の着用試作を制作した。</span></li>
-      <li><a href="#blood-screening"><strong>献血時のスクリーニングデバイスのデザイン（2020年冬）</strong></a><span>体温・心拍・血圧・ヘモグロビンの非接触スクリーニングを想定したコンセプト、DELCON Massachusetts。QRから測定、クラウド共有までのセルフサービス体験と筐体を設計した。</span></li>
-    </ol>
+    <p class="lead">ミラノ工科大学Design &amp; Engineering修士課程のDesign Studioでは、学期ごとにチームを組み、一つの製品を、使う人の設定から製造方法まで通して設計する。3学期で取り組んだのは、共用のコーヒーマシン、溶接工向けの呼吸用保護具、献血前のスクリーニング端末である。到達点は順に、図面一式、装着できる実寸の試作、コンセプト設計である。</p>
+
+    <div class="studio-trio bleed">
+      <figure>
+        <a href="#coffee"><img src="../../../works/masters-project-design-studio/assets/hubble-tile.webp" width="1000" height="1200" decoding="async" alt="オフィスのカウンターに置かれたHUBBLEのレンダリング。黒い本体の端に、銅色の抽出部と円形の画面を持つヘッドがある。"></a>
+        <figcaption><a href="#coffee">HUBBLE</a><br>共用のコーヒーマシン</figcaption>
+      </figure>
+      <figure>
+        <a href="#papr"><img src="../../../works/masters-project-design-studio/assets/vcs20-render.webp" width="1200" height="1440" decoding="async" alt="VCS-20のレンダリング。黒い縁のフード、灰色のベスト、肩に載る黒と緑のC字形の送風ユニットが一体になっている。"></a>
+        <figcaption><a href="#papr">VCS-20</a><br>溶接工向けの呼吸用保護具</figcaption>
+      </figure>
+      <figure>
+        <a href="#blood-screening"><img src="../../../works/masters-project-design-studio/assets/delcon-desktop.webp" width="1000" height="1200" decoding="async" alt="DELCON Massachusettsのレンダリング。白い縁の縦長の画面が金属の卓上スタンドに載り、画面の上辺にカメラと照明が並ぶ。"></a>
+        <figcaption><a href="#blood-screening">DELCON Massachusetts</a><br>献血前のスクリーニング端末</figcaption>
+      </figure>
+    </div>
+
+    <dl class="work-facts">
+      <dt>種別</dt>
+      <dd>修士課程のスタジオ課題3件（ミラノ工科大学 Design &amp; Engineering）</dd>
+      <dt>時期</dt>
+      <dd>2019年冬–2020年冬の3学期</dd>
+      <dt>体制</dt>
+      <dd>学期ごとに異なる4–5名のチーム</dd>
+      <dt>成果物</dt>
+      <dd>レンダリング、操作デモ、図面、実寸の試作、構造解析（課題ごとに異なる）</dd>
+      <dt>手法・ツール</dt>
+      <dd>3D CAD（図面はSOLIDWORKS）、レンダリング、Unity、有限要素法</dd>
+    </dl>
   </section>
 
-  <hr class="section-break">
-
   <section id="coffee">
-    <h2>コーヒーマシンのデザイン（2019年冬）</h2>
-    <h3>課題&thinsp;——&thinsp;一台を共有しながら、一人ずつ違うコーヒーを淹れる</h3>
-    <p>共有フラット、コワーキングスペース、オフィスでは、一台のマシンを文化も好みも異なる人が使う。既存のカプセル式マシンを調べると、カップの大きさが限られる、操作の手掛かりが分かりにくい、味がカプセルの種類に依存するといった制約があった。一方、利用者が毎回細かな設定をやり直す仕組みでは、共用機器として手間が大きい。</p>
-    <p>そこで、量の多い穏やかな味を好むメキシコ出身のMariaと、小さく濃い一杯を好むトルコ出身のMertという対照的なペルソナを置いた。設計要件は、アロマ・濃さ・温度・量を個人化できること、利用者とレシピを記憶すること、さまざまなカップや設置方向に対応すること、補充と清掃を簡単にすることだった。</p>
+    <h2>HUBBLE&thinsp;——&thinsp;共用の一台が、<wbr>一人ずつの<wbr>一杯を覚える</h2>
+    <p>シェアフラットやオフィスでは、好みの違う人たちが一台のコーヒーマシンを使う。ペルソナは、大きく穏やかな一杯を好む留学生と、小さく濃い一杯を好むエコノミスト。HUBBLEは、Bluetoothで利用者を見分け、その人が保存した一杯を呼び出す。</p>
 
-    <figure class="paper-figure project-render">
-      <a href="../../../works/masters-project-design-studio/assets/coffee-slide-05.webp"><img src="../../../works/masters-project-design-studio/assets/coffee-slide-05.webp" width="1600" height="900" loading="lazy" decoding="async" alt="共有オフィスのカウンターに置かれたHUBBLEコーヒーマシンのレンダー。黒い本体から銅色の抽出ヘッドが張り出し、円形画面とカップが見える。"></a>
-      <figcaption>提案したHUBBLE。共有空間に置かれることを前提に、マットブラックの本体、銅色の抽出部、円形の操作部を一つの造形にまとめた。</figcaption>
+    <figure class="paper-figure">
+      <a href="../../../works/masters-project-design-studio/assets/hubble-hero.webp"><img src="../../../works/masters-project-design-studio/assets/hubble-hero.webp" width="1600" height="1068" loading="lazy" decoding="async" alt="オフィスのカウンターに置かれたHUBBLEのレンダリング。黒い箱形の本体の端に、斜め上を向いた円形の画面と銅色の抽出部がある。画面には「Hi Luigi」と表示されている。"></a>
+      <figcaption>HUBBLE。黒い本体の端に、円形の画面を持つヘッドと、銅色の抽出部を置いた。</figcaption>
     </figure>
 
-    <h3>設計したもの&thinsp;——&thinsp;利用者を認識するHUBBLEの構想と、円形の操作</h3>
-    <p>HUBBLEは、Bluetoothで利用者を認識し、保存したレシピを呼び出す仕組みを想定した、共用コーヒーマシンのコンセプトである。初めて使うときは、円形のノブを回してアロマ・濃さ・温度などを選び、押して決定する。好みの一杯は名前を付けて保存でき、次回は候補からすぐに選べる。毎回同じ設定を繰り返さなくても個人化できる一方、おすすめ機能から別の味も試せるようにした。</p>
-    <p>円形画面と回転・押下を組み合わせた一つのノブに操作を集約したのは、共用機器の正面にボタンを増やさず、設定の順序と現在値を同じ場所で読めるようにするためである。可動ノズルはカップの高さに合わせて上下し、エスプレッソ用の小さなカップから背の高いマグまで、抽出口との距離を調整できる。</p>
+    <dl class="work-facts">
+      <dt>時期</dt>
+      <dd>2019年冬（図面は2020年1月17日付）</dd>
+      <dt>チーム</dt>
+      <dd>Group 7（5名）：Carla Ayala、Fabio Monza、Ayse Selin Yagsan、Takafumi Horiuchi、Marco Talpo</dd>
+      <dt>成果物</dt>
+      <dd>レンダリング、ARによる操作デモ、3D CAD、組立図と部品図67枚</dd>
+    </dl>
+
+    <h3 class="studio-claim">操作&thinsp;——&thinsp;回して選び、<wbr>押して決める、<wbr>ノブ一つ</h3>
+    <p>正面にボタンを増やさないよう、操作は円形の画面を持つノブ一つに集めた。回してアロマ、濃さ、温度を選び、押して決める。</p>
+
+    <div class="figure-pair">
+      <figure>
+        <a href="../../../works/masters-project-design-studio/assets/hubble-knob.webp"><img src="../../../works/masters-project-design-studio/assets/hubble-knob.webp" width="1200" height="1350" loading="lazy" decoding="async" alt="HUBBLEのヘッドを拡大したレンダリング。銅色の縁の円形画面に「Hi Luigi」と表示されている。"></a>
+        <figcaption>ノブが画面を兼ねる。利用者を見分けると、名前で呼びかける。</figcaption>
+      </figure>
+      <figure>
+        <a href="../../../works/masters-project-design-studio/assets/hubble-ui.webp"><img src="../../../works/masters-project-design-studio/assets/hubble-ui.webp" width="1200" height="1350" loading="lazy" decoding="async" alt="円形の画面3つ。それぞれAroma、Strength、Temperatureの設定で、中央にカップ、外周にオレンジ色の選択肢が並ぶ。"></a>
+        <figcaption>アロマ、濃さ、温度の画面。選択肢は円の外周に並ぶ。</figcaption>
+      </figure>
+    </div>
 
     <figure class="video-embed">
       <iframe src="https://www.youtube-nocookie.com/embed/HzdisHwdnms?start=1" title="HUBBLEコーヒーマシンのUI・UXインタラクションデモ" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-      <figcaption>円形UIのインタラクションデモ。利用者の認識、レシピの選択、アロマ・濃さ・温度の調整から抽出まで、設計した画面遷移を示す。実機による抽出性能の検証ではない。</figcaption>
+      <figcaption>操作デモの映像。外観モデルのヘッドに、スマートフォンのARで円形の画面を重ねた。保存した一杯の呼び出しから、調整、保存の確認までの画面遷移をたどる。</figcaption>
     </figure>
 
-    <h3>置き方とメンテナンスまでを、一つの構造にする</h3>
-    <p>抽出ヘッドは本体に対して回転し、カウンターの長辺側にも短辺側にもカップを置ける。限られたキッチンやオフィスでも、壁や動線に合わせて向きを変えるための構造である。水と豆のタンクは上から取り外し、ミルク容器とごみ受けは前面から押して開ける構成とし、日常の補充と清掃を一方向に限定しなかった。</p>
-    <p>外観だけでなく、グラインダー、ポンプ、ヒーター、抽出機構、回転用モーターを筐体内へ配置し、3D CADと部品構成を検討した。完成した図面集は、組立図、部品表、各部品の製造図を含む。</p>
+    <h3 class="studio-claim">置き方&thinsp;——&thinsp;ヘッドが回り、<wbr>ノズルが<wbr>上下する</h3>
+    <p>ヘッドが回るので、置き場所に合わせて、本体の長辺側にも短辺側にもカップを置ける。ノズルは上下に動き、小さなカップにも背の高いマグにも注ぎ口を近づけられる。</p>
+
+    <div class="figure-pair">
+      <figure>
+        <a href="../../../works/masters-project-design-studio/assets/hubble-head.webp"><img src="../../../works/masters-project-design-studio/assets/hubble-head.webp" width="1200" height="1317" loading="lazy" decoding="async" alt="HUBBLEのレンダリング2点。本体の長辺を手前に向けた置き方と、短辺を手前に向けた置き方で、どちらもヘッドは手前を向いている。"></a>
+        <figcaption>ヘッドの向きを変えた二つの置き方。</figcaption>
+      </figure>
+      <figure>
+        <a href="../../../works/masters-project-design-studio/assets/hubble-nozzle.webp"><img src="../../../works/masters-project-design-studio/assets/hubble-nozzle.webp" width="1200" height="1317" loading="lazy" decoding="async" alt="正面から見たHUBBLEのレンダリング2点。左はノズルを上げて大きなマグを、右はノズルを下げて小さなカップを置いている。"></a>
+        <figcaption>ノズルを上げたとき（左）と、下げたとき（右）。</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="studio-claim">構造&thinsp;——&thinsp;内部の配置から、<wbr>67枚の図面まで</h3>
+    <p>グラインダー、ポンプ、ヒーター、抽出ユニット、モーターを筐体の中に配置した。水と豆のタンクは上から外し、ミルクの容器とかす受けは前面を押して開ける。組立図と部品図は、67枚の図面集にまとめた。</p>
+
+    <figure class="paper-figure">
+      <a href="../../../works/masters-project-design-studio/assets/hubble-cutaway.webp"><img src="../../../works/masters-project-design-studio/assets/hubble-cutaway.webp" width="1500" height="1100" loading="lazy" decoding="async" alt="HUBBLEの側面の外装を外したレンダリング。内部の部品に、grinder、brewer、pump、heater、motorのラベルが付いている。"></a>
+      <figcaption>内部の配置。グラインダー、抽出ユニット、ポンプ、ヒーター、モーター。</figcaption>
+    </figure>
 
     <figure class="paper-figure line-art drawing-figure">
       <a href="../../../works/masters-project-design-studio/assets/coffee-assembly-drawing.webp"><img src="../../../works/masters-project-design-studio/assets/coffee-assembly-drawing.webp" width="2400" height="1698" loading="lazy" decoding="async" alt="HUBBLEコーヒーマシンの組立図。分解した本体、回転する抽出ヘッド、円形操作部、内部部品が番号付きで描かれ、右側に部品表がある。"></a>
-      <figcaption>組立図と部品表の図面。全体の構造と、外装から内部機構までの関係を一枚で確認できる。</figcaption>
+      <figcaption>図面集の2枚め。組立図と部品表。</figcaption>
+    </figure>
+  </section>
+
+  <section id="papr">
+    <h2>VCS-20&thinsp;——&thinsp;手持ちの<wbr>溶接面のまま、<wbr>呼吸を守る</h2>
+    <p>溶接工は、ヒュームと火花から呼吸器と顔を守らなければならない。ペルソナの25歳の溶接工が求めるのは、軽いこと、素早く使えること、自分の溶接面にそのまま使えることである。VCS-20は、手持ちの溶接面に足して使う電動ファン付き呼吸用保護具（PAPR）で、フード、ベスト、肩に載せる送風ユニットからなる。</p>
+
+    <div class="figure-pair">
+      <figure>
+        <a href="../../../works/masters-project-design-studio/assets/vcs20-render.webp"><img src="../../../works/masters-project-design-studio/assets/vcs20-render.webp" width="1200" height="1440" loading="lazy" decoding="async" alt="VCS-20のレンダリング。黒い縁のフード、緑のファスナーが付いた灰色のベスト、肩に載る黒と緑のC字形の送風ユニット。ユニットの前面に丸いつまみがある。"></a>
+        <figcaption>VCS-20のレンダリング。フード、ベスト、C字形の送風ユニット。</figcaption>
+      </figure>
+      <figure>
+        <a href="../../../works/masters-project-design-studio/assets/vcs20-prototype-back.webp"><img src="../../../works/masters-project-design-studio/assets/vcs20-prototype-back.webp" width="1200" height="1440" loading="lazy" decoding="async" alt="試作を着た人物を背後から撮った写真。灰色のフードをかぶり、黒と緑の送風ユニットが首の後ろを回って両肩に載っている。"></a>
+        <figcaption>実寸の試作。ユニットは首の後ろを回り、両肩に載る。</figcaption>
+      </figure>
+    </div>
+
+    <dl class="work-facts">
+      <dt>時期</dt>
+      <dd>2020年夏</dd>
+      <dt>チーム</dt>
+      <dd>Group 8（4名）：Takafumi Horiuchi、Hou Weihuan、Giulia Stevanoni、Marco Luigi Talpo</dd>
+      <dt>要件</dt>
+      <dd>正圧、2段階以上の風量、風量120 L/min以上、取り外せる充電式バッテリー、目と耳で分かる警報</dd>
+      <dt>成果物</dt>
+      <dd>レンダリング、分解図、材料と製造方法の検討、実寸の装着試作、Unityによる操作デモ</dd>
+    </dl>
+
+    <h3 class="studio-claim">適合&thinsp;——&thinsp;フードを、<wbr>6か所のテープで<wbr>面に留める</h3>
+    <p>形の違う溶接面に合うよう、布のフードを面に貼り付ける方式にした。フードは難燃性コットンと伸縮素材で、6か所に分けたGecko Tapeで面に付く。分けてあるので、面だけを持ち上げられる。</p>
+
+    <figure class="paper-figure">
+      <a href="../../../works/masters-project-design-studio/assets/papr-slide-12.webp"><img src="../../../works/masters-project-design-studio/assets/papr-slide-12.webp" width="1600" height="900" loading="lazy" decoding="async" alt="発表スライド。青い溶接面を着けた人体モデルがVCS-20を着ている。面の外周に沿う6つに分かれたテープの形が、点線で引き出して示されている。"></a>
+      <figcaption>面の外周に沿って、テープを6つに分けた。</figcaption>
     </figure>
 
-    <h3>成果&thinsp;——&thinsp;外観、操作、内部構成を図面レベルまでつなぐ</h3>
-    <p>最終成果は、利用シーンとペルソナにもとづく要件、製品のスタイリング、円形UIの画面遷移、可動部とメンテナンス方法、内部レイアウト、3D CAD、組立・部品図面を統合した提案である。共有空間という課題を「誰にでも同じ一杯を出す機械」ではなく、「一台がそれぞれの好みを覚える機械」として解いた。</p>
-    <p class="project-credit">Product Development Design Studio I「Coffee Machine」、Group 7。Carla Ayala、Fabio Monza、Ayse Selin Yagsan、Takafumi Horiuchi、Marco Talpoによる共同制作。</p>
+    <h3 class="studio-claim">重さ&thinsp;——&thinsp;首に吊らず、<wbr>両肩に載せる</h3>
+    <p>C字形の送風ユニットは、首の後ろを回って両肩に載る。首にかかる重さを減らすため、重い部品を肩の側に寄せた。ベストがユニットの位置を保ち、首もとの磁石のコネクターからフードの中へ空気を送る。</p>
 
-    <h3>最終プレゼンテーション</h3>
+    <div class="figure-pair bleed">
+      <figure>
+        <a href="../../../works/masters-project-design-studio/assets/papr-slide-13.webp"><img src="../../../works/masters-project-design-studio/assets/papr-slide-13.webp" width="1600" height="900" loading="lazy" decoding="async" alt="発表スライド。ベストとフードの上に、緑と黒のC字形ユニットが載っている。肩の端からフィルターとカバーが引き出されている。"></a>
+        <figcaption>C字形のユニット。端からフィルターとカバーを引き出している。</figcaption>
+      </figure>
+      <figure>
+        <a href="../../../works/masters-project-design-studio/assets/papr-slide-15.webp"><img src="../../../works/masters-project-design-studio/assets/papr-slide-15.webp" width="1600" height="900" loading="lazy" decoding="async" alt="発表スライド。VCS-20の分解図。外装、フィルターカバー、複合フィルター、ファン、可動ジョイント、バッテリー、基板、空気センサー、操作部、警報が番号で示されている。"></a>
+        <figcaption>分解図と11の主要部品。</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="studio-claim">試作&thinsp;——&thinsp;実寸でつくり、<wbr>着る手順を<wbr>確かめた</h3>
+    <p>実寸の試作をつくり、フードをかぶせ、ベストの前を閉じ、ユニットを肩に載せるまでを、着て確かめた。つまみを回して風量を変える操作は、スマートフォンで動くUnityのデモで示した。</p>
+
+    <figure class="studio-steps bleed">
+      <ol>
+        <li><a href="../../../works/masters-project-design-studio/assets/vcs20-donning-1.webp"><img src="../../../works/masters-project-design-studio/assets/vcs20-donning-1.webp" width="800" height="1000" loading="lazy" decoding="async" alt="コンクリートの壁の前に立つ人物。黒い溶接面を着け、灰色のベストを肩に羽織り、片手を首の後ろへ回している。"></a></li>
+        <li><a href="../../../works/masters-project-design-studio/assets/vcs20-donning-2.webp"><img src="../../../works/masters-project-design-studio/assets/vcs20-donning-2.webp" width="800" height="1000" loading="lazy" decoding="async" alt="同じ人物。灰色のフードを溶接面の上からかぶり、両手でベストの前を閉じている。"></a></li>
+        <li><a href="../../../works/masters-project-design-studio/assets/vcs20-donning-3.webp"><img src="../../../works/masters-project-design-studio/assets/vcs20-donning-3.webp" width="800" height="1000" loading="lazy" decoding="async" alt="同じ人物。黒と緑のC字形の送風ユニットを両手で持ち、頭の上から下ろそうとしている。"></a></li>
+        <li><a href="../../../works/masters-project-design-studio/assets/vcs20-donning-4.webp"><img src="../../../works/masters-project-design-studio/assets/vcs20-donning-4.webp" width="800" height="1000" loading="lazy" decoding="async" alt="同じ人物。送風ユニットが両肩に載り、両手を下ろして立っている。"></a></li>
+      </ol>
+      <figcaption>試作を着る手順（発表に使った映像から）。面を着けてベストを羽織る、フードをかぶせて前を閉じる、ユニットを頭の上から下ろす、両肩に載せる。</figcaption>
+    </figure>
+  </section>
+
+  <section id="blood-screening">
+    <h2><span class="studio-name">DELCON Massachusetts</span>&thinsp;——&thinsp;献血前の測定を、<wbr>触れずに<wbr>一人で済ませる</h2>
+    <p>献血の前には、体温、心拍、血圧、ヘモグロビン値を確かめる。COVID-19の流行で、人は接触による感染を意識し、セルフサービスの機器に慣れた。DELCON Massachusettsは、この四つの値を、献血者が端末に触れずに自分で測るコンセプトである。北米の献血センター、移動献血の会場、献血バスを想定した。</p>
+
+    <div class="figure-pair">
+      <figure>
+        <a href="../../../works/masters-project-design-studio/assets/delcon-desktop.webp"><img src="../../../works/masters-project-design-studio/assets/delcon-desktop.webp" width="1000" height="1200" loading="lazy" decoding="async" alt="卓上スタンドに載せた端末のレンダリング。白い縁の縦長の画面で、上辺の中央にカメラ、その左右に丸い照明がある。"></a>
+        <figcaption>卓上に置いた端末。上辺にカメラと補助照明が並ぶ。</figcaption>
+      </figure>
+      <figure>
+        <a href="../../../works/masters-project-design-studio/assets/delcon-standing.webp"><img src="../../../works/masters-project-design-studio/assets/delcon-standing.webp" width="1000" height="1200" loading="lazy" decoding="async" alt="床置きのスタンドに載せた端末のレンダリング。線画の人物が、顔の高さにある端末の前に立っている。"></a>
+        <figcaption>床置きのスタンドに載せ、立ったまま測る。</figcaption>
+      </figure>
+    </div>
+
+    <dl class="work-facts">
+      <dt>時期</dt>
+      <dd>2020年冬（報告書は2020年12月23日付）</dd>
+      <dt>チーム</dt>
+      <dd>Group 11（4名）：Fabio Villano、Bhuvanesh Bari、Takafumi Horiuchi、Joeperdo El Husseini</dd>
+      <dt>成果物</dt>
+      <dd>レンダリング、利用の流れ、分解図、材料と製造方法の検討、スタンドの構造解析、報告書</dd>
+    </dl>
+
+    <h3 class="studio-claim">測定&thinsp;——&thinsp;身体に<wbr>何も着けず、<wbr>光で測る</h3>
+    <p>四つの値は、三つの方式で測る構想である。</p>
+    <ul class="work-list">
+      <li>心拍と血圧：顔を撮影し、肌の色のわずかな周期変化を読む（iPPG）。</li>
+      <li>体温：赤外線のサーモグラフィカメラで測る。</li>
+      <li>ヘモグロビン値：爪床の色と模様を撮影し、機械学習で推定する。</li>
+    </ul>
+    <p>機器を身体に着ける緊張がなく、測られている意識も薄いぶん、結果が安定すると考えた。</p>
+
+    <figure class="paper-figure">
+      <a href="../../../works/masters-project-design-studio/assets/blood-slide-06.webp"><img src="../../../works/masters-project-design-studio/assets/blood-slide-06.webp" width="1600" height="900" loading="lazy" decoding="async" alt="発表スライド。端末の前面を透かした図に、補助照明、マシンビジョンカメラ、スピーカー、画面の位置が引き出し線で示されている。"></a>
+      <figcaption>上辺に補助照明とカメラ、その下に画面とスピーカーを置いた。</figcaption>
+    </figure>
+
+    <h3 class="studio-claim">流れ&thinsp;——&thinsp;QRコードから<wbr>結果の共有まで、<wbr>一台の前で</h3>
+    <p>献血者は、登録で受け取ったQRコードを端末に読ませる。爪をカメラに向け、続いて端末の前に立つ。結果はクラウド上の記録に加わり、スタッフが確認する。</p>
+
+    <figure class="paper-figure">
+      <a href="../../../works/masters-project-design-studio/assets/blood-slide-14.webp"><img src="../../../works/masters-project-design-studio/assets/blood-slide-14.webp" width="1600" height="900" loading="lazy" decoding="async" alt="発表スライド。利用の流れを5段階で示す。登録とQRコードの受け取り、QRコードの読み取り、爪からのヘモグロビン測定、体温・血圧・心拍の測定、クラウド経由の結果確認。下段にデータの流れがある。"></a>
+      <figcaption>上段が献血者の動き、下段がデータの流れ。</figcaption>
+    </figure>
+
+    <h3 class="studio-claim">形&thinsp;——&thinsp;見慣れた<wbr>検温モニターに寄せ、<wbr>卓上にも<wbr>床にも置く</h3>
+    <p>外観は、広く使われている顔認証付きの検温モニターに寄せた。見慣れた形なら、触れずに測る手順を、献血者が身構えずに受け入れられると考えた。同じ端末を卓上と床置きのスタンドに付け替えられ、床置きは高さを2段階に変えられる。</p>
+
+    <figure class="paper-figure">
+      <a href="../../../works/masters-project-design-studio/assets/blood-slide-13.webp"><img src="../../../works/masters-project-design-studio/assets/blood-slide-13.webp" width="1600" height="900" loading="lazy" decoding="async" alt="発表スライド。床置きスタンドに載せた端末を、低い位置と高い位置の2通りで示す。支柱のピンの位置を拡大した円が添えられている。"></a>
+      <figcaption>支柱のピンで、高さを2段階に切り替える。</figcaption>
+    </figure>
+
+    <h3 class="studio-claim">製造&thinsp;——&thinsp;部品コスト700ドル、<wbr>年500台を<wbr>前提に選ぶ</h3>
+    <p>部品表のコスト700ドルを目標に、年500台の生産を前提として、材料と製法を選んだ。外装はPCとPETで、前面は射出成形、背面は熱成形と切削。スタンドは鋼材で、変形と応力を有限要素法で解析した。</p>
+
+    <div class="figure-pair bleed">
+      <figure>
+        <a href="../../../works/masters-project-design-studio/assets/blood-slide-17.webp"><img src="../../../works/masters-project-design-studio/assets/blood-slide-17.webp" width="1600" height="900" loading="lazy" decoding="async" alt="発表スライド。端末の分解図。前後の外装、画面、上部のカメラ、基板、支持部品が展開されている。"></a>
+        <figcaption>端末の分解図。</figcaption>
+      </figure>
+      <figure>
+        <a href="../../../works/masters-project-design-studio/assets/blood-slide-22.webp"><img src="../../../works/masters-project-design-studio/assets/blood-slide-22.webp" width="1600" height="900" loading="lazy" decoding="async" alt="発表スライド。床置きスタンドの有限要素解析の結果3点。支柱と台座の変形と応力の分布が、青から赤の色で示されている。"></a>
+        <figcaption>床置きスタンドの構造解析。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>この3つの課題から得た視点</h2>
+    <p>三つの課題で繰り返し扱ったのは、製品と人の身体が接するところである。カップを置く向き、肩にかかる重さ、触れずに測るための距離と姿勢。人がそこでどう動くかを先に決めると、形の理由がはっきりする。</p>
+    <p>外観、操作、内部の構成、製造方法を、一つの製品として最後までつなげる。この進め方が、技術と人の体験を結びつける設計の基礎になっている。</p>
+  </section>
+
+  <section class="work-materials">
+    <h2>資料</h2>
+
     <figure class="deck-figure bleed">
       <ol class="deck" tabindex="0" aria-label="HUBBLEコーヒーマシンの最終プレゼンテーション全28ページ。横にスクロールできます">
         <li><a href="../../../works/masters-project-design-studio/assets/coffee-slide-01.webp"><img src="../../../works/masters-project-design-studio/assets/coffee-slide-01.webp" width="1600" height="900" alt="HUBBLE Coffee Machineの表紙。暗い背景の中央にコーヒーマシンのシルエットがぼかして置かれている。"></a></li>
@@ -188,46 +382,9 @@
         <li><a href="../../../works/masters-project-design-studio/assets/coffee-slide-27.webp"><img src="../../../works/masters-project-design-studio/assets/coffee-slide-27.webp" width="1600" height="900" loading="lazy" decoding="async" alt="グラインダー、ポンプ、ヒーター、抽出機構、回転用モーターなどの内部部品配置。"></a></li>
         <li><a href="../../../works/masters-project-design-studio/assets/coffee-slide-28.webp"><img src="../../../works/masters-project-design-studio/assets/coffee-slide-28.webp" width="1600" height="900" loading="lazy" decoding="async" alt="HUBBLEコーヒーマシンの最終レンダー2点。正面と斜めから黒と銅色の筐体を示す。"></a></li>
       </ol>
-      <figcaption>最終プレゼンテーションのスライド。</figcaption>
-    </figure>
-  </section>
-
-  <hr class="section-break">
-
-  <section id="papr">
-    <h2>溶接工のためのPAPRのデザイン（2020年夏）</h2>
-    <h3>課題&thinsp;——&thinsp;既存の溶接面を生かし、呼吸を守る</h3>
-    <p>溶接では、ヒュームや高温の火花から呼吸器と顔を守らなければならない。一方で、狭い作業空間の中で複数の保護具を重ねると、装着手順が複雑になり、視界や動きを妨げる。既存の溶接面を買い替えずに使え、軽く、素早く着脱できる電動ファン付き呼吸用保護具（PAPR）が課題だった。</p>
-    <p>ミラノでフルタイムの溶接工として働く25歳のAntonioをペルソナに設定し、既存の溶接面との適合、コンパクトさ、快適性、長時間使える交換式バッテリー、正圧、2段階以上の風量、目と耳で分かる警報、複合フィルター、120 L/min以上の風量を設計要件に置いた。</p>
-
-    <figure class="paper-figure project-render">
-      <a href="../../../works/masters-project-design-studio/assets/papr-slide-06.webp"><img src="../../../works/masters-project-design-studio/assets/papr-slide-06.webp" width="1600" height="900" loading="lazy" decoding="async" alt="VCS-20を着用した溶接工のレンダー。黒い溶接面、首を覆うフード、ベスト、肩に載るC字形の送風ユニットが一体になっている。"></a>
-      <figcaption>提案したVCS-20。既存の溶接面へ追加できるフード、身体へ固定するベスト、肩で支える送風ユニットを一つのシステムとして設計した。</figcaption>
+      <figcaption>HUBBLEの最終発表スライド（全28枚、英語）。横にスクロールできる。</figcaption>
     </figure>
 
-    <h3>つくったもの&thinsp;——&thinsp;フード、ベスト、肩載せユニットを統合したVCS-20</h3>
-    <p>VCS-20は、汎用フード、ベスト、C字形のPAPRユニットからなる。難燃性コットンのフードには伸縮素材を組み合わせ、6か所のGecko Tapeで異なる形の溶接面へ固定する。面だけを持ち上げられるため、休止時にシステム全体を外す必要がない。</p>
-    <p>ベストは本体の揺れを抑え、面ファスナーとストラップで身体に合わせる。首まわりの磁気コネクターからフード内へ空気を送り、送風ユニットは首に吊るのではなく両肩へ荷重を分散する。背面と側面の可動ジョイント、シリコーン部品によって、体格や動きへの追従を図った。</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-design-studio/assets/papr-slide-15.webp"><img src="../../../works/masters-project-design-studio/assets/papr-slide-15.webp" width="1600" height="900" loading="lazy" decoding="async" alt="VCS-20の分解図。外装、フィルターカバー、複合フィルター、ファン、関節、交換式バッテリー、基板、空気センサー、コントローラーが展開されている。"></a>
-      <figcaption>VCS-20の分解構成。複合フィルター、ファン、交換式バッテリー、基板、空気センサー、操作・警報部を肩の外周へ配置した。</figcaption>
-    </figure>
-
-    <h3>操作とフィードバックを、手袋のまま扱える形にする</h3>
-    <p>多機能コントローラーは押す操作と回す操作を組み合わせ、電源と風量を一か所で扱う。フィルターやバッテリーの状態、風量低下などは視覚と音の両方で伝える構成とした。外装部品の射出成形、布部品のレーザー加工を想定し、材料、分割、組立方法まで検討した。</p>
-    <p>体験を確かめるため、実際に着用できる外観・装着検討用プロトタイプを制作した。</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-design-studio/assets/papr-slide-17.webp"><img src="../../../works/masters-project-design-studio/assets/papr-slide-17.webp" width="1600" height="900" loading="lazy" decoding="async" alt="VCS-20の着用プロトタイプ。人物が正面向きにベスト、フード、溶接面、肩載せ送風ユニットを装着し、隣にフードとユニット単体の写真がある。"></a>
-      <figcaption>着用プロトタイプ。ベストによる固定、肩まわりの収まり、フードと既存溶接面の装着手順を、実物大で検討した。</figcaption>
-    </figure>
-
-    <h3>成果&thinsp;——&thinsp;身体への収まりを試作し、操作をシミュレーションする</h3>
-    <p>成果物は、利用者要件、装着システム、外観と内部構成、材料・製造方法、実物大の着用プロトタイプである。PAPRを単体の送風機器としてではなく、溶接面と衣服を含む一つのウェアラブル製品としてまとめた。</p>
-    <p class="project-credit">Product Development Studio 2、Group 8。Takafumi Horiuchi、Hou Weihuan、Giulia Stevanoni、Marco Luigi Talpoによる共同制作。</p>
-
-    <h3>最終プレゼンテーション</h3>
     <figure class="deck-figure bleed">
       <ol class="deck" tabindex="0" aria-label="溶接工向けPAPR VCS-20の最終プレゼンテーション全20ページ。横にスクロールできます">
         <li><a href="../../../works/masters-project-design-studio/assets/papr-slide-01.webp"><img src="../../../works/masters-project-design-studio/assets/papr-slide-01.webp" width="1600" height="900" alt="溶接工向けPAPRプロジェクトの表紙。BLSのロゴと製品群、チームメンバー名を掲載している。"></a></li>
@@ -251,61 +408,9 @@
         <li><a href="../../../works/masters-project-design-studio/assets/papr-slide-19.webp"><img src="../../../works/masters-project-design-studio/assets/papr-slide-19.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Unityのインタラクティブデモ。モバイル画面と3Dモデルを使い、シミュレーション上の空気の流れと風量を操作している。"></a></li>
         <li><a href="../../../works/masters-project-design-studio/assets/papr-slide-20.webp"><img src="../../../works/masters-project-design-studio/assets/papr-slide-20.webp" width="1600" height="900" loading="lazy" decoding="async" alt="VCS-20を着用した溶接工と、FEEL FREE TO BREATHEというメッセージを配した広告イメージ。"></a></li>
       </ol>
-      <figcaption>最終プレゼンテーションのスライド。</figcaption>
-    </figure>
-  </section>
-
-  <hr class="section-break">
-
-  <section id="blood-screening">
-    <h2>献血時のスクリーニングデバイスのデザイン（2020年冬）</h2>
-    <h3>課題&thinsp;——&thinsp;献血前の測定を、触れずに一人で進める</h3>
-    <p>献血の前には、体温、心拍、血圧、ヘモグロビン値などを確認する。COVID-19下では、多くの人が同じ測定機器へ触れることや、スタッフと近い距離で測定することが新たな負担になった。プロジェクトでは、接触を伴う測定を衛生面と利用者のストレスの両方から捉え直した。</p>
-    <p>そこで、北米の16歳以上の献血者が、献血センター、移動献血会場、献血バスで使うセルフサービス端末を想定した。非接触・非侵襲、清掃しやすい形、持ち運び、短時間での測定、紙を使わない記録、安全なデータ共有、卓上と立位の両方への対応を主要要件とした。</p>
-
-    <figure class="paper-figure project-render">
-      <a href="../../../works/masters-project-design-studio/assets/blood-slide-01.webp"><img src="../../../works/masters-project-design-studio/assets/blood-slide-01.webp" width="1600" height="900" loading="lazy" decoding="async" alt="DELCON Massachusettsの献血前スクリーニング端末のコンセプト。白い卓上筐体に大きな画面があり、その上辺にカメラと照明が並んでいる。"></a>
-      <figcaption>提案した献血前スクリーニング端末。顔と爪床を撮影するマシンビジョンカメラ、体温用サーモグラフィ、補助照明を上部へまとめ、画面とスピーカーを清掃しやすい丸みのある筐体へ収めた。</figcaption>
+      <figcaption>VCS-20の最終発表スライド（全20枚、英語）。横にスクロールできる。</figcaption>
     </figure>
 
-    <h3>つくったもの&thinsp;——&thinsp;三つの光学方式で、四つの指標を測る構想</h3>
-    <p>端末では、顔の色変化から心拍と血圧を推定するiPPG、顔表面の温度を読むサーモグラフィ、爪床の画像からヘモグロビン値を推定するカメラと機械学習を組み合わせる構想とした。いずれも、身体へセンサーを装着したり、血液を採ったりせずに測るための方式である。</p>
-    <div class="table-scroll" role="region" aria-label="測定方式とプロジェクト資料の設計想定値" tabindex="0">
-      <table class="measurement-table">
-        <caption>プロジェクト資料に記載された測定方式と設計想定値。以下は実機で検証した性能値ではない。±値の指標定義と引用元は確認が必要である。</caption>
-        <thead>
-          <tr><th scope="col">測定項目</th><th scope="col">方式</th><th scope="col">プロジェクト資料の設計想定値</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">心拍・血圧</th><td>顔のiPPG</td><td>距離0.5–1 m、照度1000–4000 lx、約60秒。心拍±3 bpm、収縮期血圧±0.4 mmHg、拡張期血圧±0.2 mmHg。</td></tr>
-          <tr><th scope="row">体温</th><td>サーモグラフィ</td><td>距離0.3–1 m、リアルタイム測定、±0.2 °C。</td></tr>
-          <tr><th scope="row">ヘモグロビン</th><td>爪床の画像と機械学習</td><td>照度250–3000 lx、約15秒、±0.92 g/dL。</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3>QRコードから測定結果の共有まで</h3>
-    <p>利用者は事前登録で受け取ったQRコードを端末に読み取らせる。続いて端末上部のマシンビジョンカメラへ爪を向け、爪床からヘモグロビン値を測る。最後に端末の正面へ立ち、同じカメラとサーモグラフィで体温、心拍、血圧を測定する想定である。画面とスピーカーが姿勢や進行を案内し、結果はクラウド上の記録へ追加され、スタッフが確認する。</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-design-studio/assets/blood-slide-14.webp"><img src="../../../works/masters-project-design-studio/assets/blood-slide-14.webp" width="1600" height="900" loading="lazy" decoding="async" alt="献血前スクリーニングの利用フロー。QRコードの読み取り、爪床の撮影、顔の非接触測定、クラウドを介したスタッフへの結果共有を順に示す。"></a>
-      <figcaption>想定した体験の流れ。QRコードによる本人確認、爪床からのヘモグロビン推定、顔からの三項目測定、クラウド経由のスタッフへの結果共有を、一台の前で連続して行う。</figcaption>
-    </figure>
-
-    <h3>会場に合わせて、卓上にも床置きにもする</h3>
-    <p>同じ端末を卓上へ直接置く構成と、専用スタンドへ載せる構成を設計した。床置きではピンで二段階の高さを選べる。上部にマシンビジョンカメラ、サーモグラフィ、補助照明をまとめ、前面に画面とスピーカーを配置した。電源はバッテリーとケーブルの両方を想定した。</p>
-    <p>前面外装はPCとPETの射出成形、背面は熱成形と切削、画面カバーはポリカーボネート、スタンドはA500鋼を候補とした。内部配置、分解構成、組立手順、製造方法に加えて、スタンドの構造安定性も有限要素法で検討した。</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-design-studio/assets/blood-slide-17.webp"><img src="../../../works/masters-project-design-studio/assets/blood-slide-17.webp" width="1600" height="900" loading="lazy" decoding="async" alt="献血前スクリーニング端末の分解図。前後の外装、画面、上部のカメラ、照明、スピーカー、基板、支持部品を展開している。"></a>
-      <figcaption>端末内部の分解構成。上部のカメラ、画面、基板、前後の外装と、それらを固定する支持部品の関係を示す。</figcaption>
-    </figure>
-
-    <h3>成果&thinsp;——&thinsp;非接触の測定と業務フローを、一台の端末へまとめる</h3>
-    <p>成果物は、利用場面と要求仕様、測定方式の選定、QRコードとクラウドを含む利用フロー、卓上・床置きの筐体、内部レイアウト、材料・製造方法、分解図、構造解析をまとめたコンセプト設計である。</p>
-    <p class="project-credit">Design Studio、Group 11。Fabio Villano、Bhuvanesh Bari、Takafumi Horiuchi、Joeperdo El Husseiniによる共同制作。</p>
-
-    <h3>最終プレゼンテーション</h3>
     <figure class="deck-figure bleed">
       <ol class="deck" tabindex="0" aria-label="献血時のスクリーニングデバイスの最終プレゼンテーション全23ページ。横にスクロールできます">
         <li><a href="../../../works/masters-project-design-studio/assets/blood-slide-01.webp"><img src="../../../works/masters-project-design-studio/assets/blood-slide-01.webp" width="1600" height="900" alt="献血前スクリーニング端末の表紙。卓上端末のレンダー、プロジェクト名、チームメンバー名を掲載している。"></a></li>
@@ -327,18 +432,19 @@
         <li><a href="../../../works/masters-project-design-studio/assets/blood-slide-17.webp"><img src="../../../works/masters-project-design-studio/assets/blood-slide-17.webp" width="1600" height="900" loading="lazy" decoding="async" alt="測定端末内部の分解図。前後の外装、画面、上部カメラ、照明、スピーカー、基板、支持部品を示す。"></a></li>
         <li><a href="../../../works/masters-project-design-studio/assets/blood-slide-18.webp"><img src="../../../works/masters-project-design-studio/assets/blood-slide-18.webp" width="1600" height="900" loading="lazy" decoding="async" alt="端末前面の組立構成と、各部品を固定する支持部品。"></a></li>
         <li><a href="../../../works/masters-project-design-studio/assets/blood-slide-19.webp"><img src="../../../works/masters-project-design-studio/assets/blood-slide-19.webp" width="1600" height="900" loading="lazy" decoding="async" alt="端末の前面外装の形状、主要寸法、製造上の詳細。"></a></li>
-        <li><a href="../../../works/masters-project-design-studio/assets/blood-slide-20.webp" aria-label="スライド20（空白ページ）"><img src="../../../works/masters-project-design-studio/assets/blood-slide-20.webp" width="1600" height="900" loading="lazy" decoding="async" alt=""></a></li>
+        <li><a href="../../../works/masters-project-design-studio/assets/blood-slide-20.webp"><img src="../../../works/masters-project-design-studio/assets/blood-slide-20.webp" width="1600" height="900" loading="lazy" decoding="async" alt="内容のない、灰色一色のスライド。右下にページ番号だけがある。"></a></li>
         <li><a href="../../../works/masters-project-design-studio/assets/blood-slide-21.webp"><img src="../../../works/masters-project-design-studio/assets/blood-slide-21.webp" width="1600" height="900" loading="lazy" decoding="async" alt="端末の背面外装の形状、主要寸法、製造上の詳細。"></a></li>
         <li><a href="../../../works/masters-project-design-studio/assets/blood-slide-22.webp"><img src="../../../works/masters-project-design-studio/assets/blood-slide-22.webp" width="1600" height="900" loading="lazy" decoding="async" alt="床置きスタンドに荷重をかけた有限要素解析。変形と応力の分布を色で示している。"></a></li>
         <li><a href="../../../works/masters-project-design-studio/assets/blood-slide-23.webp"><img src="../../../works/masters-project-design-studio/assets/blood-slide-23.webp" width="1600" height="900" loading="lazy" decoding="async" alt="灰色の背景にThank youとだけ書かれた最終ページ。"></a></li>
       </ol>
-      <figcaption>最終プレゼンテーションのスライド。</figcaption>
+      <figcaption>DELCON Massachusettsの最終発表スライド（全23枚、英語）。横にスクロールできる。</figcaption>
     </figure>
+    <p class="project-credit">いずれもチームによる共同制作である。HUBBLEはProduct Development Design Studio I「Coffee Machine」のGroup 7、VCS-20はProduct Development Studio 2のGroup 8、DELCON MassachusettsはDesign StudioのGroup 11。メンバーは各節に記した。</p>
   </section>
 
-  <nav aria-label="サイト">
+  <nav aria-label="ポートフォリオのナビゲーション">
     <ul>
-      <li><a class="home-button" href="../../"><span class="home-button__box">Takafumi Horiuchi のポートフォリオトップへ</span></a></li>
+      <li><a class="home-button" href="../../"><span class="home-button__box">Takafumi Horiuchi の<wbr>ポートフォリオ<wbr>トップへ</span></a></li>
     </ul>
   </nav>
 

@@ -28,6 +28,7 @@
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="stylesheet" href="../../../style.css">
 <link rel="stylesheet" href="../../../works/figures.css">
+<link rel="stylesheet" href="../../../works/work.css">
 <link rel="stylesheet" href="../../../works/masters-project-piano-action/page.css?v=20260904-6">
 <script src="../../../works/home-mark.js" defer></script>
 <meta property="og:type" content="article">
@@ -93,6 +94,7 @@
 
   <header>
     <h1>ピアノ・<wbr>アクションの<wbr>運動解析</h1>
+    <p class="work-subtitle">指が鍵盤を押す動きが、<wbr>ハンマーの速さと<wbr>弦への力にどう変わるかを、<wbr>3Dモデルを動かして調べた</p>
     <p class="dateline">2020年1月</p>
   </header>
 
@@ -114,15 +116,126 @@
 
   <section>
     <h2>概要</h2>
-    <p class="lead">グランドピアノの内部では、鍵盤を押す動きが複数のリンク機構を介して連鎖的に伝わり、最終的にハンマーが跳ね上がり、弦の振動に変換される。この鍵盤が押された時にハンマーを動かして弦を打てるようにしているテコのシステムを「ピアノ・アクション」と呼ぶ。このプロジェクトでは、このピアノ・アクションをSolidWorks（※）上に3Dモデルとして再構成し、鍵盤への入力がハンマーの速度と弦の反力へどのように変換されるかをモーション解析した。</p>
-    <p>解析にあたり、参考画像をもとにピアノ鍵盤の機構を一から3Dモデリングし、そのモデルを使用して二つの運動解析を実施した。一つは押下される鍵盤と跳ね上がるハンマーの速度の関係、もう一つは鍵盤に加える力と弦に加わる力の関係である。3Dモデルで実施したシミュレーションの値を、寸法と支点位置の計算から導いた理論値と照合し、モデルの中で運動と力がどのように伝達されるかを確かめた。</p>
-    <p class="citation">※ SolidWorks：3D CADシステム。設計段階で、部品の強度を調べる構造解析や動きを確認するモーション解析ができる。</p>
+    <p class="lead">ピアノの鍵盤を押すと、その動きはいくつものてこを伝わり、ハンマーが跳ね上がって弦を打つ。この機構「ピアノ・アクション」を、3人のチームで断面図からSolidWorksの3Dモデルに組み直し、指の入力がハンマーの速さと弦への力にどう変わるかを運動解析で調べた。解析の上では、ハンマーは鍵盤の約4.17倍の速さで動き、15Nで押した鍵盤に対して、弦は最大31Nで押し返した。どちらも、部品の寸法から求めた計算値に近かった。</p>
 
-    <hr class="section-break">
+    <figure class="paper-figure model-figure">
+      <img src="../../../works/masters-project-piano-action/assets/model.webp" width="904" height="600" decoding="async" alt="木目の質感で描かれたピアノ・アクションの3Dモデル。右手前へ長く伸びる鍵盤の奥に、ウィペン、ジャック、ハンマー、ダンパーが組まれ、全体がフレームに載っている。">
+      <figcaption>SolidWorksで組んだピアノ・アクションの3Dモデル。右手前へ伸びる長い部品が鍵盤で、その先端を押すと、奥のハンマーが上がる。</figcaption>
+    </figure>
+
+    <dl class="work-facts">
+      <dt>種別</dt>
+      <dd>修士課程のプロジェクト</dd>
+      <dt>時期</dt>
+      <dd>2020年1月</dd>
+      <dt>体制</dt>
+      <dd>3人のチーム。モデルの作成、解析、スライドの作成までを共同で行った</dd>
+      <dt>手法・ツール</dt>
+      <dd>SolidWorks（3D CAD）によるモデリングとモーション解析、寸法からの計算との照合</dd>
+      <dt>成果物</dt>
+      <dd>3Dモデル、二つの解析、発表スライド17枚（英語）</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>問い&thinsp;——&thinsp;指の入力は、<wbr>ハンマーで<wbr>どう変わるか</h2>
+    <p>弾く人に見えるのは、鍵盤が下がる動きだけである。その奥で起きている変換を、入力と出力の二つの組に分けて調べた。</p>
+
+    <div class="figure-pair bleed">
+      <figure class="paper-figure">
+        <a href="../../../works/masters-project-piano-action/assets/question-velocity.webp"><img src="../../../works/masters-project-piano-action/assets/question-velocity.webp" width="1414" height="620" loading="lazy" decoding="async" alt="ピアノ・アクションを横から見た図。右端の鍵盤の先端に下向きの矢印と v key、左上のハンマーの頭に上向きの矢印と v hammer が、赤で記されている。"></a>
+        <figcaption>解析1&thinsp;——&thinsp;速さ。鍵盤の先端が下がる速さ（<em>v</em><sub>key</sub>）に対して、ハンマーはどれだけの速さ（<em>v</em><sub>hammer</sub>）で上がるか。</figcaption>
+      </figure>
+      <figure class="paper-figure">
+        <a href="../../../works/masters-project-piano-action/assets/question-force.webp"><img src="../../../works/masters-project-piano-action/assets/question-force.webp" width="1452" height="678" loading="lazy" decoding="async" alt="鍵盤が押し下げられ、ハンマーが上の弦に当たっている状態を横から見た図。鍵盤の先端に下向きの矢印と F key、ハンマーと弦が接する点に上向きの矢印と V string が、赤で記されている。"></a>
+        <figcaption>解析2&thinsp;——&thinsp;力。鍵盤を押す力（<em>F</em><sub>key</sub>）に対して、ハンマーが当たった弦はどれだけの力（<em>V</em><sub>string</sub>）で押し返すか。</figcaption>
+      </figure>
+    </div>
+
+    <p>どちらの結果も、機構を単純なてこに置き換えた計算値と比べた。</p>
+  </section>
+
+  <section>
+    <h2>モデル&thinsp;——&thinsp;断面図をなぞり、<wbr>動かせる機構に<wbr>組み直す</h2>
+    <p>既製のCADデータは使わず、断面図を下絵にして、9個の可動部品とフレームを一つずつ作った。動きを調べるには、どの部品がどこを支点に回り、どこで次の部品に触れるかを、自分たちで決める必要があったからである。</p>
+
+    <figure class="paper-figure">
+      <a href="../../../works/masters-project-piano-action/assets/modeling-process.webp"><img src="../../../works/masters-project-piano-action/assets/modeling-process.webp" width="1424" height="932" loading="lazy" decoding="async" alt="SolidWorksの画面。左上に参考にしたピアノ・アクションの断面図があり、中央では同じ断面図を半透明の下絵にして、その輪郭に重ねて3Dモデルの部品が作られている。左側には部品とヒンジの一覧が並ぶ。"></a>
+      <figcaption>断面図（左上）を半透明の下絵にして、その上に部品を作っていく。</figcaption>
+    </figure>
+
+    <p>形を並べただけでは、モデルは動かない。部品どうしの関係を、固定と回転の拘束として設定した。54ある自由度は、2部品の固定で12、7部品の回転ジョイントで35減り、7になる。</p>
+    <p class="formula" role="math" aria-label="54引く12引く35は7">54 − 12 − 35 = 7</p>
+
+    <figure class="paper-figure">
+      <a href="../../../works/masters-project-piano-action/assets/constraints-overview.webp"><img src="../../../works/masters-project-piano-action/assets/constraints-overview.webp" width="1492" height="808" loading="lazy" decoding="async" alt="各部品に damper、wire、hammer、repetition lever、jack、wippen、key、capstan、damper lever、frame と名称を付けた3Dモデル。右上にSolidWorksの診断結果があり、可動部品9で54、回転ジョイント7でマイナス35、固定2でマイナス12、自由度は推定・実際とも7、冗長な拘束は0と表示されている。"></a>
+      <figcaption>部品の名称と、SolidWorksによる拘束の診断。自由度は手計算と同じ7で、冗長な拘束は0だった。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>速さ&thinsp;——&thinsp;ハンマーは、<wbr>鍵盤の<wbr>約4倍の速さで<wbr>動く</h2>
+    <p>鍵盤の先端に下向き5Nの力を加えると、その直後に、鍵盤の先端は1,027mm/s、ハンマーは4,284mm/sに達した。ハンマーの速さは、鍵盤の約4.17倍である。</p>
+
+    <figure class="paper-figure line-art keeps-colour">
+      <a href="../../../works/masters-project-piano-action/assets/velocity-graphs.webp"><img src="../../../works/masters-project-piano-action/assets/velocity-graphs.webp" width="1600" height="884" loading="lazy" decoding="async" alt="時間に対する速さのグラフが上下に二つ。上は鍵盤、下はハンマーで、どちらも1.0秒の直後に鋭いピークがあり、赤い丸で囲まれている。ピークの値は、鍵盤が毎秒1027ミリメートル、ハンマーが毎秒4284ミリメートルと記されている。"></a>
+      <figcaption>解析で得た速さ（発表スライド13枚目から）。上が鍵盤、下がハンマー。</figcaption>
+    </figure>
+
+    <p>この比を、寸法からも求めた。機構を、鍵盤、中間の機構、ハンマーの三つの剛体に置き換え、支点から動きを受ける点と渡す点までの半径を、3Dモデルの上で測る。「渡す側&nbsp;÷&nbsp;受ける側」を三段分掛け合わせた値が、速さの比になる。</p>
+    <p class="formula formula-long formula-wrap" role="math" aria-label="ハンマーの速さ割る鍵盤の速さは、88掛ける78掛ける111を、200掛ける53掛ける16で割った値で、約4.49"><span>v<sub>hammer</sub> / v<sub>key</sub></span> <span>= (88 × 78 × 111) / (200 × 53 × 16)</span> <span>≈ 4.49</span></p>
+
+    <figure class="paper-figure">
+      <a href="../../../works/masters-project-piano-action/assets/analysis-1-comparison.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-1-comparison.webp" width="1500" height="720" loading="lazy" decoding="async" alt="横から見た3Dモデルに、三つの剛体の回転を表す青い円が重なっている。支点から各点までの半径が赤い破線で示され、r1は200ミリ、r1ダッシュは88ミリ、r2は53ミリ、r2ダッシュは78ミリ、r3は16ミリ、r3ダッシュは111ミリと記されている。"></a>
+      <figcaption>計算に使った六つの半径。ダッシュの付いた半径が動きを渡す側、付かない半径が受ける側である。</figcaption>
+    </figure>
+
+    <dl class="piano-stats">
+      <div><dt>鍵盤（解析）</dt><dd>1,027<small>mm/s</small></dd></div>
+      <div><dt>ハンマー（解析）</dt><dd>4,284<small>mm/s</small></dd></div>
+      <div><dt>ハンマー（計算）</dt><dd>4,614<small>mm/s</small></dd></div>
+    </dl>
+
+    <p>計算では、ハンマーの速さは鍵盤の約4.49倍、4,614mm/sになる。解析値は、これより約7%低かった。</p>
+  </section>
+
+  <section>
+    <h2>力&thinsp;——&thinsp;15Nで押すと、<wbr>弦は<wbr>最大31Nで<wbr>押し返す</h2>
+    <p>鍵盤の表面に下向き15Nの力を加え、ハンマーが当たった弦の反力を解析した。反力は、打弦の瞬間にだけ鋭く立ち上がり、最大31Nだった。</p>
+
+    <div class="figure-pair force-pair bleed">
+      <figure class="paper-figure">
+        <a href="../../../works/masters-project-piano-action/assets/analysis-2-lever.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-2-lever.webp" width="1240" height="522" loading="lazy" decoding="async" alt="横から見た3Dモデル。鍵盤に沿った赤い線に dk イコール195ミリ、ハンマーの柄に沿った赤い線に dh イコール94ミリと記されている。鍵盤の先端には下向きの F key、ハンマーの頭には上向きの V string の矢印がある。"></a>
+        <figcaption>計算に使った二つの腕の長さ。鍵盤側が195mm、ハンマー側が94mm。</figcaption>
+      </figure>
+      <figure class="paper-figure line-art keeps-colour">
+        <a href="../../../works/masters-project-piano-action/assets/reaction-force-graph.webp"><img src="../../../works/masters-project-piano-action/assets/reaction-force-graph.webp" width="712" height="522" loading="lazy" decoding="async" alt="時間に対する弦の反力のグラフ。1.07秒の位置に、31ニュートンまで届く一本の細いピークがあり、それ以外の時間はほぼ0である。"></a>
+        <figcaption>解析で得た弦の反力。</figcaption>
+      </figure>
+    </div>
+
+    <p>てこのつり合いで計算すると、反力は31.1Nになる。鍵盤側の腕の長さと入力の積が、ハンマー側の腕の長さと反力の積に等しいとした。</p>
+    <p class="formula formula-long formula-wrap" role="math" aria-label="弦の反力は、15掛ける195を94で割って、31.1ニュートン"><span>V<sub>string</sub></span> <span>= (15 × 195) / 94</span> <span>= 31.1 N</span></p>
+
+    <dl class="piano-stats">
+      <div><dt>鍵盤への入力</dt><dd>15<small>N</small></dd></div>
+      <div><dt>弦の反力（解析）</dt><dd>31<small>N</small></dd></div>
+      <div><dt>弦の反力（計算）</dt><dd>31.1<small>N</small></dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>このプロジェクトから得た視点</h2>
+    <p>鍵盤は、指の動きを、ハンマーの速い動きに変える道具である。その変え方は、支点の位置と腕の長さで決まっている。人の操作に道具がどう応えるかは、形と数値の側から説明できる。</p>
+    <p>身体的な操作と、ものの振る舞いの関係を、感覚だけに頼らず、動かせるモデルで確かめる。技術と人の体験を結びつける設計の、基礎にしている進め方である。</p>
+  </section>
+
+  <section class="work-materials">
+    <h2>資料</h2>
 
     <figure class="deck-figure bleed">
       <ol class="deck" tabindex="0" role="group" aria-label="Motion Analysis of the Piano Actionの全17ページ。横にスクロールできます">
-        <li><a href="../../../works/masters-project-piano-action/assets/slide-01.webp"><img src="../../../works/masters-project-piano-action/assets/slide-01.webp" width="1600" height="1200" alt="タイトルスライド。「Motion Analysis of the Piano Action」。"></a></li>
+        <li><a href="../../../works/masters-project-piano-action/assets/slide-01.webp"><img src="../../../works/masters-project-piano-action/assets/slide-01.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="タイトルスライド。「Motion Analysis of the Piano Action」。"></a></li>
         <li><a href="../../../works/masters-project-piano-action/assets/slide-02.webp"><img src="../../../works/masters-project-piano-action/assets/slide-02.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="グランドピアノ内部の写真。鍵盤の奥に並ぶアクション機構を紹介している。"></a></li>
         <li><a href="../../../works/masters-project-piano-action/assets/slide-03.webp"><img src="../../../works/masters-project-piano-action/assets/slide-03.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="鍵盤を押すとアクションの各部が連動する様子を示す3Dモデル。"></a></li>
         <li><a href="../../../works/masters-project-piano-action/assets/slide-04.webp"><img src="../../../works/masters-project-piano-action/assets/slide-04.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="ピアノ・アクションの断面模型。鍵盤を押すとハンマーが上がり弦を打つことを示す。"></a></li>
@@ -140,136 +253,16 @@
         <li><a href="../../../works/masters-project-piano-action/assets/slide-16.webp"><img src="../../../works/masters-project-piano-action/assets/slide-16.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="弦反力の最大値31ニュートンと、てこの原理による理論値31.1ニュートンの比較。"></a></li>
         <li><a href="../../../works/masters-project-piano-action/assets/slide-17.webp"><img src="../../../works/masters-project-piano-action/assets/slide-17.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="ピアノ・アクションの力学モデルに関する参考文献一覧。"></a></li>
       </ol>
+      <figcaption>発表スライド（全17枚、英語）。横にスクロールできる。</figcaption>
     </figure>
+
+    <p class="citation">制作は、Horiuchi、Hou、Sunの3人（スライド表紙の表記）。</p>
+    <p class="citation">下絵にした断面図の出典は、スライドの表記によれば Arthur A. Reblitz『Piano Servicing, Tuning, and Rebuilding: For the Professional, the Student, and the Hobbyist』Vestal Press、1997年。そのほかの参考文献は、スライド17枚目に挙げている。</p>
   </section>
 
-  <hr class="section-break">
-
-  <section>
-    <h2>ピアノ・アクションを、解析できる3Dモデルへ</h2>
-    <h3>一打鍵を、打弦へ変える機構</h3>
-    <p>ピアノ・アクションは、鍵盤の下向きの動きをハンマーの上向きの運動へ変える機構である。鍵盤を押すと、キャプスタン、ウィペン、ジャック、レペティションレバーなどが連動し、ハンマーが持ち上がって弦を打つ。演奏者から見える動作は一つの打鍵だが、その内側では複数の部品が異なる支点のまわりを回転し、互いに接触しながら動きを受け渡している。</p>
-    <p>3Dモデリングにおいては、鍵盤、ハンマー、ジャック、ウィペン、レペティションレバー、キャプスタン、ダンパー、ダンパーレバー、ワイヤーと、それらを支えるフレームを含めた。運動を理解するには、完成形を眺めるだけでなく、どの部品がどこを支点に動き、次の部品のどこへ触れるかを定義する必要があった。</p>
-
-    <h3>断面図から3Dモデルをつくる</h3>
-    <p>既製のCADデータを使うのではなく、ピアノ・アクションの断面資料を下絵にして各部品の輪郭をトレースし、一点ずつ3Dモデルを作成した。次に部品をアセンブリとして組み、実際の機構に対応する固定関係と回転関係を設定した。この工程によって、形を見るためのモデルを、力を加えて動かせる解析モデルへ変えた。</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/modeling-process.webp"><img src="../../../works/masters-project-piano-action/assets/modeling-process.webp" width="1424" height="932" loading="lazy" decoding="async" alt="SolidWorksの画面上で、参考となるピアノ・アクションの断面図を半透明の下絵にし、その輪郭に重ねて3Dモデルを作成している。左側にはWindowsのタスクバーと部品ツリーが表示されている。"></a>
-      <figcaption>参考となる断面図を半透明の下絵として背面に配置し、その輪郭をなぞりながらSolidWorksで3Dモデルを作成した。</figcaption>
-    </figure>
-
-    <figure class="paper-figure model-figure">
-      <a href="../../../works/masters-project-piano-action/assets/solidworks-model.webp"><img src="../../../works/masters-project-piano-action/assets/solidworks-model.webp" width="1452" height="916" loading="lazy" decoding="async" alt="Windows上で動作するSolidWorksの画面。左側にWindowsのタスクバーと部品ツリー、中央に作成したピアノ・アクションの3Dモデルが表示されている。"></a>
-      <figcaption>SolidWorks上で実際に作成したピアノ・アクションの3Dモデル。</figcaption>
-    </figure>
-
-    <h3>拘束条件を、自由度として確認する</h3>
-    <p>固定したフレームを除く可動部品は9点で、拘束がなければ合計54自由度を持つ。キャプスタンとワイヤーを別の部品へ固定すると12自由度が減り、残る7部品を回転ジョイントで拘束すると、さらに35自由度が減る。したがって、このCADアセンブリの自由度は次のように7となる。</p>
-    <p class="formula" role="math" aria-label="54引く12引く35は7">54 − 12 − 35 = 7</p>
-    <p>SolidWorksの拘束診断でも、推定自由度と実自由度はいずれも7、冗長拘束は0と表示された。これは実物のピアノ・アクション全般の自由度を断定する値ではなく、このプロジェクトで設定した部品構成と拘束条件が意図どおり組まれていることの確認である。</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/constraints-overview.webp"><img src="../../../works/masters-project-piano-action/assets/constraints-overview.webp" width="1492" height="808" loading="lazy" decoding="async" alt="各部品に名称を付けたピアノ・アクションのモデルと、自由度54から固定拘束12、回転拘束35を引いて7とする計算。"></a>
-      <figcaption>部品名と拘束条件。SolidWorks上の診断でも、モデルの自由度は7、冗長拘束は0となった。</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>二つの解析&thinsp;——&thinsp;鍵盤入力がどう変換されるか</h2>
-    <p>モデルの挙動は、二つの解析に分けて調べた。解析1は「鍵盤の動く速さが、ハンマーの速さへどう変換されるか」、解析2は「鍵盤へ加えた力が、弦側の反力としてどう現れるか」である。入力と出力を一組ずつ切り出すことで、複雑なリンク機構の挙動を、幾何学的な速度比と、てこの力のつり合いから説明できる形にした。</p>
-    <p>比較の基準には、機構を単純な回転要素へ置き換えた理論計算を用いた。理論値とシミュレーション値が近ければ、少なくともモデル内部の運動が、設定した寸法と拘束から期待される関係に沿っていると判断できる。</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/analysis-overview.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-overview.webp" width="1518" height="968" loading="lazy" decoding="async" alt="解析1では鍵盤とハンマーの線速度、解析2では鍵盤に加える力と弦の反力を対応させて調べることを示した二つの図。"></a>
-      <figcaption>二つの解析の入出力。解析1では鍵盤とハンマーの線速度を、解析2では鍵盤に加える力と弦の反力を比較する。</figcaption>
-    </figure>
-
-    <h3>解析1&thinsp;——&thinsp;鍵盤の速度は、ハンマーでどれだけ増幅されるか</h3>
-    <p>速度の解析では、複雑なピアノ・アクションを、鍵盤、ウィペンを中心とする中間機構、ハンマーという三つの剛体が接触しながら動きを伝えるモデルへ単純化した。図中の①から③へ運動が順に受け渡されると捉えることで、多数の部品からなる機構を三段の回転運動として計算できる。</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/analysis-1-components.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-1-components.webp" width="1206" height="532" loading="lazy" decoding="async" alt="ピアノ・アクションを、①鍵盤、②ウィペンを中心とする中間機構、③ハンマーの三つの剛体として色分けした図。"></a>
-      <figcaption>解析のため、機構を①鍵盤、②中間機構、③ハンマーの三つの剛体に単純化した。</figcaption>
-    </figure>
-
-    <p>同じ剛体上では角速度が共通であり、支点からの距離を<em>r</em>、その点の線速度を<em>v</em>とすると、<em>v</em> = <em>ωr</em>となる。接触点で速度が損失なく次の剛体へ伝わると仮定すれば、各段の「出力点までの半径 ÷ 入力点までの半径」を三段分掛け合わせ、鍵盤速度に乗じると、ハンマー速度を求められる。</p>
-    <p class="formula formula-long" role="math" aria-label="ハンマー速度は、r1プライム、r2プライム、r3プライムの積を、r1、r2、r3の積で割り、鍵盤速度を掛けた値">v<sub>hammer</sub> = (r<sub>1</sub>′ r<sub>2</sub>′ r<sub>3</sub>′ / r<sub>1</sub> r<sub>2</sub> r<sub>3</sub>) v<sub>key</sub></p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/analysis-1-radii.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-1-radii.webp" width="1300" height="754" loading="lazy" decoding="async" alt="三つの剛体について、各支点から入力点と出力点までの距離をr1、r1プライム、r2、r2プライム、r3、r3プライムとして示した図。"></a>
-      <figcaption>各剛体の支点から入力点・出力点までを半径として表す。「出力半径÷入力半径」を三段分掛け合わせて速度比を求める。</figcaption>
-    </figure>
-
-    <h4>入力条件と観測結果</h4>
-    <p>SolidWorks Motion Analysisで鍵盤端へ下向きに5 Nを加え、鍵盤端とハンマーの線速度を観測した。力を加え始めた直後のピーク速度は、鍵盤が1,027 mm/s、ハンマーが4,284 mm/sだった。シミュレーション上では、ハンマーが鍵盤の約4.17倍の速さで動いたことになる。</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/slide-13.webp"><img src="../../../works/masters-project-piano-action/assets/slide-13.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="鍵盤とハンマーの速度を時間に対して示す二つのグラフ。入力開始直後のピークが1027ミリメートル毎秒と4284ミリメートル毎秒として示されている。"></a>
-      <figcaption>鍵盤とハンマーの線速度。どちらも入力開始直後に最大となり、ハンマー側で速度が増幅されている。</figcaption>
-    </figure>
-
-    <table class="results-table">
-      <caption>解析1のピーク速度</caption>
-      <thead>
-        <tr><th scope="col">観測・計算対象</th><th scope="col">速度</th></tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row">鍵盤（シミュレーション）</th><td>1,027 mm/s</td></tr>
-        <tr><th scope="row">ハンマー（理論計算）</th><td>4,614 mm/s</td></tr>
-        <tr><th scope="row">ハンマー（シミュレーション）</th><td>4,284 mm/s</td></tr>
-      </tbody>
-    </table>
-
-    <h4>理論値との比較</h4>
-    <p>モデルから測った半径は、<em>r</em><sub>1</sub> = 200 mm、<em>r</em><sub>1</sub>′ = 88 mm、<em>r</em><sub>2</sub> = 53 mm、<em>r</em><sub>2</sub>′ = 78 mm、<em>r</em><sub>3</sub> = 16 mm、<em>r</em><sub>3</sub>′ = 111 mmである。これらを式へ代入すると、理想化した速度比は約4.49倍となり、鍵盤速度1,027 mm/sに対するハンマー速度は4,614 mm/sと予測される。</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/analysis-1-comparison.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-1-comparison.webp" width="1500" height="720" loading="lazy" decoding="async" alt="SolidWorksの3Dモデル上に、速度比の計算に使った六つの半径の実測値を示した図。"></a>
-      <figcaption>3Dモデル上で測った六つの半径。これらの値から、ハンマーの理論速度4,614 mm/sを算出した。</figcaption>
-    </figure>
-
-    <p>シミュレーション値4,284 mm/sは理論値より約7%低く、速度が増幅される大きさは近い値となった。理論計算では三つの理想化した剛体を用い、シミュレーションでは個々の部品を表現している。ただし、この差の原因は数値の比較だけでは特定できない。</p>
-
-    <h3>解析2&thinsp;——&thinsp;鍵盤の力は、弦側でどのように現れるか</h3>
-    <p>二つ目の解析では、鍵盤表面へ下向きに15 Nを加え、打弦時に弦側へ現れる反力を観測した。鍵盤側の入力<em>F</em><sub>key</sub>は1.0秒から立ち上がって15 Nに達し、打弦の瞬間、弦側の反力<em>V</em><sub>string</sub>には最大31 Nのピークが現れた。</p>
-
-    <figure class="paper-figure graph-figure line-art">
-      <a href="../../../works/masters-project-piano-action/assets/force-key-graph.svg"><img src="../../../works/masters-project-piano-action/assets/force-key-graph.svg" width="1060" height="750" loading="lazy" decoding="async" alt="時間に対する鍵盤への入力F keyの説明用グラフ。1秒から立ち上がり、15ニュートンを維持した後、0ニュートンへ戻る。"></a>
-      <figcaption>鍵盤側への入力 <em>F</em><sub>key</sub>。1.0秒から力を加え、15 Nを入力した。</figcaption>
-    </figure>
-
-    <figure class="paper-figure graph-figure line-art">
-      <a href="../../../works/masters-project-piano-action/assets/force-string-graph.svg"><img src="../../../works/masters-project-piano-action/assets/force-string-graph.svg" width="1060" height="750" loading="lazy" decoding="async" alt="時間に対する弦側の反力V stringの説明用グラフ。打弦の瞬間に31ニュートンの鋭いピークが現れている。"></a>
-      <figcaption>弦側の反力 <em>V</em><sub>string</sub>。打弦の瞬間に最大31 Nを記録した。</figcaption>
-    </figure>
-
-    <p>比較のため、鍵盤側とハンマー側の腕の長さを使った単純なてこのつり合い計算を行った。</p>
-    <p class="formula formula-long" role="math" aria-label="てこのつり合いによる比較値は、15掛ける195を94で割って、31.1ニュートン">V<sub>string</sub> = (15 × 195) / 94 = 31.1 N</p>
-    <p>入力点から支点までの距離を195 mm、弦側の作用点までを94 mmとして計算すると、比較値は31.1 Nになる。シミュレーションの最大値31 Nとの差は0.1 Nだった。ただし、この静的なつり合い計算を、打弦時の瞬間的な反力ピークへ適用できる条件は別に確認する必要がある。</p>
-
-    <figure class="paper-figure">
-      <a href="../../../works/masters-project-piano-action/assets/analysis-2-lever.webp"><img src="../../../works/masters-project-piano-action/assets/analysis-2-lever.webp" width="1240" height="522" loading="lazy" decoding="async" alt="鍵盤の支点から入力点までの距離195ミリメートルと、弦側の作用点までの距離94ミリメートルを示した、力のつり合いの図。"></a>
-      <figcaption>鍵盤側の入力15 Nと腕の長さによる、静的なてこのつり合いの比較計算。31.1 Nという比較値は、シミュレーションの最大値31 Nに近かった。</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>シミュレーションと理論値の照合</h2>
-    <h3>近い値となった二つの解析結果</h3>
-    <p>鍵盤とハンマーの速度を比較した解析1では、ハンマー速度の理論値4,614 mm/sに対して、3Dシミュレーションでは4,284 mm/sとなった。鍵盤の入力と弦の反力を比較した解析2では、静的なてこのつり合いによる比較値31.1 Nに対して、シミュレーションの最大値は31 Nだった。二つの解析で、シミュレーションと計算による値が近いことを確認した。</p>
-
-    <h3>差の解釈</h3>
-    <p>理論計算では、ピアノ・アクションを三つの剛体からなる機構として単純化し、接触点で運動や力が損失なく伝わるものとして計算した。一方、3Dシミュレーションでは、機構を構成する部品を個別にモデル化した。ただし、残った差をエネルギー損失や材料変形に帰属するには、解析設定の確認が必要である。</p>
-
-    <h3>結論</h3>
-    <p>ハンマー速度と弦側反力の二つの比較で、シミュレーションは理論計算に近い値を示した。この範囲で、断面図から作成したモデルにおいて、設定した寸法と拘束から期待される運動と力の伝達を確認した。</p>
-    <p>このプロジェクトでは、形状を再現するだけでなく、断面資料から構造を読み取り、部品同士の関係をCAD上の拘束へ置き換え、解析する問いに応じて力学モデルへ単純化するまでを一つのモデリング過程として行った。</p>
-  </section>
-
-  <nav aria-label="サイト">
+  <nav aria-label="ポートフォリオのナビゲーション">
     <ul>
-      <li><a class="home-button" href="../../"><span class="home-button__box">Takafumi Horiuchi のポートフォリオトップへ</span></a></li>
+      <li><a class="home-button" href="../../"><span class="home-button__box">Takafumi Horiuchi の<wbr>ポートフォリオ<wbr>トップへ</span></a></li>
     </ul>
   </nav>
 

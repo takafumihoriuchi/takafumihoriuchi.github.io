@@ -277,11 +277,101 @@ ascii-hero[data-scene="philosophy"] + section { margin-top: 5.5rem; }
    whole date down when it does not fit. */
 .home-intro .no-break { white-space: nowrap; }
 
-/* Fill Japanese lines to the column edge; the final line stays natural. */
+/* On the Japanese index the introduction is set as the caption of the drawing
+   above it, not as the opening of an argument. The page is a list to scan, and
+   at the body size and in the text colour these two paragraphs were the
+   heaviest thing on it — heavier than the works they introduce, and unrelated
+   to the drawings that open and close the page. A step under the body, in the
+   accent the drawings are drawn in, with the leading opened so that fifty
+   small characters to a line still read as lines.
+
+   The face is the one exception to the system fonts this file otherwise
+   insists on. The drawing is monospaced characters on a grid, and a caption
+   belongs to it only if it sits on a grid too: one cell for a kana or a kanji,
+   exactly half a cell for a Latin letter or a digit. No system face does that
+   — the Latin in them is proportional — and a monospace stack sets only the
+   Latin words, darker and wider than the kana around them. TH Grid is a subset
+   of about 40 KB cut for this paragraph (fonts/TH-Grid-LICENSE.txt): its
+   characters, the kana, ASCII on the half cell. Everything else still falls
+   through to var(--font), so a translated page stays legible; the range below
+   is the blocks the subset draws from, not a promise that it holds all of
+   them.
+   Rewriting the introduction means rebuilding the font — fonts/source/.
+
+   Japanese only for now: the other languages still carry the earlier index,
+   and take this together with the rest of that page. They never ask for the
+   font: nothing outside :lang(ja) names it. */
+@font-face {
+  font-family: "TH Grid";
+  src: url("fonts/th-grid.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  /* Not `swap`. The load reveal waits for this file up to its own deadline
+     and then goes ahead in the fallback face; a font that turns up after the
+     reader has started on the paragraph should not re-set it under them.
+     `fallback` stops accepting it after about three seconds — the next visit
+     has it from the cache. */
+  font-display: fallback;
+  unicode-range: U+0020-007E, U+00A0, U+00D7, U+2009, U+2014-2015, U+2025-2026,
+                 U+2190-2193, U+3000-30FF, U+4E00-9FFF, U+FF00-FFEF;
+}
+
+/* --intro-em is the size asked for; the size used is the nearest one that
+   puts a whole number of cells across the column. At the full measure the
+   request is the measure over 52, which makes the half cell 6.15px. That is
+   the width of one cell of the drawing above when the drawing's monospace
+   face is 0.6em wide, as SF Mono and Menlo are: its 95 columns are sized by
+   ascii/ascii-layout.js and come out at 6.147px there. With a narrower or
+   wider monospace the two differ by a few percent, and nothing breaks. On a
+   phone the drawing is redrawn smaller than text can go, so the request is
+   simply the size the work descriptions use.
+
+   The line is two cells high: a row of text, a row of air. Kerning,
+   proportional alternates, the automatic gap between Japanese and Latin and
+   the trimming of adjacent punctuation would each take a glyph off its cell,
+   so each is switched off — for the fallback faces as well, which have those
+   features where TH Grid has none. */
+.home-intro:lang(ja) {
+  --intro-em: calc(var(--measure) / 52);
+  container-type: inline-size;
+  font-family: "TH Grid", var(--font);
+  font-size: var(--intro-em);
+  line-height: 2;
+  letter-spacing: 0;
+  font-kerning: none;
+  font-feature-settings: "palt" 0, "kern" 0;
+  font-variant-ligatures: none;
+  font-synthesis: none;
+  text-autospace: no-autospace;
+  text-spacing-trim: space-all;
+  color: var(--accent);
+}
+
+/* The column is not always the full measure, and at 13px a phone's column is
+   26.3 cells wide. So the paragraphs measure the column they are actually in
+   and divide it by the nearest whole number of cells: tan(atan2(a, b)) is the
+   plain ratio a/b of two lengths, which calc() will not give directly. Half a
+   pixel is held back so that rounding can never make the last cell of a full
+   line the one that does not fit. A browser without round() or container
+   units cannot compute this and inherits the size asked for above.
+
+   The lines are not justified. They were, while the face was proportional and
+   the right edge needed making; here the cells make it — a full line ends on
+   the column edge by itself. Where it does not, because a comma may not start
+   a line or a Latin word did not fit, the cells left over stay empty.
+   Justifying that line would close the edge by moving every character on it
+   off the grid, and at a phone's width, where "Design &" can end a line five
+   cells early, it set the Latin letter-spaced. `wrap` rather than the
+   paragraph default `pretty`, which ends earlier lines short of the edge to
+   keep the last one from being a single word. */
 .home-intro:lang(ja) p {
-  text-align: justify;
-  text-justify: inter-character;
+  font-size: calc((100cqi - 0.5px) / round(tan(atan2(100cqi, var(--intro-em)))));
+  text-align: start;
   text-wrap: wrap;
+}
+
+@media (max-width: 32rem) {
+  .home-intro:lang(ja) { --intro-em: 0.8125rem; }
 }
 
 /* The closing thought is the one section on the index that is read rather than
@@ -896,6 +986,11 @@ nav ul:has(> li > .home-button) { justify-content: center; }
 }
 
 .work:hover .work-title { text-decoration-color: currentColor; }
+
+/* The date that closes a title is one unit, as it is in the introduction.
+   Without this a title that fills its line breaks inside the date — "（2021"
+   ends one line and "年7月）" starts the next. */
+.work-title .no-break { white-space: nowrap; }
 
 @media (max-width: 32rem) {
   .work { grid-template-columns: 1fr; gap: 0.85rem; }

@@ -149,3 +149,97 @@ h4 {
   .results-table th + th,
   .results-table th + td { padding-inline-start: 0.75rem; }
 }
+
+/* ------------------------------------------------------------------------
+   Added 2026-12-09 for the rewritten Japanese page. Appended only: nothing
+   above this line was changed, and every selector below is a class the other
+   language editions do not use yet, so their pages render as before. */
+
+/* The deck now sits in the closing "materials" section with a caption. The
+   strip is as wide as `.bleed` allows, but its caption is prose and stays on
+   the measure the rest of the page reads at. */
+.deck-figure figcaption {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+/* The numbers an analysis comes down to, set large enough to be read while
+   scrolling: what went in, what the simulation gave, what the hand
+   calculation gave. A <dl> of <div> groups, so each number keeps its label in
+   a screen reader. */
+.piano-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 1.25rem;
+  margin: 2.5rem 0;
+  padding: 0;
+  border-block: 1px solid var(--rule);
+}
+
+/* A label that wraps on a narrow screen must not push its number down past
+   its neighbours: each group is a column whose number sits on the bottom. */
+.piano-stats > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: 0.9rem 1rem;
+}
+
+.piano-stats dt {
+  color: var(--fg-muted);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.piano-stats dd {
+  margin: 0.3rem 0 0;
+  font-size: 1.625rem;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* `inline-block`, so the unit can drop to its own line as one piece where a
+   column is too narrow to hold the number and the unit side by side. */
+.piano-stats dd small {
+  display: inline-block;
+  margin-inline-start: 0.3em;
+  color: var(--fg-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 26rem) {
+  .piano-stats { gap: 0 0.75rem; }
+  .piano-stats dd { font-size: 1.375rem; }
+}
+
+/* `.formula-long` keeps an equation on one line and lets it scroll sideways,
+   which on a phone hides the result — the one part a reader is looking for.
+   With this class the equation may break, but only between the spans it is
+   written in (left side, expression, result), so each part stays whole. */
+.formula-long.formula-wrap { white-space: normal; }
+
+.formula-wrap > span {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+@media (max-width: 32rem) {
+  .formula-long.formula-wrap { padding-inline: 0; }
+}
+
+@media (max-width: 22rem) {
+  .formula-long.formula-wrap { font-size: 0.8125rem; }
+}
+
+/* The lever drawing is 1240 × 522 and the force plot 712 × 522. Columns in
+   that proportion give the two the same height, so they read as one row
+   instead of a wide strip beside a tall panel. Below the width at which
+   works/work.css stacks a pair, this does not apply and they stack. */
+@media (min-width: 34.0625rem) {
+  .figure-pair.force-pair {
+    grid-template-columns: minmax(0, 1240fr) minmax(0, 712fr);
+  }
+}
